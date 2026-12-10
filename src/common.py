@@ -2,7 +2,7 @@
 import json, os, re
 import numpy as np
 import pandas as pd
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import roc_auc_score, roc_curve
 
 PROC = "/data/work/dream/data/processed"
 RESULTS = "/data/work/dream/results"
@@ -73,22 +73,20 @@ def load_data():
 # ---------------------------------------------------------------- evaluation
 def auc01(y, s):
     """Partial AUROC up to FPR=0.1, normalised to [0,1] -- the IMMREP metric."""
-    y = np.asarray(y); s = np.asarray(s)
+    y = np.asarray(y)
+    s = np.asarray(s, dtype=float)
     if y.min() == y.max():
         return np.nan
-    order = np.argsort(-s)
-    y = y[order]
-    P, N = y.sum(), (1 - y).sum()
-    tp = np.cumsum(y) / P
-    fp = np.cumsum(1 - y) / N
-    k = np.searchsorted(fp, 0.1, side="right")
-    if k == 0:
-        return 0.0
-    x = np.concatenate([[0], fp[:k], [0.1]])
-    yv = np.concatenate([[0], tp[:k], [tp[k - 1] if k else 0]])
-    # np.trapz was removed in NumPy 2.0 in favour of np.trapezoid
+    fpr, tpr, _ = roc_curve(y, s, drop_intermediate=False)
+    m = fpr <= 0.1
+    fpr_sub = fpr[m]
+    tpr_sub = tpr[m]
+    if fpr_sub[-1] < 0.1:
+        tpr_at_01 = float(np.interp(0.1, fpr, tpr))
+        fpr_sub = np.append(fpr_sub, 0.1)
+        tpr_sub = np.append(tpr_sub, tpr_at_01)
     trap = getattr(np, "trapezoid", None) or np.trapz
-    return float(trap(yv, x) / 0.1)
+    return float(trap(tpr_sub, fpr_sub) / 0.1)
 
 
 def evaluate(te, scores, name, notes="", extra=None):

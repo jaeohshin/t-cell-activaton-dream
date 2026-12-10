@@ -27,7 +27,13 @@ Ensemble aggregation follows enFoldX: for each of the M features we store the
 mean and the standard deviation across the K structures -> 2M = 212 features.
 Writes data/processed/enfoldx_features.csv (one row per complex).
 """
-import json, os, sys, glob
+import argparse, json, os, sys, glob, time
+from concurrent.futures import ProcessPoolExecutor
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
 import numpy as np
 import pandas as pd
 
@@ -149,52 +155,75 @@ def features_one_structure(pdb, conf_json, pae, plddt, row):
     return f
 
 
+def process_complex(args):
+    tag, a0, a1, b0, b1, pred_dir = args
+
+    class _Row:
+        pass
+    row = _Row()
+    row.a_cdr3_start, row.a_cdr3_end = a0, a1
+    row.b_cdr3_start, row.b_cdr3_end = b0, b1
+
+    models = sorted(glob.glob(f"{pred_dir}/{tag}/{tag}_model_*.pdb"))
+    per = []
+    for m in models:
+        k = m.rsplit("_model_", 1)[1].split(".")[0]
+        cj = f"{pred_dir}/{tag}/confidence_{tag}_model_{k}.json"
+        pz = f"{pred_dir}/{tag}/pae_{tag}_model_{k}.npz"
+        lz = f"{pred_dir}/{tag}/plddt_{tag}_model_{k}.npz"
+        if not all(os.path.exists(x) for x in (cj, pz, lz)):
+            continue
+        pae = np.load(pz)["pae"].astype(np.float32)
+        plddt = np.load(lz)["plddt"].astype(np.float32)
+        f = features_one_structure(m, cj, pae, plddt, row)
+        if f is not None:
+            per.append((int(k), f))
+    if not per:
+        return None
+    per.sort()
+    keys = sorted(per[0][1].keys())
+    M = np.array([[p[1][k] for k in keys] for p in per], dtype=np.float64)
+    rec = {"complex_id": tag, "n_models": len(per)}
+    for ki, k in enumerate(keys):
+        rec[f"s0_{k}"] = M[0, ki]
+    for ki, k in enumerate(keys):
+        rec[f"mean_{k}"] = M[:, ki].mean()
+        rec[f"std_{k}"] = M[:, ki].std()
+    return rec
+
+
 def main():
-    ix = pd.read_csv(IDX).set_index("complex_id")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pred", default=PRED)
+    ap.add_argument("--idx", default=IDX)
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--workers", type=int, default=16)
+    args = ap.parse_args()
+
+    t0 = time.time()
+    ix = pd.read_csv(args.idx).set_index("complex_id")
+    tags = sorted(os.listdir(args.pred)) if os.path.isdir(args.pred) else []
+    tasks = [
+        (tag, int(ix.loc[tag, "a_cdr3_start"]), int(ix.loc[tag, "a_cdr3_end"]),
+         int(ix.loc[tag, "b_cdr3_start"]), int(ix.loc[tag, "b_cdr3_end"]), args.pred)
+        for tag in tags if tag in ix.index
+    ]
+    print(f"[m13b] {len(tasks)} predicted complexes ({args.workers} workers)", flush=True)
     rows = []
-    tags = sorted(os.listdir(PRED)) if os.path.isdir(PRED) else []
-    print(f"[m13b] {len(tags)} predicted complexes")
     nmiss = 0
-    for t, tag in enumerate(tags):
-        if tag not in ix.index:
-            continue
-        row = ix.loc[tag]
-        models = sorted(glob.glob(f"{PRED}/{tag}/{tag}_model_*.pdb"))
-        per = []
-        for m in models:
-            k = m.rsplit("_model_", 1)[1].split(".")[0]
-            cj = f"{PRED}/{tag}/confidence_{tag}_model_{k}.json"
-            pz = f"{PRED}/{tag}/pae_{tag}_model_{k}.npz"
-            lz = f"{PRED}/{tag}/plddt_{tag}_model_{k}.npz"
-            if not all(os.path.exists(x) for x in (cj, pz, lz)):
-                continue
-            pae = np.load(pz)["pae"].astype(np.float32)
-            plddt = np.load(lz)["plddt"].astype(np.float32)
-            f = features_one_structure(m, cj, pae, plddt, row)
-            if f is not None:
-                per.append((int(k), f))
-        if not per:
-            nmiss += 1
-            continue
-        per.sort()
-        keys = sorted(per[0][1].keys())
-        M = np.array([[p[1][k] for k in keys] for p in per], dtype=np.float64)
-        rec = {"complex_id": tag, "n_models": len(per)}
-        # single-structure variant = model_0 only (the IMMREP25 top-8 recipe)
-        for ki, k in enumerate(keys):
-            rec[f"s0_{k}"] = M[0, ki]
-        # ensemble variant = enFoldX (mean + std over the ensemble)
-        for ki, k in enumerate(keys):
-            rec[f"mean_{k}"] = M[:, ki].mean()
-            rec[f"std_{k}"] = M[:, ki].std()
-        rows.append(rec)
-        if (t + 1) % 50 == 0:
-            print(f"  {t+1}/{len(tags)}", flush=True)
+    with ProcessPoolExecutor(max_workers=args.workers) as ex:
+        for i, rec in enumerate(ex.map(process_complex, tasks, chunksize=16)):
+            if rec is None:
+                nmiss += 1
+            else:
+                rows.append(rec)
+            if (i + 1) % 500 == 0:
+                print(f"  {i+1}/{len(tasks)} ({time.time()-t0:.1f}s)", flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(OUT, index=False)
+    df.to_csv(args.out, index=False)
     nfeat = sum(1 for c in df.columns if c.startswith("s0_"))
     print(f"[m13b] {len(df)} complexes, M={nfeat} per structure, "
-          f"{df.shape[1]-2} columns total ({nmiss} skipped) -> {OUT}")
+          f"{df.shape[1]-2} columns total ({nmiss} skipped, {time.time()-t0:.1f}s) -> {args.out}")
 
 
 if __name__ == "__main__":

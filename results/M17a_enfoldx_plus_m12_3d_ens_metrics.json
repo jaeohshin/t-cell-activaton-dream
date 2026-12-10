@@ -1,0 +1,14 @@
+{
+  "macro_auroc": 0.5289115646258504,
+  "macro_auc01": 0.13965637537066108,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.549375616168255,
+  "auroc_within": 0.5873493975903614,
+  "auroc_across": 0.5165441176470588,
+  "shortcut_gap": -0.07080527994330266,
+  "macro_auroc_lo": 0.4657744636316066,
+  "macro_auroc_hi": 0.5877606619570905,
+  "model": "M17a_enfoldx_plus_m12_3d_ens",
+  "n_features": 234,
+  "kinds": "ridge+xgb+rf"
+}

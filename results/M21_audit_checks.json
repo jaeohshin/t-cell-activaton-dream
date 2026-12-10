@@ -1,0 +1,19 @@
+{
+  "n_index": 5000,
+  "n_valid": 4996,
+  "n_train": 3139,
+  "n_test": 1857,
+  "skipped_pseudogene_rows": [
+    "C5_01336",
+    "C5_02263",
+    "C5_03501",
+    "C5_03510"
+  ],
+  "shared_train_test_clones": 11,
+  "stcrdab_clean_used": 206,
+  "stcrdab_clean_excluded_homologs": 14,
+  "within_hla_coef_controlling_pep_V_len_z6": 0.2307097305772073,
+  "within_hla_coef_controlling_pep_V_len_iface108": 0.38862201938942675,
+  "spearman_z6_vs_len_cdr3a_within": -0.20644291749397078,
+  "spearman_iface108_vs_len_cdr3a_within": 0.08141454968614431
+}

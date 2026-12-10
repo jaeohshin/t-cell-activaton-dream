@@ -1,0 +1,14 @@
+{
+  "macro_auroc": 0.500353218210361,
+  "macro_auc01": 0.07744636316064889,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.4972888596779494,
+  "auroc_within": 0.4829907866761162,
+  "auroc_across": 0.5096507352941176,
+  "shortcut_gap": 0.026659948618001417,
+  "macro_auroc_lo": 0.44037240537240535,
+  "macro_auroc_hi": 0.560987702773417,
+  "model": "M17d_compact_physics_ridge",
+  "n_features": 40,
+  "kinds": "ridge"
+}

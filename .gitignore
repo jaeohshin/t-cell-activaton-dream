@@ -7,6 +7,11 @@ external/
 # 모델별 예측 CSV (각 ~2.8M, 총 60M). 메트릭 JSON / per_peptide CSV 는 추적함
 results/*_predictions.csv.gz
 results/m12_potential.npz
+results/pymol/*.pse
+results/pymol/*.pdb
+
+# 라이선스 키 (예: PyMOL)
+.licenses/
 
 # 생성물: base64 PNG 를 품은 구글 문서 업로드용 HTML (각 1M 내외)
 results/page/gdoc.html

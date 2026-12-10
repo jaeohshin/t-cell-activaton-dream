@@ -145,8 +145,7 @@ def main():
         "+ RandomForest on the 212 ensemble features.")
 
     # ---- re-score every earlier model on exactly these test rows
-    key = ["peptide", "hla", "label"]
-    te_key = te[["complex_id", "clone_id", "peptide", "hla", "label", "neg_type"]].copy()
+    te_key = te[["complex_id", "clone_id", "peptide", "hla", "cdr3a", "cdr3b", "label", "neg_type"]].copy()
     comp = []
     for name, met in results.items():
         comp.append(dict(model=name, **{k: met.get(k) for k in
@@ -158,15 +157,21 @@ def main():
             continue
         name = f[: -len("_predictions.csv.gz")]
         p = pd.read_csv(f"{RES}/{f}")
+        if "cdr3a" in p.columns:
+            p["cdr3a"] = p.cdr3a.fillna("")
         if not {"peptide", "label"}.issubset(p.columns):
             continue
-        cols = [c for c in ("clone_id", "peptide", "hla", "label", "neg_type") if c in p.columns]
         scol = "score" if "score" in p.columns else p.columns[-1]
-        if "clone_id" in cols:
-            m = te_key.merge(p[cols + [scol]], on=[c for c in cols if c != scol], how="inner")
+        if "complex_id" in p.columns:
+            join_cols = ["complex_id"]
+        elif "clone_id" in p.columns:
+            join_cols = [c for c in ("clone_id", "peptide", "hla", "label", "neg_type") if c in p.columns]
+        elif {"cdr3a", "cdr3b"}.issubset(p.columns):
+            join_cols = [c for c in ("peptide", "hla", "cdr3a", "cdr3b", "label", "neg_type") if c in p.columns]
         else:
-            m = te_key.merge(p[cols + [scol]], on=[c for c in cols], how="inner")
-        m = m.drop_duplicates(subset=["complex_id"])
+            join_cols = [c for c in ("peptide", "hla", "label", "neg_type") if c in p.columns]
+        p_dedup = p[join_cols + [scol]].drop_duplicates(subset=join_cols)
+        m = te_key.merge(p_dedup, on=join_cols, how="inner").drop_duplicates(subset=["complex_id"])
         if len(m) < 0.5 * len(te_key) or m.label.nunique() < 2:
             print(f"  [skip] {name}: matched {len(m)}/{len(te_key)}")
             continue

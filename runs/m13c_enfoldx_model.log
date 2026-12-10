@@ -1,0 +1,96 @@
+/data/work/chemeleon-admet/env/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/data/work/chemeleon-admet/env/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/data/work/chemeleon-admet/env/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+[m13c] 739 complexes with features (train 424, test 315)
+split  label
+test   0        179
+       1        136
+train  0        247
+       1        177
+dtype: int64
+[m13c] ensemble size: 5-5 structures
+  top |coef|: ['s0_max_pae_interaction_cdr3a_M:+1.50', 's0_max_pae_interaction_cdr3b_M:-1.11', 's0_chain_pair_iptm_A_P:+1.06', 's0_avg_pae_interaction_B_M:+1.00', 's0_σpae_interaction_A_P:-0.96', 's0_σplddt_M:+0.93', 's0_σpae_interaction_B_M:-0.88', 's0_avg_plddt_P:-0.84', 's0_max_pae_interaction_B_P:+0.84', 's0_avg_plddt_M:+0.82']
+
+=== M13a_single_structure ===
+  macro_auroc        0.4923
+  macro_auroc_lo     0.4301
+  macro_auroc_hi     0.5561
+  macro_auc01        0.0683
+  auroc_all          0.4903
+  auroc_within       0.5111
+  auroc_across       0.4723
+  shortcut_gap       -0.0388
+  top |coef|: ['μmax_pae_interaction_cdr3b_M:-1.63', 'μmax_pae_interaction_cdr3a_M:+1.43', 'μchain_ptm_B:-1.21', 'σavg_plddt_P:+1.01', 'μσpae_interaction_A_B:-0.95', 'μmax_pae_interaction_B_P:+0.95', 'σavg_pae_A:+0.87', 'μavg_pae_A:+0.85', 'μmin_plddt_P:+0.80', 'μσpae_interaction_A_P:-0.80']
+
+=== M13b_enfoldx_ridge ===
+  macro_auroc        0.5159
+  macro_auroc_lo     0.4560
+  macro_auroc_hi     0.5729
+  macro_auc01        0.0659
+  auroc_all          0.5217
+  auroc_within       0.5616
+  auroc_across       0.4873
+  shortcut_gap       -0.0743
+
+=== M13c_enfoldx_ensemble ===
+  macro_auroc        0.5403
+  macro_auroc_lo     0.4764
+  macro_auroc_hi     0.5998
+  macro_auc01        0.1599
+  auroc_all          0.5510
+  auroc_within       0.5910
+  auroc_across       0.5164
+  shortcut_gap       -0.0746
+  [rescored] M10_nettcr_style: n=315 macro=0.429
+  [rescored] M11a_struct_plus: n=315 macro=0.500
+  [rescored] M11b_struct_only: n=315 macro=0.536
+  [rescored] M12_contact_potential: n=315 macro=0.533
+  [rescored] M12b_contact_potential_paired: n=315 macro=0.536
+  [rescored] M14_nettcr_official: n=315 macro=0.393
+  [rescored] M14r_nettcr_released: n=315 macro=0.857
+  [rescored] M16r_ergo2_released_mcpas: n=315 macro=0.536
+  [rescored] M16r_ergo2_released_vdjdb: n=315 macro=0.607
+  [rescored] M1_peptide_only: n=315 macro=0.500
+  [rescored] M2_kmer_lgbm: n=315 macro=0.574
+  [rescored] M3_esm_frozen: n=315 macro=0.390
+  [rescored] M4_esm_finetune: n=315 macro=0.485
+  [rescored] M5a_tulip_pretrained: n=315 macro=0.786
+  [rescored] M5b_tulip_retrained: n=315 macro=0.607
+  [rescored] M6_retrieval: n=315 macro=0.714
+  [rescored] M7_contrastive: n=315 macro=0.321
+  [rescored] M8_interaction_cnn: n=315 macro=0.462
+  [rescored] M9_negdesign_across: n=315 macro=0.613
+  [rescored] M9_negdesign_all: n=315 macro=0.464
+  [rescored] M9_negdesign_balanced: n=315 macro=0.503
+  [rescored] M9_negdesign_within: n=315 macro=0.607
+
+[m13c] identical-subset comparison -> /data/work/dream/results/SUBSET_comparison.csv
+                        model  macro_auroc  macro_auc01  auroc_all  auroc_within  auroc_across  shortcut_gap  n_eval_peptides
+         M14r_nettcr_released        0.857        0.857      0.822         0.760         0.875         0.115               14
+         M5a_tulip_pretrained        0.786        0.643      0.594         0.610         0.579        -0.031               14
+                 M6_retrieval        0.714        0.643      0.549         0.566         0.534        -0.032               14
+          M9_negdesign_across        0.613        0.429      0.545         0.536         0.553         0.018               14
+          M5b_tulip_retrained        0.607        0.571      0.529         0.549         0.511        -0.037               14
+          M9_negdesign_within        0.607        0.500      0.539         0.528         0.548         0.020               14
+    M16r_ergo2_released_vdjdb        0.607        0.500      0.774         0.765         0.782         0.017               14
+                 M2_kmer_lgbm        0.574        0.429      0.580         0.579         0.581         0.002               14
+        M13c_enfoldx_ensemble        0.540        0.160      0.551         0.591         0.516        -0.075               14
+    M16r_ergo2_released_mcpas        0.536        0.500      0.439         0.414         0.460         0.046               14
+M12b_contact_potential_paired        0.536        0.357      0.528         0.540         0.518        -0.022               14
+             M11b_struct_only        0.536        0.429      0.509         0.498         0.518         0.020               14
+        M12_contact_potential        0.533        0.357      0.494         0.453         0.530         0.077               14
+           M13b_enfoldx_ridge        0.516        0.066      0.522         0.562         0.487        -0.074               14
+        M9_negdesign_balanced        0.503        0.429      0.481         0.452         0.506         0.053               14
+              M1_peptide_only        0.500        1.000      0.462         0.419         0.500         0.081               14
+             M11a_struct_plus        0.500        0.429      0.466         0.433         0.495         0.062               14
+        M13a_single_structure        0.492        0.068      0.490         0.511         0.472        -0.039               14
+              M4_esm_finetune        0.485        0.357      0.460         0.611         0.330        -0.282               14
+             M9_negdesign_all        0.464        0.357      0.490         0.449         0.526         0.077               14
+           M8_interaction_cnn        0.462        0.286      0.572         0.557         0.584         0.027               14
+             M10_nettcr_style        0.429        0.214      0.455         0.409         0.495         0.085               14
+          M14_nettcr_official        0.393        0.214      0.490         0.556         0.433        -0.123               14
+                M3_esm_frozen        0.390        0.214      0.452         0.514         0.398        -0.116               14
+               M7_contrastive        0.321        0.286      0.467         0.473         0.463        -0.010               14

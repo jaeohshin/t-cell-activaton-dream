@@ -1,0 +1,35 @@
+[m15] official TCRen potential: 380 residue pairs, range -1.214..1.797
+[m15] 741 predicted complexes
+  50/741
+  100/741
+  150/741
+  200/741
+  250/741
+  300/741
+  350/741
+  400/741
+  450/741
+  500/741
+  550/741
+  600/741
+  650/741
+  700/741
+[m15] scored 741 complexes; mean CDR3-peptide contacts 15.2
+
+=== M15a_tcren_official_cdr3 ===
+  macro_auroc        0.4946
+  macro_auc01        0.0906
+  auroc_all          0.4989
+  auroc_within       0.4765
+  auroc_across       0.5185
+  shortcut_gap       0.0419
+  n_eval_peptides    14
+
+=== M15b_tcren_official_all ===
+  macro_auroc        0.5323
+  macro_auc01        0.1363
+  auroc_all          0.5378
+  auroc_within       0.5016
+  auroc_across       0.5695
+  shortcut_gap       0.0679
+  n_eval_peptides    14

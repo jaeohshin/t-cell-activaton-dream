@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" role="img" aria-label="모델 28건의 결과 요약">
+<title>모델 28건의 결과 요약</title>
+<rect width="1040" height="600" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">28번 돌려서 나온 것 — 전부 0.5 근처에 모인다</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">누수가 없는 결과만. 처음 보는 펩티드에서의 점수(1.0이 완벽, 0.50이 찍기).</text>
+<text x="946" y="72" font-size="12.76" text-anchor="middle" fill="#5b6676">상위권 판별</text>
+<text x="336" y="128" font-size="13.34" text-anchor="end">서열 학습 · 어려운 음성만 (M9)</text>
+<rect x="494.79999999999995" y="112" width="148.91999999999985" height="22" rx="3" fill="#5b6676" stroke="#5b6676" stroke-width="1" opacity="0.85"/>
+<text x="651.7199999999998" y="128" font-size="13.34" fill="#5b6676" font-weight="700">0.573</text>
+<text x="946" y="128" font-size="13.34" text-anchor="middle" fill="#5b6676">0.073</text>
+<text x="336" y="176" font-size="13.34" text-anchor="end">서열 학습 · 표준 (M2)</text>
+<rect x="494.79999999999995" y="160" width="128.51999999999987" height="22" rx="3" fill="#5b6676" stroke="#5b6676" stroke-width="1" opacity="0.85"/>
+<text x="631.3199999999998" y="176" font-size="13.34" fill="#5b6676" font-weight="700">0.563</text>
+<text x="946" y="176" font-size="13.34" text-anchor="middle" fill="#5b6676">0.054</text>
+<text x="336" y="224" font-size="13.34" text-anchor="end" font-weight="700">접촉 포텐셜 · 학습 없음 (M12b)</text>
+<rect x="494.79999999999995" y="208" width="89.7600000000001" height="22" rx="3" fill="#2e7d57" stroke="#2e7d57" stroke-width="1" opacity="0.85"/>
+<text x="592.5600000000001" y="224" font-size="13.34" fill="#2e7d57" font-weight="700">0.544</text>
+<text x="946" y="224" font-size="13.34" text-anchor="middle" fill="#5b6676">0.071</text>
+<text x="336" y="272" font-size="13.34" text-anchor="end" font-weight="700">구조 앙상블 (M13c)</text>
+<rect x="494.79999999999995" y="256" width="81.60000000000014" height="22" rx="3" fill="#2e7d57" stroke="#2e7d57" stroke-width="1" opacity="0.85"/>
+<text x="584.4000000000001" y="272" font-size="13.34" fill="#2e7d57" font-weight="700">0.540</text>
+<text x="946" y="272" font-size="13.34" text-anchor="middle" fill="#2e7d57" font-weight="700">0.160</text>
+<text x="336" y="320" font-size="13.34" text-anchor="end">NetTCR-2.2 · 정직하게 재학습</text>
+<rect x="494.79999999999995" y="304" width="55.08000000000004" height="22" rx="3" fill="#5b6676" stroke="#5b6676" stroke-width="1" opacity="0.85"/>
+<text x="557.88" y="320" font-size="13.34" fill="#5b6676" font-weight="700">0.527</text>
+<text x="946" y="320" font-size="13.34" text-anchor="middle" fill="#5b6676">0.046</text>
+<text x="336" y="368" font-size="13.34" text-anchor="end">ERGO-II · 정직하게 재학습</text>
+<rect x="484.59999999999997" y="352" width="10.199999999999989" height="22" rx="3" fill="#5b6676" stroke="#5b6676" stroke-width="1" opacity="0.85"/>
+<text x="476.59999999999997" y="368" font-size="13.34" text-anchor="end" fill="#5b6676" font-weight="700">0.495</text>
+<text x="946" y="368" font-size="13.34" text-anchor="middle" fill="#5b6676">0.041</text>
+<text x="336" y="416" font-size="13.34" text-anchor="end">서열 검색 · 학습 없음 (M6)</text>
+<rect x="388.72" y="400" width="106.07999999999993" height="22" rx="3" fill="#c0392b" stroke="#c0392b" stroke-width="1" opacity="0.85"/>
+<text x="380.72" y="416" font-size="13.34" text-anchor="end" fill="#c0392b" font-weight="700">0.448</text>
+<text x="946" y="416" font-size="13.34" text-anchor="middle" fill="#5b6676">0.037</text>
+<line x1="494.79999999999995" y1="104" x2="494.79999999999995" y2="434" stroke="#1d2430" stroke-width="1.6" stroke-linecap="round"/>
+<text x="494.79999999999995" y="94" font-size="12.76" text-anchor="middle" font-weight="700">0.50 = 찍기</text>
+<line x1="821.2" y1="104" x2="821.2" y2="434" stroke="#2e7d57" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="821.2" y="94" font-size="12.76" text-anchor="end" fill="#2e7d57" font-weight="700">0.66 = 공개 보고 최고</text>
+<rect x="28" y="464" width="470" height="118" rx="9" fill="#f5f7fa" stroke="#c3ccd8" stroke-width="1"/>
+<text x="46" y="492" font-size="13.92" font-weight="700">같은 모델이 아는 펩티드에서는</text>
+<text x="46" y="520" font-size="34.8" fill="#c0392b" font-weight="700">0.94</text>
+<text x="126" y="520" font-size="15.08" fill="#5b6676">를 낸다.</text>
+<text x="46" y="550" font-size="12.76" fill="#1d2430">학습이 안 된 게 아니라, 외운 것을 쓸 수 없는 것이다.</text>
+<rect x="522" y="464" width="490" height="118" rx="9" fill="#e4f0e9" stroke="#2e7d57" stroke-width="1"/>
+<text x="540" y="492" font-size="13.92" fill="#2e7d57" font-weight="700">하나만 다르다 — 구조 앙상블의 ‘상위권 판별’</text>
+<text x="540" y="518" font-size="12.76" fill="#1d2430">0.160 — 다른 모든 모델이 0.073 이하다. 전체 순위는 못</text>
+<text x="540" y="536" font-size="12.76" fill="#1d2430">매겨도 반응하는 쌍 몇 개는 위로 올린다는 뜻이고,</text>
+<text x="540" y="554" font-size="12.76" fill="#1d2430" font-weight="700">대회가 요구하는 능력에 더 가깝다.</text>
+
+</g>
+</svg>

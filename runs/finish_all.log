@@ -1,0 +1,27 @@
+[2026-12-10 00:07:50] === finish_all.sh start ===
+[2026-12-10 00:07:50] waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (cap 360 min)
+[2026-12-10 00:37:50]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (30 min)
+[2026-12-10 01:07:51]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (60 min)
+[2026-12-10 01:37:51]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (90 min)
+[2026-12-10 02:07:52]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (120 min)
+[2026-12-10 02:37:52]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (150 min)
+[2026-12-10 03:07:53]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (180 min)
+[2026-12-10 03:37:53]   still waiting for Boltz-2 folding of the 741 TCRab-pMHC complexes (210 min)
+[2026-12-10 03:56:24] Boltz-2 folding of the 741 TCRab-pMHC complexes finished after 228 min
+[2026-12-10 03:56:24] Boltz produced 741 complexes
+[2026-12-10 03:56:24] RUN   m13b_enfoldx_features  (src/m13b_enfoldx_features.py)
+[2026-12-10 04:09:33] OK    m13b_enfoldx_features
+[2026-12-10 04:09:33] RUN   m13c_enfoldx_model  (src/m13c_enfoldx_model.py)
+[2026-12-10 04:09:38] OK    m13c_enfoldx_model
+[2026-12-10 04:09:38] RUN   m15_tcren_official  (src/m15_tcren_official.py)
+[2026-12-10 04:10:16] OK    m15_tcren_official
+[2026-12-10 04:10:16] an already-running ERGO-II copy not running
+[2026-12-10 04:10:16] RUN   m16_ergo2  (src/m16_ergo2.py)
+[2026-12-10 04:13:51] OK    m16_ergo2
+[2026-12-10 04:13:51] RUN   aggregate
+[2026-12-10 04:13:51] OK    aggregate
+[2026-12-10 04:13:51] RUN   make_report
+[2026-12-10 04:13:51] OK    make_report
+[2026-12-10 04:13:51] === finish_all.sh done ===
+[2026-12-10 04:13:51] results/SUMMARY.csv and results/REPORT.md are up to date.
+[2026-12-10 04:13:51] The published slide deck is NOT updated by this script -- that needs a Claude session.

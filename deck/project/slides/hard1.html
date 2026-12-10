@@ -1,0 +1,30 @@
+<section id="hard1" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">1 · 배경 ④</p>
+<h2 class="head-gap">어려움 ① 외울 수가 없다</h2>
+<div class="row" style="gap:56px; flex:1;">
+<div class="col" style="width:990px;">
+<p><b>소박한 접근.</b> 공개 데이터베이스(VDJdb, IEDB 등)에는 “이 TCR이 이 peptide에 반응했다”는 기록이 <b>수십만 건</b> 있다. 비슷한 것을 찾아 답을 베끼면 되지 않을까?</p>
+<p style="margin-top:22px;"><b>대회는 이 길을 막아놨다.</b></p>
+<div class="card" style="margin-top:22px; background:#E3EDEE;">
+<h3>테스트 peptide는 공개된 모든 TCR 특이성 데이터로부터 Levenshtein 거리 ≥ 4</h3>
+</div>
+<p style="margin-top:26px;">Levenshtein 거리 = <b>글자를 몇 번 바꾸거나 넣거나 빼야 다른 단어가 되는가.</b></p>
+<table style="width:100%; margin-top:18px;">
+<tr><td style="width:46%;"><code>GILGFVFTL → GILGFVFTV</code></td><td>거리 <b>1</b> (마지막 글자 하나)</td></tr>
+<tr><td><code>GILGFVFTL → NLVPMVATV</code></td><td>거리 <b>8</b> (사실상 남남)</td></tr>
+</table>
+<p style="margin-top:24px;">8~11글자 단어에서 <b>4글자 이상 다르다는 것은 거의 완전히 다른 단어</b>라는 뜻이다. <b>베낄 원본이 없다.</b> 이 대회는 “얼마나 외웠는가”가 아니라 <b>“규칙을 아는가”</b>를 묻는다.</p>
+</div>
+<div class="col grow">
+<div class="card">
+<h3>우리가 직접 확인했다</h3>
+<p style="margin-top:12px;">베끼기를 노골적으로 하는 모델(M6 · 최근접 검색)을 만들어 돌렸다. 학습 파라미터 0개로, <b>가장 비슷한 TCR의 답을 그대로 가져온다.</b></p>
+<p class="stat">0.448</p>
+<p style="margin-top:10px;"><b>동전 던지기(0.500)보다 나쁘다.</b> 암기 기반 접근은 도움이 안 되는 정도가 아니라 <b>해롭다.</b></p>
+<p style="margin-top:16px;">특히 비슷하게 생긴 peptide 계열(NLVPMVATV 변형체)에서 <b>0.31~0.37</b>까지 떨어진다 — 모양이 비슷하면 오히려 더 틀린다.</p>
+</div>
+</div>
+</div>
+<p class="footer">대회 문서의 전제 ①을 우리 데이터에서 직접 검증한 결과 — 전제가 맞다</p>
+<aside>오른쪽 숫자가 중요합니다. 0.448은 무작위보다 나쁜데, 이것은 유사도가 체계적으로 틀린 방향을 가리킨다는 뜻입니다. 한 글자만 바뀌어도 T세포가 못 알아보는 경우가 흔하기 때문입니다. 서열이 비슷하면 반응도 비슷하다는 직관이 이 문제에서는 역으로 작동합니다.</aside>
+</section>

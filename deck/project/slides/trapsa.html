@@ -1,0 +1,25 @@
+<section id="trapsa" lang="ko" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ④ · 함정 ① ②</p>
+<h2 class="head-gap">숫자가 좋아 보이게 만드는 두 가지</h2>
+<div class="two" style="flex:1;">
+<div class="card">
+<p class="numtag">① 지표</p>
+<h3>전체 AUROC는 아무것도 모르는 모델에 후하다</h3>
+<p style="margin-top:14px;">M1은 TCR 서열을 입력에서 통째로 뺀 모델이다. 원리상 이 과제를 풀 수 없다. 그런데 seen peptide에서 전체 AUROC가 0.964다.</p>
+<div class="row" style="margin-top:26px; gap:48px;">
+<div class="col"><p class="stat">0.964</p><p class="small">전체 AUROC</p></div>
+<div class="col"><p class="stat stat-good">0.504</p><p class="small">peptide별 macro</p></div>
+</div>
+<p style="margin-top:24px;"><b>macro 집계는 선택이 아니라 필수다.</b></p>
+</div>
+<div class="card">
+<p class="numtag">② 음성 설계</p>
+<h3>across-HLA 음성은 TCR을 보지 않고도 맞힐 수 있다</h3>
+<p style="margin-top:14px;">거의 모든 모델에서 across-HLA 음성이 within-HLA 음성보다 일관되게 쉬웠다. 그 peptide가 애초에 그 HLA에 올라가지 못하면 TCR을 보지 않고 0으로 찍을 수 있다.</p>
+<p class="stat">+0.08 ~ +0.16</p>
+<p class="small">shortcut gap (across − within), 모델 대부분</p>
+<p style="margin-top:24px;"><b>내부 검증에서 두 종류를 반드시 분리해서 봐야 한다.</b></p>
+</div>
+</div>
+<aside>M1의 전체 AUROC 0.964는 "어떤 peptide가 흔한가"만 맞혀도 나오는 숫자입니다. 리더보드나 논문에서 pooled AUROC를 보고 있다면 그 숫자는 TCR 특이성에 대해 거의 아무 말도 하지 않습니다.</aside>
+</section>

@@ -1,0 +1,41 @@
+<section id="task" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">1 · 배경 ③</p>
+<h2 class="head-gap">대회가 묻는 것 — 서열 4개를 넣으면 점수 1개</h2>
+<div class="row" style="gap:52px; flex:1;">
+<div class="col" style="width:1000px;">
+<pre style="font-family:'Noto Sans KR',monospace; font-size:25px; line-height:1.65; color:#10212E; background:#ECE9E1; border-radius:20px; padding:32px 36px; margin:0;">
+입력 (서열 4개)                       출력
+
+  TCR α 사슬 (CDR3α)  ─┐
+  TCR β 사슬 (CDR3β)  ─┤            0 ~ 1 점수 하나
+  peptide (8~11 aa)   ─┼→ [모델] →  "이 조합이 T세포를
+  HLA     (대립유전자) ─┘             활성화할 가능성"
+</pre>
+<div class="card" style="margin-top:28px;">
+<h3>채점은 AUROC — 0.5가 동전 던지기다</h3>
+<p style="margin-top:12px;">무작위로 뽑은 <b>양성 1개와 음성 1개를 올바른 순서로 매길 확률</b>. <b>0.500 = 아무것도 모르는 것과 같다</b>, 1.000 = 완벽. 이 보고서에서 0.5라는 숫자가 계속 나오는데, 그때마다 “모르는 것과 같다”로 읽으면 된다.</p>
+</div>
+<p style="margin-top:24px;">예선 테스트셋은 조합 약 <b>5,800개</b>, peptide <b>700종 이상</b>, HLA <b>40종 이상</b> 규모다(미확정).</p>
+</div>
+<div class="col grow">
+<div class="card" style="background:#E3EDEE;">
+<h3>왜 중요한가</h3>
+<p style="margin-top:12px;">지금은 “이 TCR이 이 peptide에 반응하는가”를 알려면 <b>실험을 해야 한다.</b> 예측이 되면 세 가지가 달라진다.</p>
+</div>
+<div class="card" style="margin-top:24px;">
+<h3>암 백신</h3>
+<p style="margin-top:10px;">환자 종양의 변이 단백질 중 <b>어느 조각이 실제로 T세포를 부를지</b> 골라야 한다.</p>
+</div>
+<div class="card" style="margin-top:20px;">
+<h3>TCR-T 세포치료</h3>
+<p style="margin-top:10px;">환자에게 넣을 TCR을 고를 때 <b>표적만 공격하고 정상 조직은 건드리지 않는 것</b>을 골라야 한다.</p>
+</div>
+<div class="card" style="margin-top:20px;">
+<h3>자가면역</h3>
+<p style="margin-top:10px;">자기 조직을 공격하는 T세포가 <b>무엇을 표적으로 하는지</b> 찾아야 한다.</p>
+</div>
+</div>
+</div>
+<p class="footer">CASP-DREAM TAP Challenge · TCR-pMHC Activation Prediction</p>
+<aside>입출력이 이렇게 단순한데도 어려운 문제입니다. 다음 두 슬라이드가 왜 어려운지 설명합니다. 그리고 오른쪽 세 응용은 전부 '고르는' 문제라는 공통점이 있습니다. 즉 정확한 절대값보다 순위를 맞히는 것이 중요하고, 그래서 평가지표가 AUROC입니다.</aside>
+</section>

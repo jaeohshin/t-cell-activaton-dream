@@ -1,0 +1,13 @@
+{
+  "macro_auroc": 0.5402625152625152,
+  "macro_auc01": 0.1598639455782313,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.5509776536312849,
+  "auroc_within": 0.5909815733522324,
+  "auroc_across": 0.5163909313725491,
+  "shortcut_gap": -0.07459064197968335,
+  "macro_auroc_lo": 0.4764294435723006,
+  "macro_auroc_hi": 0.5997577620791906,
+  "model": "M13c_enfoldx_ensemble",
+  "notes": "enFoldX IMMREP25 configuration: uniform average of Ridge + boosted trees + RandomForest on the 212 ensemble features. | 212 features, train n=424, test n=315"
+}

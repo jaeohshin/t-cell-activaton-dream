@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="812" viewBox="0 0 1040 812" role="img" aria-label="T세포 활성화 — 현재 가장 잘 받아들여지는 메커니즘">
+<title>T세포 활성화 — 현재 가장 잘 받아들여지는 메커니즘</title>
+<rect width="1040" height="812" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">지금 가장 잘 받아들여지는 그림</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">결합 하나로 켜지는 게 아니라, 다섯 단계가 겹쳐서 켜진다.</text>
+<circle cx="44" cy="142.0" r="15" fill="#1d2430"/>
+<text x="44" y="147.0" font-size="16.24" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+<rect x="72" y="86" width="300" height="112" rx="6" fill="#fcfdfe" stroke="#c3ccd8" stroke-width="1"/>
+<rect x="82" y="98" width="280" height="8" rx="2" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<text x="84" y="95" font-size="9.86" fill="#5b6676">항원제시세포</text>
+<rect x="82" y="162" width="280" height="8" rx="2" fill="#dce6f2" stroke="#9fb4cc" stroke-width="1"/>
+<text x="84" y="192" font-size="9.86" fill="#5b6676">T세포</text>
+<rect x="175" y="107" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="181" y="122" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="179" y="128" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="168.5" y="140" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 173 152)"/>
+<line x1="173" y1="170" x2="160" y2="172" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="206.5" y="140" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 211 152)"/>
+<line x1="211" y1="170" x2="224" y2="172" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<text x="216" y="114" font-size="10.44" fill="#8e5a5a">펩타이드–HLA</text>
+<text x="192" y="148" font-size="11.02" text-anchor="middle" fill="#2f6fb5" font-weight="700">TCR</text>
+<text x="228" y="156" font-size="9.86" fill="#2f6fb5">CD3</text>
+<text x="278" y="136" font-size="11.02" fill="#5b6676">결합력은 약하다</text>
+<text x="278" y="150" font-size="11.02" fill="#5b6676">붙어도 아직</text>
+<text x="278" y="162" font-size="11.02" fill="#5b6676">아무 일도 없다</text>
+<text x="200" y="192" font-size="9.86" text-anchor="middle" fill="#5b6676">꼬리는 막에 붙어 차폐</text>
+<text x="396" y="116" font-size="16.82" font-weight="700">약하게 붙는다</text>
+<text x="396" y="140.0" font-size="13.69" fill="#5b6676">TCR이 펩타이드를 들고 있는 HLA에 붙는다. 결합력 자체는 약하고, 붙었다는 사실만으로는 아무것도</text>
+<text x="396" y="159.21" font-size="13.69" fill="#5b6676">켜지지 않는다. 신호를 내는 CD3 꼬리는 아직 막에 붙어 가려져 있다.</text>
+<line x1="44" y1="202" x2="44" y2="208" stroke="#c3ccd8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="44" cy="268.0" r="15" fill="#1d2430"/>
+<text x="44" y="273.0" font-size="16.24" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+<rect x="72" y="212" width="300" height="112" rx="6" fill="#fcfdfe" stroke="#c3ccd8" stroke-width="1"/>
+<path d="M82 232 L222 232 C252 232 252 214 284 214 L362 214" fill="none" stroke="#c08f8f" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+<rect x="82" y="288" width="280" height="8" rx="2" fill="#dce6f2" stroke="#9fb4cc" stroke-width="1"/>
+<rect x="129" y="241" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="135" y="256" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="133" y="262" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="122.5" y="274" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 127 286)"/>
+<rect x="160.5" y="274" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 165 286)"/>
+<text x="146" y="318" font-size="10.44" text-anchor="middle" fill="#2f6fb5" font-weight="700">13~15 nm</text>
+<rect x="222" y="242" width="13" height="46" rx="3" fill="#efe2f5" stroke="#6c4bb0" stroke-width="1"/>
+<text x="236" y="318" font-size="10.44" text-anchor="middle" fill="#6c4bb0">CD45 ~50 nm</text>
+<line x1="242" y1="262" x2="282" y2="262" stroke="#6c4bb0" stroke-width="1.8" marker-end="url(#aMute)"/>
+<rect x="294" y="236" width="13" height="52" rx="3" fill="#efe2f5" stroke="#6c4bb0" stroke-width="1"/>
+<text x="268" y="232" font-size="11.02" fill="#6c4bb0" font-weight="700">밀려난다</text>
+<text x="86" y="252" font-size="11.02" fill="#c0392b" font-weight="700">✕ 못 들어옴</text>
+<text x="396" y="242" font-size="16.82" font-weight="700">끄는 효소가 밀려난다</text>
+<text x="396" y="266.0" font-size="13.69" fill="#5b6676">결합한 복합체의 높이는 13~15 nm다. 신호를 끄는 효소 CD45는 ~50 nm로 훨씬 커서 그 좁은 틈에</text>
+<text x="396" y="285.21" font-size="13.69" fill="#5b6676">들어오지 못하고 바깥으로 밀려난다. 그 자리만 켜는 쪽으로 균형이 기운다.</text>
+<line x1="44" y1="328" x2="44" y2="334" stroke="#c3ccd8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="44" cy="394.0" r="15" fill="#1d2430"/>
+<text x="44" y="399.0" font-size="16.24" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<rect x="72" y="338" width="300" height="112" rx="6" fill="#fcfdfe" stroke="#c3ccd8" stroke-width="1"/>
+<rect x="82" y="350" width="280" height="8" rx="2" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<text x="84" y="347" font-size="9.86" fill="#5b6676">항원제시세포</text>
+<rect x="82" y="414" width="280" height="8" rx="2" fill="#dce6f2" stroke="#9fb4cc" stroke-width="1"/>
+<text x="84" y="444" font-size="9.86" fill="#5b6676">T세포</text>
+<rect x="151" y="359" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="157" y="374" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="155" y="380" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="144.5" y="392" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 149 404)"/>
+<line x1="149" y1="422" x2="136" y2="424" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="182.5" y="392" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 187 404)"/>
+<line x1="187" y1="422" x2="200" y2="424" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="132" y1="422" x2="132" y2="438" stroke="#c98a16" stroke-width="2.4" marker-end="url(#aAmber)"/>
+<text x="112" y="436" font-size="11.02" fill="#c98a16" font-weight="700">pN</text>
+<text x="182" y="444" font-size="9.86" text-anchor="middle" fill="#5b6676">액틴이 아래로 당긴다</text>
+<rect x="240" y="356" width="118" height="66" rx="4" fill="#f5f7fa" stroke="#c3ccd8" stroke-width="1"/>
+<line x1="256" y1="408" x2="350" y2="408" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<line x1="256" y1="366" x2="256" y2="408" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<path d="M256 400 Q284 368 308 376 T348 402" fill="none" stroke="#2e7d57" stroke-width="2.2"/>
+<path d="M256 396 Q290 406 348 408" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="310" y="370" font-size="9.86" fill="#2e7d57" font-weight="700">진짜 항원</text>
+<text x="270" y="418" font-size="9.86" fill="#c0392b">가짜</text>
+<text x="248" y="380" font-size="9.86" fill="#5b6676">수명</text>
+<text x="396" y="368" font-size="16.82" font-weight="700">세포가 당긴다</text>
+<text x="396" y="392.0" font-size="13.69" fill="#5b6676">T세포는 결합을 가만히 두지 않고 세포골격으로 pN 단위로 당긴다. 진짜 항원은 당길수록 오히려 더</text>
+<text x="396" y="411.21" font-size="13.69" fill="#5b6676">오래 버티고(초록), 가짜는 당기는 즉시 떨어진다(빨강). 작던 차이가 크게 벌어진다.</text>
+<line x1="44" y1="454" x2="44" y2="460" stroke="#c3ccd8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="44" cy="520.0" r="15" fill="#1d2430"/>
+<text x="44" y="525.0" font-size="16.24" text-anchor="middle" fill="#ffffff" font-weight="700">4</text>
+<rect x="72" y="464" width="300" height="112" rx="6" fill="#fcfdfe" stroke="#c3ccd8" stroke-width="1"/>
+<rect x="82" y="540" width="280" height="8" rx="2" fill="#dce6f2" stroke="#9fb4cc" stroke-width="1"/>
+<rect x="82" y="476" width="280" height="8" rx="2" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="125" y="485" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="131" y="500" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="129" y="506" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="118.5" y="518" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 123 530)"/>
+<line x1="123" y1="548" x2="110" y2="550" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="156.5" y="518" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2f6fb5" transform="rotate(0.0 161 530)"/>
+<line x1="161" y1="548" x2="174" y2="550" stroke="#2f6fb5" stroke-width="1.8" stroke-linecap="round"/>
+<text x="142" y="570" font-size="11.02" text-anchor="middle" fill="#5b6676">닫힘 (쉬는 상태)</text>
+<line x1="200" y1="522" x2="236" y2="522" stroke="#1d2430" stroke-width="1.8" marker-end="url(#aInk)"/>
+<rect x="281" y="485" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="287" y="500" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="285" y="506" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="267.5" y="518" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2e7d57" transform="rotate(-11.200000000000001 272 530)"/>
+<line x1="272" y1="548" x2="256" y2="562" stroke="#2e7d57" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="319.5" y="518" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2e7d57" transform="rotate(11.200000000000001 324 530)"/>
+<line x1="324" y1="548" x2="340" y2="562" stroke="#2e7d57" stroke-width="1.8" stroke-linecap="round"/>
+<text x="298" y="570" font-size="11.02" text-anchor="middle" fill="#2e7d57" font-weight="700">열림 (활성 가능)</text>
+<text x="218" y="510" font-size="10.44" text-anchor="middle" fill="#1d2430">항원+힘</text>
+<text x="396" y="494" font-size="16.82" font-weight="700">수용체가 열린다</text>
+<text x="396" y="518.0" font-size="13.69" fill="#5b6676">버티는 동안 수용체 복합체가 닫힌 형태에서 열린 형태로 바뀐다. 형태를 고정해 두면 활성화가 되지</text>
+<text x="396" y="537.21" font-size="13.69" fill="#5b6676">않는다 — 곁다리가 아니라 원인임이 실험으로 확인된 단계다.</text>
+<line x1="44" y1="580" x2="44" y2="586" stroke="#c3ccd8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="44" cy="646.0" r="15" fill="#1d2430"/>
+<text x="44" y="651.0" font-size="16.24" text-anchor="middle" fill="#ffffff" font-weight="700">5</text>
+<rect x="72" y="590" width="300" height="112" rx="6" fill="#fcfdfe" stroke="#c3ccd8" stroke-width="1"/>
+<rect x="82" y="666" width="280" height="8" rx="2" fill="#dce6f2" stroke="#9fb4cc" stroke-width="1"/>
+<rect x="82" y="602" width="280" height="8" rx="2" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="125" y="611" width="34" height="17" rx="3" fill="#f0dede" stroke="#c08f8f" stroke-width="1"/>
+<rect x="131" y="626" width="22" height="5" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="129" y="632" width="26" height="34" rx="3" fill="#d8e4f3" stroke="#2f6fb5" stroke-width="1"/>
+<rect x="111.5" y="644" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2e7d57" transform="rotate(-11.200000000000001 116 656)"/>
+<line x1="116" y1="674" x2="100" y2="688" stroke="#2e7d57" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="163.5" y="644" width="9" height="24" rx="2" fill="#e8eef7" stroke="#2e7d57" transform="rotate(11.200000000000001 168 656)"/>
+<line x1="168" y1="674" x2="184" y2="688" stroke="#2e7d57" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="100" cy="688" r="7" fill="#c98a16"/>
+<text x="100" y="691" font-size="10.44" text-anchor="middle" fill="#ffffff" font-weight="700">P</text>
+<circle cx="184" cy="688" r="7" fill="#c98a16"/>
+<text x="184" y="691" font-size="10.44" text-anchor="middle" fill="#ffffff" font-weight="700">P</text>
+<line x1="208" y1="682" x2="238" y2="682" stroke="#1d2430" stroke-width="1.6" marker-end="url(#aInk)"/>
+<rect x="244" y="664" width="46" height="24" rx="4" fill="#e8eef7" stroke="#2f6fb5" stroke-width="1"/>
+<text x="267" y="680" font-size="10.44" text-anchor="middle" fill="#2f6fb5" font-weight="700">ZAP-70</text>
+<line x1="294" y1="676" x2="312" y2="676" stroke="#1d2430" stroke-width="1.4" marker-end="url(#aInk)"/>
+<path d="M318 684 L334 684 L340 634 L362 634" fill="none" stroke="#2e7d57" stroke-width="2.4"/>
+<text x="344" y="626" font-size="10.44" text-anchor="middle" fill="#2e7d57" font-weight="700">출력</text>
+<text x="396" y="620" font-size="16.82" font-weight="700">안쪽 꼬리가 켜지고 증폭된다</text>
+<text x="396" y="644.0" font-size="13.69" fill="#5b6676">열리면 세포 안쪽 꼬리가 막에서 풀려 인산화되고(P), ZAP-70부터 하류가 차례로 켜진다. 이어지는</text>
+<text x="396" y="663.21" font-size="13.69" fill="#5b6676">회로가 약한 차이를 날카로운 켜짐/꺼짐으로 바꾼다.</text>
+<rect x="28" y="718" width="984" height="72" rx="8" fill="#eef4f1" stroke="#2e7d57" stroke-width="1"/>
+<text x="46" y="746" font-size="15.66" fill="#2e7d57" font-weight="700">판정 기준은 ‘얼마나 세게 붙나’가 아니다.</text>
+<text x="46" y="770" font-size="13.92" fill="#1d2430">‘힘을 받으면서 얼마나 버티는가’, 그리고 ‘그게 수용체의 형태를 바꾸는가’이다. 2~4단계가 판별의 핵심이고, 서열에서 바로 읽히지 않는 부분도 여기다.</text>
+
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<section id="struct" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ⑥ · 구조 기반</p>
+<h2 class="head-gap">hard negative에서는 학습한 모델이 전부 무작위 아래다</h2>
+<div class="row" style="gap:52px; flex:1;">
+<div class="col" style="width:1000px;">
+<p style="margin-bottom:20px;">같은 HLA 안에서 만든 <b>hard negative</b>만으로 채점하면 HLA 우회로가 막힌다. 이 조건에서 세우면 2장의 순위가 뒤집힌다.</p>
+<table style="width:100%;">
+<tr><th style="width:44%; text-align:left;">모델</th><th style="width:20%;">within-HLA<br>(hard)</th><th style="width:20%;">across-HLA<br>(easy)</th><th style="width:16%;">shortcut<br>gap</th></tr>
+<tr><td>M5a · TULIP 공개 가중치 <span class="bad">⚠ 누수</span></td><td style="text-align:center;">0.892</td><td style="text-align:center;">0.703</td><td style="text-align:center;">−0.189</td></tr>
+<tr><td><b>M12 · 접촉 포텐셜 (학습 없음) ★</b></td><td style="text-align:center;" class="good"><b>0.585</b></td><td style="text-align:center;">0.594</td><td style="text-align:center;" class="good"><b>+0.009</b></td></tr>
+<tr><td><b>M12b · 접촉 포텐셜 α+β ★</b></td><td style="text-align:center;" class="good">0.580</td><td style="text-align:center;">0.605</td><td style="text-align:center;">+0.025</td></tr>
+<tr><td>M6 · 최근접 검색 (학습 없음)</td><td style="text-align:center;">0.576</td><td style="text-align:center;">0.533</td><td style="text-align:center;">−0.042</td></tr>
+<tr><td>M9 · hard negative 학습</td><td style="text-align:center;" class="bad">0.454</td><td style="text-align:center;">0.586</td><td style="text-align:center;" class="bad">+0.132</td></tr>
+<tr><td>M2 · k-mer + LightGBM</td><td style="text-align:center;" class="bad">0.421</td><td style="text-align:center;">0.576</td><td style="text-align:center;" class="bad">+0.155</td></tr>
+<tr><td>M10 · NetTCR-2.2 스타일</td><td style="text-align:center;" class="bad">0.391</td><td style="text-align:center;">0.468</td><td style="text-align:center;">+0.077</td></tr>
+<tr><td>M11a · 예측구조 피처 + 서열</td><td style="text-align:center;" class="bad">0.371</td><td style="text-align:center;">0.503</td><td style="text-align:center;" class="bad">+0.133</td></tr>
+<tr><td>M11b · 예측구조만 (문자 제거)</td><td style="text-align:center;" class="bad">0.326</td><td style="text-align:center;">0.481</td><td style="text-align:center;" class="bad">+0.155</td></tr>
+</table>
+<p style="margin-top:22px;"><b>0.5를 넘은 세 개는 전부 학습을 하지 않는 모델이다.</b> 2장에서 기록한 unseen macro 0.50~0.57은 TCR 특이성이 아니라 across-HLA 우회로에서 나온 숫자였다. 그중 쓸 수 있는 것은 <b>M12</b>뿐이다 — M6는 macro 0.448로 무작위 아래다.</p>
+</div>
+<div class="col grow">
+<div class="card" style="background:#E3EDEE;">
+<h3>M12 ★ 실험 구조에서 통계만 꺼내기</h3>
+<p style="margin-top:12px;">STCRDab class I TCR-pMHC <b>220개 구조</b>, 5 Å 접촉 <b>3,423개</b>로 잔기쌍 퍼텐셜 e(a,b) = −log[f(a,b)/f(a)f(b)]를 만들어 CDR3×peptide 상대위치 지도와 합성곱했다. <b>학습 파라미터 0개.</b></p>
+<p style="margin-top:14px;">집계된 접촉이 <b>canonical diagonal docking</b>을 그대로 복원한다 — CDR3β 중앙이 peptide 중앙~C말단과 맞닿는다.</p>
+</div>
+<div class="card" style="margin-top:22px;">
+<h3>M11 · 다섯 번째 함정</h3>
+<p style="margin-top:12px;">(HLA, peptide) <b>213종을 Boltz-2로 11분에</b> co-folding(pLDDT 0.98). 앵커 P2·PΩ 매몰과 중앙 6.5 Å bulge를 정확히 복원했다. 그런데 성능은 <b class="bad">M2보다 떨어졌다.</b></p>
+<p style="margin-top:14px;"><code>s_plddt_5</code>는 197개 peptide에 <b>187개 고유값</b>, <code>s_expatch_3</code>은 213개 중 212개. 구조 피처가 사실상 <b>연속값 peptide 지문</b>이라 트리가 이를 암기 채널로 전용했다.</p>
+</div>
+</div>
+</div>
+<p class="footer">M12 macro AUROC 0.53~0.54 (구현 변형 폭 0.52~0.57, test epitope 14종) · within/across는 음성 종류별 pooled AUROC · 무작위 = 0.500</p>
+<aside>이 슬라이드가 이번 작업에서 가장 중요합니다. 2장의 표만 보면 서열 모델이 0.5를 조금 넘긴 것처럼 보이지만, 우회로를 막으면 학습한 모델은 전부 무작위 아래로 떨어집니다. 반대로 구조에서 유도한 접촉 통계는 학습을 전혀 하지 않고도 우회로 없이 0.585를 냅니다. 절대값은 작지만 이 벤치마크에서 쓸 만하다고 확인된 유일한 값입니다. 그리고 M11과 M12의 대비가 방향을 알려줍니다. pMHC만 접어서 피처로 먹이면 오히려 해롭고, TCR과 peptide의 상호작용을 직접 다뤄야 합니다.</aside>
+</section>

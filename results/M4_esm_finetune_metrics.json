@@ -1,0 +1,15 @@
+{
+  "model": "M4_esm_finetune",
+  "notes": "Fine-tuned facebook/esm2_t12_35M_UR50D cross-encoder on 'cdr3a--cdr3b--peptide--hlapseudo', 3 epochs, 806s",
+  "auroc_all": 0.4675318962488569,
+  "auc01_all": 0.04957420108891256,
+  "macro_auroc": 0.49794512658576595,
+  "macro_auc01": 0.04770621064982191,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.39898466037854136,
+  "auroc_across": 0.491403789422951,
+  "shortcut_gap": 0.09241912904440963,
+  "seen_auroc": 0.9951918432781841,
+  "seen_macro_auroc": 0.9366994104500604,
+  "seen_n_peptides": 99
+}

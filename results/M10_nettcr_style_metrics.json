@@ -1,0 +1,15 @@
+{
+  "model": "M10_nettcr_style",
+  "notes": "NetTCR-2.2 style CNN reimplemented in PyTorch (BLOSUM62 encoding, Conv1D widths 1/3/5/7/9 x 16 filters, global max pool, dense-64). CDR1/2 replaced by V-gene embeddings (no IMGT lookup available offline). 41s",
+  "auroc_all": 0.4477389397907907,
+  "auc01_all": 0.012523199494693299,
+  "macro_auroc": 0.5329896963786359,
+  "macro_auc01": 0.030832468283450463,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.39084380565842386,
+  "auroc_across": 0.46755293443097123,
+  "shortcut_gap": 0.07670912877254737,
+  "seen_auroc": 0.9951791486021068,
+  "seen_macro_auroc": 0.9371185879071896,
+  "seen_n_peptides": 99
+}

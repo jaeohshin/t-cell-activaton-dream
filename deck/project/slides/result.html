@@ -1,0 +1,35 @@
+<section id="result" lang="ko" class="dark" data-transition="fade">
+<p class="eyebrow">결과 먼저</p>
+<h2 style="max-width:1620px; font-size:50px;">한 장으로 — 28번 돌려서 알아낸 것</h2>
+<div class="row" style="margin-top:36px; gap:56px; flex:1;">
+<div class="col" style="width:1010px;">
+<table style="width:100%; color:#E8E3DA;">
+<tr><th style="width:56%; text-align:left;">누수 없는 결과만</th><th style="width:22%;">처음 보는<br>항원 점수</th><th style="width:22%;">상위권<br>판별 점수</th></tr>
+<tr><td>무작위</td><td style="text-align:center;">0.500</td><td style="text-align:center;">0.050</td></tr>
+<tr><td>서열 학습 · 어려운 음성으로 (M9)</td><td style="text-align:center; color:#7FD4C1;">0.573</td><td style="text-align:center;">0.073</td></tr>
+<tr><td>서열 학습 · 표준 (M2)</td><td style="text-align:center;">0.563</td><td style="text-align:center;">0.054</td></tr>
+<tr><td>접촉 포텐셜 · 학습 없음 (M12b)</td><td style="text-align:center;">0.544</td><td style="text-align:center;">0.071</td></tr>
+<tr><td><b>구조 앙상블 (M13c) ★</b></td><td style="text-align:center;">0.540</td><td style="text-align:center; color:#7FD4C1;"><b>0.160</b></td></tr>
+<tr><td>공개 모델을 정직하게 재학습 (M14 / M16)</td><td style="text-align:center;">0.527 / 0.495</td><td style="text-align:center;">0.046 / 0.041</td></tr>
+<tr><td>학습 없는 서열 검색 (M6)</td><td style="text-align:center; color:#E8956B;">0.448</td><td style="text-align:center;">0.037</td></tr>
+</table>
+<p class="small" style="margin-top:16px; color:#8FA3B2;">처음 보는 항원 점수 = unseen macro AUROC · 상위권 판별 점수 = macro AUC₀.₁ (대회 주 지표)</p>
+<p style="margin-top:26px; font-size:30px; color:#E8E3DA;">권고는 <b style="color:#7FD4C1;">조건부 찬성</b> — 서열 지도학습은 배제하고, 복합체 구조 쪽에 남은 신호를 확정하는 데 시간을 쓴다.</p>
+</div>
+<div class="col grow" style="gap:26px; justify-content:center;">
+<div style="border-left:6px solid #E8956B; padding-left:28px;">
+<h3 style="color:#E8956B;">① 서열만으로는 안 된다</h3>
+<p style="margin-top:8px; font-size:26px;">여섯 계열이 전부 0.5 벽. 아는 항원에서는 <b>0.94</b>다 — 외운 걸 쓸 수 없는 것이다.</p>
+</div>
+<div style="border-left:6px solid #E8956B; padding-left:28px;">
+<h3 style="color:#E8956B;">② 발표된 숫자는 거품</h3>
+<p style="margin-top:8px; font-size:26px;">테스트 항원 14종 중 <b>13종</b>이 그들의 학습 항원과 거리 ≤ 1. 재학습하면 <b>0.753 → 0.495.</b></p>
+</div>
+<div style="border-left:6px solid #7FD4C1; padding-left:28px;">
+<h3 style="color:#7FD4C1;">③ 구조만 유일하게 작동</h3>
+<p style="margin-top:8px; font-size:26px;">학습 없는 접촉 포텐셜이 어려운 음성에서 <b>0.585</b>. 학습된 서열 모델은 전부 무작위 <b>아래</b>다.</p>
+</div>
+</div>
+</div>
+<aside>이 한 장이 덱 전체의 요약입니다. 뒤 슬라이드는 각 줄이 어떻게 나왔는지를 설명합니다. 숫자 두 열의 차이가 중요합니다. 왼쪽은 전체 순위를 얼마나 잘 매기는가이고, 오른쪽은 상위권만 얼마나 잘 골라내는가입니다. 대회가 요구하는 능력은 오른쪽에 더 가깝고, 거기서는 구조 앙상블이 다른 모든 것보다 두 배 이상 높습니다.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="nature" lang="ko" class="dark" data-transition="push">
+<p class="eyebrow">4 · 교훈 ②</p>
+<h2 style="max-width:1600px;">이 문제에 대해 배운 네 가지</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:38px 56px; margin-top:52px; flex:1;">
+
+<div class="col">
+<h3 style="color:#E8956B; font-size:32px;">① 데이터를 더 모아 풀리는 문제가 아니다</h3>
+<p style="margin-top:14px; font-size:27px;">공개 데이터만으로 IMMREP의 붕괴가 그대로 재현됐다. 모델 계열을 여섯 번 바꿔도(트리 · 사전학습 임베딩 · fine-tuning · contrastive · CNN · 생성 모델) <b>seen 0.93~0.95 / unseen 0.50</b>이 변하지 않았다. 어느 한 구현의 실패가 아니다.</p>
+</div>
+
+<div class="col">
+<h3 style="color:#E8956B; font-size:32px;">② seen 성능을 좇는 것이 unseen에 해롭다</h3>
+<p style="margin-top:14px; font-size:27px;">쉬운 음성을 빼고 어려운 음성만으로 학습하면 seen이 <b>0.952 → 0.868</b>로 떨어지는 대신 unseen이 <b>0.514 → 0.573</b>으로 가장 높아진다. 쉬운 음성은 공짜 정확도를 주고 그 대가로 일반화를 가져간다.</p>
+</div>
+
+<div class="col">
+<h3 style="color:#7FD4C1; font-size:32px;">③ 학습한 모델은 어려운 음성에서 전부 무작위 아래였다</h3>
+<p style="margin-top:14px; font-size:27px;">HLA 우회로를 막으면 <b>학습 모델 12개가 전부 0.5 미만</b>(0.33~0.46)이다. 즉 그들이 기록한 unseen 0.50~0.57은 TCR 특이성이 아니라 우회로에서 나온 숫자였다. <b>0.5를 넘은 세 개는 전부 학습을 하지 않는 모델이다.</b></p>
+</div>
+
+<div class="col">
+<h3 style="color:#7FD4C1; font-size:32px;">④ 그래서 “덜 학습하는” 설계가 유리할 수 있다</h3>
+<p style="margin-top:14px; font-size:27px;">학습 파라미터 0개인 접촉 포텐셜(M12)이 hard negative <b>0.585</b>, shortcut gap <b>+0.009</b>를 냈다. 학습할 것이 없으면 암기할 것도 없다. <b>물리·구조 사전지식을 넣고 학습을 줄이는 방향</b>이 이 데이터 조건에서는 합리적이다.</p>
+</div>
+
+</div>
+<p class="lead" style="margin-top:46px; max-width:1660px; color:#E8E3DA;">한 줄로 줄이면 — <b>이 문제에서 학습은 거의 전부 암기로 귀결됐고, 암기를 막으면 남는 것은 물리였다.</b></p>
+<aside>네 가지가 서로 연결됩니다. 1번과 2번은 데이터를 늘리거나 학습을 더 하는 방향이 막혔다는 것이고, 3번이 그 이유를 설명하고, 4번이 그래서 어디로 가야 하는지를 말합니다. 3번이 핵심인데, 우회로를 막는 측정을 하지 않으면 보이지 않는 사실입니다.</aside>
+</section>

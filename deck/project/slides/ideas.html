@@ -1,0 +1,31 @@
+<section id="ideas" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ① · 무엇을 묻는 실험인가</p>
+<h2 class="head-gap">성능 경쟁이 아니라, 가설 하나씩 검증하는 실험</h2>
+<div class="row" style="gap:48px; flex:1;">
+<div class="col" style="width:1010px;">
+<table style="width:100%;">
+<tr><th style="width:22%; text-align:left;">가설</th><th style="width:26%; text-align:left;">모델</th><th style="width:52%; text-align:left;">묻는 것</th></tr>
+<tr><td><b>대조군</b></td><td>M1 · peptide+HLA only</td><td>TCR을 통째로 빼면 얻어지는 <b>공짜 점수</b>는 얼마인가</td></tr>
+<tr><td><b>표현을 바꾸면?</b></td><td>M2 LightGBM · M3 ESM frozen<br>M4 fine-tune · M7 contrastive<br>M8 interaction CNN</td><td>더 좋은 서열 표현·목적함수·귀납 편향이 일반화를 만든다</td></tr>
+<tr><td><b>데이터를 바꾸면?</b></td><td>M9 · 음성 설계 4종</td><td>붕괴는 우리가 만든 <b>음성 설계의 artefact</b>다</td></tr>
+<tr><td><b>공개 SOTA는?</b></td><td>M5a/M5b TULIP · M6 검색<br>M10 NetTCR-2.2</td><td>이미 나와 있는 방법이 답을 갖고 있다</td></tr>
+<tr><td><b>구조를 쓰면?</b></td><td>M11 Boltz-2 예측구조<br>M12 실험구조 접촉 포텐셜</td><td>TCR이 읽는 것은 <b>문자가 아니라 형태·접촉</b>이다</td></tr>
+</table>
+<p style="margin-top:26px;">그래서 M1처럼 <b>원리상 풀 수 없는 모델</b>과 M6처럼 <b>학습을 아예 하지 않는 모델</b>이 일부러 들어 있다. 전자는 바닥선을, 후자는 암기의 상한선을 알려준다. 둘 사이가 서열 지도학습이 실제로 벌어들인 몫이다.</p>
+</div>
+<div class="col grow">
+<div class="card">
+<h3>특히 설계가 중요한 세 개</h3>
+<p style="margin-top:12px;"><b>M5 를 두 번 돌린 이유</b> — TULIP은 VDJdb로 학습됐고 우리 테스트 epitope가 그 안에 있다. 공개 가중치(M5a)와 우리 train split만으로 재학습(M5b)을 나란히 두면 <b>차이가 곧 누수의 크기</b>다.</p>
+<p style="margin-top:16px;"><b>M9는 모델 실험이 아니다</b> — 피처·하이퍼파라미터를 M2로 고정하고 <b>음성 생성 방식만</b> 네 가지로 바꿨다. 알고리즘이 아니라 라벨을 실험한다.</p>
+<p style="margin-top:16px;"><b>M11 vs M12는 정반대 방향</b> — M11은 구조를 <b>예측해서 피처로</b>, M12는 이미 풀린 구조에서 <b>접촉 통계만 빌려</b> 학습 없이 채점한다.</p>
+</div>
+<div class="card" style="margin-top:24px; background:#E3EDEE;">
+<h3>M12의 발상</h3>
+<p style="margin-top:12px;">학습 데이터는 몇몇 유명 epitope에 쏠려 있다. 그런데 <b>결정 구조의 접촉 통계는 TCR 특이성 데이터와 완전히 독립</b>이다. "Arg는 Asp와 자주 닿는다"는 물리이지 데이터 편향이 아니다.</p>
+</div>
+</div>
+</div>
+<p class="footer">모델별 핵심 아이디어와 구현은 results/REPORT.md 3장</p>
+<aside>이 표가 이후 모든 슬라이드를 읽는 지도입니다. 네 번째 갈래까지가 서열 기반이고, 다섯 번째 갈래가 구조입니다. 결과를 미리 말하면, 첫 네 갈래는 전부 기각되고 다섯 번째에서만 신호가 나옵니다. M1과 M6를 일부러 넣은 것이 이 판단을 가능하게 했습니다. 바닥선과 상한선이 없으면 0.55라는 숫자가 좋은지 나쁜지 알 수 없습니다.</aside>
+</section>

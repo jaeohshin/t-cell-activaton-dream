@@ -1,0 +1,221 @@
+### START m6_retrieval.py 21:53:53
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+[m6] peptide sim (14, 183), max off-cluster sim=0.500
+[m6] 31158 unique test TCRs vs 111056 training positives
+  .index_reduce_(1, pos_pep, sim, "amax", include_self=True)
+  0/31158 (0s)
+  20480/31158 (0s)
+=== M6_retrieval ===
+  model              M6_retrieval
+  notes              Training-free nearest neighbour: max over training positives of (0.65*cos ESM CDR3b + 0.35*cos ESM CDR3a) x (1 - normalised Levenshtein peptide distance). 1s
+  auroc_all          0.544188688585079
+  auc01_all          0.05021501315813398
+  macro_auroc        0.44822291274602233
+  macro_auc01        0.037292793144389866
+  n_eval_peptides    14
+  auroc_within       0.5755300591081982
+  auroc_across       0.5332739107744451
+  shortcut_gap       -0.04225614833375313
+### END m6_retrieval.py 21:53:57
+### START m8_interaction_cnn.py 21:53:57
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+  ep0 loss=0.1154 seen-val auc=0.9927 (13s)
+  ep1 loss=0.0813 seen-val auc=0.9938 (22s)
+  ep2 loss=0.0746 seen-val auc=0.9941 (32s)
+  ep3 loss=0.0703 seen-val auc=0.9943 (41s)
+  ep4 loss=0.0653 seen-val auc=0.9945 (50s)
+  ep5 loss=0.0625 seen-val auc=0.9943 (59s)
+  ep6 loss=0.0582 seen-val auc=0.9943 (68s)
+  ep7 loss=0.0547 seen-val auc=0.9941 (78s)
+=== M8_interaction_cnn ===
+  model              M8_interaction_cnn
+  notes              2D CNN over CDR3xpeptide interaction maps (BLOSUM62 + Atchley outer products), separate alpha/beta branches, HLA pseudoseq side input. 79s
+  auroc_all          0.4870891261148525
+  auc01_all          0.043187539073143724
+  macro_auroc        0.5271754463117767
+  macro_auc01        0.09019046409910181
+  n_eval_peptides    14
+  auroc_within       0.3895349700518206
+  auroc_across       0.5210628139325709
+  shortcut_gap       0.13152784388075034
+  seen_auroc         0.9944613847802134
+  seen_macro_auroc   0.9349033110785006
+  seen_n_peptides    99
+### END m8_interaction_cnn.py 21:55:26
+### START m7_contrastive.py 21:55:26
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+[m7] contrastive on 97762 positives; seen-val 53125; test 133958
+  ep0 loss=0.9720 seen-val auc=0.9876 (1s)
+  ep1 loss=0.7711 seen-val auc=0.9879 (1s)
+  ep2 loss=0.7405 seen-val auc=0.9884 (1s)
+  ep3 loss=0.7198 seen-val auc=0.9887 (1s)
+  ep4 loss=0.7037 seen-val auc=0.9893 (2s)
+  ep5 loss=0.6884 seen-val auc=0.9891 (2s)
+  ep6 loss=0.6733 seen-val auc=0.9890 (2s)
+  ep7 loss=0.6596 seen-val auc=0.9897 (2s)
+  ep8 loss=0.6445 seen-val auc=0.9897 (3s)
+  ep9 loss=0.6298 seen-val auc=0.9897 (3s)
+  ep10 loss=0.6131 seen-val auc=0.9898 (3s)
+  ep11 loss=0.6014 seen-val auc=0.9900 (3s)
+  ep12 loss=0.5854 seen-val auc=0.9898 (4s)
+  ep13 loss=0.5706 seen-val auc=0.9901 (4s)
+  ep14 loss=0.5540 seen-val auc=0.9902 (4s)
+  ep15 loss=0.5395 seen-val auc=0.9901 (4s)
+  ep16 loss=0.5254 seen-val auc=0.9896 (5s)
+  ep17 loss=0.5099 seen-val auc=0.9901 (5s)
+  ep18 loss=0.4916 seen-val auc=0.9900 (5s)
+  ep19 loss=0.4768 seen-val auc=0.9897 (5s)
+  ep20 loss=0.4619 seen-val auc=0.9900 (6s)
+  ep21 loss=0.4464 seen-val auc=0.9898 (6s)
+  ep22 loss=0.4271 seen-val auc=0.9900 (6s)
+  ep23 loss=0.4095 seen-val auc=0.9897 (7s)
+  ep24 loss=0.3984 seen-val auc=0.9893 (7s)
+=== M7_contrastive ===
+  model              M7_contrastive
+  notes              Two-tower InfoNCE on frozen ESM-2 embeddings: TCR tower (CDR3a+CDR3b) vs pMHC tower (peptide+HLA pseudoseq), in-batch negatives with duplicate-peptide masking, trained on positives only. 7s
+  auroc_all          0.5226309670063567
+  auc01_all          0.04681914385341731
+  macro_auroc        0.5009708102863829
+  macro_auc01        0.05558712343879185
+  n_eval_peptides    14
+  auroc_within       0.49773273699878073
+  auroc_across       0.5313018912153118
+  shortcut_gap       0.03356915421653106
+  seen_auroc         0.9902426797147541
+  seen_macro_auroc   0.9426763331199791
+  seen_n_peptides    99
+### END m7_contrastive.py 21:55:37
+### START m10_nettcr.py 21:55:37
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+Traceback (most recent call last):
+  File "/data/work/dream/src/m10_nettcr.py", line 130, in <module>
+    run()
+  File "/data/work/dream/src/m10_nettcr.py", line 110, in run
+    loss = lossf(model(*args), y[j].to(dev))
+                 ^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/src/m10_nettcr.py", line 61, in forward
+    f = torch.cat([self.bp(self.emb(p)), self.ba(self.emb(a)),
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/src/m10_nettcr.py", line 46, in forward
+    return torch.cat([c(x).relu().amax(-1) for c in self.convs], -1)   # B, NF*5
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/src/m10_nettcr.py", line 46, in <listcomp>
+    return torch.cat([c(x).relu().amax(-1) for c in self.convs], -1)   # B, NF*5
+                      ^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/conv.py", line 380, in _conv_forward
+    return F.conv1d(
+           ^^^^^^^^^
+RuntimeError: Given groups=1, weight of size [16, 21, 1], expected input[1024, 22, 12] to have 21 channels, but got 22 channels instead
+### END m10_nettcr.py 21:55:45
+### START m5_tulip.py 21:55:45
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+TulipPetal has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+self.pad_token_id 1
+self.pad_token_id 1
+self.pad_token_id 1
+Tulip has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading the data ...
+Traceback (most recent call last):
+  File "/data/work/dream/src/m5_tulip.py", line 149, in <module>
+    main()
+  File "/data/work/dream/src/m5_tulip.py", line 143, in main
+    s = score_all(te_csv, model, tok, mhctok, dev, peps)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/src/m5_tulip.py", line 86, in score_all
+    s = -1 * np.array(get_logscore(ds, model, ignore_index=tok.pad_token_id))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1702, in get_logscore
+    out = model(input_ids=(alpha_input,beta_input,peptide_input), attention_mask=(alpha_mask,beta_mask,peptide_mask),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 972, in forward
+    decoder_outputsA = self.decoderA(
+                       ^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 485, in forward
+    return ClassifCausalLMOutputWithCrossAttentions(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/transformers/utils/generic.py", line 357, in __init__
+    raise TypeError(
+TypeError: src.multiTrans.ClassifCausalLMOutputWithCrossAttentions is not a dataclasss. This is a subclass of ModelOutput and so must use the @dataclass decorator.
+### END m5_tulip.py 21:55:49
+### START m5_tulip.py 21:55:49
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+TulipPetal has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+self.pad_token_id 1
+self.pad_token_id 1
+self.pad_token_id 1
+Tulip has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading the data ...
+Loading the data ...
+Traceback (most recent call last):
+  File "/data/work/dream/src/m5_tulip.py", line 149, in <module>
+    main()
+  File "/data/work/dream/src/m5_tulip.py", line 133, in main
+    losses = train_unsupervised(model, opt, masker, dl, criterion)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1387, in train_unsupervised
+    out = model(input_ids=(alpha_input,beta_input,peptide_input), attention_mask=(alpha_mask,beta_mask,peptide_mask),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 972, in forward
+    decoder_outputsA = self.decoderA(
+                       ^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 485, in forward
+    return ClassifCausalLMOutputWithCrossAttentions(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/transformers/utils/generic.py", line 357, in __init__
+    raise TypeError(
+TypeError: src.multiTrans.ClassifCausalLMOutputWithCrossAttentions is not a dataclasss. This is a subclass of ModelOutput and so must use the @dataclass decorator.
+### END m5_tulip.py 21:55:53
+### BATCH2 COMPLETE 21:55:53

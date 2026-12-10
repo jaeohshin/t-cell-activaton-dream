@@ -1,0 +1,15 @@
+{
+  "model": "M11b_struct_only",
+  "notes": "CDR3/V-J + structure only; raw peptide sequence encoding removed. | 902 feats, 1023 trees, 40s",
+  "auroc_all": 0.4413642482046312,
+  "auc01_all": 0.022683139038725115,
+  "macro_auroc": 0.4998401728647034,
+  "macro_auc01": 0.04935146238858374,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.3264010814106181,
+  "auroc_across": 0.48140070484388,
+  "shortcut_gap": 0.1549996234332619,
+  "seen_auroc": 0.9962970015141112,
+  "seen_macro_auroc": 0.9519157715856016,
+  "seen_n_peptides": 99
+}

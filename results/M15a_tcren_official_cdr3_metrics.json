@@ -1,0 +1,11 @@
+{
+  "model": "M15a_tcren_official_cdr3",
+  "notes": "Official TCRen potential summed over CDR3a/b-peptide contacts (5 A heavy atom) in Boltz-2 complexes; training-free.",
+  "macro_auroc": 0.49463631606488756,
+  "macro_auc01": 0.09060701203558345,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.4988970588235294,
+  "auroc_within": 0.4765406162464986,
+  "auroc_across": 0.5184589460784315,
+  "shortcut_gap": 0.04191832983193283
+}

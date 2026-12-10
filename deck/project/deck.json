@@ -1,0 +1,70 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T13:11:53Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "CASP-DREAM TAP Challenge — 참가 타당성 탐색 결과",
+  "order": [
+    "cover",
+    "result",
+    "tcell",
+    "present",
+    "task",
+    "hard1",
+    "hard2",
+    "mech",
+    "bench",
+    "negatives",
+    "split",
+    "ideas",
+    "headline",
+    "table",
+    "trapsa",
+    "trapsb",
+    "struct",
+    "sota",
+    "ens",
+    "lessons",
+    "nature",
+    "verdict",
+    "next"
+  ],
+  "cover": "cover",
+  "sections": {
+    "s1": {
+      "description": "면역학 배경 — T세포가 하는 일, 세 분자, 과제 정의, 두 가지 어려움, 현재 메커니즘.",
+      "start": "tcell"
+    },
+    "s2": {
+      "description": "우리가 만든 데이터셋 — VDJdb 기반, 음성 설계, unseen 분할.",
+      "start": "bench"
+    },
+    "s3": {
+      "description": "시도한 것 28건과 그 결과 — 서열, 함정, 구조, 공개 모델 직접 학습, 복합체 앙상블.",
+      "start": "ideas"
+    },
+    "s4": {
+      "description": "배운 것 — 평가 규율 점검표, 문제의 성질, 권고.",
+      "start": "lessons"
+    }
+  },
+  "faces": {
+    "gothic-a1": {
+      "family": "Gothic A1",
+      "href": "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    },
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

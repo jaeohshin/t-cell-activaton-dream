@@ -1,0 +1,15 @@
+{
+  "model": "M11a_struct_plus",
+  "notes": "M2 features + Boltz-2 predicted pMHC structure features (SASA/bulge/updot/rim). | 958 feats, 810 trees, 35s",
+  "auroc_all": 0.46918474515762526,
+  "auc01_all": 0.02517667682101736,
+  "macro_auroc": 0.5400659649147282,
+  "macro_auc01": 0.06450307235514113,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.37083521161713945,
+  "auroc_across": 0.503435426875007,
+  "shortcut_gap": 0.13260021525786753,
+  "seen_auroc": 0.9962108072697111,
+  "seen_macro_auroc": 0.9485257618896322,
+  "seen_n_peptides": 99
+}

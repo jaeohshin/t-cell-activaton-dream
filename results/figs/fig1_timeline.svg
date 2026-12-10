@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-label="T세포 활성화 연구의 아이디어 계보 1995-2025">
+<title>T세포 활성화 연구의 아이디어 계보 1995-2025</title>
+<rect width="1040" height="560" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">아이디어의 계보 — 각 전환점에서 무엇이 바뀌었나</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">판정 기준이 ‘친화도 → 체류시간 → 힘–수명 곡선 → 형태 전환’으로 옮겨왔다.</text>
+<rect x="60.0" y="295" width="415.625" height="14" rx="0" fill="#eef3fa" stroke="none" stroke-width="1"/>
+<rect x="475.625" y="295" width="296.875" height="14" rx="0" fill="#fdf3e6" stroke="none" stroke-width="1"/>
+<rect x="772.5" y="295" width="237.5" height="14" rx="0" fill="#f2eefa" stroke="none" stroke-width="1"/>
+<line x1="60" y1="302" x2="1010" y2="302" stroke="#1d2430" stroke-width="2" stroke-linecap="round"/>
+<line x1="89.6875" y1="310" x2="89.6875" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="89.6875" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">1995</text>
+<line x1="238.125" y1="310" x2="238.125" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="238.125" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2000</text>
+<line x1="386.5625" y1="310" x2="386.5625" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="386.5625" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2005</text>
+<line x1="535.0" y1="310" x2="535.0" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="535.0" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2010</text>
+<line x1="683.4375" y1="310" x2="683.4375" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="683.4375" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2015</text>
+<line x1="831.875" y1="310" x2="831.875" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="831.875" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2020</text>
+<line x1="980.3125" y1="310" x2="980.3125" y2="316" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="980.3125" y="330" font-size="12.18" text-anchor="middle" fill="#5b6676">2025</text>
+<text x="267.8125" y="352" font-size="13.34" text-anchor="middle" fill="#2f6fb5" font-weight="700">시간 중심 — 체류시간·KPR</text>
+<text x="624.0625" y="352" font-size="13.34" text-anchor="middle" fill="#8a5f0b" font-weight="700">역학 축 추가</text>
+<text x="891.25" y="352" font-size="13.34" text-anchor="middle" fill="#6c4bb0" font-weight="700">구조 — 같은 질문, 정반대 답 두 번</text>
+<path d="M89.6875 293 L89.6875 289.0 L124.0 289.0 L124.0 276.0" fill="none" stroke="#2f6fb5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="89.6875" cy="302" r="5.5" fill="#2f6fb5" stroke="#fff" stroke-width="1.6"/>
+<rect x="31.0" y="148.8" width="186" height="127.2" rx="6" fill="#ffffff" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="44.0" y="171.8" font-size="17.4" fill="#2f6fb5" font-weight="700">1995</text>
+<rect x="174.0" y="159.8" width="33.519999999999996" height="17" rx="8" fill="#2f6fb5" stroke="#2f6fb5" stroke-width="1"/>
+<text x="190.76" y="172.8" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">확립</text>
+<text x="44.0" y="190.8" font-size="13.69" font-weight="700">연속 자극</text>
+<text x="44.0" y="205.8" font-size="11.14" fill="#5b6676" font-style="italic">Valitutti 1995 · Nature</text>
+<text x="44.0" y="222.8" font-size="11.95" fill="#5b6676">pMHC 1개가 TCR을</text>
+<text x="44.0" y="237.264" font-size="11.95" fill="#5b6676">~200개까지 연속 자극한다.</text>
+<text x="44.0" y="251.728" font-size="11.95" fill="#5b6676">낮은 친화도는 결함이 아니라</text>
+<text x="44.0" y="266.192" font-size="11.95" fill="#5b6676">장치였다.</text>
+<path d="M297.5 293 L297.5 289.0 L322.0 289.0 L322.0 276.0" fill="none" stroke="#2f6fb5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="297.5" cy="302" r="5.5" fill="#2f6fb5" stroke="#fff" stroke-width="1.6"/>
+<rect x="229.0" y="161.6" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="242.0" y="184.6" font-size="17.4" fill="#2f6fb5" font-weight="700">2002</text>
+<rect x="372.0" y="172.6" width="33.519999999999996" height="17" rx="8" fill="#2f6fb5" stroke="#2f6fb5" stroke-width="1"/>
+<text x="388.76" y="185.6" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">확립</text>
+<text x="242.0" y="203.6" font-size="13.69" font-weight="700">민감도의 하한</text>
+<text x="242.0" y="218.6" font-size="11.14" fill="#5b6676" font-style="italic">Irvine·Davis 2002 · Nature</text>
+<text x="242.0" y="235.6" font-size="11.95" fill="#5b6676">작용제 pMHC 1개로 Ca²⁺</text>
+<text x="242.0" y="250.064" font-size="11.95" fill="#5b6676">반응, ~10개로 시냅스. 모든</text>
+<text x="242.0" y="264.528" font-size="11.95" fill="#5b6676">모델이 넘어야 할 바닥선.</text>
+<path d="M653.75 293 L653.75 289.0 L520.0 289.0 L520.0 276.0" fill="none" stroke="#c98a16" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="653.75" cy="302" r="5.5" fill="#c98a16" stroke="#fff" stroke-width="1.6"/>
+<rect x="427.0" y="161.6" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#c98a16" stroke-width="1.4"/>
+<text x="440.0" y="184.6" font-size="17.4" fill="#c98a16" font-weight="700">2014</text>
+<rect x="570.0" y="172.6" width="33.519999999999996" height="17" rx="8" fill="#c98a16" stroke="#c98a16" stroke-width="1"/>
+<text x="586.76" y="185.6" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">지지</text>
+<text x="440.0" y="203.6" font-size="13.69" font-weight="700">Catch bond</text>
+<text x="440.0" y="218.6" font-size="11.14" fill="#5b6676" font-style="italic">Liu·Zhu 2014 · Cell</text>
+<text x="440.0" y="235.6" font-size="11.95" fill="#5b6676">작용제는 힘을 받으면 수명이</text>
+<text x="440.0" y="250.064" font-size="11.95" fill="#5b6676">길어지고 길항제는 짧아진다.</text>
+<text x="440.0" y="264.528" font-size="11.95" fill="#5b6676">최고 Ca²⁺는 10 pN.</text>
+<path d="M802.1875 293 L802.1875 289.0 L718.0 289.0 L718.0 276.0" fill="none" stroke="#2f6fb5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="802.1875" cy="302" r="5.5" fill="#2f6fb5" stroke="#fff" stroke-width="1.6"/>
+<rect x="625.0" y="161.6" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="638.0" y="184.6" font-size="17.4" fill="#2f6fb5" font-weight="700">2019</text>
+<rect x="768.0" y="172.6" width="33.519999999999996" height="17" rx="8" fill="#2f6fb5" stroke="#2f6fb5" stroke-width="1"/>
+<text x="784.76" y="185.6" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">확립</text>
+<text x="638.0" y="203.6" font-size="13.69" font-weight="700">완전 TCR–CD3 구조</text>
+<text x="638.0" y="218.6" font-size="11.14" fill="#5b6676" font-style="italic">Dong 2019 · Nature</text>
+<text x="638.0" y="235.6" font-size="11.95" fill="#5b6676">8량체 조립 3.7 Å. 그래도</text>
+<text x="638.0" y="250.064" font-size="11.95" fill="#5b6676">꼬리는 비구조적이어서</text>
+<text x="638.0" y="264.528" font-size="11.95" fill="#5b6676">triggering은 미해결.</text>
+<path d="M980.3125 293 L980.3125 289.0 L916.0 289.0 L916.0 276.0" fill="none" stroke="#6c4bb0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="980.3125" cy="302" r="5.5" fill="#6c4bb0" stroke="#fff" stroke-width="1.6"/>
+<rect x="823.0" y="161.6" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#6c4bb0" stroke-width="1.4"/>
+<text x="836.0" y="184.6" font-size="17.4" fill="#6c4bb0" font-weight="700">2025</text>
+<rect x="966.0" y="172.6" width="33.519999999999996" height="17" rx="8" fill="#6c4bb0" stroke="#6c4bb0" stroke-width="1"/>
+<text x="982.76" y="185.6" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">최신</text>
+<text x="836.0" y="203.6" font-size="13.69" font-weight="700">구조 변화가 필요하다</text>
+<text x="836.0" y="218.6" font-size="11.14" fill="#5b6676" font-style="italic">Notti 2025 · Nat Commun</text>
+<text x="836.0" y="235.6" font-size="11.95" fill="#5b6676">나노디스크: 휴지는 닫힘,</text>
+<text x="836.0" y="250.064" font-size="11.95" fill="#5b6676">결합은 열림. 형태를 잠그면</text>
+<text x="836.0" y="264.528" font-size="11.95" fill="#5b6676">활성화가 안 된다 → 인과.</text>
+<path d="M89.6875 311 L89.6875 361 L223.0 361 L223.0 374" fill="none" stroke="#c98a16" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="89.6875" cy="302" r="5.5" fill="#c98a16" stroke="#fff" stroke-width="1.6"/>
+<rect x="130.0" y="374" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#c98a16" stroke-width="1.4"/>
+<text x="143.0" y="397" font-size="17.4" fill="#c98a16" font-weight="700">1995</text>
+<rect x="273.0" y="385" width="33.519999999999996" height="17" rx="8" fill="#c98a16" stroke="#c98a16" stroke-width="1"/>
+<text x="289.76" y="398" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">가정</text>
+<text x="143.0" y="416" font-size="13.69" font-weight="700">Kinetic proofreading</text>
+<text x="143.0" y="431" font-size="11.14" fill="#5b6676" font-style="italic">McKeithan 1995 · PNAS</text>
+<text x="143.0" y="448.0" font-size="11.95" fill="#5b6676">판정 기준을 친화도에서</text>
+<text x="143.0" y="462.464" font-size="11.95" fill="#5b6676">체류시간으로 옮긴 수학적</text>
+<text x="143.0" y="476.928" font-size="11.95" fill="#5b6676">틀. 전제는 미검증.</text>
+<path d="M386.5625 311 L386.5625 361 L421.0 361 L421.0 374" fill="none" stroke="#2f6fb5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="386.5625" cy="302" r="5.5" fill="#2f6fb5" stroke="#fff" stroke-width="1.6"/>
+<rect x="328.0" y="374" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="341.0" y="397" font-size="17.4" fill="#2f6fb5" font-weight="700">2005</text>
+<rect x="471.0" y="385" width="33.519999999999996" height="17" rx="8" fill="#2f6fb5" stroke="#2f6fb5" stroke-width="1"/>
+<text x="487.76" y="398" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">지지</text>
+<text x="341.0" y="416" font-size="13.69" font-weight="700">디지털/아날로그 피드백</text>
+<text x="341.0" y="431" font-size="11.14" fill="#5b6676" font-style="italic">Altan-Bonnet·Germain 2005</text>
+<text x="341.0" y="448.0" font-size="11.95" fill="#5b6676">날카로운 역치는 TCR이</text>
+<text x="341.0" y="462.464" font-size="11.95" fill="#5b6676">아니라 하류 회로에도 있다.</text>
+<text x="341.0" y="476.928" font-size="11.95" fill="#5b6676">ERK 양성 / SHP-1 음성.</text>
+<path d="M802.1875 311 L802.1875 361 L619.0 361 L619.0 374" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="802.1875" cy="302" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="1.6"/>
+<rect x="526.0" y="374" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="539.0" y="397" font-size="17.4" fill="#c0392b" font-weight="700">2019</text>
+<rect x="669.0" y="385" width="33.519999999999996" height="17" rx="8" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<text x="685.76" y="398" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">논쟁</text>
+<text x="539.0" y="416" font-size="13.69" font-weight="700">Catch bond 반증</text>
+<text x="539.0" y="431" font-size="11.14" fill="#5b6676" font-style="italic">Limozin 2019 · PNAS</text>
+<text x="539.0" y="448.0" font-size="11.95" fill="#5b6676">무세포 층류 챔버에서는</text>
+<text x="539.0" y="462.464" font-size="11.95" fill="#5b6676">catch bond가 없다. 분자</text>
+<text x="539.0" y="476.928" font-size="11.95" fill="#5b6676">고유 성질인가?</text>
+<path d="M891.25 311 L891.25 361 L817.0 361 L817.0 374" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="891.25" cy="302" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="1.6"/>
+<rect x="724.0" y="374" width="186" height="114.4" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="737.0" y="397" font-size="17.4" fill="#c0392b" font-weight="700">2022</text>
+<rect x="867.0" y="385" width="33.519999999999996" height="17" rx="8" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<text x="883.76" y="398" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">논쟁</text>
+<text x="737.0" y="416" font-size="13.69" font-weight="700">구조 변화 부정</text>
+<text x="737.0" y="431" font-size="11.14" fill="#5b6676" font-style="italic">Sušac 2022 · Cell</text>
+<text x="737.0" y="448.0" font-size="11.95" fill="#5b6676">계면활성제에서는 자발적</text>
+<text x="737.0" y="462.464" font-size="11.95" fill="#5b6676">재배열 없이도 triggering이</text>
+<text x="737.0" y="476.928" font-size="11.95" fill="#5b6676">가능해 보인다.</text>
+<text x="28" y="542" font-size="12.76" fill="#5b6676">색: 파랑 확립 · 노랑 가정 또는 지지 · 빨강 논쟁 · 보라 가장 최신 증거</text>
+
+</g>
+</svg>

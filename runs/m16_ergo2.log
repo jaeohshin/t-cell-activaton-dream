@@ -1,0 +1,116 @@
+[m16] train 390712  val 53125  test 133958
+[M16r_ergo2_released_vdjdb] loaded _ckpt_epoch_10.ckpt; missing=[] unexpected=[]
+[M16r_ergo2_released_vdjdb] scores min 0.0000 max 0.9984 mean 0.3785
+        edit d0                peptides= 7  macro_auroc=0.6711  macro_auc01=0.2730
+        edit d1                peptides= 6  macro_auroc=0.8484  macro_auc01=0.4917
+        edit d2plus            peptides= 1  macro_auroc=0.7530  macro_auc01=0.0595
+        edit d4plus_challenge  peptides= 1  macro_auroc=0.7530  macro_auc01=0.0595
+
+=== M16r_ergo2_released_vdjdb ===
+  model              M16r_ergo2_released_vdjdb
+  notes              ERGO-II as released by the authors (1veajht: AE encoder, alpha+V/J+MHC+T-type), trained by them on vdjdb_train_samples.pickle (209316 pairs) and scored here with their own Loader/collate. Leakage-controlled: read macro_auroc_d0/_d1/_d2plus, not macro_auroc.
+  auroc_all          0.6738677314107709
+  auc01_all          0.2566791686412801
+  macro_auroc        0.7529255325887825
+  macro_auc01        0.35146503371315235
+  n_eval_peptides    14
+  auroc_within       0.7039963639083756
+  auroc_across       0.6633752952485736
+  shortcut_gap       -0.04062106865980197
+  checkpoint         _ckpt_epoch_10.ckpt
+  train_pickle       vdjdb_train_samples.pickle
+  n_train_pairs_authors 209316
+  min_edit_distance_per_peptide {'AVFDRKSDAK': 0, 'LTDEMIAQY': 6, 'NMVPMVATV': 1, 'QLVPMVATV': 1, 'NLLPMVATV': 1, 'RAKFKQLL': 0, 'KLGGALQAK': 0, 'GILGFVFTL': 0, 'RLRAEAQVK': 0, 'IVTDFSVIK': 0, 'NLVPMLATV': 1, 'NLVPMIATV': 1, 'NLIPMVATV': 1, 'NLVPMVATV': 0}
+  macro_auroc_d0     0.671074654796491
+  macro_auc01_d0     0.27299582213204154
+  n_peptides_d0      7
+  macro_auroc_d1     0.8484007309054268
+  macro_auc01_d1     0.49167553401729985
+  n_peptides_d1      6
+  macro_auroc_d2plus 0.7530304872349561
+  macro_auc01_d2plus 0.05948651295604198
+  n_peptides_d2plus  1
+  macro_auroc_d4plus_challenge 0.7530304872349561
+  macro_auc01_d4plus_challenge 0.05948651295604198
+  n_peptides_d4plus_challenge 1
+[M16r_ergo2_released_mcpas] loaded _ckpt_epoch_8.ckpt; missing=[] unexpected=[]
+[M16r_ergo2_released_mcpas] scores min 0.0000 max 0.9832 mean 0.1025
+        edit d0                peptides= 5  macro_auroc=0.5806  macro_auc01=0.0715
+        edit d1                peptides= 6  macro_auroc=0.6807  macro_auc01=0.0249
+        edit d2plus            peptides= 3  macro_auroc=0.5628  macro_auc01=0.0409
+        edit d4plus_challenge  peptides= 3  macro_auroc=0.5628  macro_auc01=0.0409
+
+=== M16r_ergo2_released_mcpas ===
+  model              M16r_ergo2_released_mcpas
+  notes              ERGO-II as released by the authors (1meajht: AE encoder, alpha+V/J+MHC+T-type), trained by them on mcpas_train_samples.pickle (69780 pairs) and scored here with their own Loader/collate. Leakage-controlled: read macro_auroc_d0/_d1/_d2plus, not macro_auroc.
+  auroc_all          0.6049494583456931
+  auc01_all          0.07720217157093279
+  macro_auroc        0.6197010795224901
+  macro_auc01        0.044968707341688716
+  n_eval_peptides    14
+  auroc_within       0.6040025987164148
+  auroc_across       0.6052792066080995
+  shortcut_gap       0.0012766078916847112
+  checkpoint         _ckpt_epoch_8.ckpt
+  train_pickle       mcpas_train_samples.pickle
+  n_train_pairs_authors 69780
+  min_edit_distance_per_peptide {'AVFDRKSDAK': 0, 'LTDEMIAQY': 6, 'NMVPMVATV': 1, 'QLVPMVATV': 1, 'NLLPMVATV': 1, 'RAKFKQLL': 0, 'KLGGALQAK': 5, 'GILGFVFTL': 0, 'RLRAEAQVK': 6, 'IVTDFSVIK': 0, 'NLVPMLATV': 1, 'NLVPMIATV': 1, 'NLIPMVATV': 1, 'NLVPMVATV': 0}
+  macro_auroc_d0     0.5806382089220157
+  macro_auc01_d0     0.07145121744530356
+  n_peptides_d0      5
+  macro_auroc_d1     0.6806794860130182
+  macro_auc01_d1     0.02493812575830376
+  n_peptides_d1      6
+  macro_auroc_d2plus 0.562849050875558
+  macro_auc01_d2plus 0.040892353669100566
+  n_peptides_d2plus  3
+  macro_auroc_d4plus_challenge 0.562849050875558
+  macro_auc01_d4plus_challenge 0.040892353669100566
+  n_peptides_d4plus_challenge 3
+[M16] vocab  V=212  J=84  MHC=22
+/data/work/dream/src/m16_ergo2.py:340: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss); nb += 1
+[M16] epoch 1/8  loss 0.3313  val_auroc(seen peptides) 0.9823  25s
+[M16] epoch 2/8  loss 0.2831  val_auroc(seen peptides) 0.9921  25s
+[M16] epoch 3/8  loss 0.2067  val_auroc(seen peptides) 0.9933  25s
+[M16] epoch 4/8  loss 0.2118  val_auroc(seen peptides) 0.9924  25s
+[M16] epoch 5/8  loss 0.2193  val_auroc(seen peptides) 0.9932  25s
+[M16] epoch 6/8  loss 0.2071  val_auroc(seen peptides) 0.9934  25s
+[M16] epoch 7/8  loss 0.1999  val_auroc(seen peptides) 0.9941  25s
+[M16] epoch 8/8  loss 0.1793  val_auroc(seen peptides) 0.9943  25s
+[M16] best val AUROC 0.9943 at epoch 8
+        edit d0                peptides= 0  no peptides
+        edit d1                peptides= 0  no peptides
+        edit d2plus            peptides=14  macro_auroc=0.4952  macro_auc01=0.0405
+        edit d4plus_challenge  peptides=14  macro_auroc=0.4952  macro_auc01=0.0405
+
+=== M16_ergo2_retrained ===
+  model              M16_ergo2_retrained
+  notes              ERGO-II architecture exactly as published (AE CDR3 encoders, peptide LSTM, learned V/J/MHC/T-type embeddings, two MLP heads), retrained by us on our epitope-disjoint split with the authors' own hyperparameters (lr 1e-3, wd 1e-5, dropout 0.1, batch 512). Model selection on a seen-peptide validation fold. Every test peptide is >=5 edits from every training peptide, so this is the clean counterpart to M16r.
+  auroc_all          0.4942839294132809
+  auc01_all          0.015551593407027461
+  macro_auroc        0.4951525704885425
+  macro_auc01        0.04050924868975014
+  n_eval_peptides    14
+  auroc_within       0.4282606148659792
+  auroc_across       0.5172768552674267
+  shortcut_gap       0.08901624040144751
+  val_auroc_seen_peptides 0.9942853164972543
+  best_epoch         8
+  epochs             8
+  n_train_pairs      390712
+  n_val_pairs        53125
+  min_edit_distance_per_peptide {'AVFDRKSDAK': 7, 'LTDEMIAQY': 5, 'NMVPMVATV': 6, 'QLVPMVATV': 5, 'NLLPMVATV': 5, 'RAKFKQLL': 5, 'KLGGALQAK': 5, 'GILGFVFTL': 5, 'RLRAEAQVK': 5, 'IVTDFSVIK': 6, 'NLVPMLATV': 6, 'NLVPMIATV': 5, 'NLIPMVATV': 5, 'NLVPMVATV': 5}
+  macro_auroc_d0     nan
+  macro_auc01_d0     nan
+  n_peptides_d0      0
+  macro_auroc_d1     nan
+  macro_auc01_d1     nan
+  n_peptides_d1      0
+  macro_auroc_d2plus 0.4951525704885425
+  macro_auc01_d2plus 0.04050924868975014
+  n_peptides_d2plus  14
+  macro_auroc_d4plus_challenge 0.4951525704885425
+  macro_auc01_d4plus_challenge 0.04050924868975014
+  n_peptides_d4plus_challenge 14

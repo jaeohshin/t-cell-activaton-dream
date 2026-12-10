@@ -1,0 +1,12 @@
+{
+  "model": "M6_retrieval",
+  "notes": "Training-free nearest neighbour: max over training positives of (0.65*cos ESM CDR3b + 0.35*cos ESM CDR3a) x (1 - normalised Levenshtein peptide distance). 1s",
+  "auroc_all": 0.544188688585079,
+  "auc01_all": 0.05021501315813398,
+  "macro_auroc": 0.44822291274602233,
+  "macro_auc01": 0.037292793144389866,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.5755300591081982,
+  "auroc_across": 0.5332739107744451,
+  "shortcut_gap": -0.04225614833375313
+}

@@ -1,0 +1,12 @@
+{
+  "model": "M12_contact_potential",
+  "notes": "TCRen-style residue contact potential built from 220 experimental TCR-pMHC class I structures (STCRDab), 5.0 A heavy-atom cutoff, 3423 contacts. No training and no epitope labels are used at any point. CDR3b only, beta's own position map. 4s",
+  "auroc_all": 0.5919022152906148,
+  "auc01_all": 0.18635940764891812,
+  "macro_auroc": 0.5254562423770193,
+  "macro_auc01": 0.06594701528312927,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.5851820034415193,
+  "auroc_across": 0.5942425602707159,
+  "shortcut_gap": 0.009060556829196598
+}

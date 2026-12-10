@@ -1,0 +1,20 @@
+<section id="verdict" lang="ko" class="dark" data-transition="push">
+<p class="eyebrow">4 · 교훈 ③ · 권고</p>
+<h2 style="max-width:1560px;">참가 권고: 조건부 찬성</h2>
+<div class="row" style="margin-top:64px; gap:56px; flex:1;">
+<div class="col grow">
+<h3 style="color:#E8956B; font-size:34px;">배제된 것</h3>
+<p style="margin-top:20px; font-size:30px;">서열 기반 지도학습을 더 정교하게 만드는 방향. 여섯 계열이 전부 0.5 벽에 걸렸고, <b>NetTCR-2.2 저자 공식 코드로도 확인했다.</b> 남은 여지는 hard negative 학습(0.573) 정도다.</p>
+</div>
+<div class="col grow">
+<h3 style="color:#7FD4C1; font-size:34px;">남은 것</h3>
+<p style="margin-top:20px; font-size:30px;">구조·물리. 접촉 포텐셜(M12)은 학습 파라미터 0개로 hard negative에서 <b>0.585</b>를 냈고, 복합체 <b>앙상블(M13c)</b>은 대회 주 지표에서 <b>0.160</b>으로 혼자 튄다 — 다음이 0.073이다.</p>
+</div>
+<div class="col grow">
+<h3 style="color:#BFD0DC; font-size:34px;">단, 과신 금물</h3>
+<p style="margin-top:20px; font-size:30px;">앙상블 0.540의 95% 구간이 <b>0.476~0.600</b>이라 아직 무작위와 구별되지 않는다. 구조를 쓴 공개 방법들의 숫자도 0.60이다. 그리고 <b>쓰는 방식이 중요하다</b> — pMHC만 예측한 M11은 구조가 완벽했는데도 성능이 오르지 않았다.</p>
+</div>
+</div>
+<p class="lead" style="margin-top:56px; max-width:1620px; color:#E8E3DA;">서열 모델을 더 돌리는 데 시간을 쓸 이유가 없다. 다음 한 걸음은 분명하다 — <b>복합체를 더 접어서 앙상블 신호가 진짜인지 확정하는 것.</b></p>
+<aside>조건부라고 한 이유는 두 가지입니다. 첫째, 테스트셋 최종 규모와 제출 형식, 팀 규정이 아직 확정 전입니다. 둘째, 구조 파이프라인에 투입할 시간이 확보돼야 의미가 있습니다.</aside>
+</section>

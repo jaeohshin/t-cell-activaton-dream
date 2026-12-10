@@ -1,0 +1,13 @@
+{
+  "macro_auroc": 0.5158773765916623,
+  "macro_auc01": 0.0658904587476016,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.5217302004600723,
+  "auroc_within": 0.5615698086463502,
+  "auroc_across": 0.4872855392156863,
+  "shortcut_gap": -0.07428426943066391,
+  "macro_auroc_lo": 0.4559815977673121,
+  "macro_auroc_hi": 0.5729280045351474,
+  "model": "M13b_enfoldx_ridge",
+  "notes": "enFoldX proper: mean+std of the 106 features over a 5-structure Boltz-2 ensemble, StandardScaler + L2 logistic regression. | 212 features, train n=424, test n=315"
+}

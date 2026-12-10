@@ -1,0 +1,19 @@
+<section id="headline" lang="ko" class="dark" data-transition="push">
+<p class="eyebrow">3 · 시도한 것들 ② · 핵심 결과</p>
+<h2 style="max-width:1500px;">같은 모델이 seen에서 0.94, unseen에서 0.50</h2>
+<div class="row" style="margin-top:72px; align-items:center; gap:72px;">
+<div class="col" style="width:420px;">
+<p class="bignum" style="color:#7FD4C1;">0.94</p>
+<p class="bignum-label">seen peptide<br>macro AUROC (모델 평균)</p>
+</div>
+<div class="arrow-col" style="width:200px;">
+<x-shape kind="arrow-right" style="width:180px; height:90px; background:#E8956B;"></x-shape>
+</div>
+<div class="col" style="width:420px;">
+<p class="bignum" style="color:#E8956B;">0.50</p>
+<p class="bignum-label">unseen peptide<br>macro AUROC (무작위 = 0.50)</p>
+</div>
+</div>
+<p class="lead" style="margin-top:76px; max-width:1560px;">트리, 사전학습 임베딩, fine-tuning, contrastive, CNN, 생성 모델 — <b>여섯 계열 열한 개 서열 모델이 모두 같은 벽</b>에 걸렸다. <b>저자 공식 코드로도 같았다</b> — NetTCR 0.995 → 0.527, ERGO-II 0.753 → 0.495. 구현 결함이 아니다.</p>
+<aside>저자 코드 실행이 중요합니다. 제 재구현과의 차이가 macro AUROC 0.006이므로, 벽이 구현 품질 때문이 아니라는 것이 확인됩니다. 이것이 IMMREP22와 IMMREP23이 보고한 붕괴와 같은 현상입니다. 공개 데이터만으로 재현된다는 점이 중요합니다. 즉 이 문제는 데이터를 더 모은다고 풀리는 성격이 아닙니다.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="sota" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ⑦ · 공개 모델을 직접 학습</p>
+<h2 class="head-gap">저자 코드로 직접 학습해도 벽은 그대로였다</h2>
+<div class="row" style="gap:56px; flex:1;">
+<div class="col" style="width:880px;">
+<p style="margin-bottom:20px;">"0.5 벽은 우리 구현이 부족해서인가?"를 확인하려고 NetTCR-2.2 <b>저자 코드를 그대로</b> 돌렸다. 고친 것은 최신 Keras 호환 두 줄뿐이다.</p>
+<table style="width:100%;">
+<tr><th style="width:40%; text-align:left;"></th><th style="width:20%;">seen<br>peptide</th><th style="width:20%;">unseen<br>macro</th><th style="width:20%;">hard<br>negative</th></tr>
+<tr><td>M14 · 저자 공식 코드</td><td style="text-align:center;">0.995</td><td style="text-align:center;">0.527</td><td style="text-align:center;" class="bad">0.459</td></tr>
+<tr><td>M10 · 같은 발상, 제 재구현</td><td style="text-align:center;">0.937</td><td style="text-align:center;">0.533</td><td style="text-align:center;" class="bad">0.391</td></tr>
+</table>
+<p style="margin-top:22px;">아는 peptide에서 <b>0.995</b> — 학습은 완벽히 된다. 그런데 처음 보는 peptide에서 <b>0.527</b>, hard negative에서 <b>무작위 아래</b>. 제 재구현과의 차이는 0.006이다. <b>붕괴는 구현 결함이 아니라 과제의 성질이다.</b></p>
+</div>
+<div class="col grow" style="justify-content:flex-start;">
+<div class="card" style="background:#F2E4DE; padding:34px;">
+<h3>배포 가중치를 편집거리로 쪼개면</h3>
+<table style="width:100%; margin-top:12px;">
+<tr><th style="text-align:left;">저자 train까지</th><th>macro</th><th>AUC₀.₁</th></tr>
+<tr><td>거리 0 · 동일</td><td style="text-align:center;">0.680</td><td style="text-align:center;">0.280</td></tr>
+<tr><td>거리 1 · 단일 치환</td><td style="text-align:center;">0.872</td><td style="text-align:center;">0.411</td></tr>
+<tr><td><b>거리 ≥ 4 · 대회 요건</b></td><td style="text-align:center;" class="bad"><b>0.597</b></td><td style="text-align:center;" class="bad"><b>0.010</b></td></tr>
+</table>
+<p style="margin-top:14px;">전체로는 0.756. <b>거리 1에서 더 높다</b> — TCR을 외운 것이다.</p>
+<p style="margin-top:14px; border-top:2px solid #DBC7BD; padding-top:14px;"><b>세 모델 모두 같다</b> — 배포 → 재학습: ERGO-II <b>0.753→0.495</b> · NetTCR <b>0.756→0.527</b> · TULIP <b>0.633→0.505</b></p>
+</div>
+</div>
+</div>
+<p class="footer" style="max-width:880px;">NetTCR-2.2·ERGO-II 모두 저자 코드와 저자 하이퍼파라미터 그대로 · 편집거리 감사 <code>results/SPLIT_edit_distance_audit.csv</code></p>
+<aside>거리 ≥ 4 칸에는 peptide가 LTDEMIAQY 1종뿐입니다. 방향은 분명하지만 크기는 믿을 수 없는 일화입니다. 그리고 우리 split은 14종 전부 train에서 ≥ 5 edits로, 대회 요건보다 엄격합니다. 마지막 줄이 이번에 추가된 부분입니다. 계열이 전혀 다른 세 모델에서 거품의 크기가 비슷하다는 것이, 이것이 한 모델의 특수 사정이 아니라는 증거입니다.</aside>
+</section>

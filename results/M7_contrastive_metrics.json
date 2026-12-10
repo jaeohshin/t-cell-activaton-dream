@@ -1,0 +1,15 @@
+{
+  "model": "M7_contrastive",
+  "notes": "Two-tower InfoNCE on frozen ESM-2 embeddings: TCR tower (CDR3a+CDR3b) vs pMHC tower (peptide+HLA pseudoseq), in-batch negatives with duplicate-peptide masking, trained on positives only. 7s",
+  "auroc_all": 0.5226309670063567,
+  "auc01_all": 0.04681914385341731,
+  "macro_auroc": 0.5009708102863829,
+  "macro_auc01": 0.05558712343879185,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.49773273699878073,
+  "auroc_across": 0.5313018912153118,
+  "shortcut_gap": 0.03356915421653106,
+  "seen_auroc": 0.9902426797147541,
+  "seen_macro_auroc": 0.9426763331199791,
+  "seen_n_peptides": 99
+}

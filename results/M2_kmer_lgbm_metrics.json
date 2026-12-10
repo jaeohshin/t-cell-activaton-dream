@@ -1,0 +1,15 @@
+{
+  "model": "M2_kmer_lgbm",
+  "notes": "LightGBM on Atchley positional + 3-mer hash of CDR3a/b, peptide, HLA pseudoseq, V/J genes. | 864 features, 1045 trees, 61s",
+  "auroc_all": 0.5361510720298525,
+  "auc01_all": 0.09357907366645077,
+  "macro_auroc": 0.5625280701558298,
+  "macro_auc01": 0.05442916169803073,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.42120041699540733,
+  "auroc_across": 0.5761831713907363,
+  "shortcut_gap": 0.15498275439532894,
+  "seen_auroc": 0.996250760939318,
+  "seen_macro_auroc": 0.9521919405950128,
+  "seen_n_peptides": 99
+}

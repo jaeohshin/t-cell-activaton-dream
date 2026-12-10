@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-label="TCR triggering 네 모델의 증거와 반증">
+<title>TCR triggering 네 모델의 증거와 반증</title>
+<rect width="960" height="700" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">Triggering 모델 네 가지 — 증거와 반증</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">어느 모델도 6개 요건을 모두 설명하지 못한다. 그러나 상호 배타적이지도 않다.</text>
+<rect x="30" y="80" width="440" height="290" rx="10" fill="#ffffff" stroke="#c3ccd8" stroke-width="1.4"/>
+<text x="48" y="108" font-size="16.82" fill="#2f6fb5" font-weight="700">1. 응집 (aggregation)</text>
+<text x="48" y="126" font-size="12.76" fill="#5b6676">모으면 국소 농도가 올라 반응이 추진된다</text>
+<rect x="50" y="148" width="400" height="10" rx="2" fill="#f2e6e6" stroke="#cda4a4" stroke-width="1"/>
+<rect x="50" y="240" width="400" height="10" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="100" y="158" width="18" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="100" y="148" width="18" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="130" y="158" width="18" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="130" y="148" width="18" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="160" y="158" width="18" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="160" y="148" width="18" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="245" y="158" width="18" height="72" rx="3" fill="#d6e2f2" stroke="#cdd6e2" stroke-width="1"/>
+<rect x="340" y="158" width="18" height="72" rx="3" fill="#d6e2f2" stroke="#cdd6e2" stroke-width="1"/>
+<path d="M90 154 q 50 -16 100 0" fill="none" stroke="#2f6fb5" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="142" y="146" font-size="12.18" text-anchor="middle" fill="#2f6fb5" font-weight="700">클러스터</text>
+<text x="48" y="272" font-size="12.53" fill="#2f6fb5">【지지】 pMHC 4량체·Ig-2량체는 신호를 켜지만 단량체는 못 켠다</text>
+<text x="48" y="288" font-size="12.53" fill="#2f6fb5">【지지】 TCR은 결합 전에 이미 나노클러스터로 존재</text>
+<text x="48" y="304" font-size="12.53" fill="#2f6fb5">【지지】 자기 pMHC가 50~100% 배경에서 공동작용제로 작동</text>
+<text x="48" y="328" font-size="12.53" fill="#c0392b">【반증】 pMHC 1개로 완전 활성화 → 클러스터링은 필요조건 아님</text>
+<text x="48" y="344" font-size="12.53" fill="#c0392b">【한계】 특이성·판별을 전혀 설명하지 못한다</text>
+<rect x="490" y="80" width="440" height="290" rx="10" fill="#ffffff" stroke="#c3ccd8" stroke-width="1.4"/>
+<text x="508" y="108" font-size="16.82" fill="#6c4bb0" font-weight="700">2. 구조 변화 (conformational change)</text>
+<text x="508" y="126" font-size="12.76" fill="#5b6676">결합 정보가 알로스테릭하게 CD3 꼬리까지 전달된다</text>
+<rect x="510" y="148" width="400" height="10" rx="2" fill="#f2e6e6" stroke="#cda4a4" stroke-width="1"/>
+<rect x="510" y="240" width="400" height="10" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="600" y="158" width="24" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="600" y="148" width="24" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="632" y="180" width="18" height="50" rx="3" fill="#efe2f5" stroke="#6c4bb0" stroke-width="1"/>
+<path d="M641 240 q 14 12 -4 18" fill="none" stroke="#6c4bb0" stroke-width="2.4"/>
+<line x1="624" y1="172" x2="638" y2="184" stroke="#6c4bb0" stroke-width="1.6" marker-end="url(#aAmber)"/>
+<text x="658" y="200" font-size="12.18" fill="#6c4bb0" font-weight="700">PRS 노출 → Nck</text>
+<text x="658" y="216" font-size="12.18" fill="#6c4bb0">ITAM이 막에서 떨어짐</text>
+<text x="508" y="272" font-size="12.53" fill="#2f6fb5">【지지】 CD3ε 구조 변화로 PRS 노출, 형태특이항체 APA1/1이 인식</text>
+<text x="508" y="288" font-size="12.53" fill="#2f6fb5">【지지】 콜레스테롤 2분자가 CD3ζ를 비활성 형태로 잠근다</text>
+<text x="508" y="304" font-size="12.53" fill="#2f6fb5">【지지】 막관통부 아미노산 1개 치환이 전환을 막거나 촉진</text>
+<text x="508" y="328" font-size="12.53" fill="#c0392b">【논쟁】 계면활성제는 변화 없음(2022) / 나노디스크는 필요(2025)</text>
+<text x="508" y="344" font-size="12.53" fill="#c0392b">【한계】 왜 작용제만 그 변화를 일으키는지 설명 안 됨</text>
+<rect x="30" y="390" width="440" height="290" rx="10" fill="#ffffff" stroke="#c3ccd8" stroke-width="1.4"/>
+<text x="48" y="418" font-size="16.82" fill="#2e7d57" font-weight="700">3. Kinetic segregation</text>
+<text x="48" y="436" font-size="12.76" fill="#5b6676">덩치 큰 CD45가 좁은 틈에서 밀려나 인산화가 이긴다</text>
+<rect x="50" y="458" width="400" height="10" rx="2" fill="#f2e6e6" stroke="#cda4a4" stroke-width="1"/>
+<rect x="50" y="550" width="400" height="10" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="150" y="468" width="24" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="150" y="458" width="24" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<rect x="302" y="440" width="20" height="100" rx="4" fill="#efe2f5" stroke="#6c4bb0" stroke-width="1"/>
+<text x="348" y="494" font-size="12.18" fill="#6c4bb0" font-weight="700">CD45</text>
+<text x="348" y="508" font-size="11.02" fill="#5b6676">~50 nm</text>
+<line x1="282" y1="486" x2="228" y2="486" stroke="#2e7d57" stroke-width="1.8" marker-end="url(#aGreen)"/>
+<text x="180" y="560" font-size="12.18" fill="#2e7d57" font-weight="700">Lck 우세</text>
+<text x="48" y="582" font-size="12.53" fill="#2f6fb5">【지지】 CD45 세포외 도메인 크기를 바꾸면 신호가 바뀐다</text>
+<text x="48" y="598" font-size="12.53" fill="#2f6fb5">【지지】 pMHC 쪽을 키워 틈을 넓히면 결합 그대로인데 triggering↓</text>
+<text x="48" y="614" font-size="12.53" fill="#2f6fb5">【지지】 미세융기 끝에서 CD45가 미리 배제돼 있어 빠른 판정 가능</text>
+<text x="48" y="638" font-size="12.53" fill="#c0392b">【논쟁】 실제 배제율은 22%·51%, 세포 내 평균 ~37% 부분 배제뿐</text>
+<text x="48" y="654" font-size="12.53" fill="#c0392b">【논쟁】 CD3ζ+Lck 클러스터링만으로 고농도 CD45를 이긴다</text>
+<rect x="490" y="390" width="440" height="290" rx="10" fill="#ffffff" stroke="#c3ccd8" stroke-width="1.4"/>
+<text x="508" y="418" font-size="16.82" fill="#c98a16" font-weight="700">4. 역학 감지 (mechanosensor)</text>
+<text x="508" y="436" font-size="12.76" fill="#5b6676">pN 단위 당기는 힘이 triggering을 일으키거나 증폭한다</text>
+<rect x="510" y="458" width="400" height="10" rx="2" fill="#f2e6e6" stroke="#cda4a4" stroke-width="1"/>
+<rect x="510" y="550" width="400" height="10" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="640" y="468" width="24" height="72" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="640" y="458" width="24" height="10" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<line x1="608" y1="474" x2="608" y2="538" stroke="#c98a16" stroke-width="2.4" marker-end="url(#aAmber)"/>
+<text x="600" y="494" font-size="13.34" text-anchor="end" fill="#c98a16" font-weight="700">10~20 pN</text>
+<text x="600" y="509" font-size="11.37" text-anchor="end" fill="#5b6676">액틴 / 미오신 II</text>
+<text x="600" y="523" font-size="11.37" text-anchor="end" fill="#5b6676">가 당긴다</text>
+<path d="M730 486 q 30 -26 60 0 q 30 26 60 0" fill="none" stroke="#c98a16" stroke-width="2"/>
+<text x="790" y="464" font-size="12.18" text-anchor="middle" fill="#c98a16" font-weight="700">catch bond</text>
+<text x="508" y="582" font-size="12.53" fill="#2f6fb5">【지지】 단일 결합에 가한 pN 힘이 Ca²⁺ 신호를 켠다</text>
+<text x="508" y="598" font-size="12.53" fill="#2f6fb5">【지지】 66쌍의 힘–수명 곡선. αβ는 catch, γδ는 아님 (기능과 대응)</text>
+<text x="508" y="614" font-size="12.53" fill="#2f6fb5">【지지】 Cβ–CD3 접촉 잔기 돌연변이가 IL-2와 상관되게 catch 조절</text>
+<text x="508" y="638" font-size="12.53" fill="#c0392b">【논쟁】 무세포계에서는 catch bond가 보이지 않는다 (그림 4)</text>
+<text x="508" y="654" font-size="12.53" fill="#c98a16">【가정】 힘이 CD3 꼬리까지 전달되는 경로 자체가 불명</text>
+
+</g>
+</svg>

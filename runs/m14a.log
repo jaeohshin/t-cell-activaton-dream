@@ -1,0 +1,9 @@
+[m14a] CDR1/2 lookup: 87 V-gene keys
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+[m14a] 139013 unique TCRs -> thimble
+[m14a] CDR1/2 resolved for 137831 TCRs (1182 unresolved, 99.1% coverage)
+[m14a] train 387109  val(seen) 52710  test(unseen) 132721
+[m14a] example row:
+       A1        A2            A3     B1      B2             B3    peptide       allele  binder  partition
+0  SSVPPY  YTSAATLV  AVSDSRRYSTLT  SGDLS  YYNGEE  ASSVVGDSRETQY  QYIKWPWYI  HLA-A*24:02       0          1
+1  DSASNY   IRSNVGE   AGHQGGSEKLV  SGDLS  YYNGEE  ASSVVGDSRETQY   EIYKRWII  HLA-B*08:01       1          1

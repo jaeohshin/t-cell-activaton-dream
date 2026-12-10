@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-label="Susac 2022 대 Notti 2025 구조 결론 충돌">
+<title>Susac 2022 대 Notti 2025 구조 결론 충돌</title>
+<rect width="920" height="420" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">같은 기법, 다른 막 환경 — 2022 대 2025</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">저온전자현미경으로 둘 다 TCR–CD3를 봤는데, 결론이 반대다. 2025년이 인과 실험을 추가했다.</text>
+<rect x="30" y="86" width="410" height="300" rx="10" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+<rect x="394" y="100" width="33.519999999999996" height="17" rx="8" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<text x="410.76" y="113" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">논쟁</text>
+<text x="48" y="112" font-size="16.82" fill="#c0392b" font-weight="700">Sušac 2022 · Cell</text>
+<text x="48" y="131" font-size="12.76" fill="#5b6676">계면활성제(digitonin), 3.08 Å, 11 subunit</text>
+<rect x="54" y="152" width="112" height="20" rx="3" fill="#eef1f6" stroke="#c3ccd8" stroke-width="1"/>
+<text x="110" y="166" font-size="12.18" text-anchor="middle" font-weight="700">비결합 (휴지)</text>
+<rect x="54" y="238" width="112" height="12" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="80" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="120" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<text x="110" y="268" font-size="12.18" text-anchor="middle" fill="#2f6fb5" font-weight="700">열림 · 확장</text>
+<rect x="244" y="152" width="112" height="20" rx="3" fill="#eef1f6" stroke="#c3ccd8" stroke-width="1"/>
+<text x="300" y="166" font-size="12.18" text-anchor="middle" font-weight="700">pMHC 결합</text>
+<rect x="244" y="238" width="112" height="12" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="266" y="168" width="68" height="13" rx="3" fill="#e8d5d5" stroke="#b98b8b" stroke-width="1"/>
+<rect x="282" y="171" width="36" height="6" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<text x="342" y="179" font-size="11.02" fill="#8e5a5a" font-weight="700">pMHC</text>
+<rect x="270" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="310" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<text x="300" y="268" font-size="12.18" text-anchor="middle" fill="#2f6fb5" font-weight="700">열림 · 확장</text>
+<line x1="178" y1="212" x2="220" y2="212" stroke="#5b6676" stroke-width="1.6" marker-end="url(#aMute)"/>
+<text x="48" y="300" font-size="12.76" fill="#1d2430" font-weight="700">자발적 구조 재배열 없이도 triggering 가능</text>
+<text x="48" y="315" font-size="12.76" fill="#5b6676">휴지 상태가 이미 열려 있으니 결합이 바꿀 것이 없다</text>
+<text x="48" y="346" font-size="12.18" fill="#c0392b">인과 실험 없음 — 구조 비교만</text>
+<rect x="480" y="86" width="410" height="300" rx="10" fill="#ffffff" stroke="#6c4bb0" stroke-width="1.6"/>
+<rect x="844" y="100" width="33.519999999999996" height="17" rx="8" fill="#6c4bb0" stroke="#6c4bb0" stroke-width="1"/>
+<text x="860.76" y="113" font-size="12.18" text-anchor="middle" fill="#ffffff" font-weight="700">최신</text>
+<text x="498" y="112" font-size="16.82" fill="#6c4bb0" font-weight="700">Notti 2025 · Nat Commun</text>
+<text x="498" y="131" font-size="12.76" fill="#5b6676">나노디스크(막 재구성), 생리적 휴지 상태</text>
+<rect x="504" y="152" width="112" height="20" rx="3" fill="#eef1f6" stroke="#c3ccd8" stroke-width="1"/>
+<text x="560" y="166" font-size="12.18" text-anchor="middle" font-weight="700">비결합 (휴지)</text>
+<rect x="504" y="238" width="112" height="12" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="541" y="200" width="18" height="38" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="561" y="200" width="18" height="38" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<text x="560" y="268" font-size="12.18" text-anchor="middle" fill="#6c4bb0" font-weight="700">닫힘 · 압축</text>
+<rect x="694" y="152" width="112" height="20" rx="3" fill="#eef1f6" stroke="#c3ccd8" stroke-width="1"/>
+<text x="750" y="166" font-size="12.18" text-anchor="middle" font-weight="700">pMHC 결합</text>
+<rect x="694" y="238" width="112" height="12" rx="2" fill="#dfe7f2" stroke="#9fb3cd" stroke-width="1"/>
+<rect x="716" y="168" width="68" height="13" rx="3" fill="#e8d5d5" stroke="#b98b8b" stroke-width="1"/>
+<rect x="732" y="171" width="36" height="6" rx="2" fill="#8e5a5a" stroke="none" stroke-width="1"/>
+<text x="792" y="179" font-size="11.02" fill="#8e5a5a" font-weight="700">pMHC</text>
+<rect x="720" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<rect x="760" y="186" width="20" height="52" rx="3" fill="#d6e2f2" stroke="#7d9bc0" stroke-width="1"/>
+<text x="750" y="268" font-size="12.18" text-anchor="middle" fill="#2f6fb5" font-weight="700">열림 · 확장</text>
+<line x1="628" y1="212" x2="670" y2="212" stroke="#5b6676" stroke-width="1.6" marker-end="url(#aMute)"/>
+<text x="498" y="300" font-size="12.76" fill="#1d2430" font-weight="700">휴지 = 닫힌·압축 두 형태, HLA 결합 = 열린·확장</text>
+<text x="498" y="315" font-size="12.76" fill="#5b6676">계면활성제의 ‘열린 휴지 상태’는 인공물이라는 해석</text>
+<text x="498" y="346" font-size="12.18" fill="#6c4bb0">형태 고정 이황화 돌연변이 → 최대 활성화 안 됨</text>
+<text x="498" y="361" font-size="12.18" fill="#6c4bb0">= 상관이 아니라 필요조건의 인과 증거</text>
+<text x="28" y="404" font-size="12.76" fill="#5b6676">측정 환경(계면활성제 대 지질막)이 결론을 바꾼 가장 선명한 사례. 분야는 아직 이 문제를 미결로 다룬다.</text>
+
+</g>
+</svg>

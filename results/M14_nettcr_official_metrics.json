@@ -1,0 +1,19 @@
+{
+  "model": "M14_nettcr_official",
+  "notes": "Official NetTCR-2.2 code (authors' train_nettcr_2_2_pan.py, multi-kernel Conv1D over 6 CDR loops + peptide, BLOSUM50/5 encoding, inverse-log peptide sample weights) trained by us on our seen-peptide train/val split (387,097 / 52,710 rows), all 25 epochs (early-stopping patience 6 never triggered; best val loss 0.0770 at epoch 21). Only the .h5->.keras checkpoint format and a Keras-3 metric shape annotation were changed.",
+  "auroc_all": 0.466706948907227,
+  "auc01_all": 0.04976765642867369,
+  "macro_auroc": 0.5268573781398607,
+  "macro_auc01": 0.04600998935706152,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.4593928453733004,
+  "auroc_across": 0.4692572168430721,
+  "shortcut_gap": 0.009864371469771704,
+  "val_auroc_seen_peptides": 0.9953,
+  "val_auc01_seen_peptides": 0.9789,
+  "best_val_loss": 0.077,
+  "epochs_run": 25,
+  "test_rows_scored": 132682,
+  "test_rows_total": 133958,
+  "coverage": 0.9905
+}

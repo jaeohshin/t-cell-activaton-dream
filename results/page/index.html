@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T세포 활성화 — 핵심과 현재 메커니즘</title>
+<meta name="claude:search" content="T세포(T cell) 활성화 메커니즘에 대한 한국어 배경 조사 문서. 1995년 연속 자극과 kinetic proofreading부터 2025년 나노디스크 저온전자현미경 구조까지 아이디어의 계보를 따라가며, 각 주장이 어떤 실험으로 확립됐는지 아니면 아직 가정인지 네 등급으로 표시한다. 직접 그린 개념도 7개와 참고문헌 목록을 포함한 읽기용 리서치 문서이며, 문헌 리뷰 또는 연구 노트에 해당한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a research dossier — sticky section index at left, single 68ch column of text,
+     figures breaking out full width on white plates. */
+  :root{
+    --paper:#f7f8fa; --plate:#ffffff; --ink:#191f28; --ink-soft:#5a6475;
+    --rule:#dbe0e8; --accent:#2a5f9e;
+    --g-est:#1f6b4c; --g-est-bg:#e4f1ea;
+    --g-sup:#23598f; --g-sup-bg:#e3ecf6;
+    --g-dis:#9a6206; --g-dis-bg:#f8eed8;
+    --g-asm:#6b4a9e; --g-asm-bg:#ece6f7;
+    --serif:"Noto Serif KR",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans KR","Malgun Gothic",-apple-system,"Segoe UI",sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15181d; --plate:#1d2128; --ink:#e7eaf0; --ink-soft:#9aa5b5;
+      --rule:#2e343e; --accent:#7fb0e6;
+      --g-est:#6fcfa3; --g-est-bg:#17322a;
+      --g-sup:#8ab8e8; --g-sup-bg:#1a2938;
+      --g-dis:#e0b159; --g-dis-bg:#33280f;
+      --g-asm:#bda3e8; --g-asm-bg:#282036;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15181d; --plate:#1d2128; --ink:#e7eaf0; --ink-soft:#9aa5b5;
+    --rule:#2e343e; --accent:#7fb0e6;
+    --g-est:#6fcfa3; --g-est-bg:#17322a;
+    --g-sup:#8ab8e8; --g-sup-bg:#1a2938;
+    --g-dis:#e0b159; --g-dis-bg:#33280f;
+    --g-asm:#bda3e8; --g-asm-bg:#282036;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;
+       word-break:keep-all;overflow-wrap:break-word}
+  .shell{display:flex;gap:40px;align-items:flex-start;max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* section index */
+  nav.toc{display:none}
+  @media (min-width:1040px){
+    nav.toc{display:block;position:sticky;top:0;flex:0 0 212px;padding:56px 0 48px;
+            max-height:100vh;overflow-y:auto}
+    nav.toc p{font-family:var(--serif);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+              color:var(--ink-soft);margin:0 0 14px}
+    nav.toc a{display:block;padding:5px 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft);
+              text-decoration:none;border-left:2px solid transparent;padding-left:11px}
+    nav.toc a.part{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);
+                   color:var(--ink);font-weight:700;font-family:var(--serif)}
+    nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-left-color:var(--accent)}
+  }
+
+  main{flex:1 1 auto;min-width:0;padding:56px 0 96px;max-width:72ch}
+
+  /* masthead */
+  header.mast{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+  header.mast .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+                       color:var(--accent);font-weight:700;margin:0 0 12px}
+  header.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.4vw,41px);
+                 line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.01em}
+  header.mast .sub{color:var(--ink-soft);font-size:14px;margin:14px 0 0;line-height:1.7}
+
+  main > h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.2;
+     margin:76px 0 6px;padding-top:30px;border-top:3px solid var(--ink);letter-spacing:-.01em}
+  main > h1 + p{color:var(--ink-soft);font-size:15px}
+  h2{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.35;
+     margin:60px 0 18px;padding-top:26px;border-top:1px solid var(--rule);text-wrap:balance}
+  main > h2:first-of-type{border-top:0;padding-top:0}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:38px 0 12px;
+     color:var(--accent);text-wrap:balance}
+  p{margin:0 0 17px}
+  strong{font-weight:700}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2.5px}
+  hr{display:none}
+
+  ul,ol{margin:0 0 19px;padding-left:1.4em}
+  li{margin-bottom:9px}
+  li::marker{color:var(--ink-soft)}
+
+  blockquote{margin:24px 0;padding:14px 18px;background:var(--plate);
+             border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+             font-size:14.5px;color:var(--ink-soft)}
+  blockquote p:last-child{margin:0}
+
+  /* tables */
+  .tw{overflow-x:auto;margin:0 0 26px;border:1px solid var(--rule);border-radius:6px;background:var(--plate)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--rule)}
+  thead th{background:color-mix(in srgb,var(--accent) 7%,var(--plate));font-weight:700;
+           font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:500;min-width:6.5em}
+  code{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:.87em;
+       background:color-mix(in srgb,var(--ink) 7%,var(--plate));padding:1px 5px;border-radius:3px}
+
+  /* figures */
+  figure{margin:34px 0;background:#fff;border:1px solid var(--rule);border-radius:7px;
+         padding:16px 16px 4px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  @media (min-width:1040px){figure{margin-left:-28px;margin-right:-28px}}
+  figure .fw{overflow-x:auto}
+  figure img{display:block;width:100%;min-width:560px;height:auto}
+  figcaption{font-size:13px;line-height:1.7;color:var(--ink-soft);padding:12px 4px 12px;
+             border-top:1px solid var(--rule);margin-top:12px}
+  figcaption em{font-style:normal}
+
+  /* evidence grade pills */
+  .g{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+     padding:1px 7px;border-radius:3px;margin-right:5px;white-space:nowrap;
+     transform:translateY(-1px);line-height:1.6}
+  .g-est{color:var(--g-est);background:var(--g-est-bg)}
+  .g-sup{color:var(--g-sup);background:var(--g-sup-bg)}
+  .g-dis{color:var(--g-dis);background:var(--g-dis-bg)}
+  .g-asm{color:var(--g-asm);background:var(--g-asm-bg)}
+
+  footer.end{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+             font-size:13px;color:var(--ink-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="toc" aria-label="목차"><p>목차</p><div id="tocLinks"></div></nav>
+  <main id="doc"></main>
+</div>
+
+<script id="src" type="text/markdown"># T세포 활성화 — 핵심과 현재 메커니즘
+
+CASP-DREAM TAP Challenge 참가 검토 · 2026-12-10
+
+**앞의 두 쪽이 핵심이고, 그 뒤는 전부 상세다.** 참가를 결정하는 데 필요한 건 두 쪽이면 된다.
+
+---
+
+## 0. 두 쪽으로 끝내는 핵심
+
+![그림 0 — 대회가 묻는 것, 알아야 할 사실 세 가지, 현실적인 목표](figs/fig0_core.svg)
+
+*그림 0. 이 그림 한 장이 아래 세 꼭지와 같은 내용이다.*
+
+### 용어 네 개
+
+| 용어 | 뜻 |
+|---|---|
+| **TCR** | T세포 표면의 수용체. α·β 두 사슬이고, 대회는 두 서열을 준다 |
+| **펩타이드** | 병원체나 암 단백질이 잘린 8~11글자 조각. T세포가 읽는 "글자" |
+| **HLA** | 그 조각을 들고 T세포에게 보여주는 단백질 |
+| **활성화** | T세포가 "적이다"라고 판정하는 것. 대회가 맞히라는 값 |
+
+서열 네 개를 받아 0~1 점수 하나를 낸다. 채점은 순위만 본다 — 반응하는 쌍이 반응하지 않는 쌍보다 높기만 하면 되고, 점수의 절대값은 상관없다.
+
+### 사실 세 개
+
+**(1) 붙는 것과 켜지는 것은 다르다.** 펩타이드 한 글자가 바뀌면 반응이 갈리는데, 붙는 세기는 거의 그대로다. 결합을 잘 맞히는 모델도 활성화는 틀릴 수 있다.
+
+**(2) 공개 데이터는 "붙느냐"만 담고 있다.** 쓸 수 있는 데이터도, 공개 모델도 전부 결합을 다룬다. 우리가 만드는 건 전부 대리지표 — 진짜 답 대신 쓰는 비슷한 값이다. 데이터의 성질이니 고치려 들 게 아니라 전제로 두고 간다.
+
+**(3) 답의 일부는 서열 밖에 있다.** 같은 서열이라도 세포의 상태에 따라 반응이 달라진다. 서열만 봐서는 닿지 않는 부분이고, 그래서 성능 상한 자체가 낮다.
+
+### 목표
+
+처음 보는 항원에서 무작위가 0.50, 공개 보고 최고가 0.66, 우리가 재현한 공개 모델들이 0.53 언저리다. 이 간극은 실력이 아니라 문제의 성질에서 온다.
+
+**완벽을 노릴 문제가 아니다. 처음 보는 항원에서도 무작위보다 확실히 나은 점수를 안정적으로 내는 것이 목표다.** 검증 점수가 0.9를 넘으면 좋아할 게 아니라 데이터가 샜는지 의심해야 한다. 실제로 검증 0.995가 나온 모델이 처음 보는 항원에서는 0.527이었다.
+
+---
+
+# 상세
+
+역사나 학설 비교는 뺐다. **지금 가장 잘 받아들여지는 설명 하나**, 그 설명에서 아직 비어 있는 칸, 그리고 우리 프로젝트에 대한 함의만 남겼다.
+
+주 근거는 2026년 리뷰 *Mechanotransduction through T cell receptors* (Exp Mol Med, PMC12992811)이고, 그 안의 주장을 가능한 한 1차 논문까지 거슬러 확인했다. 문헌은 PubMed/PMC와 웹 검색으로 조사했다.
+
+**근거 등급 표기** — 아래 문장들 앞에 붙는다.
+
+| 표기 | 의미 |
+|---|---|
+| 【확립】 | 여러 독립 그룹·여러 기법이 일치. 반론이 사실상 없다 |
+| 【지지】 | 직접 실험 증거가 있으나 반론이 남아 있다 |
+| 【논쟁】 | 서로 모순되는 결과가 둘 다 출판되어 있다 |
+| 【가정】 | 모델의 전제이고 직접 검증된 적이 없다 |
+
+---
+
+## 1. 지금 가장 잘 받아들여지는 그림
+
+![그림 1 — 다섯 단계로 본 T세포 활성화](figs/fig_mech.svg)
+
+*그림 1. 결합 하나로 켜지는 게 아니라 다섯 단계가 겹쳐서 켜진다. 아래는 각 단계의 근거다.*
+
+### 1단계 — 붙는 것만으로는 켜지지 않는다
+
+【확립】TCR의 결합력은 약한 편이고, 항체처럼 더 잘 붙도록 다듬어지는 과정도 없다. 그런데도 진짜 항원이 **딱 하나**만 있어도 반응이 시작된다는 것이 단일 분자 추적으로 확인돼 있다. 결합의 세기가 판정 기준이 아니라는 뜻이다. 이것이 §0의 사실 (1)이 나오는 자리다.
+
+### 2단계 — 좁아진 틈이 균형을 기울인다
+
+세포 표면에는 신호를 켜는 효소와 끄는 효소가 같이 있다. 결합한 TCR–항원 복합체의 높이는 13~15 nm인데, 끄는 쪽 효소(CD45)는 ~50 nm로 훨씬 크다. 그래서 결합이 만든 좁은 틈에 끄는 효소가 물리적으로 들어오지 못하고, 그 자리만 켜는 쪽으로 기운다.
+
+【지지】효소의 크기를 인위적으로 바꾸면 신호가 따라 바뀐다. 항원 쪽을 키워 크기 차이를 줄이면 결합은 그대로인데 신호가 줄고, 결합력을 올리면 회복된다. 【논쟁】다만 실제 배제율은 완전하지 않다 — 재구성계에서 22~51%, 세포 안에서 평균 37% 정도의 부분 배제로 보고됐다. "밀려나는 것이 필요조건"이라는 주장과는 긴장 관계다.
+
+### 3단계 — 힘이 차이를 벌린다
+
+T세포는 결합을 가만히 두지 않고 pN 단위로 당긴다. 【지지】진짜 항원은 당길수록 오히려 더 오래 버티다가(10 pN 부근에서 수명이 가장 길다) 더 세게 당기면 떨어지고, 가짜는 당기는 즉시 떨어진다. 당기면 더 오래 버티는 이 거동을 **catch bond**라 부른다. 여러 연구실이 TCR–항원 66쌍에서 이 힘–수명 곡선을 보고했고, 이 거동을 없애는 돌연변이는 T세포 기능도 같이 없앤다.
+
+【지지】여기에 시간 조건이 붙는다. 다음 단계로 넘어가려면 **수 초** 이상 붙어 있어야 하고, 중간에 떨어지면 처음부터 다시다. 그래서 수명의 작은 차이가 반응의 큰 차이로 증폭된다.
+
+**이 단계가 판별의 핵심이다.** 판정 대상이 "결합력"이라는 숫자 하나에서 "힘에 따른 수명 곡선"으로 바뀌면 구분에 쓸 수 있는 정보가 훨씬 많아진다.
+
+### 4단계 — 수용체가 닫힘에서 열림으로 바뀐다
+
+【지지】2025년 연구가 수용체를 인공 막에 넣어 보니, 붙지 않은 상태에서는 **닫히고 압축된** 형태였고 항원이 붙으면 **열리고 늘어난** 형태가 됐다. 결정적인 건 그다음이다 — 형태를 억지로 고정해 두면 활성화가 되지 않았다. 형태 변화가 활성화와 **같이 일어나는 것**이 아니라 **필요한 것**임을 보인 실험이다.
+
+이 단계가 우리 모델링에 직접 걸린다. 활성화에 관련된 구조 정보는 "구조 하나"가 아니라 **"형태 사이의 차이"**에 있다는 뜻이기 때문이다(§3).
+
+### 5단계 — 안쪽 꼬리가 켜지고 하류가 증폭한다
+
+【확립】열리면 세포 안쪽 꼬리가 막에서 풀려 인산화되고, 거기서부터 하류 경로가 순서대로 켜진다. 이 부분의 분자 목록과 순서는 논쟁이 없다.
+
+【지지】그다음 회로가 날카로운 역치를 만든다. 빠른 음성 피드백과 느린 양성 피드백이 경쟁하면서, 들어온 신호의 작은 차이를 거의 켜짐/꺼짐에 가까운 출력으로 바꾼다. **판별의 상당 부분이 수용체가 아니라 이 회로에 있다**는 뜻이고, 이것이 §0의 사실 (3)이 나오는 자리다.
+
+> **한 문장으로** — 판정 기준은 "얼마나 세게 붙나"가 아니라 "힘을 받으면서 얼마나 버티는가, 그리고 그게 수용체의 형태를 바꾸는가"이다.
+
+---
+
+## 2. 이 그림에서 비어 있는 칸
+
+위 다섯 단계가 현재의 최선이지만, 네 군데가 비어 있다. 참가 판단에는 **상한을 어디로 잡을지**에만 영향을 준다.
+
+![그림 2 — 결합 부위에서 신호가 시작되는 곳까지의 17~20 nm](figs/fig2_gap.svg)
+
+*그림 2. 가장 큰 빈칸. 붙는 자리와 신호가 시작되는 자리가 17~20 nm 떨어져 있는데, 무엇이 그 거리를 건너는지는 아직 아무도 모른다. 오른쪽은 2단계의 크기 배제를 눈금에 맞춰 그린 것이다.*
+
+- 【가정】**17~20 nm를 무엇이 건너는가.** 붙는 자리는 세포 밖이고 신호가 시작되는 꼬리는 세포 안이다. 화학 반응 하나가 이을 수 있는 거리가 아니다. 네 가지 후보가 있지만 어느 것도 완결되지 않았고, 리뷰는 이를 TCR만이 아니라 모든 면역수용체의 미해결 문제로 본다.
+- 【논쟁】**3단계의 catch bond가 분자 고유의 성질인가.** 세포에서 떼어낸 단백질만으로 측정한 실험에서는 이 거동이 보이지 않았다. 측정 기법의 차이로 설명하는 쪽이 우세하지만 결론은 나지 않았다. 사실이라면, 활성화의 일부는 **분자 서열 밖에서** 온다는 뜻이 된다.
+- 【가정】**생체 내에서 실제로 힘이 걸리는가.** 힘 측정은 전부 실험 접시 위에서 이뤄졌다.
+- 【논쟁】**2단계의 배제가 얼마나 필요한가.** 부분 배제만으로 충분한지, 반대로 배제 없이도 켜지는지에 대해 양쪽 결과가 다 있다.
+
+---
+
+## 3. 우리 프로젝트(TAP Challenge)에 대한 함의
+
+![그림 3 — 메커니즘에서 모델링으로](figs/fig7_implication.svg)
+
+*그림 3. 왼쪽: 대회가 요구하는 것과 우리 데이터가 담은 것의 간극. 가운데: 활성화 정보는 ‘한 형태’가 아니라 ‘형태 사이의 차이’에 있다. 오른쪽: 그래도 상한이 낮은 이유.*
+
+**(1) 결합 예측을 대리지표로 쓰는 건 어쩔 수 없다.** 활성화의 판정 기준에는 적어도 "힘 아래에서 어떻게 붙나"가 들어가는데(3단계), 공개 데이터에는 그 정보가 없다. 우리 벤치마크도, 우리가 돌린 공개 모델 전부(NetTCR-2.2, ERGO-II, TULIP, TCRen, enFoldX)도 결합·특이성을 다룬다. 방법의 결함이 아니라 데이터의 성질이다.
+
+**(2) 평형 구조 하나로는 원리적으로 부족하다.** 4단계가 말하는 것은 활성화 정보가 **상태 사이의 차이**에 있다는 것이다. AlphaFold3나 Boltz-2가 내놓는 단일 구조는 그 차이를 담지 않는다.
+
+**(3) 그래서 앙상블의 흔들림을 재는 것이 원리적으로 의미가 있다.** 구조를 여러 번 뽑아 그 **표준편차**를 보면 "이 복합체가 한 형태로 고정되나, 여러 형태 사이에서 흔들리나"를 간접적으로 잴 수 있다. 힘을 가하지 않고도 형태 전환의 여지를 엿보는 셈이다.
+
+**(4) 그 가설을 직접 재봤다 — 결과는 "방향은 맞고, 아직 확정은 아니다".** 복합체 741개를 접어 같은 평가에서 비교했다.
+
+| 쓰는 방식 | 처음 보는 항원 점수 | 상위권 판별 점수 |
+|---|---|---|
+| 구조 **한 개** | 0.492 | 0.068 |
+| 앙상블의 평균 + **표준편차** | 0.516 | 0.066 |
+| 앙상블 + 모델 여러 개 평균 | **0.540** | **0.160** |
+
+읽는 법은 두 가지다. **첫째, 순서가 가설과 맞다** — 한 개보다 여럿이 낫다. 둘째, 그런데 **0.540의 95% 신뢰구간이 0.476~0.600이라 아직 무작위와 구별되지 않는다.** 복합체를 741개만 접어서 비교에 쓸 수 있는 줄이 315개뿐인 탓이다. 더 접으면 결론이 난다.
+
+한편 **상위권 판별 점수(대회의 주 지표)에서는 0.160으로 혼자 튄다** — 누수 없는 다른 모든 모델이 0.07 이하다. "전체 순위는 못 매기지만 반응하는 쌍 몇 개는 위로 올려놓는다"는 뜻이고, 대회가 요구하는 능력에 더 가깝다.
+
+**(5) 상한은 낮게 잡아야 한다.** 판별의 상당 부분이 수용체 분자 밖에 있고(5단계), catch bond가 분자 고유 성질인지조차 미결이다. IMMREP25 최고 성적이 낮은 것은 모델링 역량의 문제가 아니라 문제의 성질일 가능성이 높다.
+
+---
+
+## 출처
+
+문헌 조사는 **PubMed / PMC**와 웹 검색으로 수행했다. PubMed에서 받은 문헌은 DOI 링크를 함께 싣는다.
+
+**주 리뷰**
+
+- Mechanotransduction through T cell receptors: consensus, controversies and future outlooks. *Exp Mol Med* (2026). [DOI](https://doi.org/10.1038/s12276-026-01639-w) · [PMC12992811](https://pmc.ncbi.nlm.nih.gov/articles/PMC12992811/)
+
+**단계별 1차 논문**
+
+- 1단계 — Irvine DJ, Purbhoo MA, Krogsgaard M, Davis MM. Direct observation of ligand recognition by T cells. *Nature* 419:845–849 (2002). [링크](https://www.nature.com/articles/nature01076)
+- 2단계 — In vitro reconstitution of T cell receptor-mediated segregation of the CD45 phosphatase. *PNAS* (2017). [링크](https://www.pnas.org/doi/10.1073/pnas.1710358114)
+- 3단계 — Liu B, Chen W, Evavold BD, Zhu C. Accumulation of dynamic catch bonds between TCR and agonist peptide-MHC triggers T cell signaling. *Cell* 157:357–368 (2014). [DOI](https://doi.org/10.1016/j.cell.2014.02.053)
+- 3단계(시간 역치) — McKeithan TW. Kinetic proofreading in T-cell receptor signal transduction. *PNAS* 92:5042 (1995). [PDF](https://www.pnas.org/doi/pdf/10.1073/pnas.92.11.5042)
+- 4단계 — **Notti RQ, Yi F, Heissel S et al. (Walz T) The resting and ligand-bound states of the membrane-embedded human T-cell receptor-CD3 complex. *Nat Commun* 16:10996 (2025).** [DOI](https://doi.org/10.1038/s41467-025-66939-7) — 현재 가장 최신의 구조적 근거
+- 5단계(구조) — Dong D, Zheng L, Lin J et al. Structural basis of assembly of the human T cell receptor-CD3 complex. *Nature* 573:546–552 (2019). [DOI](https://doi.org/10.1038/s41586-019-1537-0)
+- 5단계(회로) — Altan-Bonnet G, Germain RN. Modeling T cell antigen discrimination based on feedback control of digital ERK responses. *PLoS Biol* 3:e356 (2005). [링크](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0030356)
+
+**빈칸 쪽 반대 증거**
+
+- Limozin L, Bridge M, Bongrand P, Dushek O, van der Merwe PA, Robert P. TCR-pMHC kinetics under force in a cell-free system show no intrinsic catch bond. *PNAS* 116:16943–16948 (2019). [DOI](https://doi.org/10.1073/pnas.1902141116)
+- Sušac L, Vuong MT, Thomas C et al. Structure of a fully assembled tumor-specific T cell receptor ligated by pMHC. *Cell* 185:3201–3213.e19 (2022). [DOI](https://doi.org/10.1016/j.cell.2022.07.010) — 4단계와 반대 결론(계면활성제 조건)
+
+**조사의 한계.** 주 리뷰 외에는 대부분 초록·검색 결과·인용 문헌의 서술에 근거했고 전문을 읽지 않았다. §1의 "지지" 항목 다수는 리뷰가 번호 인용으로 서술한 내용이다. 3단계의 기법 논쟁 해석은 **리뷰 저자들의 해석**이고, 그 저자들이 catch bond 쪽 당사자라는 점을 감안해 읽어야 한다.
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+(function(){
+  var md = document.getElementById('src').textContent;
+
+  // Split the title block off the top so it can be set as a masthead.
+  var lines = md.split('\n');
+  var h1 = lines[0].replace(/^#\s*/,'');
+  var i = 1;
+  var subs = [];
+  while (i < lines.length && lines[i].trim() !== '') { subs.push(lines[i]); i++; }
+  while (i < lines.length && lines[i].trim() === '') i++;
+  // the meta line directly under the title
+  var metaLine = subs.shift() || '';
+  var body = subs.join('\n') + '\n' + lines.slice(i).join('\n');
+
+  var doc = document.getElementById('doc');
+  var mast = document.createElement('header');
+  mast.className = 'mast';
+  mast.innerHTML = '<p class="eyebrow">핵심 두 쪽, 그 뒤는 상세</p>'
+    + '<h1></h1><p class="sub"></p>';
+  mast.querySelector('h1').textContent = h1;
+  mast.querySelector('.sub').innerHTML = marked.parseInline(metaLine);
+  doc.appendChild(mast);
+
+  var holder = document.createElement('div');
+  holder.innerHTML = marked.parse(body, {gfm:true, breaks:false});
+  while (holder.firstChild) doc.appendChild(holder.firstChild);
+
+  // Evidence grades -> pills.
+  var GRADE = {'확립':'g-est','지지':'g-sup','논쟁':'g-dis','가정':'g-asm'};
+  var walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+  var texts = [], n;
+  while ((n = walker.nextNode())) { if (/【(확립|지지|논쟁|가정)】/.test(n.nodeValue)) texts.push(n); }
+  texts.forEach(function(node){
+    var frag = document.createDocumentFragment();
+    var re = /【(확립|지지|논쟁|가정)】/g, last = 0, m;
+    while ((m = re.exec(node.nodeValue))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+      var s = document.createElement('span');
+      s.className = 'g ' + GRADE[m[1]];
+      s.textContent = m[1];
+      frag.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+
+  // Images + the italic paragraph after them -> one figure plate.
+  Array.prototype.forEach.call(doc.querySelectorAll('p > img'), function(img){
+    var p = img.parentNode;
+    var fig = document.createElement('figure');
+    var fw = document.createElement('div');
+    fw.className = 'fw';
+    fw.appendChild(img);
+    fig.appendChild(fw);
+    var next = p.nextElementSibling;
+    if (next && next.tagName === 'P' && next.querySelector('em') &&
+        next.textContent.trim().indexOf('그림') === 0) {
+      var cap = document.createElement('figcaption');
+      cap.innerHTML = next.innerHTML;
+      fig.appendChild(cap);
+      next.remove();
+    }
+    p.parentNode.replaceChild(fig, p);
+  });
+
+  // Tables get their own horizontal scroller.
+  Array.prototype.forEach.call(doc.querySelectorAll('table'), function(t){
+    var w = document.createElement('div');
+    w.className = 'tw';
+    t.parentNode.replaceChild(w, t);
+    w.appendChild(t);
+  });
+
+  // Section index.
+  var toc = document.getElementById('tocLinks');
+  Array.prototype.forEach.call(doc.querySelectorAll('h1, h2'), function(h, k){
+    if (h.closest('header.mast')) return;
+    var id = 'sec-' + (k + 1);
+    h.id = id;
+    var a = document.createElement('a');
+    a.href = '#' + id;
+    if (h.tagName === 'H1') a.className = 'part';
+    a.textContent = h.textContent.replace(/\s+—.*$/, '').trim();
+    toc.appendChild(a);
+  });
+
+  var f = document.createElement('footer');
+  f.className = 'end';
+  f.textContent = '그림 7개는 본문 근거를 바탕으로 직접 그린 개념도다. 원본 논문 그림은 §10에 링크로 두었다.';
+  doc.appendChild(f);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "model": "M9_negdesign_balanced",
+  "notes": "LightGBM (same features as M2) trained with negative regime 'balanced'. 740 trees, 25s",
+  "auroc_all": 0.5519386955708476,
+  "auc01_all": 0.14616126890283285,
+  "macro_auroc": 0.5162662325786338,
+  "macro_auc01": 0.049662744355828584,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.4638773309275046,
+  "auroc_across": 0.5826064746992135,
+  "shortcut_gap": 0.11872914377170884,
+  "seen_auroc": 0.9962205936147623,
+  "seen_macro_auroc": 0.9508869174019073,
+  "seen_n_peptides": 99
+}

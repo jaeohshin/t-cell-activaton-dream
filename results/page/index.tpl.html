@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T세포 활성화 — 핵심과 현재 메커니즘</title>
+<meta name="claude:search" content="T세포(T cell) 활성화 메커니즘에 대한 한국어 배경 조사 문서. 1995년 연속 자극과 kinetic proofreading부터 2025년 나노디스크 저온전자현미경 구조까지 아이디어의 계보를 따라가며, 각 주장이 어떤 실험으로 확립됐는지 아니면 아직 가정인지 네 등급으로 표시한다. 직접 그린 개념도 7개와 참고문헌 목록을 포함한 읽기용 리서치 문서이며, 문헌 리뷰 또는 연구 노트에 해당한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a research dossier — sticky section index at left, single 68ch column of text,
+     figures breaking out full width on white plates. */
+  :root{
+    --paper:#f7f8fa; --plate:#ffffff; --ink:#191f28; --ink-soft:#5a6475;
+    --rule:#dbe0e8; --accent:#2a5f9e;
+    --g-est:#1f6b4c; --g-est-bg:#e4f1ea;
+    --g-sup:#23598f; --g-sup-bg:#e3ecf6;
+    --g-dis:#9a6206; --g-dis-bg:#f8eed8;
+    --g-asm:#6b4a9e; --g-asm-bg:#ece6f7;
+    --serif:"Noto Serif KR",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans KR","Malgun Gothic",-apple-system,"Segoe UI",sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15181d; --plate:#1d2128; --ink:#e7eaf0; --ink-soft:#9aa5b5;
+      --rule:#2e343e; --accent:#7fb0e6;
+      --g-est:#6fcfa3; --g-est-bg:#17322a;
+      --g-sup:#8ab8e8; --g-sup-bg:#1a2938;
+      --g-dis:#e0b159; --g-dis-bg:#33280f;
+      --g-asm:#bda3e8; --g-asm-bg:#282036;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15181d; --plate:#1d2128; --ink:#e7eaf0; --ink-soft:#9aa5b5;
+    --rule:#2e343e; --accent:#7fb0e6;
+    --g-est:#6fcfa3; --g-est-bg:#17322a;
+    --g-sup:#8ab8e8; --g-sup-bg:#1a2938;
+    --g-dis:#e0b159; --g-dis-bg:#33280f;
+    --g-asm:#bda3e8; --g-asm-bg:#282036;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;
+       word-break:keep-all;overflow-wrap:break-word}
+  .shell{display:flex;gap:40px;align-items:flex-start;max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* section index */
+  nav.toc{display:none}
+  @media (min-width:1040px){
+    nav.toc{display:block;position:sticky;top:0;flex:0 0 212px;padding:56px 0 48px;
+            max-height:100vh;overflow-y:auto}
+    nav.toc p{font-family:var(--serif);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+              color:var(--ink-soft);margin:0 0 14px}
+    nav.toc a{display:block;padding:5px 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft);
+              text-decoration:none;border-left:2px solid transparent;padding-left:11px}
+    nav.toc a.part{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);
+                   color:var(--ink);font-weight:700;font-family:var(--serif)}
+    nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-left-color:var(--accent)}
+  }
+
+  main{flex:1 1 auto;min-width:0;padding:56px 0 96px;max-width:72ch}
+
+  /* masthead */
+  header.mast{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+  header.mast .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+                       color:var(--accent);font-weight:700;margin:0 0 12px}
+  header.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.4vw,41px);
+                 line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.01em}
+  header.mast .sub{color:var(--ink-soft);font-size:14px;margin:14px 0 0;line-height:1.7}
+
+  main > h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.2;
+     margin:76px 0 6px;padding-top:30px;border-top:3px solid var(--ink);letter-spacing:-.01em}
+  main > h1 + p{color:var(--ink-soft);font-size:15px}
+  h2{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.35;
+     margin:60px 0 18px;padding-top:26px;border-top:1px solid var(--rule);text-wrap:balance}
+  main > h2:first-of-type{border-top:0;padding-top:0}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:38px 0 12px;
+     color:var(--accent);text-wrap:balance}
+  p{margin:0 0 17px}
+  strong{font-weight:700}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2.5px}
+  hr{display:none}
+
+  ul,ol{margin:0 0 19px;padding-left:1.4em}
+  li{margin-bottom:9px}
+  li::marker{color:var(--ink-soft)}
+
+  blockquote{margin:24px 0;padding:14px 18px;background:var(--plate);
+             border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+             font-size:14.5px;color:var(--ink-soft)}
+  blockquote p:last-child{margin:0}
+
+  /* tables */
+  .tw{overflow-x:auto;margin:0 0 26px;border:1px solid var(--rule);border-radius:6px;background:var(--plate)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--rule)}
+  thead th{background:color-mix(in srgb,var(--accent) 7%,var(--plate));font-weight:700;
+           font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:500;min-width:6.5em}
+  code{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:.87em;
+       background:color-mix(in srgb,var(--ink) 7%,var(--plate));padding:1px 5px;border-radius:3px}
+
+  /* figures */
+  figure{margin:34px 0;background:#fff;border:1px solid var(--rule);border-radius:7px;
+         padding:16px 16px 4px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  @media (min-width:1040px){figure{margin-left:-28px;margin-right:-28px}}
+  figure .fw{overflow-x:auto}
+  figure img{display:block;width:100%;min-width:560px;height:auto}
+  figcaption{font-size:13px;line-height:1.7;color:var(--ink-soft);padding:12px 4px 12px;
+             border-top:1px solid var(--rule);margin-top:12px}
+  figcaption em{font-style:normal}
+
+  /* evidence grade pills */
+  .g{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+     padding:1px 7px;border-radius:3px;margin-right:5px;white-space:nowrap;
+     transform:translateY(-1px);line-height:1.6}
+  .g-est{color:var(--g-est);background:var(--g-est-bg)}
+  .g-sup{color:var(--g-sup);background:var(--g-sup-bg)}
+  .g-dis{color:var(--g-dis);background:var(--g-dis-bg)}
+  .g-asm{color:var(--g-asm);background:var(--g-asm-bg)}
+
+  footer.end{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+             font-size:13px;color:var(--ink-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="toc" aria-label="목차"><p>목차</p><div id="tocLinks"></div></nav>
+  <main id="doc"></main>
+</div>
+
+<script id="src" type="text/markdown"><!--MARKDOWN--></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+(function(){
+  var md = document.getElementById('src').textContent;
+
+  // Split the title block off the top so it can be set as a masthead.
+  var lines = md.split('\n');
+  var h1 = lines[0].replace(/^#\s*/,'');
+  var i = 1;
+  var subs = [];
+  while (i < lines.length && lines[i].trim() !== '') { subs.push(lines[i]); i++; }
+  while (i < lines.length && lines[i].trim() === '') i++;
+  // the meta line directly under the title
+  var metaLine = subs.shift() || '';
+  var body = subs.join('\n') + '\n' + lines.slice(i).join('\n');
+
+  var doc = document.getElementById('doc');
+  var mast = document.createElement('header');
+  mast.className = 'mast';
+  mast.innerHTML = '<p class="eyebrow">핵심 두 쪽, 그 뒤는 상세</p>'
+    + '<h1></h1><p class="sub"></p>';
+  mast.querySelector('h1').textContent = h1;
+  mast.querySelector('.sub').innerHTML = marked.parseInline(metaLine);
+  doc.appendChild(mast);
+
+  var holder = document.createElement('div');
+  holder.innerHTML = marked.parse(body, {gfm:true, breaks:false});
+  while (holder.firstChild) doc.appendChild(holder.firstChild);
+
+  // Evidence grades -> pills.
+  var GRADE = {'확립':'g-est','지지':'g-sup','논쟁':'g-dis','가정':'g-asm'};
+  var walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+  var texts = [], n;
+  while ((n = walker.nextNode())) { if (/【(확립|지지|논쟁|가정)】/.test(n.nodeValue)) texts.push(n); }
+  texts.forEach(function(node){
+    var frag = document.createDocumentFragment();
+    var re = /【(확립|지지|논쟁|가정)】/g, last = 0, m;
+    while ((m = re.exec(node.nodeValue))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+      var s = document.createElement('span');
+      s.className = 'g ' + GRADE[m[1]];
+      s.textContent = m[1];
+      frag.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+
+  // Images + the italic paragraph after them -> one figure plate.
+  Array.prototype.forEach.call(doc.querySelectorAll('p > img'), function(img){
+    var p = img.parentNode;
+    var fig = document.createElement('figure');
+    var fw = document.createElement('div');
+    fw.className = 'fw';
+    fw.appendChild(img);
+    fig.appendChild(fw);
+    var next = p.nextElementSibling;
+    if (next && next.tagName === 'P' && next.querySelector('em') &&
+        next.textContent.trim().indexOf('그림') === 0) {
+      var cap = document.createElement('figcaption');
+      cap.innerHTML = next.innerHTML;
+      fig.appendChild(cap);
+      next.remove();
+    }
+    p.parentNode.replaceChild(fig, p);
+  });
+
+  // Tables get their own horizontal scroller.
+  Array.prototype.forEach.call(doc.querySelectorAll('table'), function(t){
+    var w = document.createElement('div');
+    w.className = 'tw';
+    t.parentNode.replaceChild(w, t);
+    w.appendChild(t);
+  });
+
+  // Section index.
+  var toc = document.getElementById('tocLinks');
+  Array.prototype.forEach.call(doc.querySelectorAll('h1, h2'), function(h, k){
+    if (h.closest('header.mast')) return;
+    var id = 'sec-' + (k + 1);
+    h.id = id;
+    var a = document.createElement('a');
+    a.href = '#' + id;
+    if (h.tagName === 'H1') a.className = 'part';
+    a.textContent = h.textContent.replace(/\s+—.*$/, '').trim();
+    toc.appendChild(a);
+  });
+
+  var f = document.createElement('footer');
+  f.className = 'end';
+  f.textContent = '그림 7개는 본문 근거를 바탕으로 직접 그린 개념도다. 원본 논문 그림은 §10에 링크로 두었다.';
+  doc.appendChild(f);
+})();
+</script>
+</body>
+</html>

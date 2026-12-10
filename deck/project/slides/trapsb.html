@@ -1,0 +1,25 @@
+<section id="trapsb" lang="ko" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ⑤ · 함정 ③ ④</p>
+<h2 class="head-gap">점수를 올려주지만 써서는 안 되는 두 가지</h2>
+<div class="two" style="flex:1;">
+<div class="card">
+<p class="numtag">③ 검색 · 암기</p>
+<h3>서열 유사도는 역효과였다</h3>
+<p style="margin-top:14px;">학습 없이 ESM 임베딩으로 가장 닮은 학습 양성을 찾는 M6은 unseen에서 <b>무작위보다 낮다</b>. NLVPMVATV 변이체 계열에서는 0.31~0.37까지 내려간다.</p>
+<p class="stat">0.448</p>
+<p class="small">M6 unseen macro AUROC (무작위 0.500)</p>
+<p style="margin-top:22px;">변이체의 진짜 결합 TCR은 학습 데이터의 어떤 TCR과도 덜 닮았고, 음성으로 쓰인 야생형 결합 TCR이 오히려 더 닮았다. 유사도가 라벨과 <b>역상관</b>한다.</p>
+</div>
+<div class="card">
+<p class="numtag">④ 후처리 정규화</p>
+<h3>점수는 오르지만 누수다</h3>
+<p style="margin-top:14px;">같은 TCR이 여러 peptide에 대해 중복 채점되는 구조를 이용해 TCR별로 점수를 중심화하면 macro AUROC가 오른다. 그런데 <b>TCR을 전혀 쓰지 않는 M1이 가장 크게 오른다.</b></p>
+<div class="row" style="margin-top:22px; gap:48px;">
+<div class="col"><p class="stat" style="color:var(--body);">0.500</p><p class="small">M1 raw</p></div>
+<div class="col"><p class="stat">0.599</p><p class="small">M1 정규화 후</p></div>
+</div>
+<p style="margin-top:22px;">각 TCR의 peptide 집합에는 그 TCR의 진짜 epitope가 반드시 들어 있다. 정규화가 라벨을 역으로 흘린다.</p>
+</div>
+</div>
+<aside>이 네 가지는 전부 "성능이 올라가는 것처럼 보이는" 조작입니다. 대회 제출 전에 이 네 가지를 점검표로 쓰면 자기기만의 대부분을 막을 수 있습니다.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="bench" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">2 · 데이터셋 ① · 무엇을 만들었는가</p>
+<h2>공식 데이터 대신, 같은 조건의 벤치마크를 직접 만들었다</h2>
+<div class="title-rule" style="margin-top:28px;"></div>
+<div class="two" style="margin-top:8px;">
+<div class="col">
+<p style="margin-bottom:28px;">대회 공식 데이터는 Synapse 인증이 필요해 받지 못했다. 그래서 <b>VDJdb 2026-11-06</b> 릴리스로 대회와 같은 성격의 과제를 구성했다.</p>
+<table style="width:100%;">
+<tr><td style="width:46%;">전체 행 수</td><td>577,795</td></tr>
+<tr><td>train / test</td><td>443,837 / 133,958</td></tr>
+<tr><td>paired α/β 비율</td><td>100%</td></tr>
+<tr><td>HLA 대립유전자</td><td>21종</td></tr>
+<tr><td>train peptide</td><td>183종</td></tr>
+<tr><td>test peptide</td><td><b>14종</b></td></tr>
+</table>
+</div>
+<div class="col">
+<div class="card" style="background:#E3EDEE;">
+<h3>핵심 조건</h3>
+<p>test peptide 14종은 모든 train peptide로부터 <b>Levenshtein 거리 ≥ 4</b>. 대회 조건과 동일하고, 코드로 검증했다.</p>
+</div>
+<div class="card" style="margin-top:32px;">
+<h3>음성 설계</h3>
+<p>대회 문서의 구분을 그대로 반영해 within-HLA 135,013건과 across-HLA 293,517건을 따로 태깅했다. 두 종류를 나눠서 채점한다.</p>
+</div>
+</div>
+</div>
+<p class="footer">IMMREP25는 unseen peptide 20종으로 같은 질문을 물었다 — 난이도 설정이 거의 같다</p>
+<aside>HLA는 NetMHCpan 방식의 34잔기 pseudosequence로 표현했습니다. IPD-IMGT/HLA 단백질 서열에서 직접 뽑았고, HLA-A*02:01 값이 공개값과 일치하는 것을 확인했습니다.</aside>
+</section>

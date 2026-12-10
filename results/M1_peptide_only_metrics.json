@@ -1,0 +1,15 @@
+{
+  "model": "M1_peptide_only",
+  "notes": "LightGBM on peptide+HLA features only; TCR removed. Shortcut control. | 226 features, 124 trees, 10s",
+  "auroc_all": 0.5842739769865128,
+  "auc01_all": 0.15796025624447724,
+  "macro_auroc": 0.5002428792227864,
+  "macro_auc01": 0.051484011183929805,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.5076241338132241,
+  "auroc_across": 0.6109676407763346,
+  "shortcut_gap": 0.10334350696311045,
+  "seen_auroc": 0.9643940699855564,
+  "seen_macro_auroc": 0.5041176674926588,
+  "seen_n_peptides": 99
+}

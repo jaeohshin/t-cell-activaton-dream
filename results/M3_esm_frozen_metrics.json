@@ -1,0 +1,15 @@
+{
+  "model": "M3_esm_frozen",
+  "notes": "Frozen esm2_t33_650M_UR50D mean-pooled embeddings of CDR3a/CDR3b/peptide/HLA-pseudoseq + interaction MLP (a*p, b*p, |b-p|, |a-p|). 21s",
+  "auroc_all": 0.41006937693744544,
+  "auc01_all": 0.010923182456330359,
+  "macro_auroc": 0.5044337192883098,
+  "macro_auc01": 0.036042529092562066,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.34767587228592034,
+  "auroc_across": 0.4317982046412561,
+  "shortcut_gap": 0.08412233235533578,
+  "seen_auroc": 0.995477458381717,
+  "seen_macro_auroc": 0.9391714482940114,
+  "seen_n_peptides": 99
+}

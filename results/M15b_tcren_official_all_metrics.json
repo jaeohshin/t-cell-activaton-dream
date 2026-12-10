@@ -1,0 +1,11 @@
+{
+  "model": "M15b_tcren_official_all",
+  "notes": "Official TCRen potential summed over all TCR-peptide contacts in Boltz-2 complexes; training-free.",
+  "macro_auroc": 0.532251875109018,
+  "macro_auc01": 0.13629862201290774,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.5377859477124183,
+  "auroc_within": 0.5015756302521008,
+  "auroc_across": 0.5694699754901961,
+  "shortcut_gap": 0.06789434523809523
+}

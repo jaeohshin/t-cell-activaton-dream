@@ -1,0 +1,131 @@
+:root {
+  --ink: #10212E;
+  --paper: #F7F6F2;
+  --body: #44566B;
+  --rule: #D7D3C9;
+  --warn: #C2502A;
+  --good: #2E7D8A;
+  --panel: #ECE9E1;
+}
+
+body {
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+section {
+  background: var(--paper);
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-family: 'Gothic A1', Arial, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+h1 { font-size: 92px; line-height: 1.18; }
+h2 { font-size: 56px; line-height: 1.2; }
+h3 { font-size: 30px; line-height: 1.3; }
+
+p { font-size: 28px; line-height: 1.6; color: var(--body); }
+
+.eyebrow {
+  font-family: 'Gothic A1', Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--warn);
+  margin-bottom: 28px;
+}
+
+.lead { font-size: 34px; line-height: 1.55; }
+.small { font-size: 24px; color: var(--body); }
+.tight { margin-top: 20px; }
+
+.title-rule {
+  width: 140px;
+  height: 8px;
+  background: var(--warn);
+  margin-bottom: 44px;
+}
+
+.head-gap { margin-bottom: 40px; }
+
+/* ---- dark statement slide ---- */
+.dark { background: var(--ink); }
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+.dark p { color: #BFD0DC; }
+.dark .eyebrow { color: #E8956B; }
+
+.bignum {
+  font-family: 'Gothic A1', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 170px;
+  line-height: 1;
+  color: var(--paper);
+}
+.bignum-label { font-size: 28px; color: #BFD0DC; margin-top: 14px; }
+.arrow-col { display: flex; align-items: center; justify-content: center; }
+
+/* ---- generic layout helpers ---- */
+.row { display: flex; gap: 48px; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+
+.card {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 40px 40px 44px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 { margin-bottom: 16px; }
+.card p { font-size: 26px; line-height: 1.55; }
+.card .stat {
+  font-family: 'Gothic A1', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 54px;
+  color: var(--warn);
+  margin-top: 18px;
+  line-height: 1.1;
+}
+.card .stat-good { color: var(--good); }
+
+.numtag {
+  font-family: 'Gothic A1', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--warn);
+  margin-bottom: 10px;
+}
+
+/* ---- table ---- */
+table {
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  font-size: 25px;
+  color: var(--ink);
+}
+td { padding: 7px 14px; }
+.bad { color: var(--warn); }
+.good { color: var(--good); }
+
+/* ---- lists ---- */
+ul { margin: 0; padding-left: 36px; }
+li { font-size: 28px; line-height: 1.55; color: var(--body); }
+.steps li { margin-top: 18px; margin-bottom: 18px; }
+
+/* ---- footer ---- */
+.footer {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  font-size: 24px;
+  color: #8A94A0;
+}
+
+section.footnote { padding: 128px 128px 160px 128px; }

@@ -1,0 +1,15 @@
+{
+  "model": "M5b_tulip_retrained",
+  "notes": "TULIP-TCR architecture ({'num_attn_heads': 1, 'num_hidden_layers': 2, 'hidden_size': 128}) trained from scratch on our train split only (10 epochs). Test epitopes genuinely unseen. | 779s",
+  "auroc_all": 0.4659043123854589,
+  "auc01_all": 0.05522152387762753,
+  "macro_auroc": 0.5050038625195845,
+  "macro_auc01": 0.05215884250917104,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.5013179129994814,
+  "auroc_across": 0.4535713615372675,
+  "shortcut_gap": -0.04774655146221385,
+  "seen_auroc": 0.9097546610508833,
+  "seen_macro_auroc": 0.6129149159034285,
+  "seen_n_peptides": 99
+}

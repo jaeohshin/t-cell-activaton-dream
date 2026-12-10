@@ -1,0 +1,15 @@
+{
+  "model": "M9_negdesign_within",
+  "notes": "LightGBM (same features as M2) trained with negative regime 'within'. 1177 trees, 207s",
+  "auroc_all": 0.5519497436212291,
+  "auc01_all": 0.08534636249266234,
+  "macro_auroc": 0.5727001737883445,
+  "macro_auc01": 0.07342845682617412,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.45427314237927346,
+  "auroc_across": 0.5859660735410517,
+  "shortcut_gap": 0.13169293116177822,
+  "seen_auroc": 0.9961450727291277,
+  "seen_macro_auroc": 0.8677582051417899,
+  "seen_n_peptides": 97
+}

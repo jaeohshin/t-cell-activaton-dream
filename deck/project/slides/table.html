@@ -1,0 +1,21 @@
+<section id="table" lang="ko" class="footnote" data-transition="fade">
+<p class="eyebrow">3 · 시도한 것들 ③ · 서열 모델 11종</p>
+<h2 class="head-gap">계열을 바꿔도 결과는 바뀌지 않았다</h2>
+<table style="width:100%;">
+<tr><th style="width:40%; text-align:left;">모델</th><th style="width:15%;">seen macro</th><th style="width:15%;">unseen macro</th><th style="width:30%; text-align:left;">한 줄 평</th></tr>
+<tr><td>M1 · peptide+HLA only (TCR 제거)</td><td style="text-align:center;">0.504</td><td style="text-align:center;">0.500</td><td>바닥선. 반드시 이겨야 할 기준</td></tr>
+<tr><td>M2 · k-mer/Atchley + LightGBM</td><td style="text-align:center;">0.952</td><td style="text-align:center;" class="good">0.563</td><td>학습 모델 중 2위</td></tr>
+<tr><td>M3 · ESM-2 650M frozen + MLP</td><td style="text-align:center;">0.939</td><td style="text-align:center;" class="bad">0.504</td><td>사전학습 표현만으로는 전이 없음</td></tr>
+<tr><td>M4 · ESM-2 fine-tune cross-encoder</td><td style="text-align:center;">0.937</td><td style="text-align:center;" class="bad">0.498</td><td>교차 어텐션도 소용 없음</td></tr>
+<tr><td>M5a · TULIP 사전학습 (누수 있음)</td><td style="text-align:center;">–</td><td style="text-align:center;">0.633</td><td>테스트 epitope를 이미 학습함</td></tr>
+<tr><td>M5b · TULIP 재학습 (정직한 조건)</td><td style="text-align:center;">0.613</td><td style="text-align:center;" class="bad">0.505</td><td>누수를 걷어내면 0.50</td></tr>
+<tr><td>M6 · 최근접 검색 (학습 없음)</td><td style="text-align:center;">–</td><td style="text-align:center;" class="bad">0.448</td><td>무작위보다 나쁨</td></tr>
+<tr><td>M7 · two-tower contrastive</td><td style="text-align:center;">0.943</td><td style="text-align:center;" class="bad">0.501</td><td>목적함수를 바꿔도 동일</td></tr>
+<tr><td>M8 · interaction-map CNN</td><td style="text-align:center;">0.935</td><td style="text-align:center;">0.527</td><td>잔기 단위 상호작용도 벽에 걸림</td></tr>
+<tr><td>M10 · NetTCR-2.2 스타일 CNN</td><td style="text-align:center;">0.937</td><td style="text-align:center;">0.533</td><td>공개 레퍼런스를 제가 재구현</td></tr>
+<tr><td><b>M14 · NetTCR-2.2 저자 공식 코드</b></td><td style="text-align:center;">0.995</td><td style="text-align:center;">0.527</td><td><b>저자 코드도 같은 벽에 걸림</b></td></tr>
+<tr><td>M9 · 같은 LightGBM, hard negative만</td><td style="text-align:center;">0.868</td><td style="text-align:center;" class="good">0.573</td><td><b>최고 성적. seen을 포기한 대가</b></td></tr>
+</table>
+<p class="footer">무작위 = 0.500 · peptide별 AUROC를 구한 뒤 평균(macro)한 값 · 원본은 results/SUMMARY.csv</p>
+<aside>M9가 가장 흥미롭습니다. 쉬운 음성을 빼고 어려운 음성만으로 학습하면 seen 성능은 0.952에서 0.868로 떨어지지만 unseen은 0.514에서 0.573으로 올라갑니다. seen 성능을 좇는 것이 unseen에 해롭다는 직접적인 증거입니다.</aside>
+</section>

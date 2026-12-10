@@ -1,0 +1,117 @@
+### START m10_nettcr.py 21:56:12
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+  ep0 loss=0.2540 seen-val auc=0.9825 (2s)
+  ep1 loss=0.1439 seen-val auc=0.9874 (3s)
+  ep2 loss=0.1321 seen-val auc=0.9886 (4s)
+  ep3 loss=0.1210 seen-val auc=0.9904 (5s)
+  ep4 loss=0.1083 seen-val auc=0.9915 (6s)
+  ep5 loss=0.1016 seen-val auc=0.9920 (8s)
+  ep6 loss=0.0977 seen-val auc=0.9925 (9s)
+  ep7 loss=0.0945 seen-val auc=0.9929 (10s)
+  ep8 loss=0.0918 seen-val auc=0.9931 (12s)
+  ep9 loss=0.0898 seen-val auc=0.9933 (13s)
+  ep10 loss=0.0878 seen-val auc=0.9936 (14s)
+  ep11 loss=0.0865 seen-val auc=0.9937 (15s)
+  ep12 loss=0.0851 seen-val auc=0.9939 (16s)
+  ep13 loss=0.0840 seen-val auc=0.9939 (18s)
+  ep14 loss=0.0831 seen-val auc=0.9940 (19s)
+  ep15 loss=0.0823 seen-val auc=0.9942 (20s)
+  ep16 loss=0.0814 seen-val auc=0.9942 (21s)
+  ep17 loss=0.0806 seen-val auc=0.9944 (23s)
+  ep18 loss=0.0798 seen-val auc=0.9944 (24s)
+  ep19 loss=0.0793 seen-val auc=0.9946 (25s)
+  ep20 loss=0.0784 seen-val auc=0.9947 (27s)
+  ep21 loss=0.0781 seen-val auc=0.9948 (28s)
+  ep22 loss=0.0774 seen-val auc=0.9948 (32s)
+  ep23 loss=0.0768 seen-val auc=0.9949 (34s)
+  ep24 loss=0.0764 seen-val auc=0.9950 (35s)
+  ep25 loss=0.0759 seen-val auc=0.9950 (36s)
+  ep26 loss=0.0757 seen-val auc=0.9951 (37s)
+  ep27 loss=0.0754 seen-val auc=0.9951 (39s)
+  ep28 loss=0.0749 seen-val auc=0.9951 (40s)
+  ep29 loss=0.0745 seen-val auc=0.9952 (41s)
+
+=== M10_nettcr_style ===
+  model              M10_nettcr_style
+  notes              NetTCR-2.2 style CNN reimplemented in PyTorch (BLOSUM62 encoding, Conv1D widths 1/3/5/7/9 x 16 filters, global max pool, dense-64). CDR1/2 replaced by V-gene embeddings (no IMGT lookup available offline). 41s
+  auroc_all          0.4477389397907907
+  auc01_all          0.012523199494693299
+  macro_auroc        0.5329896963786359
+  macro_auc01        0.030832468283450463
+  n_eval_peptides    14
+  auroc_within       0.39084380565842386
+  auroc_across       0.46755293443097123
+  shortcut_gap       0.07670912877254737
+  seen_auroc         0.9951791486021068
+  seen_macro_auroc   0.9371185879071896
+  seen_n_peptides    99
+### END m10_nettcr.py 21:57:01
+### START m5_tulip.py 21:57:01
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+TulipPetal has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+self.pad_token_id 1
+self.pad_token_id 1
+self.pad_token_id 1
+Tulip has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading the data ...
+Traceback (most recent call last):
+  File "/data/work/dream/src/m5_tulip.py", line 149, in <module>
+    main()
+  File "/data/work/dream/src/m5_tulip.py", line 143, in main
+    s = score_all(te_csv, model, tok, mhctok, dev, peps)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/src/m5_tulip.py", line 86, in score_all
+    s = -1 * np.array(get_logscore(ds, model, ignore_index=tok.pad_token_id))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1705, in get_logscore
+    out = model(input_ids=(alpha_input,beta_input,peptide_input), attention_mask=(alpha_mask,beta_mask,peptide_mask),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1074, in forward
+    return ED_LMOutput(
+           ^^^^^^^^^^^^
+TypeError: ED_LMOutput.__init__() got an unexpected keyword argument 'loss'
+### END m5_tulip.py 21:57:05
+### START m5_tulip.py 21:57:06
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+TulipPetal has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+self.pad_token_id 1
+self.pad_token_id 1
+self.pad_token_id 1
+Tulip has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading the data ...
+Loading the data ...
+Traceback (most recent call last):
+  File "/data/work/dream/src/m5_tulip.py", line 149, in <module>
+    main()
+  File "/data/work/dream/src/m5_tulip.py", line 133, in main
+    losses = train_unsupervised(model, opt, masker, dl, criterion)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1390, in train_unsupervised
+    out = model(input_ids=(alpha_input,beta_input,peptide_input), attention_mask=(alpha_mask,beta_mask,peptide_mask),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/chemeleon-admet/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/work/dream/external/TULIP-TCR/src/multiTrans.py", line 1074, in forward
+    return ED_LMOutput(
+           ^^^^^^^^^^^^
+TypeError: ED_LMOutput.__init__() got an unexpected keyword argument 'loss'
+### END m5_tulip.py 21:57:10
+### BATCH3 COMPLETE 21:57:10

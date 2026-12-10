@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" role="img" aria-label="Catch bond 대 slip bond 및 측정 기법 논쟁">
+<title>Catch bond 대 slip bond 및 측정 기법 논쟁</title>
+<rect width="940" height="560" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, AppleGothic, sans-serif" fill="#1d2430">
+<defs>
+<marker id="aInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker>
+<marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb5"/></marker>
+<marker id="aMute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d57"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a16"/></marker>
+</defs>
+<text x="28" y="34" font-size="19.72" font-weight="700">Catch bond 논쟁 — 왜 같은 분자쌍에서 정반대 결과가 나오나</text>
+<text x="28" y="56" font-size="14.5" fill="#5b6676">모식도이며 실측 수치가 아니다. 축의 규모와 측정점 분포만 문헌을 따랐다.</text>
+<line x1="132" y1="428" x2="584" y2="428" stroke="#1d2430" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="132" y1="428" x2="132" y2="132" stroke="#1d2430" stroke-width="1.6" stroke-linecap="round"/>
+<text x="358.0" y="472" font-size="14.5" text-anchor="middle" font-weight="700">결합에 가한 힘  (pN)</text>
+<text x="76" y="280.0" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-90 76 280.0)">단일 결합 수명 (s)</text>
+<line x1="132.0" y1="428" x2="132.0" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="132.0" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">0</text>
+<line x1="207.33333333333331" y1="428" x2="207.33333333333331" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="207.33333333333331" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">5</text>
+<line x1="282.66666666666663" y1="428" x2="282.66666666666663" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="282.66666666666663" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">10</text>
+<line x1="358.0" y1="428" x2="358.0" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="358.0" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">15</text>
+<line x1="433.3333333333333" y1="428" x2="433.3333333333333" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="433.3333333333333" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">20</text>
+<line x1="508.6666666666667" y1="428" x2="508.6666666666667" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="508.6666666666667" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">25</text>
+<line x1="584.0" y1="428" x2="584.0" y2="433" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="584.0" y="448" font-size="12.76" text-anchor="middle" fill="#5b6676">30</text>
+<line x1="127" y1="428.0" x2="132" y2="428.0" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="432.0" font-size="12.76" text-anchor="end" fill="#5b6676">0</text>
+<line x1="127" y1="368.8" x2="132" y2="368.8" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="372.8" font-size="12.76" text-anchor="end" fill="#5b6676">2</text>
+<line x1="132" y1="368.8" x2="584" y2="368.8" stroke="#c3ccd8" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+<line x1="127" y1="309.6" x2="132" y2="309.6" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="313.6" font-size="12.76" text-anchor="end" fill="#5b6676">4</text>
+<line x1="132" y1="309.6" x2="584" y2="309.6" stroke="#c3ccd8" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+<line x1="127" y1="250.4" x2="132" y2="250.4" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="254.4" font-size="12.76" text-anchor="end" fill="#5b6676">6</text>
+<line x1="132" y1="250.4" x2="584" y2="250.4" stroke="#c3ccd8" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+<line x1="127" y1="191.2" x2="132" y2="191.2" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="195.2" font-size="12.76" text-anchor="end" fill="#5b6676">8</text>
+<line x1="132" y1="191.2" x2="584" y2="191.2" stroke="#c3ccd8" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+<line x1="127" y1="132.0" x2="132" y2="132.0" stroke="#5b6676" stroke-width="1" stroke-linecap="round"/>
+<text x="122" y="136.0" font-size="12.76" text-anchor="end" fill="#5b6676">10</text>
+<line x1="132" y1="132.0" x2="584" y2="132.0" stroke="#c3ccd8" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+<polyline points="135.8,398.6 139.5,395.6 143.3,392.4 147.1,389.0 150.8,385.4 154.6,381.6 158.4,377.6 162.1,373.4 165.9,369.0 169.7,364.3 173.4,359.6 177.2,354.6 181.0,349.5 184.7,344.2 188.5,338.7 192.3,333.2 196.0,327.5 199.8,321.7 203.6,315.9 207.3,310.0 211.1,304.1 214.9,298.1 218.6,292.2 222.4,286.3 226.2,280.5 229.9,274.7 233.7,269.1 237.5,263.6 241.2,258.2 245.0,253.1 248.8,248.1 252.5,243.4 256.3,239.0 260.1,234.8 263.8,231.0 267.6,227.5 271.4,224.3 275.1,221.6 278.9,219.1 282.7,217.1 286.4,215.5 290.2,214.3 294.0,213.6 297.7,213.2 301.5,213.3 305.3,213.7 309.0,214.6 312.8,216.0 316.6,217.7 320.3,219.7 324.1,222.2 327.9,225.0 331.6,228.2 335.4,231.6 339.2,235.4 342.9,239.4 346.7,243.7 350.5,248.2 354.2,252.9 358.0,257.7 361.8,262.7 365.5,267.9 369.3,273.1 373.1,278.3 376.8,283.6 380.6,289.0 384.4,294.3 388.1,299.6 391.9,304.8 395.7,310.0 399.4,315.0 403.2,320.0 407.0,324.8 410.7,329.6 414.5,334.1 418.3,338.5 422.0,342.8 425.8,346.9 429.6,350.8 433.3,354.5 437.1,358.0 440.9,361.4 444.6,364.6 448.4,367.6 452.2,370.4 455.9,373.1 459.7,375.5 463.5,377.8 467.2,380.0 471.0,382.0 474.8,383.8 478.5,385.5 482.3,387.1 486.1,388.6 489.8,389.9 493.6,391.1 497.4,392.2 501.1,393.2 504.9,394.1 508.7,394.9 512.4,395.6 516.2,396.3 520.0,396.9 523.7,397.4 527.5,397.9 531.3,398.4 535.0,398.7 538.8,399.1 542.6,399.4 546.3,399.6 550.1,399.9 553.9,400.1 557.6,400.2 561.4,400.4 565.2,400.5 568.9,400.6 572.7,400.8 576.5,400.8 580.2,400.9 584.0,401.0" fill="none" stroke="#2f6fb5" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="135.8,350.2 139.5,352.8 143.3,355.3 147.1,357.7 150.8,360.1 154.6,362.3 158.4,364.5 162.1,366.6 165.9,368.6 169.7,370.6 173.4,372.5 177.2,374.3 181.0,376.1 184.7,377.8 188.5,379.4 192.3,381.0 196.0,382.5 199.8,384.0 203.6,385.4 207.3,386.8 211.1,388.1 214.9,389.4 218.6,390.6 222.4,391.8 226.2,392.9 229.9,394.0 233.7,395.1 237.5,396.1 241.2,397.1 245.0,398.1 248.8,399.0 252.5,399.9 256.3,400.8 260.1,401.6 263.8,402.4 267.6,403.2 271.4,403.9 275.1,404.6 278.9,405.3 282.7,406.0 286.4,406.7 290.2,407.3 294.0,407.9 297.7,408.5 301.5,409.0 305.3,409.6 309.0,410.1 312.8,410.6 316.6,411.1 320.3,411.5 324.1,412.0 327.9,412.4 331.6,412.9 335.4,413.3 339.2,413.7 342.9,414.0 346.7,414.4 350.5,414.8 354.2,415.1 358.0,415.4 361.8,415.7 365.5,416.0 369.3,416.3 373.1,416.6 376.8,416.9 380.6,417.2 384.4,417.4 388.1,417.7 391.9,417.9 395.7,418.1 399.4,418.4 403.2,418.6 407.0,418.8 410.7,419.0 414.5,419.2 418.3,419.3 422.0,419.5 425.8,419.7 429.6,419.9 433.3,420.0 437.1,420.2 440.9,420.3 444.6,420.5 448.4,420.6 452.2,420.8 455.9,420.9 459.7,421.0 463.5,421.1 467.2,421.2 471.0,421.4 474.8,421.5 478.5,421.6 482.3,421.7 486.1,421.8 489.8,421.9 493.6,422.0 497.4,422.0 501.1,422.1 504.9,422.2 508.7,422.3 512.4,422.4 516.2,422.4 520.0,422.5 523.7,422.6 527.5,422.6 531.3,422.7 535.0,422.8 538.8,422.8 542.6,422.9 546.3,422.9 550.1,423.0 553.9,423.0 557.6,423.1 561.4,423.1 565.2,423.2 568.9,423.2 572.7,423.3 576.5,423.3 580.2,423.4 584.0,423.4" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="335.4" y="203.04" font-size="13.92" fill="#2f6fb5" font-weight="700">작용제 — catch-slip</text>
+<text x="335.4" y="218.04" font-size="12.18" fill="#2f6fb5">힘을 받으면 수명이 길어진다</text>
+<text x="222.4" y="420.4" font-size="13.92" fill="#c0392b" font-weight="700">길항제 — slip only</text>
+<line x1="282.66666666666663" y1="428" x2="282.66666666666663" y2="132" stroke="#c98a16" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="288.66666666666663" y="146" font-size="12.76" fill="#c98a16" font-weight="700">최고 Ca²⁺ 반응 ≈ 10 pN</text>
+<text x="288.66666666666663" y="161" font-size="11.83" fill="#5b6676">장력 탐침 측정 10~20 pN과 겹침</text>
+<rect x="133" y="132" width="149.66666666666663" height="296" rx="0" fill="#c0392b" stroke="none" stroke-width="1" opacity="0.06"/>
+<circle cx="229.93333333333334" cy="342.16" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="267.6" cy="362.88" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="312.8" cy="401.70809565709357" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="373.06666666666666" cy="407.7410608482667" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="433.3333333333333" cy="411.1479856211642" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="493.6" cy="413.07193778073656" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="553.8666666666667" cy="414.158428431123" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polyline points="135.8,341.3 139.5,343.9 143.3,346.4 147.1,348.9 150.8,351.2 154.6,353.5 158.4,355.6 162.1,357.7 165.9,359.8 169.7,361.7 173.4,363.6 177.2,365.4 181.0,367.2 184.7,368.9 188.5,370.5 192.3,372.1 196.0,373.6 199.8,375.1 203.6,376.5 207.3,377.9 211.1,379.2 214.9,380.5 218.6,381.7 222.4,382.9 226.2,384.1 229.9,385.2 233.7,386.2 237.5,387.3 241.2,388.2 245.0,389.2 248.8,390.1 252.5,391.0 256.3,391.9 260.1,392.7 263.8,393.5 267.6,394.3 271.4,395.0 275.1,395.8 278.9,396.5 282.7,397.1 286.4,397.8 290.2,398.4 294.0,399.0 297.7,399.6 301.5,400.1 305.3,400.7 309.0,401.2 312.8,401.7 316.6,402.2 320.3,402.7 324.1,403.1 327.9,403.6 331.6,404.0 335.4,404.4 339.2,404.8 342.9,405.2 346.7,405.5 350.5,405.9 354.2,406.2 358.0,406.5 361.8,406.9 365.5,407.2 369.3,407.5 373.1,407.7 376.8,408.0 380.6,408.3 384.4,408.5 388.1,408.8 391.9,409.0 395.7,409.3 399.4,409.5 403.2,409.7 407.0,409.9 410.7,410.1 414.5,410.3 418.3,410.5 422.0,410.6 425.8,410.8 429.6,411.0 433.3,411.1 437.1,411.3 440.9,411.5 444.6,411.6 448.4,411.7 452.2,411.9 455.9,412.0 459.7,412.1 463.5,412.2 467.2,412.4 471.0,412.5 474.8,412.6 478.5,412.7 482.3,412.8 486.1,412.9 489.8,413.0 493.6,413.1 497.4,413.2 501.1,413.2 504.9,413.3 508.7,413.4 512.4,413.5 516.2,413.6 520.0,413.6 523.7,413.7 527.5,413.8 531.3,413.8 535.0,413.9 538.8,413.9 542.6,414.0 546.3,414.1 550.1,414.1 553.9,414.2 557.6,414.2 561.4,414.3 565.2,414.3 568.9,414.3 572.7,414.4 576.5,414.4 580.2,414.5 584.0,414.5" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="150.08" y="180.84" font-size="12.76" fill="#c0392b" font-weight="700">10 pN 이하 측정점 ≤ 2개</text>
+<text x="150.08" y="196.84" font-size="11.83" fill="#c0392b">→ 저력 점이 이상치로 보인다</text>
+<rect x="640" y="92" width="272" height="360" rx="10" fill="#f5f7fa" stroke="#c3ccd8" stroke-width="1"/>
+<text x="656" y="118" font-size="15.08" font-weight="700">불일치의 원인은 대부분 기법</text>
+<circle cx="662" cy="143" r="4.5" fill="#2f6fb5"/>
+<text x="674" y="147" font-size="13.34" fill="#2f6fb5" font-weight="700">catch bond 관찰</text>
+<text x="674" y="163.0" font-size="11.83" fill="#5b6676">BFP·광집게, 세포 표면 TCR,</text>
+<text x="674" y="177.238" font-size="11.83" fill="#5b6676">force-clamp. 66쌍 보고</text>
+<circle cx="662" cy="198.2" r="4.5" fill="#c0392b"/>
+<text x="674" y="202.2" font-size="13.34" fill="#c0392b" font-weight="700">관찰 안 됨</text>
+<text x="674" y="218.2" font-size="11.83" fill="#5b6676">층류 챔버, 무세포·비당화 세포외 도메인,</text>
+<text x="674" y="232.438" font-size="11.83" fill="#5b6676">Bell 식 적합</text>
+<circle cx="662" cy="253.39999999999998" r="4.5" fill="#5b6676"/>
+<text x="674" y="257.4" font-size="13.34" fill="#1d2430" font-weight="700">결정적 정황</text>
+<text x="674" y="273.4" font-size="11.83" fill="#5b6676">동일 쌍(1G4–NY-ESO-1:HLA-A2)이</text>
+<text x="674" y="287.638" font-size="11.83" fill="#5b6676">BFP에서는 catch bond</text>
+<circle cx="662" cy="308.59999999999997" r="4.5" fill="#5b6676"/>
+<text x="674" y="312.59999999999997" font-size="13.34" fill="#1d2430" font-weight="700">왜 세포가 필요한가</text>
+<text x="674" y="328.59999999999997" font-size="11.83" fill="#5b6676">비당화 도메인은 수명 억제. Cβ–CD3 cis</text>
+<text x="674" y="342.83799999999997" font-size="11.83" fill="#5b6676">조절이 사라짐</text>
+<circle cx="662" cy="363.79999999999995" r="4.5" fill="#c98a16"/>
+<text x="674" y="367.79999999999995" font-size="13.34" fill="#c98a16" font-weight="700">힘 이력 의존</text>
+<text x="674" y="383.79999999999995" font-size="11.83" fill="#5b6676">force-clamp는 catch, force-ramp는</text>
+<text x="674" y="398.03799999999995" font-size="11.83" fill="#5b6676">slip으로 나타난다</text>
+<text x="656" y="440" font-size="12.18" fill="#8a5f0b" font-weight="700">세포가 가하는 힘의 파형은 아직 모른다 【가정】</text>
+<text x="28" y="542" font-size="12.76" fill="#5b6676">빨간 원 = 반증 측 연구의 전형적 측정점 분포. 음영 = catch bond가 나타나는 구간.</text>
+
+</g>
+</svg>

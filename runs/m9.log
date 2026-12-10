@@ -1,0 +1,61 @@
+[data] 577795 rows, 21 alleles (0 without pseudoseq)
+
+=== M9_negdesign_all ===
+  model              M9_negdesign_all
+  notes              LightGBM (same features as M2) trained with negative regime 'all'. 831 trees, 247s
+  auroc_all          0.5400328502744801
+  auc01_all          0.08501326837940908
+  macro_auroc        0.5138202451752465
+  macro_auc01        0.04498532816361383
+  n_eval_peptides    14
+  auroc_within       0.42387642670150016
+  auroc_across       0.5804848641275988
+  shortcut_gap       0.15660843742609865
+  seen_auroc         0.9962163274330813
+  seen_macro_auroc   0.9516293011328131
+  seen_n_peptides    99
+
+=== M9_negdesign_within ===
+  model              M9_negdesign_within
+  notes              LightGBM (same features as M2) trained with negative regime 'within'. 1177 trees, 207s
+  auroc_all          0.5519497436212291
+  auc01_all          0.08534636249266234
+  macro_auroc        0.5727001737883445
+  macro_auc01        0.07342845682617412
+  n_eval_peptides    14
+  auroc_within       0.45427314237927346
+  auroc_across       0.5859660735410517
+  shortcut_gap       0.13169293116177822
+  seen_auroc         0.9961450727291277
+  seen_macro_auroc   0.8677582051417899
+  seen_n_peptides    97
+
+=== M9_negdesign_across ===
+  model              M9_negdesign_across
+  notes              LightGBM (same features as M2) trained with negative regime 'across'. 979 trees, 106s
+  auroc_all          0.5278001153651093
+  auc01_all          0.0788244213790803
+  macro_auroc        0.5204536268681402
+  macro_auc01        0.07594654507514613
+  n_eval_peptides    14
+  auroc_within       0.42320691871139016
+  auroc_across       0.564225181752591
+  shortcut_gap       0.1410182630412008
+  seen_auroc         0.9966082295824256
+  seen_macro_auroc   0.954075547739151
+  seen_n_peptides    99
+
+=== M9_negdesign_balanced ===
+  model              M9_negdesign_balanced
+  notes              LightGBM (same features as M2) trained with negative regime 'balanced'. 740 trees, 25s
+  auroc_all          0.5519386955708476
+  auc01_all          0.14616126890283285
+  macro_auroc        0.5162662325786338
+  macro_auc01        0.049662744355828584
+  n_eval_peptides    14
+  auroc_within       0.4638773309275046
+  auroc_across       0.5826064746992135
+  shortcut_gap       0.11872914377170884
+  seen_auroc         0.9962205936147623
+  seen_macro_auroc   0.9508869174019073
+  seen_n_peptides    99

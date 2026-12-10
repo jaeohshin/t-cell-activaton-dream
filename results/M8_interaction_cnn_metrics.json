@@ -1,0 +1,15 @@
+{
+  "model": "M8_interaction_cnn",
+  "notes": "2D CNN over CDR3xpeptide interaction maps (BLOSUM62 + Atchley outer products), separate alpha/beta branches, HLA pseudoseq side input. 79s",
+  "auroc_all": 0.4870891261148525,
+  "auc01_all": 0.043187539073143724,
+  "macro_auroc": 0.5271754463117767,
+  "macro_auc01": 0.09019046409910181,
+  "n_eval_peptides": 14,
+  "auroc_within": 0.3895349700518206,
+  "auroc_across": 0.5210628139325709,
+  "shortcut_gap": 0.13152784388075034,
+  "seen_auroc": 0.9944613847802134,
+  "seen_macro_auroc": 0.9349033110785006,
+  "seen_n_peptides": 99
+}

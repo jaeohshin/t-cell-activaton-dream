@@ -1,0 +1,13 @@
+{
+  "macro_auroc": 0.49227280655852085,
+  "macro_auc01": 0.06830629687772545,
+  "n_eval_peptides": 14,
+  "auroc_all": 0.49026454157081834,
+  "auroc_within": 0.5110737065910701,
+  "auroc_across": 0.4722732843137255,
+  "shortcut_gap": -0.03880042227734459,
+  "macro_auroc_lo": 0.43010869091226245,
+  "macro_auroc_hi": 0.556146214896215,
+  "model": "M13a_single_structure",
+  "notes": "enFoldX 106 features from the single top-ranked Boltz-2 structure; the recipe the enFoldX paper attributes to the IMMREP25 top-8 submissions. | 106 features, train n=424, test n=315"
+}

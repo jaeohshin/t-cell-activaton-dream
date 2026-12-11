@@ -1,0 +1,50 @@
+{
+  "best_8cl_model": "R3_ExtClean_103d_withinOnly_rank",
+  "best_lowgap_model": "R3_Compact30_ExtPhys_hybridDiff",
+  "compact30_train_selected": [
+    "boltz_e_cdr3_P_vdw_attr",
+    "std_ncont6_cdr12_P",
+    "mean_e_cdr3_P_vdw_attr",
+    "rmsd3d_mhc_P_mean",
+    "std_fwd_f_rupt50",
+    "rmsd3d_mhc_P_mid",
+    "mean_e_cdr3_P_dG_tot",
+    "mean_e_tcr_P_dG_tot",
+    "rmsd3d_mhc_P_max",
+    "std_shear_f_rupt50_max",
+    "mean_e_cdr3_P_lk_apolar",
+    "mean_e_tcr_P_vdw_rep",
+    "min_e_cdr3_P_dG_tot",
+    "min_e_cdr3_P_vdw_attr",
+    "boltz_e_cdr3_P_hbond_e",
+    "std_fwd_work_rupt",
+    "std_norm_pep_strain",
+    "boltz_e_cdr3_P_dG_tot",
+    "mean_mindist_cdr12_P",
+    "std_shear_work_max",
+    "std_rev_surv_mid",
+    "std_rev_peel_lift",
+    "boltz_e_tcr_P_dG_tot",
+    "std_e_tcr_P_vdw_rep",
+    "mean_ncont6_cdr3a_P",
+    "std_shear_f_rupt50_mean",
+    "std_bsa_pep_by_tcr_polar",
+    "mean_ncont5_cdr3a_P",
+    "rmsd3d_pep_cdr3b_max",
+    "mean_e_cdr3_P_pack_dens"
+  ],
+  "controlled_coefs": {
+    "R3_Base_ExtClean_103d_rank": {
+      "coef_controlling_pep_V_len": 0.3444565475888121,
+      "spearman_vs_len_cdr3a": 0.0783068806173695
+    },
+    "R3_Compact30_ExtPhys_hybridDiff": {
+      "coef_controlling_pep_V_len": 0.48405902561556297,
+      "spearman_vs_len_cdr3a": 0.1198308567588989
+    },
+    "R3_ExtClean_103d_withinOnly_rank": {
+      "coef_controlling_pep_V_len": 0.3664744581794037,
+      "spearman_vs_len_cdr3a": 0.06568757725724143
+    }
+  }
+}

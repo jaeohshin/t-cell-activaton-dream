@@ -257,9 +257,9 @@ def build():
     )
     add_card(s, 0.5, 1.25, 12.33, 1.35, accent=NAVY, bg_color=NAVY_SOFT, border_color=NAVY)
     add_sentences(s, 0.72, 1.44, 11.9, 1.05, [
-        ("Mission of This Deck:", "This briefing equips teammates who are new to TCR–pMHC modeling with our validated findings, dead-end warnings, and a clean 5,000-complex structural codebase to build stronger models from day one.", NAVY),
-        ("Core Conclusion:", "Sequence-only models memorize training epitopes and fail at ~0.50 on unseen peptides; instead, predicting 4-chain 3D ensembles with Boltz-2, removing TCR/HLA scaffold features, and adding contact and stiffness physics achieves consistent unseen generalization.", BLACK),
-    ], font_size=11.0, space_after=8)
+        ("Mission of This Deck:", "This briefing equips teammates who are new to TCR–pMHC modeling with our validated findings, dead-end warnings, and a complete 5,000-complex structural codebase to build stronger models from day one.", NAVY),
+        ("Core Conclusion:", "Sequence-only models fail at ~0.50 on unseen peptides; predicting 4-chain Boltz-2 5-seed ensembles, removing TCR/HLA scaffold features, extracting 3D interface chemistry/RMSD/NMA/shear physics, and training with within-HLA ranking boosts 8-Cluster AUROC to 0.610–0.611 and doubly-unseen 6-Far AUROC to 0.605.", BLACK),
+    ], font_size=10.6, space_after=8)
 
     # 3 Bottom Cards
     c_w = 3.92
@@ -273,16 +273,16 @@ def build():
     add_card(s, 4.7, 2.85, c_w, 3.85, title="2. What We Already Tested", accent=AMBER)
     add_sentences(s, 4.88, 3.45, c_w - 0.36, 3.05, [
         ("28 Sequence & pMHC Runs:", "Trees, ESM-2, CNNs, contrastive learning, retrieval, NetTCR-2.2, ERGO-II, and pMHC-only structures all failed to generalize above random.", BLACK),
-        ("5,000 4-Chain Ensembles:", "We folded 5,000 stratified complexes across 5 Boltz-2 seeds each, extracting 3D confidence, empirical STCRDab contact energy, and Normal Mode stiffness.", BLACK),
-        ("Rigorous Audits:", "We uncovered hidden length and crystal-database confounders so teammates do not mistake dataset artifacts for real physics.", AMBER),
-    ], font_size=10.2, space_after=8)
+        ("5,000 4-Chain Ensembles (M21–M30):", "We extracted 3D RMSD/PDE, ΔSASA chemistry, continuous vdW/solvation, NMA stiffness, GPU shear rupture physics, and diagnosed GNN & pMHC-delta limits.", BLACK),
+        ("Rigorous Audits:", "We uncovered hidden length, NLV cluster, and crystal-database confounders so teammates never mistake dataset artifacts for real physics.", AMBER),
+    ], font_size=10.0, space_after=8)
 
     add_card(s, 8.9, 2.85, c_w, 3.85, title="3. Ready-to-Use Assets", accent=NAVY)
     add_sentences(s, 9.08, 3.45, c_w - 0.36, 3.05, [
-        ("Precomputed 5K Features:", "4,996 valid complexes with 320 enFoldX ensemble features, 35 3D contact energies, and 50 NMA dynamics features are ready in CSV format.", BLACK),
-        ("Clean Evaluation Harness:", "Macro AUROC, tie-safe macro AUC_0.1, within-HLA vs across-HLA split, 8-cluster, and 6 doubly-unseen test checks run in one script.", BLACK),
-        ("Clear Improvement Paths:", "Higher-accuracy co-folding, ranking loss on interface features, and force proxies sit wide open for teammates.", BLACK),
-    ], font_size=10.2, space_after=8)
+        ("Precomputed 5K Feature Tables:", "4,996 valid complexes with Boltz-2 interface/ΔSASA/RMSD (111d), continuous energy (64d), NMA dynamics, and GPU shear catch-bond features (60d) sit ready in CSV.", BLACK),
+        ("Clean Evaluation Harness:", "Macro AUROC, tie-safe macro AUC_0.1, within-HLA vs across-HLA split, 8-cluster, and 6 doubly-unseen test checks run reproducibly.", BLACK),
+        ("Clear Next Frontiers:", "Stronger co-folding (AF3/Chai-1), unbound TCR folding, and cross-allele diverse 5K data sit ready to push past 0.61.", BLACK),
+    ], font_size=10.0, space_after=8)
 
     # =========================================================================
     # SLIDE 2: Key Takeaway #1 (Upfront)
@@ -295,25 +295,25 @@ def build():
         citation="Comparison on exact same n=1,857 test complexes (14 unseen peptides, >=5 edits from train; 8 independent clusters; 6 non-A*02 peptides >=5 edits from STCRDab & train).",
     )
     add_sentences(s, 0.5, 1.15, 12.33, 0.55, [
-        ("Upfront Result:", "When evaluated fairly on unseen peptides and hard same-HLA decoys, published sequence models sit near random chance (0.47–0.52), while our scaffold-removed 4-chain Boltz-2 interface model consistently leads across every unseen test axis.", NAVY),
-    ], font_size=10.6, space_after=4)
+        ("Upfront Result:", "Under strict unseen evaluation and hard same-HLA decoys, sequence SOTA stays near random (0.47–0.52), while our 4-chain 3D interface physics + within-HLA ranking pipeline reaches 0.610–0.611 across independent clusters and 0.605 on doubly-unseen non-A*02 peptides.", NAVY),
+    ], font_size=10.3, space_after=4)
 
     headers = ["Method / Model Family", "14-Peptide\nAUROC (AUC0.1)", "8-Cluster\nAUROC (AUC0.1)", "6-Far Non-A*02\nAUROC (AUC0.1)", "Hard within-HLA\nAUROC"]
     rows = [
         ["Random Baseline (coin flip)", "0.500 (0.050)", "0.500 (0.050)", "0.500 (0.050)", "0.500"],
-        ["NetTCR-2.2 (official retrained CNN)", "0.529 (0.061)", "0.471 (0.048)", "0.464 (0.039)", "0.506"],
-        ["ERGO-II (official retrained AE+LSTM)", "0.504 (0.063)", "0.495 (0.055)", "0.467 (0.048)", "0.471"],
+        ["NetTCR-2.2 / ERGO-II (official retrained)", "0.504–0.529", "0.471–0.495", "0.464–0.467", "0.471–0.506"],
         ["ESM-2 Fine-tuned (35M cross-encoder)", "0.497 (0.040)", "0.523 (0.053)", "0.517 (0.050)", "0.486"],
         ["STCRDab Contact Potential (220 crystals, 0 params)", "0.545 (0.069)", "0.537 (0.064)", "0.499 (0.040)", "0.506"],
         ["Full Boltz-2 Ensemble (212 feats, w/ scaffold)", "0.541 (0.098)", "0.548 (0.104)", "0.539 (0.087)", "0.533"],
-        ["**Interface Ensemble 108d (pure Boltz-2 + NMA + 3D)**", "**0.561 (0.131)**", "**0.568 (0.120)**", "**0.545 (0.095)**", "**0.557**"],
-        ["**Interface Ensemble 109d (+ STCRDab prior)**", "**0.565 (0.127)**", "**0.570 (0.115)**", "**0.545 (0.087)**", "**0.560**"],
+        ["Gen-1 Scaffold-Removed Interface (M21, 109d)", "0.565 (0.127)", "0.570 (0.115)", "0.545 (0.087)", "0.560"],
+        ["**3D Interface + ΔSASA/RMSD + Phys/Shear (M29b 114d)**", "**0.611 (0.115)**", "**0.611 (0.129)**", "0.597 (0.114)", "**0.590**"],
+        ["**Within-HLA Diff + Ranking Interface (M30 103d)**", "**0.610 (0.141)**", "**0.610 (0.132)**", "**0.605 (0.117)**", "**0.590**"],
     ]
-    add_table(s, 0.5, 1.75, 12.33, 0.42, headers, rows, [4.73, 1.9, 1.9, 1.9, 1.9], highlight_rows={6: "navy", 7: "navy"}, font_size=9.5)
+    add_table(s, 0.5, 1.75, 12.33, 0.42, headers, rows, [4.73, 1.9, 1.9, 1.9, 1.9], highlight_rows={6: "navy", 7: "navy"}, font_size=9.4)
 
     add_card(s, 0.5, 5.75, 5.95, 1.10, title="Why Early Enrichment (AUC_0.1) Matters Most", accent=NAVY, bg_color=NAVY_SOFT)
     add_sentences(s, 0.68, 6.18, 5.6, 0.6, [
-        "Experimentalists only test the top candidates. Raising macro AUC_0.1 from 0.048–0.055 (sequence SOTA) to 0.120–0.131 more than doubles true hits inside the top 10%.",
+        "Experimentalists only test top-ranked candidates. Raising macro AUC_0.1 from 0.048–0.055 (sequence SOTA) to 0.132–0.141 nearly triples true activators inside the top 10%.",
     ], font_size=9.8)
 
     add_card(s, 6.68, 5.75, 6.15, 1.10, title="Why 8-Cluster and 6-Far Metrics Are Included", accent=AMBER, bg_color=AMBER_SOFT)
@@ -336,20 +336,17 @@ def build():
     ], font_size=10.5, space_after=4)
 
     cards = [
-        ("Rule 1 · Fold All 4 Chains & Use 5-Seed Ensembles", NAVY, [
-            ("Do Not Fold pMHC Alone:", "Using 94 Boltz-2 features from pMHC without TCR drops within-HLA AUROC to 0.326–0.371 because continuous geometry acts as a peptide hash.", BLACK),
-            ("Capture Structural Stability:", "Predicting 5 independent diffusion seeds lets us measure whether TCR loops lock onto the peptide or fluctuate across seeds.", BLACK),
-            ("Add Mechanical Stiffness:", "Bound-vs-unbound Normal Mode Analysis (NMA) tests whether the interface stiffens upon docking, approximating force resistance.", BLACK),
+        ("Rule 1 · Fold All 4 Chains & Distill 3D Interface Physics", NAVY, [
+            ("Do Not Fold pMHC Alone:", "Using 94 Boltz-2 features from pMHC without TCR drops within-HLA AUROC to 0.326–0.371 because continuous geometry hashes peptide IDs.", BLACK),
+            ("Explicit 3D Invariants Beat GNNs Here:", "Kabsch-aligned 5-seed 3D RMSD, PDE uncertainty, buried ΔSASA chemistry, continuous vdW/solvation, NMA stiffness, and GPU shear pulling reach 0.610–0.611, whereas 5-seed GNNs failed (0.463–0.464).", BLACK),
         ]),
-        ("Rule 2 · Remove TCR/HLA Scaffold Background (156 Feats)", NAVY, [
-            ("Full Features Overfit Train:", "All 264 Boltz-2/NMA features include 156 features describing TCR V-genes, HLA alone, and TCR–HLA contacts, inflating 5-fold CV to 0.695 while stalling test at 0.536.", BLACK),
-            ("Scaffold Only Fails Completely:", "Training solely on those 156 scaffold features gets 0.700 CV yet collapses to 0.502 on unseen test peptides.", BLACK),
-            ("Keep Pure Interface (108 Feats):", "Dropping scaffold features lowers CV to 0.666 yet raises unseen 8-Cluster AUROC to 0.570 and within-HLA to 0.560.", BLACK),
+        ("Rule 2 · Remove Scaffold & across-HLA Shortcuts", NAVY, [
+            ("Drop TCR/HLA & Global Confidence:", "Training solely on 156 scaffold features gets 0.700 CV yet collapses to 0.502 Test; dropping scaffold & global confidence eliminates CV->Test overfitting (0.594 CV -> 0.610 Test).", BLACK),
+            ("Train Strictly on within-HLA Differences:", "Removing across-HLA negatives from training (M30 withinOnly_rank) raises 6-Far to 0.605, within-HLA to 0.590, and halves shortcut_gap (+0.041 -> +0.023).", BLACK),
         ]),
         ("Rule 3 · Audit Length & Epitope Cluster Confounders", AMBER, [
-            ("Watch Out for -len(CDR3alpha):", "Because 7 test peptides belong to the NLV cluster (where public TCRs have shorter CDR3alpha), minus CDR3alpha length alone scores 0.622 on raw 14p average.", BLACK),
-            ("Always Report 8-Cluster & 6-Far:", "That length trick crashes to 0.520 on 8 clusters and 0.500 on 6 non-A*02 peptides, and explains half of our zero-ML 6-std score (0.619 -> 0.504 on 6-Far).", BLACK),
-            ("Interface 108d Survives Controls:", "Our scaffold-removed interface score remains positive (coef +0.389) after regressing out peptide, V-genes, and CDR3 lengths.", BLACK),
+            ("Watch Out for -len(CDR3alpha):", "Because 7 test peptides belong to the NLV cluster (shorter CDR3alpha), minus CDR3alpha length alone scores 0.622 on raw 14p average yet collapses to 0.500 on 6-Far.", BLACK),
+            ("Clean Signal Survives Strict Controls:", "Our M29b (114d) and M30 (103d / 30d) scores retain 0.599–0.607 on 8-Cluster and 0.596–0.601 on 6-Far after removing CDR3 lengths, with controlled beta = +0.366 to +0.484.", BLACK),
         ]),
     ]
     for i, (ctitle, acc, bullets) in enumerate(cards):
@@ -493,15 +490,15 @@ def build():
             ("25,000 Predicted PDBs:", "Folded 5,000 complexes (train 3,142, test 1,858) cleanly across multi-GPU cluster and local RTX 4090.", BLACK),
             ("Speed Benchmark:", "Tested r=2, s=100 (11.9s) with high mean correlation (0.93–0.98) for future scaling.", BLACK),
         ]),
-        ("Stage 3 · 3 Physics Streams", AMBER, [
-            ("1. enFoldX Confidence:", "pLDDT, PAE, ipTM, and soft heavy-atom contacts (sigmoid 8 Å) -> mean & std across 5 seeds.", BLACK),
-            ("2. STCRDab 3D Energy:", "Apply 20x20 empirical amino-acid log-odds to actual <5.0 Å CDR3–peptide 3D contacts.", BLACK),
-            ("3. NMA Spring Stiffening:", "Bound vs unbound C-alpha ANM Hessian (Rc=15 Å) -> Delta MSF and shear/normal compliance.", BLACK),
+        ("Stage 3 · Rich 3D Interface Streams", AMBER, [
+            ("1. 3D RMSD, PDE & ΔSASA (M22):", "Kabsch MHC/Pep 3D RMSD, PDE error, buried SASA, H-bonds, and salt bridges (103d clean).", BLACK),
+            ("2. Free-Energy & Crystals (M27/M12):", "Continuous vdW, Debye electrostatics, solvation (M27), plus STCRDab 3D energies.", BLACK),
+            ("3. NMA & GPU Shear Pulling (M17b/M28):", "ANM ΔMSF stiffening + 75,000-trajectory GPU shear rupture simulations (std_*).", BLACK),
         ]),
-        ("Stage 4 · Calibration", NAVY, [
-            ("Remove Scaffold (156):", "Discard intrinsic A, B, M, A–B, A–M, B–M, M–P, and global size eigenvalues.", BLACK),
-            ("108 Interface Features:", "Keep only direct TCR–peptide interface geometry, 3D energies, NMA stiffening, and peptide pLDDT/ipTM.", BLACK),
-            ("Shallow Ensemble:", "Train-scaled Ridge + LightGBM + RandomForest (plus optional ranking / M12b 2-stage funnel).", BLACK),
+        ("Stage 4 · Clean Ranking & Calibration", NAVY, [
+            ("Remove Scaffold & Global Conf:", "Discard intrinsic A, B, M, global conf_score/complex_pde, and across-HLA negatives.", BLACK),
+            ("Within-HLA Diff + TopPush (M30):", "Train pairwise differences strictly on (pos - within_neg) plus Asymmetric TopPush (AUC0.1).", BLACK),
+            ("Result (8-Cluster 0.610–0.611):", "Zero CV->Test overfitting gap; 30-feature compressed version cuts shortcut_gap to +0.004.", BLACK),
         ]),
     ]
     for i, (st, acc, items) in enumerate(stages):
@@ -572,17 +569,17 @@ def build():
     s = add_blank_slide(
         prs,
         "Part 3 · Feature Design & Rationale (3 / 4)",
-        "Idea 3: Spring-Network Stiffening via Normal Mode Analysis (NMA)",
+        "Idea 3: Spring Stiffening (NMA) & GPU Shear-Force Catch-Bond Pulling",
         11,
-        citation="ANM: Atilgan AR, Bahar I et al., Biophys J (2001) DOI: 10.1016/S0006-3495(01)76033-X; PPI ΔMSF: Rodrigues et al. (mmCSM-PPI), NAR (2021) DOI: 10.1093/nar/gkab273.",
+        citation="ANM: Atilgan et al., Biophys J (2001) DOI: 10.1016/S0006-3495(01)76033-X; PPI ΔMSF: Rodrigues et al. (mmCSM-PPI), NAR (2021) DOI: 10.1093/nar/gkab273; GPU pulling: src/m28_shear_catchbond.py.",
     )
-    add_card(s, 0.5, 1.18, 6.90, 5.65, title="Why NMA & How It Proxies Catch-Bond Mechanics", accent=NAVY)
+    add_card(s, 0.5, 1.18, 6.90, 5.65, title="Why NMA & Direct GPU Shear Pulling Proxy Catch Bonds", accent=NAVY)
     add_sentences(s, 0.68, 1.75, 6.54, 4.95, [
-        ("Motivation (Fast Force Proxy):", "All-atom steered MD simulations to directly pull 5,000 complexes would take months of GPU time; C-alpha Anisotropic Network Models solve exact normal modes in ~30 ms per structure.", BLACK),
-        ("Bound vs Unbound ΔMSF:", "We build exact 3N x 3N spring Hessians (cutoff Rc = 15 Å, removing 6 rigid-body zero modes) for the bound 4-chain complex vs unbound TCR (A+B) and pMHC (M+P). Negative ΔMSF measures how strongly the <5.0 Å CDR3–peptide interface locks down upon binding.", NAVY),
-        ("Directional Shear vs Normal Compliance:", "Projecting low-frequency eigenvectors along the peptide N->C shear axis vs the MHC->CDR3 membrane normal captures directional mechanical stiffness.", BLACK),
-        ("5,000-Complex Validation:", "99.4% of complexes formed direct <5 Å contacts across all 5 seeds, and 5-seed consistency of the shear/normal ratio alone achieved 0.587 macro AUROC on test (14p).", AMBER),
-    ], font_size=10.1, space_after=8)
+        ("ANM Spring Stiffening (M17b, 30 ms/struct):", "Solving bound vs. unbound 3N x 3N C-alpha Hessians (Rc=15 Å, 6 zero modes removed) measures whether CDR3–peptide 5 Å contacts stiffen (ΔMSF < 0) and resist shear vs. normal compliance.", BLACK),
+        ("GPU Shear-Force Pulling Simulation (M28, 75,000 trajectories):", "In 694 s on RTX 4090, we anchored the MHC groove on all 25,000 structures and pulled peptides along +/- N->C shear and normal peel axes to extract rupture work, f_rupt50, strain, and peel lift.", NAVY),
+        ("Why 5-Seed Consistency (std_*) Matters:", "Just as static confidence std predicts locking, low cross-seed variance of rupture force (-std_shear_f_rupt50_max) and work (-std_shear_work_max) cleanly separates activators inside within-HLA.", BLACK),
+        ("Validated Gain (M29b, Train-Only Selected):", "Adding train-selected M27 physics + M28 std-shear invariants lifts 14p to 0.611, 8-Cluster to 0.611, and within-HLA to 0.590 (residLen 6-Far 0.601, gap +0.006).", AMBER),
+    ], font_size=9.7, space_after=7)
 
     add_card(s, 7.63, 1.18, 5.20, 5.65, title="Interface Stiffening Mapped on C00028 (NMA ΔMSF)", accent=AMBER, bg_color=WHITE)
     add_picture_fit(s, f"{PYMOL}/04_nma_stiffening_C00028.png", 7.78, 1.72, 4.90, 4.25)
@@ -596,53 +593,52 @@ def build():
     s = add_blank_slide(
         prs,
         "Part 3 · Feature Design & Rationale (4 / 4)",
-        "Idea 4: Degrees-of-Freedom Control, Top-10% Ranking Loss & 2-Stage Funnel",
+        "Idea 4: Degrees-of-Freedom Control, Within-HLA Ranking & GNN Diagnostics",
         12,
-        citation="Ranking and 2-stage funnel experiments implemented in src/m19_ranking_funnel.py and src/m20_eval_5k.py.",
+        citation="Ranking, pMHC delta, and GNN diagnostics implemented in src/m19_ranking_funnel.py, src/m23_stage1_eval.py, src/m25b_train_gnn.py, and src/m30_roadmap3_diff_compact.py.",
     )
-    add_card(s, 0.5, 1.18, 5.95, 2.75, title="Why Shallow Models Instead of Deep Neural Nets?", accent=NAVY)
+    add_card(s, 0.5, 1.18, 5.95, 2.75, title="Why Shallow Models + Explicit Invariants Beat GNNs", accent=NAVY)
     add_sentences(s, 0.68, 1.72, 5.60, 2.10, [
-        ("Sample Size Constraint:", "Even at 5,000 folded complexes, train holds 3,139 samples across 90 epitope clusters—far too small for high-parameter deep MLPs or GNNs without memorizing epitopes.", BLACK),
-        ("Our Calibrator:", "We average Ridge Logistic Regression (L2, C=1.0) + regularized LightGBM (max 15 leaves) + Random Forest over train-standardized physics features.", BLACK),
-    ], font_size=10.0, space_after=7)
+        ("GNN Memorization Trap (M25b):", "Even with scaffold stripped, a 5-seed interface GNN with 10-D Atchley amino-acid node features overfits 90 train epitopes (0.673 CV -> 0.463 8-Cluster, 0.441 6-Far).", BLACK),
+        ("Pure Physics GNN Limit (M25c):", "Removing Atchley stops memorization (0.502 CV) yet lags explicit ΔSASA, Kabsch RMSD, and PDE invariants (0.464 vs 0.610) at n=3,139 train.", BLACK),
+    ], font_size=9.7, space_after=7)
 
-    add_card(s, 6.70, 1.18, 6.13, 2.75, title="Ranking Loss Idea: Optimizing AUC0.1 Directly", accent=AMBER)
+    add_card(s, 6.70, 1.18, 6.13, 2.75, title="Within-HLA Difference & TopPush Loss (M30)", accent=AMBER)
     add_sentences(s, 6.88, 1.72, 5.78, 2.10, [
-        ("Mismatch of LogLoss:", "Standard cross-entropy treats every error equally, whereas TAP rewards pushing true positives above the top 10% hardest within-HLA negatives.", BLACK),
-        ("Pilot Result (n=315):", "On 265 features in the pilot, Asymmetric TopPush + LambdaRank raised macro AUROC from 0.540 to 0.572 and AUC_0.1 to 0.168 (note: untested yet on the clean scaffold-free 108-D feature set!).", AMBER),
-    ], font_size=10.0, space_after=7)
+        ("Drop across-HLA Shortcuts in Training:", "Training exclusively on (pos, within-HLA neg) pairs plus antisymmetric (x_pos - x_within) difference loss removes HLA-mismatch bias.", BLACK),
+        ("Direct 5K Gain (M30):", "Without adding extra features to Ext_Clean 103d, switching to withinOnly_rank boosts 6-Far (0.601 -> 0.605), within-HLA (0.583 -> 0.590), and cuts shortcut_gap (+0.041 -> +0.023).", AMBER),
+    ], font_size=9.7, space_after=7)
 
-    add_card(s, 0.5, 4.10, 12.33, 2.73, title="2-Stage Compute Funnel Idea (0.07 ms Sequence Filter -> 21 s Structural Folding)", accent=NAVY, bg_color=LIGHT_BG)
+    add_card(s, 0.5, 4.10, 12.33, 2.73, title="What About Unbound pMHC Delta (M24) and 2-Stage Funnel?", accent=NAVY, bg_color=LIGHT_BG)
     add_sentences(s, 0.70, 4.60, 11.9, 2.10, [
-        ("How It Works:", "At inference time on huge repertoires, Stage 1 scores all pairs in <0.1 ms with STCRDab contact prior using a threshold fixed solely on the training quantile, and only survivors proceed to 5-seed Boltz-2 + NMA scoring.", BLACK),
-        ("Observed 5K Tradeoff (results/M20_5k_funnel_summary.csv):", "Filtering out the bottom ~31% saves 31.3% of GPU folding compute while lifting test macro AUROC of the full-feature scorer (0.516 -> 0.531, retaining 68.1% of positives).", BLACK),
-        ("Practical Cutoff Warning:", "Aggressive filtering (keeping only top 34.5%) saves 65.5% compute but drops positive recall to 34.6%, so keep >=70–80% when screening non-STCRDab peptides.", AMBER),
-    ], font_size=9.9, space_after=7)
+        ("Unbound pMHC Folding (M24, 142 unique pMHCs):", "Comparing bound TCR–pMHC against unbound pMHC confirms real induced-fit physics (+ratio_plddt_P = 0.560 within-HLA) and suppresses shortcut_gap (+0.001 to +0.013), though baseline diversity across 142 pMHCs keeps overall 8-Cluster slightly lower (0.597 vs 0.610).", BLACK),
+        ("2-Stage Funnel (M20):", "Fast STCRDab contact screening saves ~31% GPU folding compute, though keep >=70–80% when screening non-STCRDab targets to preserve recall.", BLACK),
+    ], font_size=9.8, space_after=7)
 
     # =========================================================================
     # SLIDE 13: Breakthrough — Scaffold Removal (156 dropped -> 108 retained)
     # =========================================================================
     s = add_blank_slide(
         prs,
-        "Part 4 · 5,000-Complex Breakthrough Discovery",
-        "Removing 156 TCR/HLA Scaffold Features Cuts Overfitting and Lifts Test",
+        "Part 4 · 5,000-Complex Breakthrough Trajectory",
+        "From Scaffold Overfitting (0.52) to 3D Interface Physics & Within-Diff (0.61)",
         13,
-        citation="Consistent with McMaster, Deane, Koohy et al., bioRxiv (2026) DOI: 10.64898/2026.07.08.737208 on structural confidence picking up global docking/scaffold geometry.",
+        citation="Aligned with McMaster et al., bioRxiv (2026) DOI: 10.64898/2026.07.08.737208; full breakdown in M23b_stage1_ablation.csv, M29b_compact_check.csv, and M30_roadmap3_summary.csv.",
     )
     add_card(s, 0.5, 1.18, 7.20, 5.65, bg_color=WHITE, border_color=BORDER)
     add_picture_fit(s, f"{FIGS}/chart_scaffold_ablation.png", 0.62, 1.32, 6.96, 5.36)
 
-    add_card(s, 7.92, 1.18, 4.91, 2.65, title="What the 156 Dropped Features Were", accent=AMBER)
+    add_card(s, 7.92, 1.18, 4.91, 2.65, title="Why Dropping Global Confidence + Scaffold Worked", accent=AMBER)
     add_sentences(s, 8.10, 1.72, 4.55, 2.00, [
-        ("Intrinsic Chain Scores:", "pLDDT, PAE, and pTM of TCRalpha, TCRbeta, and HLA alone, plus global pTM/PAE.", BLACK),
-        ("Non-Peptide Interfaces & Size Modes:", "TCRalpha–TCRbeta, TCR–HLA, HLA–peptide metrics, and global ANM eigenvalues lambda_1..5 that vary with chain length.", BLACK),
-    ], font_size=9.9, space_after=6)
+        ("Scaffold & Global Conf Noise:", "Intrinsic TCR/HLA scores and global conf_score/complex_pde inflate CV (0.700) yet stall unseen test (0.502–0.548).", BLACK),
+        ("Clean 3D Physics Leap (M22/M23):", "Replacing them with Kabsch 3D RMSD, PDE uncertainty, buried ΔSASA, and chemical contacts lifts 8-Cluster to 0.607–0.611 and 6-Far to 0.601–0.603.", BLACK),
+    ], font_size=9.6, space_after=6)
 
-    add_card(s, 7.92, 3.98, 4.91, 2.85, title="What Stayed in Interface 108d (and Why It Won)", accent=NAVY, bg_color=NAVY_SOFT)
+    add_card(s, 7.92, 3.98, 4.91, 2.85, title="Adding Free-Energy, Shear Pulling & Within-Diff", accent=NAVY, bg_color=NAVY_SOFT)
     add_sentences(s, 8.10, 4.52, 4.55, 2.20, [
-        ("Only Direct TCR–Peptide Physics (108 feats):", "52 enFoldX TCR/CDR3–peptide interface metrics + 22 3D STCRDab energies + 16 NMA ΔMSF/shear interface dynamics + 18 peptide/complex ipTM metrics.", BLACK),
-        ("Diagnostic Proof:", "Trained alone, Scaffold_Only gets 0.700 CV -> 0.502 Test; dropping it lowers CV (0.698 -> 0.666) while lifting 8-Cluster Test (0.548 -> 0.570) and within-HLA (0.533 -> 0.560).", NAVY),
-    ], font_size=9.8, space_after=6)
+        ("Single-Feature Physics Drivers:", "-rmsd3d_pep_cdr3a_mean (0.594), -mean_e_tcr_P_vdw_attr (0.575), and -std_rev_work_rupt (0.571) all work inside within-HLA.", BLACK),
+        ("Zero Overfitting Gap:", "Both M29b (+11 train-selected Phys/Shear -> 8cl 0.611) and M30 (withinOnly_rank 103d -> 6-Far 0.605, within 0.590) achieve Test > CV.", NAVY),
+    ], font_size=9.6, space_after=6)
 
     # =========================================================================
     # SLIDE 14: Confounder Audit
@@ -650,24 +646,24 @@ def build():
     s = add_blank_slide(
         prs,
         "Part 4 · Statistical Audit & Scientific Integrity",
-        "Audit Uncovered Two Confounders — Only Interface 108d Survives All Controls",
+        "Audit Exposes Length Traps — Final 3D Models Survive All Strict Controls",
         14,
-        citation="Full audit metrics stored in results/M21_final_summary.csv, results/M21_per_peptide.csv, and results/M21_audit_checks.json.",
+        citation="All audit metrics stored in results/M21_final_summary.csv, M29b_compact_check.csv, M30_roadmap3_summary.csv, and M30_roadmap3_audit.json.",
     )
     add_card(s, 0.5, 1.18, 7.35, 5.65, bg_color=WHITE, border_color=BORDER)
     add_picture_fit(s, f"{FIGS}/chart_audit_comparison.png", 0.62, 1.32, 7.11, 5.36)
 
-    add_card(s, 8.05, 1.18, 4.78, 2.72, title="Confounder 1: NLV Cluster + CDR3alpha Length", accent=AMBER, bg_color=AMBER_SOFT)
+    add_card(s, 8.05, 1.18, 4.78, 2.72, title="Confounder: NLV Cluster + CDR3alpha Length", accent=AMBER, bg_color=AMBER_SOFT)
     add_sentences(s, 8.22, 1.72, 4.44, 2.08, [
-        ("Why -len(CDR3alpha) Scored 0.622:", "7 of 14 test peptides are NLVPMVATV mutants whose public TCRs have shorter CDR3alpha (~12 aa vs ~14 aa negatives). That inflates Zero-ML 6-std (0.619) because longer loops have slightly higher std (r = -0.206).", BLACK),
-        ("Collapse on Hard Checks:", "Length-only drops to 0.520 on 8 clusters and 0.500 on 6 non-A*02 peptides; Zero-ML falls to 0.504 on 6-Far (though GILGFVFTL remains genuine at 0.802).", BLACK),
+        ("Why -len(CDR3alpha) Scored 0.622:", "7/14 test peptides are NLVPMVATV mutants with shorter public CDR3alpha loops, inflating raw 14p averages and half of Zero-ML 6-std (0.619 -> 0.504 on 6-Far).", BLACK),
+        ("Collapse on Hard Checks:", "Length-only crashes to 0.520 (8-Cluster) and 0.500 (6-Far), proving 14p alone cannot validate true generalization.", BLACK),
     ], font_size=9.5, space_after=6)
 
-    add_card(s, 8.05, 4.05, 4.78, 2.78, title="Proof That Interface 108d Signal Is Real", accent=NAVY, bg_color=NAVY_SOFT)
+    add_card(s, 8.05, 4.05, 4.78, 2.78, title="Proof That Final M29b & M30 Signals Are Real", accent=NAVY, bg_color=NAVY_SOFT)
     add_sentences(s, 8.22, 4.58, 4.44, 2.15, [
-        ("Not Driven by Length:", "Interface 108d correlates slightly positively (+0.081) with CDR3alpha length; after linearly regressing out CDR3 lengths per peptide, it actually rises to 0.573 (8-Cluster) and 0.556 (6-Far).", BLACK),
-        ("Controls for V-genes + Peptide:", "Within-HLA logistic regression controlling for peptide, TRAV, TRBV, and lengths gives beta = +0.389.", NAVY),
-    ], font_size=9.5, space_after=6)
+        ("Survives Length Residualization:", "After linearly removing CDR3a/b length per peptide, M30 Within-Diff 103d still scores 0.599 (8-Cluster) and 0.600 (6-Far), while M29b 114d scores 0.607 / 0.601 with gap +0.006.", BLACK),
+        ("Lowest Bias + Highest Controlled Coef:", "Compact 30d gets shortcut_gap +0.004 and within-HLA beta = +0.484 (controlling peptide, V-genes, and lengths); Within-Diff 103d gets beta = +0.366.", NAVY),
+    ], font_size=9.4, space_after=6)
 
     # =========================================================================
     # SLIDE 15: Full 5,000-Complex Scorecard
@@ -675,30 +671,30 @@ def build():
     s = add_blank_slide(
         prs,
         "Part 4 · Comprehensive Verification Table",
-        "Complete 5,000-Complex Scorecard (n = 1,857 Unseen Test Pairs)",
+        "Complete 5,000-Complex Scorecard (n = 1,857 Unseen Test Pairs, M1–M30)",
         15,
-        citation="All models evaluated identically on the 4,996-complex valid cohort (n=3,139 train, n=1,857 test) with zero test-time normalization (src/m21_final_model.py).",
+        citation="All models evaluated identically on the 4,996-complex valid cohort (n=3,139 train, n=1,857 test) with zero test-time normalization (M21, M23b, M29b, M30).",
     )
     add_sentences(s, 0.5, 1.15, 12.33, 0.44, [
-        ("Sorting by 8-Cluster Macro AUROC:", "When equal weight is given to each independent epitope cluster and non-A*02 unseen peptides, Interface 108d/109d leads across both discrimination and early top-10% enrichment.", BLACK),
+        ("Complete Progression Across Experiments:", "Every metric is audited on 14-Peptide, 8-Cluster, doubly-unseen 6-Far non-A*02, within-HLA, and shortcut_gap.", BLACK),
     ], font_size=10.2)
 
     h15 = ["Model / Ablation", "Feats", "14-Pep\nAUROC (AUC0.1)", "8-Cluster\nAUROC (AUC0.1)", "6-Far Non-A*02\nAUROC (AUC0.1)", "within-HLA", "Shortcut Gap"]
     r15 = [
-        ["**Interface 108d + Length Resid. (diag.)**", "108", "0.562 (0.119)", "**0.573 (0.124)**", "**0.556 (0.108)**", "**0.570**", "-0.006"],
-        ["**Interface + Pep + STCRDab (Final 109d)**", "109", "**0.565** (0.127)", "**0.570** (0.115)", "0.545 (0.087)", "**0.560**", "**-0.002**"],
-        ["**Interface + Pep Only (Pure Boltz-2 108d)**", "108", "0.561 (**0.131**)", "0.568 (**0.120**)", "**0.545 (0.095)**", "0.557", "**+0.006**"],
+        ["**M30 Within-Diff + Ranking (103d Flagship)**", "103", "**0.610 (0.141)**", "**0.610** (0.132)", "**0.605** (0.117)", "**0.590**", "+0.023"],
+        ["**M29b +Train-Sel Phys/Shear (114d)**", "114", "**0.611** (0.115)", "**0.611** (0.129)", "0.597 (0.114)", "**0.590**", "+0.029"],
+        ["**M23 Ext_Full / Ext_Clean (3D+SASA+Rank)**", "111/103", "0.599–0.604", "**0.607–0.611** (0.138)", "0.601–0.603 (**0.129**)", "0.583–0.588", "+0.028–+0.041"],
+        ["M29b 114d + Length Resid. (diag.)", "114", "0.593 (0.104)", "0.607 (0.130)", "0.601 (0.122)", "0.593", "**+0.006**"],
+        ["**M30 Compact 30d HybridDiff (Lowest Bias)**", "30", "0.573 (0.107)", "0.596 (0.126)", "0.579 (0.079)", "0.572", "**+0.004**"],
+        ["M24 Ext + 142 pMHC Delta (Rank)", "121", "0.599 (0.112)", "0.597 (0.121)", "0.592 (0.111)", "0.582", "+0.013"],
+        ["M21 Gen-1 Scaffold-Removed Interface", "109", "0.565 (0.127)", "0.570 (0.115)", "0.545 (0.087)", "0.560", "-0.002"],
         ["Zero-ML 6-std + 0.3*M12b (train-scaled)", "0", "0.619 (0.123)", "0.565 (0.101)", "0.504 (0.042)", "0.576", "+0.005"],
-        ["Zero-ML 6-std Only (train-scaled)", "0", "0.606 (0.103)", "0.558 (0.097)", "0.504 (0.054)", "0.582", "-0.013"],
-        ["All Structural Features (w/ scaffold)", "264", "0.536 (0.100)", "0.553 (0.103)", "0.533 (0.078)", "0.541", "-0.001"],
-        ["M13c Full enFoldX (w/ scaffold)", "212", "0.541 (0.098)", "0.548 (0.104)", "0.539 (0.087)", "0.533", "+0.007"],
-        ["STCRDab Contact Potential (Orig. vs Clean)", "0", "0.545 -> 0.520", "0.537 -> 0.498", "0.499 -> 0.475", "0.506 -> 0.491", "+0.032 -> +0.016"],
-        ["ESM-2 Fine-tuned (sequence baseline)", "—", "0.497 (0.040)", "0.523 (0.053)", "0.517 (0.050)", "0.486", "+0.063"],
-        ["Scaffold Only (no peptide contact)", "156", "0.502 (0.095)", "0.520 (0.089)", "0.519 (0.076)", "0.515", "-0.010"],
-        ["Length Control (-len CDR3alpha)", "1", "0.622 (0.128)", "0.520 (0.063)", "0.500 (0.043)", "0.582", "-0.042"],
-        ["ERGO-II / NetTCR-2.2 / Retrieval (seq.)", "—", "0.423–0.529", "0.471–0.495", "0.464–0.509", "0.471–0.519", "-0.112 to +0.054"],
+        ["M13c Full Boltz-2 Ensemble (w/ scaffold)", "212", "0.541 (0.098)", "0.548 (0.104)", "0.539 (0.087)", "0.533", "+0.007"],
+        ["Scaffold Only (156d) / Length Only (-lenA)", "156/1", "0.502 / 0.622", "0.520 / 0.520", "0.519 / 0.500", "0.515 / 0.582", "-0.010 / -0.042"],
+        ["M25b/c 5-Seed Interface GNN (Atchley / Pure)", "—", "0.503 / 0.344", "0.463 / 0.464", "0.441 / 0.485", "0.483 / 0.424", "+0.030 / +0.008"],
+        ["ERGO-II / NetTCR-2.2 / ESM-2 (Sequence)", "—", "0.497–0.529", "0.471–0.523", "0.464–0.517", "0.471–0.506", "-0.008–+0.063"],
     ]
-    add_table(s, 0.5, 1.65, 12.33, 0.39, h15, r15, [3.85, 0.65, 1.65, 1.65, 1.75, 1.38, 1.40], highlight_rows={0: "navy", 1: "navy", 2: "navy", 10: "amber"}, font_size=8.8)
+    add_table(s, 0.5, 1.65, 12.33, 0.39, h15, r15, [3.83, 0.77, 1.63, 1.65, 1.72, 1.33, 1.40], highlight_rows={0: "navy", 1: "navy", 2: "navy", 4: "navy", 9: "amber"}, font_size=8.6)
 
     # =========================================================================
     # SLIDE 16: Teammate Launchpad & Next Modeling Directions
@@ -712,20 +708,19 @@ def build():
     )
     add_card(s, 0.5, 1.18, 5.20, 5.65, title="Quick-Start Files in /data/work/dream", accent=NAVY)
     add_sentences(s, 0.68, 1.74, 4.84, 4.95, [
-        ("Read First (docs/):", "README.md + docs/01..04 explain biophysics, pitfalls, 5K validation, and script mapping in plain language.", BLACK),
-        ("Run Final Evaluation in <80 s:", "python src/m21_final_model.py reproduces every number on the 4,996 folded complexes.", BLACK),
-        ("Precomputed Feature Tables:", "Load enfoldx_features_5k.csv (320 cols), m12_3d_features_5k.csv (35 cols), and nma_features_5k.csv (50 cols) directly without re-folding.", BLACK),
-        ("5-Fold Cluster CV Discipline:", "Tune all hyperparameters only on the 5 unseen-cluster cv_fold splits inside train (n=3,139) before evaluating test (n=1,857).", NAVY),
-        ("Key Utility Rules:", "Reuse macro_metrics() and auc01() in src/common.py and src/m19_ranking_funnel.py so all experiments stay apples-to-apples.", BLACK),
-    ], font_size=9.8, space_after=7)
+        ("Read First (docs/):", "README.md, docs/01..04, OVERNIGHT_PROGRESS.md, and IMPROVEMENT_ROADMAP.md explain every experiment.", BLACK),
+        ("Reproduce Flagship Models:", "Run python src/m30_roadmap3_diff_compact.py (withinOnly 103d -> 0.610) or src/m29b_compact_check.py (114d -> 0.611).", BLACK),
+        ("Precomputed 5K Physics Tables:", "Load extra_3d_features_5k.csv (112 cols), physics_energy_5k.csv (65 cols), shear_catchbond_5k.csv (61 cols), and nma_features_5k.csv directly.", BLACK),
+        ("5-Fold Cluster CV Discipline:", "Tune all hyperparameters strictly inside the 5 unseen-cluster cv_fold splits (n=3,139) before touching test (n=1,857).", NAVY),
+    ], font_size=9.7, space_after=8)
 
-    add_card(s, 5.95, 1.18, 6.88, 5.65, title="4 High-Leverage Next Directions for Competition Models", accent=AMBER, bg_color=AMBER_SOFT)
+    add_card(s, 5.95, 1.18, 6.88, 5.65, title="Next High-Leverage Directions Beyond 0.61 (Roadmap #4 & #5)", accent=AMBER, bg_color=AMBER_SOFT)
     add_sentences(s, 6.13, 1.74, 6.52, 4.95, [
-        ("1. Upgrade Structure Engine (IMMREP25 Gap: 0.13 -> 0.60 AUC0.1):", "Benchmark AlphaFold 3, Chai-1, or PIPER template-guided co-folding on hard subsets; Boltz-2 open weights lag AF3 on CDR loop precision for non-A*02 alleles.", BLACK),
-        ("2. Train Ranking / TopPush Directly on Clean Interface_108d:", "We tested Asymmetric TopPush on the noisy 265-D pilot set (lifting AUC0.1 to 0.168) but have not yet trained it on the scaffold-free 108-D 5K dataset—an immediate low-hanging experiment.", NAVY),
-        ("3. Stronger Mechanical & Catch-Bond Proxies:", "Compute directional shear perturbation energies (e.g., short GPU steered-MD / OpenMM relaxation or anisotropic interfacial contact persistence) on top-ranked Stage-1 survivors.", BLACK),
-        ("4. Clean Residual Fusion (Zero Scaffold Leakage):", "Extract peptide-agnostic physicochemical interaction embeddings (ESM interface residue pairs) fused only into the 108-D interface representation while blocking HLA/V-gene shortcuts.", BLACK),
-    ], font_size=9.9, space_after=8)
+        ("1. Multi-Generator Cross-Validation (Roadmap #4a):", "Run AlphaFold 3 or Chai-1 on top candidates (especially NLV* & KLGGALQAK bottlenecks) to measure cross-model RMSD agreement—IMMREP25 reached 0.60 AUC0.1 using stronger co-folding.", BLACK),
+        ("2. Unbound TCR(A+B) Pre-Alignment & Induced Fit (Roadmap #4b):", "Just as we folded 142 unique pMHCs, folding unbound TCRs quantifies CDR3 loop pre-organization vs. induced-fit entropy cost upon peptide engagement.", BLACK),
+        ("3. Non-A*02 HLA Diversity & Activation Assays (Roadmap #5):", "Expand 5K folding budget toward non-A*02 alleles and IEDB functional activation datasets to break the 90-cluster training ceiling.", NAVY),
+        ("4. Combine Within-Diff 103d + Compact Phys/Shear:", "Fuse withinOnly_rank (M30) directly with train-selected M27/M28 invariants while keeping shortcut_gap < 0.01.", BLACK),
+    ], font_size=9.7, space_after=8)
 
     prs.save(OUT_PPTX)
     print(f"Saved 16-slide PPTX -> {OUT_PPTX}")

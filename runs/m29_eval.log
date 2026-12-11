@@ -1,0 +1,195 @@
+[m29] merged n=4996 (tr=3139, te=1857) | ext_clean=103, m27=64, m28=60
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+
+=== M29 ROADMAP #1 + #2 SUMMARY (sorted by macro_auroc_8cl) ===
+                                    model  n_features  cv_macro_auroc  macro_auroc_14p  macro_auc01_14p  macro_auroc_8cl  macro_auc01_8cl  macro_auroc_6far  macro_auc01_6far  auroc_within  shortcut_gap
+                  Base_ExtClean_103d_rank         103           0.585            0.599            0.131            0.607            0.138             0.601             0.129         0.583         0.041
+                   Base_ExtClean_103d_ens         103           0.592            0.592            0.135            0.602            0.137             0.598             0.128         0.578         0.044
+         Base_ExtClean_103d_rank_residLen         103             NaN            0.577            0.112            0.597            0.124             0.598             0.118         0.576         0.032
+         R1_ExtClean_plus_PhysEnergy_rank         167           0.601            0.583            0.097            0.590            0.121             0.575             0.101         0.574         0.003
+          R1_ExtClean_plus_PhysEnergy_ens         167           0.601            0.571            0.104            0.587            0.128             0.577             0.110         0.568         0.007
+R1_ExtClean_plus_PhysEnergy_rank_residLen         167             NaN            0.564            0.087            0.584            0.113             0.578             0.098         0.572        -0.014
+              R2_ExtClean_plus_Shear_rank         163           0.638            0.605            0.137            0.573            0.091             0.566             0.066         0.577         0.001
+               R2_ExtClean_plus_Shear_ens         163           0.645            0.607            0.142            0.571            0.098             0.562             0.071         0.578        -0.003
+     R2_ExtClean_plus_Shear_rank_residLen         163             NaN            0.577            0.096            0.571            0.096             0.571             0.087         0.570        -0.009
+             R12_ExtClean_Phys_Shear_rank         227           0.643            0.583            0.112            0.570            0.096             0.558             0.068         0.569        -0.006
+    R12_ExtClean_Phys_Shear_rank_residLen         227             NaN            0.560            0.082            0.568            0.094             0.566             0.078         0.567        -0.024
+              R12_ExtClean_Phys_Shear_ens         227           0.648            0.580            0.116            0.566            0.105             0.554             0.081         0.568        -0.006
+           R12_PhysEnergy_plus_Shear_rank         124           0.644            0.553            0.083            0.548            0.076             0.537             0.055         0.543        -0.011
+              R2_ShearCatchBond_Only_rank          60           0.625            0.559            0.085            0.532            0.045             0.543             0.036         0.537         0.006
+               R2_ShearCatchBond_Only_ens          60           0.627            0.559            0.084            0.532            0.044             0.539             0.034         0.536         0.005
+                  R1_PhysEnergy_Only_rank          64           0.564            0.502            0.073            0.529            0.098             0.524             0.068         0.523        -0.038
+                   R1_PhysEnergy_Only_ens          64           0.567            0.487            0.077            0.526            0.103             0.526             0.074         0.515        -0.039
+
+Top M27 physics features (within-HLA):
+  - mean_e_tcr_P_vdw_attr: 0.5747
+  - boltz_e_tcr_P_vdw_attr: 0.5721
+  + mean_e_tcr_P_pack_dens: 0.5715
+  - mean_e_tcr_P_lk_apolar: 0.5694
+  - min_e_tcr_P_vdw_attr: 0.5638
+  - std_e_cdr3_P_pack_dens: 0.5556
+
+Top M28 shear catch-bond features (within-HLA):
+  - std_rev_work_rupt: 0.5707
+  - std_rev_f_rupt50: 0.5673
+  - std_shear_work_max: 0.5668
+  - std_fwd_pep_strain: 0.5663
+  - std_shear_f_rupt50_max: 0.5641
+  - mean_rev_peel_lift: 0.5600
+
+[m29] done in 649.5s

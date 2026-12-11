@@ -1,0 +1,11 @@
+[m28] shear catch-bond simulator on device=cuda
+  parsed 1000/5000 (5.2s)
+  parsed 2000/5000 (10.2s)
+  parsed 3000/5000 (15.0s)
+  parsed 4000/5000 (20.1s)
+  parsed 5000/5000 (24.8s)
+[m28] running 3 steered pulling modes x 25000 structures on cuda...
+  pull mode=fwd complete (247.9s)
+  pull mode=rev complete (470.9s)
+  pull mode=norm complete (693.7s)
+[m28] wrote 5000 complexes x 61 cols -> /data/work/dream/data/processed/shear_catchbond_5k.csv (693.8s)

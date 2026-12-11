@@ -1,0 +1,12 @@
+[m27] computing continuous physics energy decomposition for 5000 complexes (16 workers)...
+  500/5000 (17.7s)
+  1000/5000 (31.9s)
+  1500/5000 (45.7s)
+  2000/5000 (61.1s)
+  2500/5000 (77.5s)
+  3000/5000 (88.7s)
+  3500/5000 (100.2s)
+  4000/5000 (114.0s)
+  4500/5000 (128.4s)
+  5000/5000 (140.8s)
+[m27] wrote 5000 complexes x 65 cols -> /data/work/dream/data/processed/physics_energy_5k.csv (141.0s)

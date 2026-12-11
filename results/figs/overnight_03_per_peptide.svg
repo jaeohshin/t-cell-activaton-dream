@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680">
+<rect width="1280" height="680" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<text x="85" y="42" font-size="22" font-weight="700">14종 미지 테스트 펩타이드별 성능 변화: 기존 108d vs 신규 3D vs GNN</text>
+<text x="85" y="68" font-size="13.5" fill="#475569">6-Far 비-A*02 완전 미지 영역(좌 6종)에서 신규 3D 피처가 LTDEMIAQY(+0.245)·RAKFKQLL(+0.113) 급상승, 반면 GNN은 과적합 붕괴</text>
+<rect x="85" y="83" width="14" height="12" rx="2" fill="#64748B"/>
+<text x="105" y="94" font-size="12.5">기존 계면 108d (M21 기준선)</text>
+<rect x="330" y="83" width="14" height="12" rx="2" fill="#1D4ED8"/>
+<text x="350" y="94" font-size="12.5">1단계 신규 3D 계면 (Extra3D)</text>
+<rect x="575" y="83" width="14" height="12" rx="2" fill="#DC2626"/>
+<text x="595" y="94" font-size="12.5">3단계 GNN (Atchley 포함, 과적합)</text>
+<line x1="85" y1="518.8" x2="1230" y2="518.8" stroke="#E2E8F0" stroke-width="1" />
+<text x="75" y="522.8" font-size="12" text-anchor="end" fill="#475569">0.30</text>
+<line x1="85" y1="446.2" x2="1230" y2="446.2" stroke="#E2E8F0" stroke-width="1" />
+<text x="75" y="450.2" font-size="12" text-anchor="end" fill="#475569">0.40</text>
+<line x1="85" y1="373.8" x2="1230" y2="373.8" stroke="#334155" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="75" y="377.8" font-size="12" text-anchor="end" fill="#475569">0.50</text>
+<line x1="85" y1="301.2" x2="1230" y2="301.2" stroke="#E2E8F0" stroke-width="1" />
+<text x="75" y="305.2" font-size="12" text-anchor="end" fill="#475569">0.60</text>
+<line x1="85" y1="228.8" x2="1230" y2="228.8" stroke="#E2E8F0" stroke-width="1" />
+<text x="75" y="232.8" font-size="12" text-anchor="end" fill="#475569">0.70</text>
+<line x1="85" y1="156.2" x2="1230" y2="156.2" stroke="#E2E8F0" stroke-width="1" />
+<text x="75" y="160.2" font-size="12" text-anchor="end" fill="#475569">0.80</text>
+<text x="26" y="337.5" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90, 26, 337.5)" fill="#475569">Per-Peptide AUROC</text>
+<rect x="85" y="120" width="490.7" height="435" fill="#FFF7ED" opacity="0.65"/>
+<text x="330.4" y="138" font-size="12.5" font-weight="700" text-anchor="middle" fill="#B45309">6-Far (비-A*02 · 학습/결정구조 모두 미지)</text>
+<text x="902.9" y="138" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1E3A8A">HLA-A*02:01 계열 (GILGFVFTL + NLV* 7종)</text>
+<line x1="575.7" y1="120" x2="575.7" y2="555" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="94.5" y="301.6" width="19.6" height="253.4" rx="2" fill="#64748B"/>
+<rect x="116.1" y="219.6" width="19.6" height="335.4" rx="2" fill="#1D4ED8"/>
+<rect x="137.7" y="523.5" width="19.6" height="31.5" rx="2" fill="#DC2626"/>
+<text x="125.9" y="214.6" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.71</text>
+<text x="125.9" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 125.9, 573.0)">RAKFKQLL (n=89)</text>
+<rect x="176.3" y="415.8" width="19.6" height="139.2" rx="2" fill="#64748B"/>
+<rect x="197.9" y="237.9" width="19.6" height="317.1" rx="2" fill="#1D4ED8"/>
+<rect x="219.5" y="438.4" width="19.6" height="116.6" rx="2" fill="#DC2626"/>
+<text x="207.7" y="232.9" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.69</text>
+<text x="207.7" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 207.7, 573.0)">LTDEMIAQY (n=90)</text>
+<rect x="258.1" y="307.8" width="19.6" height="247.2" rx="2" fill="#64748B"/>
+<rect x="279.7" y="306.1" width="19.6" height="248.9" rx="2" fill="#1D4ED8"/>
+<rect x="301.2" y="392.0" width="19.6" height="163.0" rx="2" fill="#DC2626"/>
+<text x="289.5" y="301.1" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.59</text>
+<text x="289.5" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 289.5, 573.0)">RLRAEAQVK (n=210)</text>
+<rect x="339.8" y="314.3" width="19.6" height="240.7" rx="2" fill="#64748B"/>
+<rect x="361.4" y="335.6" width="19.6" height="219.4" rx="2" fill="#1D4ED8"/>
+<rect x="383.0" y="401.6" width="19.6" height="153.4" rx="2" fill="#DC2626"/>
+<text x="371.2" y="330.6" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.55</text>
+<text x="371.2" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 371.2, 573.0)">IVTDFSVIK (n=209)</text>
+<rect x="421.6" y="362.3" width="19.6" height="192.7" rx="2" fill="#64748B"/>
+<rect x="443.2" y="349.7" width="19.6" height="205.3" rx="2" fill="#1D4ED8"/>
+<rect x="464.8" y="325.2" width="19.6" height="229.8" rx="2" fill="#DC2626"/>
+<text x="453.0" y="344.7" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.53</text>
+<text x="453.0" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 453.0, 573.0)">KLGGALQAK (n=210)</text>
+<rect x="503.4" y="332.9" width="19.6" height="222.1" rx="2" fill="#64748B"/>
+<rect x="525.0" y="367.6" width="19.6" height="187.4" rx="2" fill="#1D4ED8"/>
+<rect x="546.6" y="416.6" width="19.6" height="138.4" rx="2" fill="#DC2626"/>
+<text x="534.8" y="362.6" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.51</text>
+<text x="534.8" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 534.8, 573.0)">AVFDRKSDAK (n=210)</text>
+<rect x="585.2" y="216.7" width="19.6" height="338.3" rx="2" fill="#64748B"/>
+<rect x="606.8" y="250.6" width="19.6" height="304.4" rx="2" fill="#1D4ED8"/>
+<rect x="628.4" y="376.8" width="19.6" height="178.2" rx="2" fill="#DC2626"/>
+<text x="616.6" y="245.6" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.67</text>
+<text x="616.6" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 616.6, 573.0)">GILGFVFTL (n=210)</text>
+<rect x="667.0" y="311.9" width="19.6" height="243.1" rx="2" fill="#64748B"/>
+<rect x="688.6" y="263.5" width="19.6" height="291.5" rx="2" fill="#1D4ED8"/>
+<rect x="710.2" y="361.0" width="19.6" height="194.0" rx="2" fill="#DC2626"/>
+<text x="698.4" y="258.5" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.65</text>
+<text x="698.4" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 698.4, 573.0)">NLLPMVATV (n=71)</text>
+<rect x="748.8" y="305.5" width="19.6" height="249.5" rx="2" fill="#64748B"/>
+<rect x="770.4" y="282.6" width="19.6" height="272.4" rx="2" fill="#1D4ED8"/>
+<rect x="792.0" y="340.1" width="19.6" height="214.9" rx="2" fill="#DC2626"/>
+<text x="780.2" y="277.6" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.63</text>
+<text x="780.2" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 780.2, 573.0)">NLVPMIATV (n=74)</text>
+<rect x="830.6" y="278.3" width="19.6" height="276.7" rx="2" fill="#64748B"/>
+<rect x="852.2" y="296.2" width="19.6" height="258.8" rx="2" fill="#1D4ED8"/>
+<rect x="873.7" y="304.2" width="19.6" height="250.8" rx="2" fill="#DC2626"/>
+<text x="862.0" y="291.2" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.61</text>
+<text x="862.0" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 862.0, 573.0)">NLIPMVATV (n=74)</text>
+<rect x="912.3" y="342.5" width="19.6" height="212.5" rx="2" fill="#64748B"/>
+<rect x="933.9" y="296.2" width="19.6" height="258.8" rx="2" fill="#1D4ED8"/>
+<rect x="955.5" y="324.6" width="19.6" height="230.4" rx="2" fill="#DC2626"/>
+<text x="943.8" y="291.2" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.61</text>
+<text x="943.8" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 943.8, 573.0)">NMVPMVATV (n=74)</text>
+<rect x="994.1" y="379.9" width="19.6" height="175.1" rx="2" fill="#64748B"/>
+<rect x="1015.7" y="329.9" width="19.6" height="225.1" rx="2" fill="#1D4ED8"/>
+<rect x="1037.3" y="364.5" width="19.6" height="190.5" rx="2" fill="#DC2626"/>
+<text x="1025.5" y="324.9" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.56</text>
+<text x="1025.5" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 1025.5, 573.0)">NLVPMVATV (n=209)</text>
+<rect x="1075.9" y="360.0" width="19.6" height="195.0" rx="2" fill="#64748B"/>
+<rect x="1097.5" y="330.7" width="19.6" height="224.3" rx="2" fill="#1D4ED8"/>
+<rect x="1119.1" y="333.4" width="19.6" height="221.6" rx="2" fill="#DC2626"/>
+<text x="1107.3" y="325.7" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.56</text>
+<text x="1107.3" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 1107.3, 573.0)">NLVPMLATV (n=62)</text>
+<rect x="1157.7" y="373.8" width="19.6" height="181.2" rx="2" fill="#64748B"/>
+<rect x="1179.3" y="367.3" width="19.6" height="187.7" rx="2" fill="#1D4ED8"/>
+<rect x="1200.9" y="295.6" width="19.6" height="259.4" rx="2" fill="#DC2626"/>
+<text x="1189.1" y="362.3" font-size="10" font-weight="700" text-anchor="middle" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">0.51</text>
+<text x="1189.1" y="573.0" font-size="11" font-weight="600" text-anchor="end" transform="rotate(-32, 1189.1, 573.0)">QLVPMVATV (n=65)</text>
+</svg>

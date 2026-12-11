@@ -1,0 +1,25 @@
+
+=== M24 STAGE 2 SUMMARY (sorted by macro_auroc_8cl) ===
+                                       model  cv_macro_auroc  macro_auroc_14p  macro_auc01_14p  macro_auroc_8cl  macro_auc01_8cl  macro_auroc_6far  macro_auc01_6far  auroc_within  shortcut_gap
+            M24_ExtFull_plus_pMHC_delta_rank           0.590            0.599            0.112            0.597            0.121             0.592             0.111         0.582         0.013
+       M24_ExtFull_M12b_plus_pMHC_delta_rank           0.590            0.593            0.119            0.594            0.122             0.586             0.108         0.583         0.004
+             M24_ExtFull_plus_pMHC_delta_ens           0.595            0.592            0.112            0.589            0.121             0.584             0.113         0.578         0.011
+            M24_ExtClean_plus_pMHC_delta_ens           0.594            0.589            0.120            0.589            0.122             0.586             0.119         0.578         0.012
+               M24_ExtFull_plus_pMHC_all_ens           0.587            0.588            0.119            0.588            0.115             0.577             0.098         0.582         0.001
+   M24_ExtFull_plus_pMHC_delta_rank_residLen             NaN            0.575            0.099            0.586            0.113             0.585             0.104         0.570         0.014
+M24_DebiasedIface_plus_ExtFull_rank_residLen             NaN            0.578            0.103            0.580            0.122             0.561             0.112         0.578        -0.003
+    M24_ExtFull_plus_pMHC_delta_ens_residLen             NaN            0.568            0.100            0.579            0.112             0.579             0.105         0.564         0.015
+         M24_DebiasedIface_plus_ExtFull_rank           0.644            0.574            0.113            0.576            0.118             0.555             0.098         0.568         0.006
+          M24_DebiasedIface_plus_ExtFull_ens           0.659            0.565            0.110            0.572            0.117             0.550             0.094         0.565         0.001
+                       M24_pMHC_All_Only_ens           0.500            0.501            0.068            0.541            0.090             0.531             0.088         0.538        -0.062
+                     M24_pMHC_Delta_Only_ens           0.494            0.470            0.068            0.494            0.075             0.513             0.085         0.516        -0.074
+
+Univariate pMHC delta features (within-HLA):
+  + ratio_plddt_P_bound_unb: 0.5595
+  - induced_fit_pep_rmsd_std: 0.5593
+  + delta_plddt_P_mean: 0.5493
+  - delta_pep_rmsd_vs_unb: 0.5481
+  - ratio_pep_rmsd_bound_unb: 0.5473
+  - delta_pae_MP_mean: 0.5421
+
+[m24b] done in 373.1s

@@ -1,0 +1,82 @@
+{
+  "best_model": "M23_Extra3D_Only_ens",
+  "within_hla_coef_controlling_pep_V_len_best": 0.36676223717772655,
+  "spearman_best_vs_len_cdr3a_within": 0.08383833013887128,
+  "top_15_univariate_ext_features_within_hla": [
+    {
+      "feature": "rmsd3d_pep_cdr3a_mean",
+      "dir": "-",
+      "auroc": 0.5942731221782447
+    },
+    {
+      "feature": "rmsd3d_mhc_cdr3a_mean",
+      "dir": "-",
+      "auroc": 0.5882744699766824
+    },
+    {
+      "feature": "rmsd3d_pep_cdr3a_max",
+      "dir": "-",
+      "auroc": 0.5859237323259647
+    },
+    {
+      "feature": "std_pde_B_P_max",
+      "dir": "-",
+      "auroc": 0.5851422623397907
+    },
+    {
+      "feature": "std_ncont6_cdr3a_P",
+      "dir": "-",
+      "auroc": 0.5847594369619484
+    },
+    {
+      "feature": "rmsd3d_pep_cdr3_mean",
+      "dir": "-",
+      "auroc": 0.582911750840792
+    },
+    {
+      "feature": "rmsd3d_mhc_cdr3a_max",
+      "dir": "-",
+      "auroc": 0.5802762670412661
+    },
+    {
+      "feature": "std_bsa_pep_apolar_frac",
+      "dir": "-",
+      "auroc": 0.5793840624416666
+    },
+    {
+      "feature": "std_pde_A_P_mean",
+      "dir": "-",
+      "auroc": 0.5791151355233476
+    },
+    {
+      "feature": "std_pde_cdr3a_P_mean",
+      "dir": "-",
+      "auroc": 0.5788794289890562
+    },
+    {
+      "feature": "std_pde_A_P_min",
+      "dir": "-",
+      "auroc": 0.5783099366914396
+    },
+    {
+      "feature": "std_ncont6_cdr12_P",
+      "dir": "-",
+      "auroc": 0.5776486928569847
+    },
+    {
+      "feature": "std_pde_cdr3a_P_min",
+      "dir": "-",
+      "auroc": 0.5773686924773231
+    },
+    {
+      "feature": "rmsd3d_mhc_cdr3a_mid",
+      "dir": "-",
+      "auroc": 0.5762629282661174
+    },
+    {
+      "feature": "std_pde_B_P_mean",
+      "dir": "-",
+      "auroc": 0.5761078998073218
+    }
+  ]
+}

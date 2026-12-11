@@ -1,0 +1,6 @@
+                               model  cv_macro_auroc  macro_auroc_14p  macro_auc01_14p  macro_auroc_8cl  macro_auc01_8cl  macro_auroc_6far  macro_auc01_6far  auroc_within  shortcut_gap
+              M25c_GNN_PurePhys_NoAA           0.502            0.344            0.030            0.464            0.049             0.485             0.064         0.424         0.008
+     M25c_GNN_PurePhys_NoAA_residLen             NaN            0.470            0.031            0.477            0.049             0.474             0.063         0.497        -0.033
+         M25c_Hybrid_20PureGNN_80Tab           0.591            0.588            0.132            0.601            0.137             0.598             0.130         0.575         0.039
+M25c_Hybrid_20PureGNN_80Tab_residLen             NaN            0.568            0.113            0.589            0.128             0.590             0.125         0.567         0.030
+[m25c] done in 206.2s

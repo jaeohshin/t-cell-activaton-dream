@@ -1,0 +1,12 @@
+[m22] extracting extra 3D/PDE/RMSD/SASA features for 5000 complexes (16 workers)...
+  500/5000 (57.7s)
+  1000/5000 (119.5s)
+  1500/5000 (177.9s)
+  2000/5000 (222.1s)
+  2500/5000 (295.6s)
+  3000/5000 (365.6s)
+  3500/5000 (441.7s)
+  4000/5000 (498.7s)
+  4500/5000 (566.0s)
+  5000/5000 (636.3s)
+[m22] wrote 4996 complexes x 112 cols -> /data/work/dream/data/processed/extra_3d_features_5k.csv (636.6s)

@@ -311,5 +311,8 @@ L.append("""## 8. 결론과 권고
 | `runs/finish_all.sh` | 남은 파이프라인 전체를 세션 없이 돌리는 멱등 체인 스크립트 |
 """)
 
+import report_5k_overnight_section
+L.append(report_5k_overnight_section.section())
+
 open(f"{R}/REPORT.md", "w").write("\n".join(L) + "\n")
 print(f"wrote {R}/REPORT.md ({len(df)} models)")

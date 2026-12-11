@@ -1,0 +1,35 @@
+[m23] merged n=4996 (tr=3139, te=1857), ext_cols=111, total=219
+
+=== M23 STAGE 1 SUMMARY (sorted by macro_auroc_8cl) ===
+                                model  cv_macro_auroc  macro_auroc_14p  macro_auc01_14p  macro_auroc_8cl  macro_auc01_8cl  macro_auroc_6far  macro_auc01_6far  auroc_within  shortcut_gap
+                 M23_Extra3D_Only_ens           0.604            0.598            0.124            0.606            0.127             0.598             0.118         0.584         0.029
+     M23_Iface109_plus_Ext3D_rank_ens           0.659            0.596            0.104            0.597            0.110             0.572             0.085         0.589         0.009
+M23_Iface109_plus_Ext3D_rank_residLen             NaN            0.591            0.096            0.596            0.107             0.576             0.089         0.594         0.003
+     M23_Iface108_plus_Ext3D_rank_ens           0.660            0.590            0.104            0.588            0.118             0.556             0.093         0.586         0.008
+M23_Iface108_plus_Ext3D_rank_residLen             NaN            0.588            0.096            0.587            0.115             0.563             0.101         0.590         0.003
+          M23_Iface109_plus_Ext3D_ens           0.663            0.582            0.108            0.587            0.117             0.560             0.096         0.578         0.010
+ M23_Iface108_plus_Ext3D_ens_residLen             NaN            0.580            0.104            0.585            0.125             0.561             0.114         0.585        -0.002
+   M23_Iface109_plus_Ext3D_withinOnly           0.658            0.580            0.109            0.584            0.116             0.554             0.088         0.578         0.002
+  M23_Iface108_plus_Ext3D_noCDR12_ens           0.662            0.582            0.107            0.582            0.116             0.554             0.098         0.574         0.008
+          M23_Iface108_plus_Ext3D_ens           0.664            0.579            0.114            0.581            0.126             0.551             0.104         0.574         0.014
+                M23_Base_Iface109_ens           0.660            0.570            0.137            0.576            0.117             0.551             0.082         0.558         0.013
+          M23_Iface108_withinOnly_ens           0.663            0.564            0.125            0.576            0.112             0.553             0.085         0.557         0.014
+            M23_M19_Iface108_rank_ens           0.658            0.567            0.118            0.573            0.106             0.552             0.080         0.559         0.012
+                M23_Base_Iface108_ens           0.669            0.562            0.121            0.569            0.109             0.548             0.076         0.556         0.012
+                M23_ZeroML_3DRMSD_PDE             NaN            0.595            0.089            0.569            0.094             0.519             0.055         0.587        -0.036
+            M23_M19_Iface108_pairwise           0.576            0.574            0.073            0.566            0.060             0.566             0.059         0.561         0.006
+            M23_M19_Iface108_asym_top           0.584            0.569            0.081            0.558            0.062             0.558             0.060         0.556         0.003
+
+Top univariate M22 features (within-HLA):
+  - rmsd3d_pep_cdr3a_mean: 0.5943
+  - rmsd3d_mhc_cdr3a_mean: 0.5883
+  - rmsd3d_pep_cdr3a_max: 0.5859
+  - std_pde_B_P_max: 0.5851
+  - std_ncont6_cdr3a_P: 0.5848
+  - rmsd3d_pep_cdr3_mean: 0.5829
+  - rmsd3d_mhc_cdr3a_max: 0.5803
+  - std_bsa_pep_apolar_frac: 0.5794
+  - std_pde_A_P_mean: 0.5791
+  - std_pde_cdr3a_P_mean: 0.5789
+
+[m23] done in 635.6s

@@ -534,16 +534,21 @@ e(a, b) = −log[ f(a,b) / (f(a)·f(b)) ]
 | M11b · 구조만 (펩타이드 문자 제거, 구조 기반) | 0.952 | 0.500 | 0.049 | 0.326 | 0.481 | 0.155 |
 | M12 · 실험구조 접촉 포텐셜 CDR3β (학습 없음, 구조 기반) | – | 0.525 | 0.066 | 0.585 | 0.594 | 0.009 |
 | M12b · 접촉 포텐셜 α+β (학습 없음, 구조 기반) | – | 0.544 | 0.071 | 0.580 | 0.605 | 0.025 |
-| M16r_ergo2_released_vdjdb | – | 0.753 | 0.351 | 0.704 | 0.663 | -0.041 |
 | M16r_ergo2_released_mcpas | – | 0.620 | 0.045 | 0.604 | 0.605 | 0.001 |
-| M14r_nettcr_released | – | 0.756 | 0.317 | 0.716 | 0.719 | 0.003 |
-| M15a_tcren_official_cdr3 | – | 0.495 | 0.091 | 0.477 | 0.518 | 0.042 |
-| M14_nettcr_official | – | 0.527 | 0.046 | 0.459 | 0.469 | 0.010 |
-| M13c_enfoldx_ensemble | – | 0.540 | 0.160 | 0.591 | 0.516 | -0.075 |
-| M13a_single_structure | – | 0.492 | 0.068 | 0.511 | 0.472 | -0.039 |
-| M13b_enfoldx_ridge | – | 0.516 | 0.066 | 0.562 | 0.487 | -0.074 |
-| M16_ergo2_retrained | – | 0.495 | 0.041 | 0.428 | 0.517 | 0.089 |
+| M17a_enfoldx_plus_m12_3d_ens | – | 0.529 | 0.140 | 0.587 | 0.517 | -0.071 |
 | M15b_tcren_official_all | – | 0.532 | 0.136 | 0.502 | 0.569 | 0.068 |
+| M15a_tcren_official_cdr3 | – | 0.495 | 0.091 | 0.477 | 0.518 | 0.042 |
+| M14r_nettcr_released | – | 0.756 | 0.317 | 0.716 | 0.719 | 0.003 |
+| M16r_ergo2_released_vdjdb | – | 0.753 | 0.351 | 0.704 | 0.663 | -0.041 |
+| M13c_enfoldx_ensemble | – | 0.540 | 0.160 | 0.591 | 0.516 | -0.075 |
+| M13b_enfoldx_ridge | – | 0.516 | 0.066 | 0.562 | 0.487 | -0.074 |
+| M13a_single_structure | – | 0.492 | 0.068 | 0.511 | 0.472 | -0.039 |
+| M16_ergo2_retrained | – | 0.495 | 0.041 | 0.428 | 0.517 | 0.089 |
+| M17b_enfoldx_plus_nma_ens | – | 0.542 | 0.153 | 0.565 | 0.522 | -0.043 |
+| M17c_all_ens | – | 0.554 | 0.153 | 0.562 | 0.530 | -0.032 |
+| M17d_compact_physics_ens | – | 0.571 | 0.152 | 0.527 | 0.603 | 0.076 |
+| M14_nettcr_official | – | 0.527 | 0.046 | 0.459 | 0.469 | 0.010 |
+| M17d_compact_physics_ridge | – | 0.500 | 0.077 | 0.483 | 0.510 | 0.027 |
 
 무작위는 macro AUROC 0.5, macro AUC0.1 0.05다. 읽는 법은 두 번째와 세 번째 열의 차이다.
 **모든 학습 모델이 seen에서 0.93~0.95를 내고 unseen에서 0.5 근처로 떨어진다.**
@@ -567,16 +572,21 @@ e(a, b) = −log[ f(a,b) / (f(a)·f(b)) ]
 - **M11b · 구조만 (펩타이드 문자 제거, 구조 기반)** — CDR3/V-J + structure only; raw peptide sequence encoding removed. | 902 feats, 1023 trees, 40s
 - **M12 · 실험구조 접촉 포텐셜 CDR3β (학습 없음, 구조 기반)** — TCRen-style residue contact potential built from 220 experimental TCR-pMHC class I structures (STCRDab), 5.0 A heavy-atom cutoff, 3423 contacts. No training and no epitope labels are used at any point. CDR3b only, beta's own position map. 4s
 - **M12b · 접촉 포텐셜 α+β (학습 없음, 구조 기반)** — TCRen-style residue contact potential built from 220 experimental TCR-pMHC class I structures (STCRDab), 5.0 A heavy-atom cutoff, 3423 contacts. No training and no epitope labels are used at any point. CDR3b and CDR3a, each convolved with its own chain's position map, 0.65/0.35. 9s
-- **M16r_ergo2_released_vdjdb** — ERGO-II as released by the authors (1veajht: AE encoder, alpha+V/J+MHC+T-type), trained by them on vdjdb_train_samples.pickle (209316 pairs) and scored here with their own Loader/collate. Leakage-controlled: read macro_auroc_d0/_d1/_d2plus, not macro_auroc.
 - **M16r_ergo2_released_mcpas** — ERGO-II as released by the authors (1meajht: AE encoder, alpha+V/J+MHC+T-type), trained by them on mcpas_train_samples.pickle (69780 pairs) and scored here with their own Loader/collate. Leakage-controlled: read macro_auroc_d0/_d1/_d2plus, not macro_auroc.
-- **M14r_nettcr_released** — The authors' released NetTCR-2.2 pan model: all 20 shipped TFLite checkpoints (5x5 nested CV) averaged, inference copied from their make_webserver_prediction.py. The headline macro AUROC is NOT a generalisation number: of our 14 test peptides, 7 are identical to an authors'-train peptide and 6 are single substitutions of NLVPMVATV, which is. Only LTDEMIAQY (7 edits) meets the TAP challenge's >=4-edit requirement. Read macro_auroc_d0 / _d1 / _d2plus, not macro_auroc.
-- **M15a_tcren_official_cdr3** — Official TCRen potential summed over CDR3a/b-peptide contacts (5 A heavy atom) in Boltz-2 complexes; training-free.
-- **M14_nettcr_official** — Official NetTCR-2.2 code (authors' train_nettcr_2_2_pan.py, multi-kernel Conv1D over 6 CDR loops + peptide, BLOSUM50/5 encoding, inverse-log peptide sample weights) trained by us on our seen-peptide train/val split (387,097 / 52,710 rows), all 25 epochs (early-stopping patience 6 never triggered; best val loss 0.0770 at epoch 21). Only the .h5->.keras checkpoint format and a Keras-3 metric shape annotation were changed.
-- **M13c_enfoldx_ensemble** — enFoldX IMMREP25 configuration: uniform average of Ridge + boosted trees + RandomForest on the 212 ensemble features. | 212 features, train n=424, test n=315
-- **M13a_single_structure** — enFoldX 106 features from the single top-ranked Boltz-2 structure; the recipe the enFoldX paper attributes to the IMMREP25 top-8 submissions. | 106 features, train n=424, test n=315
-- **M13b_enfoldx_ridge** — enFoldX proper: mean+std of the 106 features over a 5-structure Boltz-2 ensemble, StandardScaler + L2 logistic regression. | 212 features, train n=424, test n=315
-- **M16_ergo2_retrained** — ERGO-II architecture exactly as published (AE CDR3 encoders, peptide LSTM, learned V/J/MHC/T-type embeddings, two MLP heads), retrained by us on our epitope-disjoint split with the authors' own hyperparameters (lr 1e-3, wd 1e-5, dropout 0.1, batch 512). Model selection on a seen-peptide validation fold. Every test peptide is >=5 edits from every training peptide, so this is the clean counterpart to M16r.
+- **M17a_enfoldx_plus_m12_3d_ens** — nan
 - **M15b_tcren_official_all** — Official TCRen potential summed over all TCR-peptide contacts in Boltz-2 complexes; training-free.
+- **M15a_tcren_official_cdr3** — Official TCRen potential summed over CDR3a/b-peptide contacts (5 A heavy atom) in Boltz-2 complexes; training-free.
+- **M14r_nettcr_released** — The authors' released NetTCR-2.2 pan model: all 20 shipped TFLite checkpoints (5x5 nested CV) averaged, inference copied from their make_webserver_prediction.py. The headline macro AUROC is NOT a generalisation number: of our 14 test peptides, 7 are identical to an authors'-train peptide and 6 are single substitutions of NLVPMVATV, which is. Only LTDEMIAQY (7 edits) meets the TAP challenge's >=4-edit requirement. Read macro_auroc_d0 / _d1 / _d2plus, not macro_auroc.
+- **M16r_ergo2_released_vdjdb** — ERGO-II as released by the authors (1veajht: AE encoder, alpha+V/J+MHC+T-type), trained by them on vdjdb_train_samples.pickle (209316 pairs) and scored here with their own Loader/collate. Leakage-controlled: read macro_auroc_d0/_d1/_d2plus, not macro_auroc.
+- **M13c_enfoldx_ensemble** — enFoldX IMMREP25 configuration: uniform average of Ridge + boosted trees + RandomForest on the 212 ensemble features. | 212 features, train n=424, test n=315
+- **M13b_enfoldx_ridge** — enFoldX proper: mean+std of the 106 features over a 5-structure Boltz-2 ensemble, StandardScaler + L2 logistic regression. | 212 features, train n=424, test n=315
+- **M13a_single_structure** — enFoldX 106 features from the single top-ranked Boltz-2 structure; the recipe the enFoldX paper attributes to the IMMREP25 top-8 submissions. | 106 features, train n=424, test n=315
+- **M16_ergo2_retrained** — ERGO-II architecture exactly as published (AE CDR3 encoders, peptide LSTM, learned V/J/MHC/T-type embeddings, two MLP heads), retrained by us on our epitope-disjoint split with the authors' own hyperparameters (lr 1e-3, wd 1e-5, dropout 0.1, batch 512). Model selection on a seen-peptide validation fold. Every test peptide is >=5 edits from every training peptide, so this is the clean counterpart to M16r.
+- **M17b_enfoldx_plus_nma_ens** — nan
+- **M17c_all_ens** — nan
+- **M17d_compact_physics_ens** — nan
+- **M14_nettcr_official** — Official NetTCR-2.2 code (authors' train_nettcr_2_2_pan.py, multi-kernel Conv1D over 6 CDR loops + peptide, BLOSUM50/5 encoding, inverse-log peptide sample weights) trained by us on our seen-peptide train/val split (387,097 / 52,710 rows), all 25 epochs (early-stopping patience 6 never triggered; best val loss 0.0770 at epoch 21). Only the .h5->.keras checkpoint format and a Keras-3 metric shape annotation were changed.
+- **M17d_compact_physics_ridge** — nan
 
 
 ## 5. 네 가지 함정
@@ -749,15 +759,20 @@ macro AUROC 0.53~0.54는 숫자만 보면 대단하지 않다. 구현 중간 단
 | M16r_ergo2_released_vdjdb | **0.704** | 0.663 | -0.041 | 0.753 |
 | M16r_ergo2_released_mcpas | **0.604** | 0.605 | 0.001 | 0.620 |
 | M13c_enfoldx_ensemble | **0.591** | 0.516 | -0.075 | 0.540 |
+| M17a_enfoldx_plus_m12_3d_ens | **0.587** | 0.517 | -0.071 | 0.529 |
 | M12_contact_potential ★구조 | **0.585** | 0.594 | 0.009 | 0.525 |
 | M12b_contact_potential_paired ★구조 | **0.580** | 0.605 | 0.025 | 0.544 |
 | M6_retrieval | **0.576** | 0.533 | -0.042 | 0.448 |
+| M17b_enfoldx_plus_nma_ens | **0.565** | 0.522 | -0.043 | 0.542 |
+| M17c_all_ens | **0.562** | 0.530 | -0.032 | 0.554 |
 | M13b_enfoldx_ridge | **0.562** | 0.487 | -0.074 | 0.516 |
+| M17d_compact_physics_ens | **0.527** | 0.603 | 0.076 | 0.571 |
 | M13a_single_structure | **0.511** | 0.472 | -0.039 | 0.492 |
 | M1_peptide_only | **0.508** | 0.611 | 0.103 | 0.500 |
 | M15b_tcren_official_all | **0.502** | 0.569 | 0.068 | 0.532 |
 | M5b_tulip_retrained | **0.501** | 0.454 | -0.048 | 0.505 |
 | M7_contrastive | **0.498** | 0.531 | 0.034 | 0.501 |
+| M17d_compact_physics_ridge | **0.483** | 0.510 | 0.027 | 0.500 |
 | M15a_tcren_official_cdr3 | **0.477** | 0.518 | 0.042 | 0.495 |
 | M9_negdesign_balanced | **0.464** | 0.583 | 0.119 | 0.516 |
 | M14_nettcr_official | **0.459** | 0.469 | 0.010 | 0.527 |
@@ -1088,4 +1103,52 @@ M13a → M13b 차이가 **앙상블 분산이 실제로 정보를 담고 있는�
 | `src/` | 데이터 구축·모델·평가 코드 |
 | `external/` | TULIP-TCR, NetTCR-2.2, ERGO-II, enFoldX, TCRen — 모두 공개 저장소 원본 |
 | `runs/finish_all.sh` | 남은 파이프라인 전체를 세션 없이 돌리는 멱등 체인 스크립트 |
+
+
+## 10. 5,000개 스케일업, 스캐폴드 제거(`M21`), 밤사이 심화 실험(`M22`–`M25`)
+
+741개 파일럿 이후 `cplx_5k` 코호트(5,000개 계층화 복합체, 정지코돈 4건 제외 **4,996개 유효**: `train 3,139 / test 1,857`, `within-HLA` 1:2 집중 배치)로 확장하고, 스캐폴드 제거(`M21`) 및 미사용 3D 물리 신호 발굴(`M22`–`M25`)을 순차 검증했다.
+
+### 10.1 스캐폴드 제거의 검증 (`M21`)
+
+- 전체 264개 구조 피처 중 TCR V-유전자/HLA 배경 스캐폴드 156개만 남긴 `Scaffold_Only_156d`는 `5-fold CV = 0.700`을 찍고도 unseen test에서 `0.502`로 붕괴했다.
+- 스캐폴드 156개를 제거하고 직접 접촉면 108개만 남긴 `Interface_Plus_Pep_108d`는 CV가 내려가면서(`0.698 → 0.666`) 테스트가 상승했다 (`14p 0.561`, `8-Cluster 0.568`, `6-Far 0.545`, `within-HLA 0.557`).
+
+### 10.2 밤사이 심화 실험 결과 (`M22`–`M25`)
+
+1. **1단계 (`M22`/`M23`/`M23b`) — 미사용 Boltz-2 출력 + 계면 물리화학 + 랭킹 결합:**
+   - 기존 스크립트가 읽지 않던 `pde_*.npz` 거리 오차 행렬, 비대칭 `pair_chains_iptm` (`P→A`, `P→B`), MHC/펩타이드 기준 Kabsch 정렬 5-seed 3D RMSD/RMSF, 계면 $\Delta\text{SASA}$(총/비극성/극성) 및 수소결합·염다리·소수성·방향족 접촉을 추출했다 (`extra_3d_features_5k.csv`, `4,996 × 111`열).
+   - 전역 신뢰도를 제외한 103개 순수 계면 피처 + within-peptide 랭킹(`Ext_Clean_NoGlobalConf_rank`)이 **`8-Cluster 0.607 (AUC₀.₁ 0.138)`**, **`6-Far 0.601 (AUC₀.₁ 0.129)`**, **`within-HLA 0.583`**을 달성했고, 길이 잔차 제거 후에도 `6-Far 0.592 (AUC₀.₁ 0.126)`가 유지됐다.
+   - 분해 감사 결과 **$\Delta\text{SASA}$·접촉화학 44개(`Ext_Biophys_SASA_only`)** 단독으로 `8-Cluster 0.604`, `6-Far 0.587`을 기록해 최대 기여군임을 확인했다.
+2. **2단계 (`M24`/`M24b`) — 142종 단독 `pMHC(M+P)` 폴딩 및 `Bound − Unbound` 델타:**
+   - 142종 고유 `(peptide, HLA)`를 Boltz-2 5-seed로 별도 폴딩(19분 17초)해 유도 적합 델타를 추출했다.
+   - 단일 변수 방향은 물리 가설과 일치했으나(`+ratio_plddt_P_bound_unb = 0.560`, `-induced_fit_pep_rmsd_std = 0.559`) `shortcut_gap` 억제(`+0.028 → +0.001~+0.013`) 대비 일반화는 `8-Cluster 0.597`, `6-Far 0.592`로 1단계 주력 대비 소폭 낮았다.
+3. **3단계 (`M25a`–`M25c`) — 5-seed 3D 계면 그래프 신경망(MIL Cross-Attention):**
+   - 노드에 10차원 아미노산 물리화학(Atchley) 벡터를 포함하면 `CV 0.673 → 8-Cluster 0.463 / 6-Far 0.441`로 90개 학습 펩타이드 암기 붕괴가 재발했다.
+   - Atchley 벡터를 제거한 순수 물리 GNN(`M25c_GNN_PurePhys_NoAA`)은 `CV 0.502`로 암기가 소멸했으나 `8-Cluster 0.464`에 머물러, 현재 규모(`3,139` 학습 복합체)에서는 **명시적 물리 불변량($\Delta\text{SASA}$·3D RMSD·PDE·H-결합) + 저자유도 랭킹 앙상블**이 압도적으로 유리함을 확인했다.
+
+### 10.3 5k 최종·심화 모델 비교표 (`n = 1,857` test)
+
+| 모델 | CV AUROC | 14-Peptide (`AUC₀.₁`) | **8-Cluster (`AUC₀.₁`)** | **6-Far (`AUC₀.₁`)** | `within-HLA` | `shortcut_gap` |
+|---|---:|---:|---:|---:|---:|---:|
+| `Interface_Plus_Pep_108d` | 0.666 | 0.561 (0.131) | 0.568 (0.120) | 0.545 (0.095) | 0.557 | 0.006 |
+| `Interface_Plus_Pep_M12b_109d` | 0.655 | 0.565 (0.127) | 0.570 (0.115) | 0.545 (0.087) | 0.560 | -0.002 |
+| `Ext_Clean_NoGlobalConf_rank` | 0.585 | 0.599 (0.131) | 0.607 (0.138) | 0.601 (0.129) | 0.583 | 0.041 |
+| `Ext_Full_111d_rank` | 0.592 | 0.604 (0.119) | 0.611 (0.127) | 0.603 (0.120) | 0.588 | 0.028 |
+| `Ext_Biophys_SASA_only` | 0.561 | 0.574 (0.089) | 0.604 (0.117) | 0.587 (0.076) | 0.579 | 0.034 |
+| `M23_Iface109_plus_Ext3D_rank_ens` | 0.659 | 0.596 (0.104) | 0.597 (0.110) | 0.572 (0.085) | 0.589 | 0.009 |
+| `Ext_Clean_NoGlobalConf_residLen` | – | 0.571 (0.114) | 0.592 (0.130) | 0.592 (0.126) | 0.568 | 0.035 |
+| `M24_ExtFull_plus_pMHC_delta_rank` | 0.590 | 0.599 (0.112) | 0.597 (0.121) | 0.592 (0.111) | 0.582 | 0.013 |
+| `M25_GNN_5seed_MIL` | 0.673 | 0.503 (0.061) | 0.463 (0.040) | 0.441 (0.037) | 0.483 | 0.030 |
+| `M25c_GNN_PurePhys_NoAA` | 0.502 | 0.344 (0.030) | 0.464 (0.049) | 0.485 (0.064) | 0.424 | 0.008 |
+
+전체 74행 마스터 비교표: `results/M26_overnight_master_table.csv`, 단계별 상세 로그: `results/OVERNIGHT_PROGRESS.md`.
+
+### 10.4 요약 시각화
+
+![전체 실험 궤적](figs/overnight_01_trajectory.png)
+
+![피처군 분해 및 단일 물리 신호](figs/overnight_02_ablation.png)
+
+![14종 펩타이드별 성능 변화](figs/overnight_03_per_peptide.png)
 

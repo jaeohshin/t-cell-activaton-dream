@@ -1,0 +1,57 @@
+{
+  "best_model": "M24_ExtFull_plus_pMHC_delta_rank",
+  "within_hla_coef_controlling_pep_V_len_best": 0.32378324897903427,
+  "spearman_best_vs_len_cdr3a_within": 0.06406827684460921,
+  "univariate_pmhc_deltas_within": [
+    {
+      "feature": "ratio_plddt_P_bound_unb",
+      "dir": "+",
+      "auroc_within": 0.5594676512555723
+    },
+    {
+      "feature": "induced_fit_pep_rmsd_std",
+      "dir": "-",
+      "auroc_within": 0.5592920577971405
+    },
+    {
+      "feature": "delta_plddt_P_mean",
+      "dir": "+",
+      "auroc_within": 0.5493291064349466
+    },
+    {
+      "feature": "delta_pep_rmsd_vs_unb",
+      "dir": "-",
+      "auroc_within": 0.5480793872262877
+    },
+    {
+      "feature": "ratio_pep_rmsd_bound_unb",
+      "dir": "-",
+      "auroc_within": 0.5472741883943797
+    },
+    {
+      "feature": "delta_pae_MP_mean",
+      "dir": "-",
+      "auroc_within": 0.5421155373318021
+    },
+    {
+      "feature": "induced_fit_pep_mid_rmsd",
+      "dir": "-",
+      "auroc_within": 0.5250718984025741
+    },
+    {
+      "feature": "induced_fit_pep_rmsd_min_ensemble",
+      "dir": "-",
+      "auroc_within": 0.5166940339354132
+    },
+    {
+      "feature": "induced_fit_pep_rmsd_mean",
+      "dir": "-",
+      "auroc_within": 0.5133166282259366
+    },
+    {
+      "feature": "delta_iptm_MP",
+      "dir": "-",
+      "auroc_within": 0.5046540176099673
+    }
+  ]
+}

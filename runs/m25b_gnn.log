@@ -1,0 +1,31 @@
+[m25b] running on device=cuda
+  fold 0 done (69.2s)
+  fold 1 done (137.0s)
+  fold 2 done (202.6s)
+  fold 3 done (270.9s)
+  fold 4 done (336.7s)
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+/data/work/dream/env/boltz/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1196: UserWarning: l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)
+  warnings.warn(
+
+=== M25 STAGE 3 GNN + HYBRID SUMMARY ===
+                          model  cv_macro_auroc  macro_auroc_14p  macro_auc01_14p  macro_auroc_8cl  macro_auc01_8cl  macro_auroc_6far  macro_auc01_6far  auroc_within  shortcut_gap
+               M25_Tab_Ext_pMHC           0.592            0.592            0.135            0.602            0.137             0.598             0.128         0.578         0.044
+         M25_Hybrid_30GNN_70Tab           0.643            0.587            0.133            0.593            0.129             0.585             0.120         0.567         0.047
+      M25_Tab_Ext_pMHC_residLen             NaN            0.571            0.114            0.592            0.130             0.592             0.126         0.568         0.035
+M25_Hybrid_30GNN_70Tab_residLen             NaN            0.567            0.114            0.580            0.115             0.577             0.106         0.562         0.028
+         M25_Hybrid_50GNN_50Tab           0.670            0.579            0.131            0.575            0.115             0.563             0.099         0.551         0.047
+M25_Hybrid_50GNN_50Tab_residLen             NaN            0.559            0.120            0.563            0.103             0.557             0.089         0.552         0.018
+              M25_GNN_5seed_MIL           0.673            0.503            0.061            0.463            0.040             0.441             0.037         0.483         0.030
+     M25_GNN_5seed_MIL_residLen             NaN            0.501            0.067            0.456            0.037             0.439             0.032         0.494        -0.020
+
+[m25b] total elapsed: 344.7s

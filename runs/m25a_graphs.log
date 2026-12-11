@@ -1,0 +1,12 @@
+[m25a] building 5-seed interface graphs for 5000 complexes...
+  500/5000 (112.9s)
+  1000/5000 (197.2s)
+  1500/5000 (285.9s)
+  2000/5000 (354.5s)
+  2500/5000 (428.0s)
+  3000/5000 (510.8s)
+  3500/5000 (627.4s)
+  4000/5000 (758.7s)
+  4500/5000 (896.5s)
+  5000/5000 (997.1s)
+[m25a] saved 4996 graphs -> /data/work/dream/data/processed/interface_graphs_5k.pt (997.9s)

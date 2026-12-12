@@ -162,11 +162,13 @@ def make_fig_progression(lang):
         ("확장 3D 계면 103d (M23)" if is_kr else "Clean 3D Iface 103d (M23)", "good", 0.585, 0.607, 0.601, 0.597),
         ("+물리·전단 114d (M29b)" if is_kr else "+Physics & Shear 114d (M29b)", "good", 0.593, 0.611, 0.597, 0.607),
         ("Within-HLA 차분 103d (M30)" if is_kr else "Within-HLA Diff 103d (M30)", "good", 0.594, 0.610, 0.605, 0.599),
-        ("+TAPAS 5-시드 126d (M31 ★)" if is_kr else "+TAPAS 5-Seed 126d (M31 ★)", "best", 0.592, 0.613, 0.607, 0.607),
+        ("+NMA·직교동역학 138d (M32 과적합)" if is_kr else "+NMA/OrthDyn 138d (M32 overfit)", "trap", 0.658, 0.562, 0.536, 0.565),
+        ("+TAPAS 5-시드 126d (M31)" if is_kr else "+TAPAS 5-Seed 126d (M31)", "good", 0.592, 0.613, 0.607, 0.607),
+        ("+MD5 비대칭 131d (M32b 최고 ★)" if is_kr else "+MD5 Asymmetry 131d (M32b ★)", "best", 0.595, 0.615, 0.611, 0.609),
     ]
 
-    W, H = 1280, 740
-    ml, mr, mt, mb = 290, 85, 118, 62
+    W, H = 1280, 780
+    ml, mr, mt, mb = 290, 85, 118, 96
     pw, ph = W - ml - mr, H - mt - mb
     xmin, xmax = 0.42, 0.74
     # Break axis > 0.74 visually for CV 0.93-0.99 or plot unseen [0.42..0.74] + annotation badge for Seen CV!
@@ -181,9 +183,9 @@ def make_fig_progression(lang):
     svg = svg_header(W, H)
     title = ("미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, n = 1,857)" if is_kr
              else "Unseen-Peptide Generalization Trajectory (VDJdb 5K Test, n = 1,857)")
-    sub = ("기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 후 3D 계면+5시드 기하가 0.613 달성"
+    sub = ("기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 + 5-시드 TAPAS + MD 비대칭이 0.615 달성"
            if is_kr else
-           "Sequence & scaffold models memorize Seen CV (0.70–0.99) then collapse on unseen peptides; interface physics + 5-seed geometry reach 0.613")
+           "Sequence & scaffold models memorize Seen CV (0.70–0.99) then collapse on unseen peptides; interface physics + MD5 asymmetry reach 0.615")
     svg.append(f'<text x="36" y="40" font-size="21" font-weight="700">{esc(title)}</text>')
     svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
 
@@ -249,11 +251,11 @@ def make_fig_progression(lang):
         svg.append(f'<rect x="{x_cv_col+12}" y="{yc-11:.1f}" width="66" height="22" rx="11" fill="{cv_bg}"/>')
         svg.append(f'<text x="{x_cv_col+45}" y="{yc+4:.1f}" font-size="12" text-anchor="middle" font-weight="700" fill="{cv_col}">{cv:.3f}</text>')
 
-    # Callout for M31 AUC0.1
-    badge = ("★ M31 AUC₀.₁ = 0.154 [McClish 0.555], 6-Far 0.140" if is_kr
-             else "★ M31 AUC₀.₁ = 0.154 [McClish 0.555], 6-Far 0.140")
-    svg.append(f'<rect x="{ml+12}" y="{mt+ph-40}" width="380" height="26" rx="13" fill="#DCFCE7" stroke="{GREEN}" stroke-width="1"/>')
-    svg.append(f'<text x="{ml+202}" y="{mt+ph-23}" font-size="12" text-anchor="middle" font-weight="700" fill="{GREEN}">{esc(badge)}</text>')
+    # Callout for M32b placed cleanly below x-axis title
+    badge = ("★ M32b_PlusMD5: 8-Cl 0.615 · 6-Far 0.611 · AUC₀.₁ 0.141 [McClish 0.548] · _residLen 0.609" if is_kr
+             else "★ M32b_PlusMD5: 8-Cl 0.615 · 6-Far 0.611 · AUC₀.₁ 0.141 [McClish 0.548] · _residLen 0.609")
+    svg.append(f'<rect x="{ml+12}" y="{mt+ph+58}" width="555" height="26" rx="13" fill="#DCFCE7" stroke="{GREEN}" stroke-width="1"/>')
+    svg.append(f'<text x="{ml+289}" y="{mt+ph+75}" font-size="11.5" text-anchor="middle" font-weight="700" fill="{GREEN}">{esc(badge)}</text>')
     svg.append("</svg>")
     write_and_render(f"fig_progression_{lang}", svg)
 
@@ -596,8 +598,8 @@ def make_fig_strategy_pipeline(lang):
          "1단계: 3D 공동접힘 + 결합 필터" if is_kr else "Stage 1: Cofolding + Binding Gate",
          [
              "• 5-시드 구조 생성기 비교/전환:" if is_kr else "• 5-Seed Multi-Predictor Cofolding:",
-             "  - AlphaFold 3 / Protenix2 (템플릿)" if is_kr else "  - AlphaFold 3 / Protenix2 (templates)",
-             "  - [파일럿 1K GPU 실행 중: Job 495566]" if is_kr else "  - [1K AF3 pilot active: Job 495566]",
+             "  - AlphaFold 3 (MMseqs2 고속 MSA)" if is_kr else "  - AlphaFold 3 (fast MMseqs2 MSA)",
+             "  - Boltz-2 (HLA-only 5-시드 유지)" if is_kr else "  - Boltz-2 (keep HLA-only 5-seed)",
              "• TAPAS 핵심 결합 신호 (4d+11d):" if is_kr else "• Calibrated Binding Features:",
              "  - pDockQ2 (pMHC/TCR), avgipAE" if is_kr else "  - pDockQ2 (pMHC/TCR), avgipAE",
              "  - 고신뢰 접촉 비율 (pLDDT≥70)" if is_kr else "  - Confident 5Å contacts (PAE≤10)",
@@ -638,13 +640,123 @@ def make_fig_strategy_pipeline(lang):
             svg.append(f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{TEXT}" stroke-width="2.4"/>')
             svg.append(f'<polygon points="{ax2},{ay} {ax2-9},{ay-6} {ax2-9},{ay+6}" fill="{TEXT}"/>')
 
-    foot = ("목표: 단일 구조·서열 한계(0.50)와 현재 3D 기준선(0.613)을 넘어, 보정된 예측기 + 활성화 물리로 대회 SOTA 돌파"
+    foot = ("목표: Boltz-2 3D 최고선(M32b: 8-Cl 0.615, 6-Far 0.611)과 교정된 AF3+MMseqs2 결합(0.610 파일럿)을 1,858 테스트·IMMREP25로 확장"
             if is_kr else
-            "Goal: Bridge from sequence baseline (0.50) and our Boltz-2 3D baseline (0.613) to calibrated AF3/Protenix2 + catch-bond physics")
+            "Goal: Scale our Boltz-2 3D best (M32b: 8-Cl 0.615, 6-Far 0.611) + calibrated AF3+MMseqs2 stack (0.610 pilot) across VDJdb 1,858 & IMMREP25")
     svg.append(f'<rect x="36" y="432" width="1208" height="32" rx="6" fill="#F1F5F9" stroke="{BORDER}"/>')
     svg.append(f'<text x="640" y="453" font-size="12.5" text-anchor="middle" font-weight="700" fill="{NAVY_DARK}">{esc(foot)}</text>')
     svg.append("</svg>")
     write_and_render(f"fig_strategy_pipeline_{lang}", svg)
+
+
+def make_fig_engine_4way(lang):
+    """4-Way Engine & MSA Consistency + Cross-Model Stack Proof (vdjdb_af3_100, n=100 pairs)."""
+    is_kr = lang == "kr"
+    W, H = 1280, 560
+    svg = svg_header(W, H)
+    title = ("Co-folding 예측기 × MSA 4종 교차 비교 및 앙상블 시너지 (vdjdb_af3_100, n = 100쌍)" if is_kr
+             else "4-Way Cofolding × MSA Consistency & Cross-Engine Stacking (vdjdb_af3_100, n = 100 Pairs)")
+    sub = ("4개 미지 펩타이드(40 Pos vs 60 Within-HLA Neg) 검증 · Boltz-2(HLA-only)의 강제 도킹 기하와 AF3(MMseqs2)의 교정된 신뢰도가 서로 보완적 시너지 입증"
+           if is_kr else
+           "4 unseen peptides (40 Pos vs 60 Within-HLA Neg) · Forced docking in Boltz-2 (HLA-only) and calibrated confidence in AF3 (MMseqs2) are complementary")
+    svg.append(f'<text x="36" y="40" font-size="20" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    # Left panel: Model/Stack AUROC comparison
+    svg.append(f'<rect x="36" y="88" width="690" height="440" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    ltitle = "① 엔진·MSA별 Macro 4p AUROC (주황 원: 길이통제 _residLen)" if is_kr else "1. Macro 4p AUROC Across Regimes (Orange Dot: _residLen)"
+    svg.append(f'<text x="58" y="118" font-size="15" font-weight="700" fill="{NAVY_DARK}">{esc(ltitle)}</text>')
+
+    l_rows = [
+        ("Boltz-2 Full MMseqs2 (0-Shot 4Conf)" if is_kr else "Boltz-2 Full MMseqs2 (0-Shot 4Conf)", 0.451, 0.453, RED),
+        ("AF3 Jackhmmer + Tmpl (2.5h MSA)" if is_kr else "AF3 Jackhmmer + Tmpl (2.5h MSA)", 0.508, 0.498, RED),
+        ("STACK: Boltz2_M32b + Boltz2_FullMSA" if is_kr else "STACK: Boltz2_M32b + Boltz2_FullMSA", 0.512, 0.527, ORANGE),
+        ("AF3 MMseqs2 (3m MSA, No Tmpl)" if is_kr else "AF3 MMseqs2 (3m MSA, No Tmpl)", 0.557, 0.536, TEAL),
+        ("Boltz-2 HLA-only M32b (Train3142)" if is_kr else "Boltz-2 HLA-only M32b (Train3142)", 0.587, 0.597, NAVY),
+        ("STACK: Boltz2_M32b + AF3_MMseqs2 ★" if is_kr else "STACK: Boltz2_M32b + AF3_MMseqs2 ★", 0.610, 0.613, NAVY_DARK),
+    ]
+    lx0, lpw, lmt, lph = 315, 325, 148, 320
+    xmin, xmax = 0.42, 0.64
+
+    def lsx(v):
+        return lx0 + (v - xmin) / (xmax - xmin) * lpw
+
+    for tk in [0.45, 0.50, 0.55, 0.60]:
+        x = lsx(tk)
+        dash = 'stroke-dasharray="5,4"' if tk == 0.50 else ""
+        sc = RED if tk == 0.50 else GRAY_LIGHT
+        svg.append(f'<line x1="{x:.1f}" y1="{lmt}" x2="{x:.1f}" y2="{lmt+lph}" stroke="{sc}" stroke-width="{1.5 if tk==0.5 else 1}" {dash}/>')
+        svg.append(f'<text x="{x:.1f}" y="{lmt+lph+20}" font-size="11.5" text-anchor="middle" fill="{MUTED}">{tk:.2f}</text>')
+    svg.append(f'<text x="{lx0+lpw*0.5:.1f}" y="{lmt+lph+42}" font-size="12" text-anchor="middle" font-weight="600">{"4종 펩타이드 Macro AUROC (100쌍 파일럿)" if is_kr else "4-Peptide Macro AUROC (100-Pair Pilot)"}</text>')
+
+    for i, (lbl, auc, res, col) in enumerate(l_rows):
+        yc = lmt + (i + 0.5) * (lph / len(l_rows))
+        if i == len(l_rows) - 1:
+            svg.append(f'<rect x="50" y="{yc-22:.1f}" width="662" height="44" rx="5" fill="#EFF6FF" stroke="{NAVY}" stroke-width="1"/>')
+        svg.append(f'<text x="{lx0-10}" y="{yc+4:.1f}" font-size="11.5" text-anchor="end" font-weight="{"700" if i==len(l_rows)-1 else "500"}">{esc(lbl)}</text>')
+        x0 = lsx(xmin)
+        bw = max(4, lsx(auc) - x0)
+        svg.append(f'<rect x="{x0:.1f}" y="{yc-10:.1f}" width="{bw:.1f}" height="20" rx="3" fill="{col}"/>')
+        xr = lsx(res)
+        svg.append(f'<circle cx="{xr:.1f}" cy="{yc:.1f}" r="5" fill="{ORANGE}" stroke="#FFFFFF" stroke-width="1.3"/>')
+        tx = max(x0 + bw, xr) + 8
+        svg.append(f'<text x="{tx:.1f}" y="{yc+4:.1f}" font-size="11.5" font-weight="700" fill="{col}">{auc:.3f} ({res:.3f})</text>')
+
+    # Right panel: pDockQ2 median + Key engineering decisions
+    svg.append(f'<rect x="746" y="88" width="498" height="440" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    rtitle = "② 왜 이런 차이가 나는가? pDockQ2 중앙값 & MSA 결론" if is_kr else "2. Why Opposite Regimes? Median pDockQ2 & MSA Lessons"
+    svg.append(f'<text x="768" y="118" font-size="15" font-weight="700" fill="{NAVY_DARK}">{esc(rtitle)}</text>')
+    svg.append(f'<rect x="768" y="132" width="13" height="10" rx="2" fill="{GREEN}"/>')
+    svg.append(f'<text x="786" y="141" font-size="11.5" font-weight="600">{"양성 Pos (n=40)" if is_kr else "Positive (n=40)"}</text>')
+    svg.append(f'<rect x="910" y="132" width="13" height="10" rx="2" fill="{SLATE}"/>')
+    svg.append(f'<text x="928" y="141" font-size="11.5" font-weight="600">{"동일 HLA 음성 Neg (n=60)" if is_kr else "Within-HLA Neg (n=60)"}</text>')
+
+    regimes = [
+        ("Boltz-2 (HLA-only)", 0.818, 0.842, "100% / 98.3% docked"),
+        ("Boltz-2 (Full MMseqs2)", 0.863, 0.871, "100% / 100% (더 과포화!)"),
+        ("AF3 (MMseqs2 no tmpl)", 0.095, 0.059, "100% / 93.3% (신호 보존!)"),
+    ] if is_kr else [
+        ("Boltz-2 (HLA-only)", 0.818, 0.842, "100% / 98.3% docked"),
+        ("Boltz-2 (Full MMseqs2)", 0.863, 0.871, "100% / 100% (even tighter!)"),
+        ("AF3 (MMseqs2 no tmpl)", 0.095, 0.059, "100% / 93.3% (calibrated!)"),
+    ]
+    rx0, rpw, rmt, rph = 915, 210, 158, 195
+    for tk in [0.0, 0.4, 0.8, 1.0]:
+        x = rx0 + tk * rpw
+        svg.append(f'<line x1="{x:.1f}" y1="{rmt}" x2="{x:.1f}" y2="{rmt+rph}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{x:.1f}" y="{rmt+rph+17}" font-size="11" text-anchor="middle" fill="{MUTED}">{tk:.1f}</text>')
+
+    for i, (lbl, pv, nv, note) in enumerate(regimes):
+        yc = rmt + (i + 0.5) * (rph / 3.0)
+        svg.append(f'<text x="{rx0-10}" y="{yc-2:.1f}" font-size="11.5" text-anchor="end" font-weight="600">{esc(lbl)}</text>')
+        svg.append(f'<text x="{rx0-10}" y="{yc+13:.1f}" font-size="10" text-anchor="end" fill="{MUTED}">{esc(note)}</text>')
+        pw_b = max(4, pv * rpw)
+        nw_b = max(4, nv * rpw)
+        svg.append(f'<rect x="{rx0:.1f}" y="{yc-14:.1f}" width="{pw_b:.1f}" height="11" rx="2" fill="{GREEN}"/>')
+        svg.append(f'<text x="{rx0+pw_b+5:.1f}" y="{yc-5:.1f}" font-size="10.5" font-weight="700" fill="{GREEN}">{pv:.3f}</text>')
+        svg.append(f'<rect x="{rx0:.1f}" y="{yc+2:.1f}" width="{nw_b:.1f}" height="11" rx="2" fill="{SLATE}"/>')
+        svg.append(f'<text x="{rx0+nw_b+5:.1f}" y="{yc+11:.1f}" font-size="10.5" font-weight="700" fill="{SLATE}">{nv:.3f}</text>')
+
+    # Decision callout box inside right panel
+    svg.append(f'<rect x="768" y="388" width="454" height="122" rx="6" fill="#ECFDF5" stroke="{TEAL}" stroke-width="1.2"/>')
+    notes = [
+        "100쌍 실험이 확정한 실전 규칙 4가지:",
+        "1) MMseqs2(196체인 3분 08초) > Jackhmmer(2.5시간, 양성 7.5% 미도킹)",
+        "2) Boltz-2에는 Full MSA 금지 (RLRAEAQVK 역전) -> HLA-only 유지",
+        "3) AF3+MMseqs2는 GILGFVFTL 0.893 & -염다리(4.5Å) 0.685 발견",
+        "4) Boltz2_M32b + AF3_MMseqs2 50:50 결합 -> 0.610 (_residLen 0.613)!",
+    ] if is_kr else [
+        "Four Concrete Engineering Rules From 100-Pair Audit:",
+        "1) Use GPU MMseqs2 (3m08s for 196 chains) & drop Jackhmmer (2.5h)",
+        "2) Keep Boltz-2 HLA-only (Full MSA inverted RLRAEAQVK 0.14–0.35)",
+        "3) AF3+MMseqs2 excels on GILGFVFTL (0.893) & -salt_bridges (0.685)",
+        "4) Boltz2_M32b + AF3_MMseqs2 50:50 stack -> 0.610 (_residLen 0.613)!",
+    ]
+    for k, ln in enumerate(notes):
+        svg.append(f'<text x="780" y="{410+k*21}" font-size="{12 if k==0 else 11}" font-weight="{"700" if k==0 else "500"}" fill="{TEXT}">{esc(ln)}</text>')
+
+    svg.append("</svg>")
+    write_and_render(f"fig_engine_4way_{lang}", svg)
 
 
 if __name__ == "__main__":
@@ -653,6 +765,7 @@ if __name__ == "__main__":
         make_fig_progression(lang)
         make_fig_immrep_tapas(lang)
         make_fig_boltz_overconf(lang)
+        make_fig_engine_4way(lang)
         make_fig_smd_compare(lang)
         make_fig_strategy_pipeline(lang)
     print("All report figures generated cleanly.")

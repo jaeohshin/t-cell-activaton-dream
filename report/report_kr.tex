@@ -29,8 +29,8 @@
 \begin{enumerate}
   \item \textbf{무엇이 다른가:} 지난 대회(\texttt{IMMREP25})가 ``TCR과 pMHC가 \textit{붙는가(Binding)}''만 예측했다면, \texttt{CASP-DREAM TAP}은 ``붙은 뒤 \textit{T세포를 켜는가(Activation)}''까지 예측하는 2단계 문제입니다. 결합해도 신호를 못 켜는 복합체(예: 6BJ3 등)가 많아 구조만 예쁘게 접히는 것으로는 부족합니다.
   \item \textbf{왜 기존 모델은 망가지는가:} 서열 기반 SOTA(NetTCR-2.2, ERGO-II, ESM-2)는 학습 펩타이드는 0.94–0.99로 외우지만 \textbf{처음 보는 펩타이드(Unseen)에서는 0.47–0.52(무작위 수준)}로 붕괴합니다. 3D 특징이라도 단백질 배경 스캐폴드나 CDR3 길이 편향을 통제하지 않으면 가짜 점수만 오릅니다.
-  \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.613} (비-$A^*02$ 원거리 표적 \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish 환산 \textbf{0.555}])까지 상승했고, 길이 편향을 제거해도 \textbf{0.607}이 유지되었습니다.
-  \item \textbf{결정적 병목과 돌파구:} Boltz-2 단일 구조 신뢰도(\texttt{avgipae} $\approx 0.99$, \texttt{pDockQ2} $\approx 0.83$)는 양성과 동일 HLA 내 음성을 거의 구분하지 못해(\texttt{0.499}) 과포화 상태입니다. 반면 IMMREP25 우승 전략 \texttt{TAPAS}는 \textbf{AlphaFold 3(AF3) 신뢰도 4개 지표만으로 0.621}을 얻었습니다. 따라서 \textbf{AF3/Protenix2로 신뢰도를 보정}하고 \textbf{5-시드 기계적·동역학 특징}을 얹는 2단계 전략이 가장 유력합니다.
+  \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학 + MD 비대칭 5종(\texttt{M32b})}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.615} (비-$A^*02$ 원거리 표적 \texttt{6-Far} \textbf{0.611}, Raw $\text{AUC}_{0.1}$ \textbf{0.141} [McClish \textbf{0.548}]; \texttt{M31}은 0.613 / Raw $\text{AUC}_{0.1}$ 0.154 [McClish 0.555])까지 상승했고, 길이 편향을 제거해도 \textbf{0.609} (\texttt{6-Far} \textbf{0.610})가 유지되었습니다.
+  \item \textbf{결정적 병목과 실증 돌파구:} Boltz-2 단일 구조 신뢰도(\texttt{avgipae} $\approx 0.99$, \texttt{pDockQ2} $\approx 0.82\text{–}0.87$)는 과포화되어 단독으론 실패(\texttt{0.451–0.499})합니다. 100쌍 4종 교차 실험에서 \textbf{AF3 + 고속 GPU MMseqs2(196체인 3분 08초)}는 신뢰도를 복원했고(\texttt{pDockQ2} 중앙값 Pos 0.095 vs Neg 0.059), \textbf{Boltz-2(HLA-only M32b)와 50:50 결합 시 0.587 $\rightarrow$ 0.610 (\texttt{\_residLen} 0.613, Blend McClish $\text{AUC}_{0.1}$ 0.570)}으로 상호보완 시너지를 입증했습니다.
 \end{enumerate}
 \end{takeawaybox}
 
@@ -146,8 +146,8 @@
 
 \begin{takeawaybox}{2장 핵심 요약 (3줄 정리)}
 \textbf{(1)} VDJdb 5K 정밀 벤치마크 검증 결과, 서열 모델과 스캐폴드 의존 모델이 높게 나오던 착시는 \textbf{Cross-HLA 혼입, CDR3 길이 편향, 사전학습 누수}라는 3대 함정 때문이었습니다.
-\textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 특징 + 5-시드 TAPAS 기하}를 결합하자, 미지 펩타이드 Macro AUROC \textbf{0.613} (6-Far \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154})을 달성했고 길이 잔차 통제 후에도 \textbf{0.607}을 유지했습니다.
-\textbf{(3)} \texttt{IMMREP25} 최고 전략 \texttt{TAPAS}는 AF3 신뢰도 4개(0.621) + 기하 11개(0.615)를 쓰지만, 우리 \textbf{Boltz-2 5K에서는 신뢰도가 0.83–0.99로 포화되어 단독으론 실패(0.499)}했고 \textbf{5-시드 앙상블 기하가 이를 구원}했습니다.
+\textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 + 5-시드 TAPAS 기하 + MD 비대칭 5종(\texttt{M32b})}을 결합하자, 미지 펩타이드 8-클러스터 AUROC \textbf{0.615} (6-Far \textbf{0.611}, 길이 잔차 통제 후에도 8-Cl \textbf{0.609} · 6-Far \textbf{0.610})을 달성했습니다.
+\textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면, \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원해 \textbf{Boltz-2(HLA-only M32b) + AF3 결합 시 0.610 (\texttt{\_residLen} 0.613)}을 달성했습니다.
 \end{takeawaybox}
 
 \subsection{검증 벤치마크 설계와 ``모델이 속기 쉬운 3대 함정''}
@@ -186,7 +186,7 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{figs/fig_progression_kr.png}
-  \caption{\textbf{미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, $n=1,857$).} 빨간 막대(서열 SOTA·스캐폴드·GNN-Atchley)는 오른쪽 학습 CV(0.67–0.99)만 높고 실전에서 붕괴한다. 반면 파란·청록 막대(M21 $\rightarrow$ M23 $\rightarrow$ M29b $\rightarrow$ M30 $\rightarrow$ M31)로 갈수록 8-클러스터 및 6-Far 일반화 성능이 안정적으로 우상향하며 주황색 원(CDR3 길이 잔차 제거 \texttt{\_residLen})까지 함께 따라온다.}
+  \caption{\textbf{미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, $n=1,857$).} 빨간 막대(서열 SOTA·스캐폴드·GNN-Atchley·M32 NMA/직교동역학)는 학습 CV(0.66–0.99)만 높고 실전에서 붕괴한다. 반면 파란·청록 막대(M21 $\rightarrow$ M23 $\rightarrow$ M31 $\rightarrow$ \textbf{M32b +MD5 131d})로 갈수록 8-클러스터(\textbf{0.615}) 및 6-Far(\textbf{0.611}) 일반화 성능이 안정적으로 우상향하며 주황색 원(\texttt{\_residLen} \textbf{0.609})까지 함께 따라온다.}
   \label{fig:prog_kr}
 \end{figure}
 
@@ -214,9 +214,8 @@
 \end{adoptbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
-\begin{adoptbox}[equal height group=adoptkr]{[채택 · ADOPT] Within-HLA 차분 + 5-시드 TAPAS 기하 (M30–M31)}
-\textbf{가설:} 학습 시 서로 다른 HLA 비교를 버리고 동일 HLA 내 양성/음성 차이만 가르치며(Within-only / Diff), TAPAS식 계면 각도와 고신뢰 5\AA{} 접촉의 5-시드 최솟값/평균을 추가한다.\\
-\textbf{결과:} \textbf{M31(126d)}이 8-클러스터 \textbf{0.613}, 6-Far \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish \textbf{0.555}]로 최고 기록. 특히 \texttt{\_residLen}에서도 8-Cl \textbf{0.607}, 6-Far \textbf{0.603}, Bias gap \textbf{+0.007}로 가장 깨끗함.
+\begin{adoptbox}[equal height group=adoptkr]{[채택 · ADOPT] Within-HLA + TAPAS + MD 비대칭 \texttt{M32b}}
+\textbf{핵심 발견:} \texttt{M31}(126d, 8-Cl 0.613 / Raw $\text{AUC}_{0.1}$ 0.154) 위에 MD에서 도출한 \textbf{비누수 $\alpha/\beta$ 비대칭 5종}을 추가한 \textbf{\texttt{M32b\_PlusMD5}(131d)}가 순수 3D 최고선(\textbf{8-Cl 0.615, 6-Far 0.611}, \texttt{\_residLen} \textbf{0.609 / 0.610})을 달성했습니다(Blend50 14p \textbf{0.618}, McClish \textbf{0.549}). 반면 직교동역학·NMA(\texttt{M32}: CV 0.658 $\rightarrow$ 6-Far 0.536)와 펩타이드 ESM-2(\texttt{Full24}: gap $-0.079$)는 폐기했고, TCR 전용 \texttt{ESM\_TCR16}(TabPFN)은 14p 0.664지만 6-Far 0.586으로 낮아 게이트 보조로만 둡니다.
 \end{adoptbox}
 \end{minipage}
 
@@ -267,8 +266,54 @@
 \begin{enumerate}
   \item \textbf{Boltz-2는 결합하지 않는 쌍도 ``너무 자신 있게'' 붙여 놓습니다.} 그림 왼쪽 실측치처럼 Boltz-2는 동일 HLA 음성 쌍에도 \texttt{avgipae\_pmhc} 중앙값 0.9913, \texttt{pDockQ2\_pmhc} 평균 0.8301, 고신뢰 잔기 비율(\texttt{pLDDT}$\ge 70$ \& \texttt{PAE}$\le 10$) 10분위–90분위 \textbf{전부 1.000}을 부여합니다. 신뢰도가 천장에 눌려 있으니 단일 시드 \texttt{TAPAS\_Conf4}의 테스트 AUROC가 \textbf{0.499}로 나오고, \texttt{TAPAS\_Geom11}도 \textbf{0.460}으로 떨어졌습니다.
   \item \textbf{5개 시드 앙상블(\texttt{min} / \texttt{mean} / \texttt{std})은 Boltz-2의 과신을 뚫고 기하 신호를 살려냅니다.} 5개 시드 중 가장 나쁜 경우(\texttt{min\_tcr\_over\_peptide\_angle\_proxy}, \texttt{min\_cdr3\_all\_pep\_residue\_contacts\_5a})를 뽑자 5-시드 TAPAS만으로도 \textbf{0.595}까지 회복되었고, 물리·전단 특징(M29b)과 합친 \textbf{M31}은 Raw $\text{AUC}_{0.1}$을 M30(0.132)이나 M29b(0.129) 대비 약 +17–19\% 끌어올린 \textbf{0.154} (6-Far 0.140)를 기록했습니다!
-  \item \textbf{예측기 업그레이드의 거대한 잠재력:} 역으로 생각하면, 지금 M31은 신뢰도 점수가 완전히 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.613}을 낸 상태입니다. 따라서 \textbf{신뢰도 교정(Calibration)이 훨씬 잘 살아있는 AlphaFold 3 또는 Protenix2로 Co-folding 엔진을 교체}하면, 우리가 만든 5-시드 물리·각도 특징에 \texttt{TAPAS}식 신뢰도 4차원(AF3 기준 단독 0.621)이 \textit{곱해지는} 추가 상승 여력이 열립니다. (이를 검증하기 위해 현재 클러스터 GPU 8대로 IMMREP25 1,000쌍 파일럿 \texttt{Job 495566}이 가동 중입니다.)
+  \item \textbf{예측기 업그레이드 실증 완료(100쌍 파일럿):} 역으로 생각하면, \texttt{M31/M32b}는 신뢰도 점수가 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.615}를 낸 상태입니다. 이어서 수행한 100쌍 4종 교차 실험(아래 \ref{sec:fourway_kr}절)에서 \textbf{AlphaFold 3 + MMseqs2}가 실제로 보정된 신뢰도를 되살리며 Boltz-2와 즉시 시너지(\textbf{0.610})를 냄을 확인했습니다.
 \end{enumerate}
+
+\subsection{후속 실증: Co-folding 예측기 · MSA 4종 교차 비교 및 6-Way 3D 시각 해부}
+\label{sec:fourway_kr}
+``AF3가 정말 Boltz-2의 과포화를 깨는지, 그리고 MSA를 어떻게 공급해야 최적의 속도와 정확도가 나오는지''를 가리기 위해, VDJdb 테스트 코호트에서 뽑은 \textbf{100쌍(\texttt{vdjdb\_af3\_100}, 4종 미지 펩타이드: \texttt{AVFDRKSDAK}, \texttt{GILGFVFTL}, \texttt{KLGGALQAK}, \texttt{RLRAEAQVK}; 40 Pos vs 60 Within-HLA Neg)}을 동일 조건에서 4가지 레짐으로 비교했습니다(그림 \ref{fig:engine4way_kr}, 표 \ref{tab:fourway_kr}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_engine_4way_kr.png}
+  \caption{\textbf{100쌍 4종 Co-folding $\times$ MSA 일관성 검증 및 교차 결합 시너지.} \textbf{왼쪽:} \texttt{Boltz-2(HLA-only M32b)}와 \texttt{AF3(MMseqs2)}를 50:50 결합하면 단독 대비 Macro 4p AUROC가 \textbf{0.587 / 0.557 $\rightarrow$ 0.610} (\texttt{\_residLen} \textbf{0.613})으로 뛴다. 반면 Boltz-2에 전체 MSA를 주면 과포화가 더 심해져 스태킹까지 망가진다(\textbf{0.512}). \textbf{오른쪽:} \texttt{pDockQ2} 중앙값 비교로 확인된 상반된 도킹 성격.}
+  \label{fig:engine4way_kr}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{p{5.3cm} c c c c X}
+    \toprule
+    \textbf{모델 / MSA 레짐 (100쌍 동일 코호트)} & \textbf{4p AUROC} & \textbf{\texttt{\_residLen}} & \textbf{McClish} & \textbf{도킹(Pos/Neg)} & \textbf{핵심 판정} \\
+    \midrule
+    \texttt{Boltz-2 (HLA-only MSA)} · \texttt{M32b\_Lin} & 0.587 & 0.597 & 0.539 & 100\% / 98.3\% & 기하·물리 우수 (\textbf{유지}) \\
+    \texttt{Boltz-2 (Full MMseqs2)} · Zero-Shot & 0.451 & 0.453 & 0.513 & 100\% / 100\% & 과포화 악화 (\textbf{폐기}) \\
+    \texttt{AF3 (Jackhmmer + Templates, 2.5h)} & 0.508 & 0.498 & 0.531 & 92.5\% / 88.3\% & 양성 7.5\% 미도킹 (\textbf{폐기}) \\
+    \texttt{AF3 (MMseqs2 uniref50\_gpu, 3m 08s)} & 0.557 & 0.536 & 0.553 & 100\% / 93.3\% & \texttt{GILG} 0.893 (\textbf{채택}) \\
+    \midrule
+    \textbf{STACK: 50\% \texttt{Boltz2\_M32b} + 50\% \texttt{AF3\_MMseqs2}} & \textbf{0.610} & \textbf{0.613} & \textbf{0.553} & — & \textbf{상보적 시너지 입증 (Best)} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{100쌍(\texttt{vdjdb\_af3\_100}) 4종 예측기·MSA 교차 검증 요약. (\texttt{Blend50} 결합 시 McClish $\text{AUC}_{0.1}$ \textbf{0.570}, \texttt{\_residLen} McClish \textbf{0.583}.)}
+  \label{tab:fourway_kr}
+\end{table}
+
+이 실험에서 실전 파이프라인을 확정 짓는 \textbf{4가지 구체적 공학 규칙}이 도출되었습니다.
+\begin{enumerate}
+  \item \textbf{GPU \texttt{MMseqs2}(3분 08초)가 \texttt{Jackhmmer}(2.5시간)를 완전히 대체합니다:} 196개 고유 체인 MSA 생성 속도가 약 50배 빠를 뿐만 아니라, Jackhmmer+템플릿 조합은 양성 쌍의 7.5\%가 아예 도킹에 실패해 성적이 0.508–0.530으로 떨어졌습니다. \texttt{AF3 + MMseqs2}(노템플릿)는 양성 100\%를 도킹시키면서도 비결합자 중 6.7\%를 자연스럽게 분리해 내며, 특히 역부호 TCR–pMHC 염다리 개수(4.5\,\AA{} 기준 최대치) 단일 지표만으로 4p AUROC \textbf{0.685}를 보였습니다.
+  \item \textbf{\texttt{Boltz-2}에는 절대 전체 MSA를 넣지 않습니다:} 전체 MMseqs2 MSA를 주면 Boltz-2의 \texttt{pDockQ2} 중앙값이 0.818/0.842 $\rightarrow$ \textbf{0.863/0.871}로 오히려 더 눌리고, \texttt{RLRAEAQVK} 펩타이드가 0.140–0.353으로 역전되어 스태킹을 0.512로 깎아 먹습니다. \textbf{Boltz-2는 HLA-only 모드로 고정}해야 합니다.
+  \item \textbf{왜 두 엔진을 합쳐야 하는가 — 6-Way 3D 구조 시각화:} 그림 \ref{fig:sixway_kr}은 \texttt{GILGFVFTL (HLA-$A^*02:01$)}의 실제 결합 쌍(\texttt{C5\_00263})과 동일 HLA 내 비결합 쌍(\texttt{C5\_00356}, \texttt{C5\_00380})을 \texttt{Boltz-2}, \texttt{AF3+MSA}, \texttt{AF3-MSA} 세 조건으로 직접 겹쳐 그린 결과입니다. MSA 없는 \texttt{AF3-MSA}는 TCR 사슬 접힘 자체가 붕괴($\Delta\text{CDR3}=17.7\text{–}57.1\text{\AA}$)하고, \texttt{Boltz-2}는 비결합 \texttt{C5\_00380}마저 \texttt{pDockQ2 0.952}로 과신 도킹시키는 반면, \texttt{AF3+MSA}는 미도킹 디코이(\texttt{C5\_00356}, 0.006)와 도킹 디코이(\texttt{C5\_00380}, 0.133) 모두에서 신뢰도를 낮춰 두 엔진의 \textbf{서로 다른 강점}이 스태킹(\textbf{0.610})으로 직결됨을 보여줍니다.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figs/compare_6way_C5_00356.png}\\[4pt]
+  \includegraphics[width=0.78\textwidth]{figs/compare_6way_C5_00380.png}
+  \caption{\textbf{\texttt{Boltz-2} vs \texttt{AF3 + MSA} vs \texttt{AF3 - MSA} 6-Way PyMOL 실측 비교 (\texttt{GILGFVFTL}, HLA-$A^*02:01$).} 위: 진짜 양성(\texttt{C5\_00263}) vs 미도킹 디코이(\texttt{C5\_00356}). 아래: 진짜 양성 vs 도킹 디코이(\texttt{C5\_00380}). \texttt{AF3 - MSA}는 TCR 접힘이 무너지고(\texttt{pDockQ2} 0.005–0.010), \texttt{Boltz-2}는 음성 \texttt{C5\_00380}까지 0.952로 강제 도킹시키지만, \texttt{AF3 + MSA}는 양성(0.784)과 두 음성(0.006 / 0.133)을 선명히 가른다.}
+  \label{fig:sixway_kr}
+\end{figure}
 
 \newpage
 
@@ -335,7 +380,7 @@
 
 \begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 4대 우선 과제}
 \begin{enumerate}
-  \item \textbf{[진행 중 · 1순위] Co-folding 예측기 교정 벤치마크 (\texttt{Job 495566}):} 현재 \texttt{syntax} 클러스터 GPU 8대로 IMMREP25 1,000쌍 파일럿(4종 미지 펩타이드 $\times$ 250쌍, 템플릿 포함, 5-샘플) \textbf{AlphaFold 3} 추론이 실행 중입니다. 목표는 (a) AF3 신뢰도 4개 지표가 우리 Boltz-2 과포화 문제(0.499)를 실제로 깨고 IMMREP25 수준의 0.62+를 재현하는지, (b) 거기에 우리 M31 5-시드 물리/각도 특징을 더했을 때 시너지가 나는지 즉시 확인하는 것입니다. 동일 1,000쌍에 \textbf{Protenix2}도 나란히 돌려 예측기 앙상블 효과를 검증할 수 있습니다.
+  \item \textbf{[진행 중 · 1순위] 1,858쌍 전체 VDJdb 확장 \& \texttt{Protenix-v2} 교차 검증:} 100쌍 4종 실험(\texttt{0.610})을 전체 VDJdb 미지 테스트 1,858쌍으로 확장하는 \texttt{AF3 + GPU MMseqs2} 추론(\texttt{Jobs 496003/496004})과 \texttt{Protenix-v2} 100쌍 파일럿(\texttt{Job 496017})이 현재 클러스터에서 가동 중입니다. 게이트 통과 시 학습셋 3,142쌍까지 확장해 \texttt{M33} 공동 모델을 학습하고, \texttt{IMMREP25} 1,000쌍 독립 벤치마크로 \texttt{TAPAS} 대비 우위를 검증합니다.
   \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-시드 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 시드에만 뽑지 말고, 5개 시드의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
   \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-시드 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.
   \item \textbf{[모델링/평가 담당] 학습 규율과 편향 차단:} Cross-HLA 혼합을 피하고 \textbf{Within-HLA 차분/TopPush 순위 손실}로 학습하며, \textbf{TabPFN + L2 정규화 선형 모델} 블렌딩을 채택합니다. 모든 실험은 반드시 \textbf{펩타이드 클러스터 분리, 6-Far, \texttt{\_residLen}(길이 통제), Raw \& McClish $\text{AUC}_{0.1}$} 4종 검사를 통과한 결과만 채택합니다.
@@ -394,7 +439,7 @@
 \subsection{C. Co-folding 구조 예측 엔진 \& 비교 서열 기준선}
 \begin{itemize}
   \item \textbf{Abramson et al. (2024)}, \textit{Nature} (\texttt{AlphaFold 3}); \textbf{Wohlwend et al. (2024/2025)} (\texttt{Boltz-2}); \textbf{ByteDance AI for Science (2025/2026)} (\texttt{Protenix2}) \\
-  \textbf{핵심 아이디어:} 세 모델 모두 MSA/Diffusion 기반 다중 사슬 Co-folding 엔진이지만, 본 조사에서 Boltz-2는 동일 HLA 음성 쌍에서도 계면 신뢰도를 0.83–0.99로 과신하는 현상이 확인되어 AF3 및 Protenix2와의 직접 비교 교정(\texttt{Job 495566})을 진행 중.
+  \textbf{핵심 아이디어:} 세 모델 모두 MSA/Diffusion 기반 다중 사슬 Co-folding 엔진이지만, 본 조사에서 Boltz-2는 동일 HLA 음성 쌍에서도 계면 신뢰도를 0.82–0.99로 과신하는 현상이 확인되었고(Full MSA 시 더 악화), 반면 AF3 + GPU MMseqs2는 보정된 신뢰도를 유지해 두 엔진의 50:50 스태킹(\textbf{0.610})을 가능하게 함. (전체 1,858쌍 및 Protenix-v2 확장 검증 가동 중.)
   \item \textbf{서열 비교 기준선:} \texttt{NetTCR-2.2} (Montemurro et al.), \texttt{ERGO-II} (Springer \& Louzoun), \texttt{TCRen} (Karnaukhov et al.), \texttt{TULIP} (Meynard-Piganeau et al.) \\
   \textbf{핵심 아이디어:} 대규모 VDJdb/IEDB 서열로 1D CNN·LSTM·트랜스포머를 학습한 대표 모델들. 이미 본(Seen) 펩타이드에서는 0.94–0.99를 내지만, Levenshtein $\ge 4\text{–}5$ 미지 펩타이드에서는 0.50 부근으로 떨어져 3D 물리 모델 전환이 필수임을 입증하는 기준선 역할을 함.
 \end{itemize}

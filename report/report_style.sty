@@ -1,0 +1,130 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{report_style}[2026/12/11 Clean scientific onboarding report style]
+
+\RequirePackage[a4paper, left=18mm, right=18mm, top=18mm, bottom=18mm, headheight=14pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{float}
+
+% Restrained 2-accent scientific palette: Deep Navy + Teal/Amber
+\definecolor{Navy}{HTML}{1E3A8A}
+\definecolor{BlueAccent}{HTML}{1D4ED8}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{RedTrap}{HTML}{B91C1C}
+\definecolor{SlateDark}{HTML}{0F172A}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{BgSoft}{HTML}{F8FAFC}
+\definecolor{BgBlue}{HTML}{EFF6FF}
+\definecolor{BgGreen}{HTML}{ECFDF5}
+\definecolor{BgAmber}{HTML}{FFFBEB}
+\definecolor{BgRed}{HTML}{FEF2F2}
+\definecolor{RuleLight}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=Navy,
+    urlcolor=BlueAccent,
+    citecolor=Navy,
+    pdftitle={CASP-DREAM TAP Pre-Research Briefing}
+}
+
+% Typography & spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.15}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2.2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2.2pt, topsep=2pt, parsep=0pt}
+
+% Section headers
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-0.35em}\textcolor{RuleLight}{\rule{\textwidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{SlateDark}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3.5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{BlueAccent}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2.5pt}
+
+% Custom unbreakable boxes with crisp high-contrast white headers
+\newtcolorbox{takeawaybox}[1]{
+  colback=BgBlue,
+  colframe=BlueAccent,
+  colbacktitle=BlueAccent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  title={#1}
+}
+
+\newtcolorbox{trapbox}[2][]{
+  colback=BgRed,
+  colframe=RedTrap,
+  colbacktitle=RedTrap,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  title={#2},
+  #1
+}
+
+\newtcolorbox{adoptbox}[2][]{
+  colback=BgGreen,
+  colframe=TealAccent,
+  colbacktitle=TealAccent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  title={#2},
+  #1
+}
+
+\newtcolorbox{strategybox}[1]{
+  colback=BgAmber,
+  colframe=AmberAccent,
+  colbacktitle=AmberAccent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  title={#1}
+}
+
+\newtcolorbox{graybox}[1]{
+  colback=BgSoft,
+  colframe=RuleLight,
+  colbacktitle=RuleLight,
+  coltitle=SlateDark,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  title={#1}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}

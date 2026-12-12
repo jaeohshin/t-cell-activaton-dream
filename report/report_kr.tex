@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Sans CJK KR}
+\setCJKsansfont{Noto Sans CJK KR}
+\xeCJKsetup{CJKspace=true}
+\usepackage{report_style}
+
+\lhead{\small\color{SlateMuted} CASP-DREAM TAP Challenge · 사전 조사 및 기술 브리핑}
+\rhead{\small\color{SlateMuted} TCR–pMHC Activation Prediction}
+\cfoot{\small\color{SlateMuted} \thepage}
+
+\begin{document}
+
+% ==================== TITLE & EXECUTIVE BRIEF ====================
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=Navy, colframe=Navy, arc=4pt, left=14pt, right=14pt, top=14pt, bottom=14pt]
+  {\color{white}\small\bfseries PRE-RESEARCH TECHNICAL BRIEFING · CASP-DREAM TAP CHALLENGE}\\[6pt]
+  {\color{white}\LARGE\bfseries TCR–pMHC 활성화 예측(Activation Prediction):\\사전 조사 결과, 우승 전략 해부 및 실전 로드맵}\\[8pt]
+  {\color{RuleLight}\normalsize 단백질 구조 예측(AF3 / Boltz / Protenix) 경험은 있으나 T세포 수용체(TCR) 면역 활성화 문제는 처음 접하는 연구 동료를 위한 독립형(Self-Contained) 브리핑 문서 · 2026년 12월}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{graybox}{이 문서의 읽는 법 (독립적 열람 가이드)}
+이 문서는 앞 장을 전부 외워야 뒷 장이 읽히도록 쓰지 않았습니다. 바쁘시다면 아래 \textbf{30초 핵심 요약}만 읽고, 관심 있는 장(1장: 생물학·문제 정의 / 2장: 3일간 실험·IMMREP25 해부 / 3장: 생물물리·MD·우승 전략 / 4장: 핵심 논문 가이드)으로 바로 건너뛰셔도 각 장이 단독으로 완결되도록 구성했습니다. 내부 코드 파일명이나 단발성 로그 대신 \textbf{``대회 모델에 무엇을 넣고 무엇을 버릴지''} 중심으로 정리했습니다.
+\end{graybox}
+
+\begin{takeawaybox}{30초 핵심 요약 (3일간의 사전 조사 결론)}
+\begin{enumerate}
+  \item \textbf{무엇이 다른가:} 지난 대회(\texttt{IMMREP25})가 ``TCR과 pMHC가 \textit{붙는가(Binding)}''만 예측했다면, \texttt{CASP-DREAM TAP}은 ``붙은 뒤 \textit{T세포를 켜는가(Activation)}''까지 예측하는 2단계 문제입니다. 결합해도 신호를 못 켜는 복합체(예: 6BJ3 등)가 많아 구조만 예쁘게 접히는 것으로는 부족합니다.
+  \item \textbf{왜 기존 모델은 망가지는가:} 서열 기반 SOTA(NetTCR-2.2, ERGO-II, ESM-2)는 학습 펩타이드는 0.94–0.99로 외우지만 \textbf{처음 보는 펩타이드(Unseen)에서는 0.47–0.52(무작위 수준)}로 붕괴합니다. 3D 특징이라도 단백질 배경 스캐폴드나 CDR3 길이 편향을 통제하지 않으면 가짜 점수만 오릅니다.
+  \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.613} (비-$A^*02$ 원거리 표적 \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish 환산 \textbf{0.555}])까지 상승했고, 길이 편향을 제거해도 \textbf{0.607}이 유지되었습니다.
+  \item \textbf{결정적 병목과 돌파구:} Boltz-2 단일 구조 신뢰도(\texttt{avgipae} $\approx 0.99$, \texttt{pDockQ2} $\approx 0.83$)는 양성과 동일 HLA 내 음성을 거의 구분하지 못해(\texttt{0.499}) 과포화 상태입니다. 반면 IMMREP25 우승 전략 \texttt{TAPAS}는 \textbf{AlphaFold 3(AF3) 신뢰도 4개 지표만으로 0.621}을 얻었습니다. 따라서 \textbf{AF3/Protenix2로 신뢰도를 보정}하고 \textbf{5-시드 기계적·동역학 특징}을 얹는 2단계 전략이 가장 유력합니다.
+\end{enumerate}
+\end{takeawaybox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/chart_audit_kr.png}
+  \caption{\textbf{한눈에 보는 사전 조사 결론:} 길이 대조군(\texttt{-CDR3$\alpha$})이나 서열 모델은 엄격한 미지 표적(6-Far)에서 무작위(0.50)로 떨어지지만, 계면 물리·전단(114d)과 Within-HLA 차분 학습(103d, \texttt{M30}; 5-시드 TAPAS 결합 \texttt{M31}은 8-Cl \textbf{0.613})은 일관된 일반화 신호를 유지한다.}
+\end{figure}
+
+\begin{graybox}{용어 10초 치트시트 \& 이 문서 구성 지도 (처음 읽는 동료를 위한 빠른 색인)}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{p{3.0cm} X}
+  \textbf{pMHC (펩타이드–HLA)} & 병든 세포가 표면에 내놓는 ``항원 쟁반(HLA) + 8–11개 아미노산 조각(Peptide)''. \\
+  \textbf{CDR3$\alpha,\beta$} & T세포 수용체(TCR) 끝단에서 펩타이드 중앙을 직접 만지는 가장 변이가 큰 고리 부위. \\
+  \textbf{Catch / Slip Bond} & 세포가 pN 힘으로 당길 때 수명이 길어지는 진짜 항원 결합(Catch) vs 즉시 끊어지는 가짜 결합(Slip). \\
+  \textbf{Within-HLA / 6-Far} & 같은 HLA 안에서 진짜/가짜 짝만 구별하는 엄격 평가(\texttt{Within}) 및 비-$A^*02$ 완전 미지 표적 6종(\texttt{6-Far}). \\
+  \textbf{1장 / 2장 / 3장 / 4장} & 1장: 문제·생물학 · 2장: 3일간 실험·IMMREP25 해부 · 3장: 생물물리·MD·실전 전략 · 4장: 핵심 논문 아이디어. \\
+\end{tabularx}
+\end{graybox}
+
+\newpage
+
+% ==================== SECTION 1 ====================
+\section{문제의 본질: 왜 단순 구조 예측으로 T세포 활성화가 풀리지 않는가?}
+
+\begin{takeawaybox}{1장 핵심 요약 (3줄 정리)}
+\textbf{(1)} T세포는 항원제시세포 표면의 \textit{펩타이드–MHC(pMHC)}를 \textit{TCR}로 인식해 병든 세포를 제거하지만, \textbf{단순 결합 $\neq$ 활성화}다.
+\textbf{(2)} 실제 활성화는 \textbf{pN 단위 인장력 하에서의 수명 증가(Catch bond)}, \textbf{CD45 배제}, \textbf{수용체 열림(Allostery)}이라는 물리적 관문을 통과해야 일어난다.
+\textbf{(3)} 지난 \texttt{IMMREP25}는 1단계 결합만 물었으나 \texttt{CASP-DREAM TAP}은 결합 + 신호 유발을 함께 예측해야 하므로, 정적 도킹 에너지 외에 \textbf{기계적·동역학적 신호}가 필수다.
+\end{takeawaybox}
+
+\subsection{시스템 해부: 4-체인 복합체를 구조 예측 관점에서 이해하기}
+단백질 구조 예측에 익숙한 동료라면, 이 문제를 \textbf{``약하고 짧은 펩타이드(8–11 아미노산) 하나를 매개로, 거대한 두 면역 단백질(pMHC와 TCR)이 마주 보는 비대칭 계면 문제''}로 이해하시면 가장 빠릅니다.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.55\textwidth}
+    \includegraphics[width=\textwidth]{figs/slide_cartoon_anatomy.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\textwidth}
+    \small
+    \textbf{구조를 이루는 4개의 부품:}\\[4pt]
+    \begin{itemize}
+      \item \textbf{HLA Class I + $\beta_2$m (항원제시판):} 세포 내부 단백질 조각을 담아 세포 표면에 전시하는 ``쟁반''. 두 개의 $\alpha$-나선 벽 사이에 펩타이드가 놓입니다.
+      \item \textbf{펩타이드 (Peptide, 8–11 aa):} 우리가 판별해야 할 표적. 바이러스나 암 돌연변이 조각이며, 양끝은 HLA 홈에 박히고 가운데 3–5개 잔기만 위로 볼록 솟아 TCR과 만납니다.
+      \item \textbf{TCR $\alpha/\beta$ 사슬 (수용체):} T세포 표면의 센서. 항체와 비슷하게 V/C 도메인으로 나뉘며, 끝단의 유연한 고리 6개(\textbf{CDR1/2/3$\alpha,\beta$})가 pMHC 위를 덮습니다.
+      \item \textbf{CDR3$\alpha$/$\beta$ vs CDR1/2:} CDR1과 CDR2는 주로 유전자(V-gene)에 고정되어 HLA를 붙잡고, 가장 변이가 심한 \textbf{CDR3}가 중앙의 펩타이드를 직접 감별합니다.
+    \end{itemize}
+  \end{minipage}
+  \caption{\textbf{TCR–pMHC 복합체의 3차원 해부도.} 항원제시세포(위)의 HLA–펩타이드 결합 홈 위로 T세포(아래)의 $\alpha\beta$ TCR이 도킹한다. 실제 식별이 일어나는 핵심 접촉면은 펩타이드와 CDR3 고리 몇 개가 스치는 수백 $\text{\AA}^2$의 좁은 계면이다.}
+\end{figure}
+
+구조 예측기(AF3, Boltz-2, Protenix2 등) 입장에서는 이 복합체가 까다로운 두 가지 이유가 있습니다.
+첫째, 항체–항원 결합($K_d \sim \text{nM}$)과 달리 \textbf{TCR–pMHC 결합은 본래 매우 약합니다($K_d \sim 1\text{–}100\,\mu\text{M}$).} 수명이 수 초 이하로 짧아 X선 결정 구조로 잡히는 복합체 수도 적고, Co-folding 모델 입장에서도 pMHC와 TCR 사이에 공진화(MSA) 신호가 사실상 거의 없습니다.
+둘째, 전체 복합체는 $\sim 850$잔기($\sim 100\text{ kDa}$)에 달하지만 \textbf{진짜 당락을 가르는 차이는 펩타이드 중앙 아미노산 1–2개의 치환 또는 CDR3 잔기 몇 개}에 불과합니다. 따라서 전체 단백질의 평균 신뢰도(pLDDT/pTM)만 보면 다 똑같이 ``아주 잘 접힌 면역글로불린+MHC''로 보이기 쉽습니다.
+
+\subsection{``결합했는데 왜 안 켜지는가?'' — 5단계 T세포 활성화 메커니즘}
+일반적인 단백질–리간드 상호작용과 T세포 활성화가 가장 크게 갈리는 지점이 바로 여기입니다. \textbf{``약물(펩타이드)이 수용체(TCR)에 붙기만 하면 신호가 켜진다''는 직관은 T세포에서 절반만 맞습니다.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figs/fig_mech_kr.png}
+  \caption{\textbf{현재 면역생물물리학계에서 정설로 받아들여지는 5단계 T세포 촉발(Triggering) 메커니즘.} 단순 결합(1단계)만으로는 세포 안쪽 CD3 꼬리가 열리지 않는다. 좁은 간극에 의한 CD45 배제(2단계), 세포골격 인장력 하에서의 Catch bond 버팀(3단계), 그리고 수용체 열림(4단계)을 거쳐야 비로소 ZAP-70 인산화와 증폭 회로(5단계)가 작동한다.}
+\end{figure}
+
+직관적인 비유를 들면, TCR은 단순한 ``자석''이 아니라 \textbf{``잡아당겼을 때 걸쇠가 풀리는 방아쇠''}입니다.
+\begin{enumerate}
+  \item \textbf{느슨한 초기 결합:} 열역학적으로 비슷한 친화도를 가진 두 펩타이드라도, 정지 상태에서는 CD3 신호 꼬리(ITAM)가 세포막 안쪽 지질층에 파묻혀 꺼져 있습니다.
+  \item \textbf{크기 차이로 끄는 효소 배제(Kinetic Segregation):} TCR–pMHC가 만나면 두 세포 사이 간격이 $13\text{–}15\text{ nm}$로 좁아집니다. 반면 인산기를 떼어 신호를 끄는 억제 효소 \textbf{CD45는 높이가 $\sim 50\text{ nm}$}로 훨씬 거대해서 이 좁은 틈으로 들어오지 못하고 밀려납니다.
+  \item \textbf{세포골격이 피코뉴턴(pN) 힘으로 당김:} T세포 내부 액틴(Actin)이 TCR을 세포 쪽으로 끊임없이 잡아당깁니다. 가짜 항원(Non-agonist)은 당기자마자 미끄러져 떨어지지만(\textbf{Slip bond}), 진짜 항원(Agonist)은 힘을 받을수록 계면 접촉이 재정렬되며 오히려 결합 수명이 길어집니다(\textbf{Catch bond}).
+  \item \textbf{기계적 열림과 신호 증폭:} 버티는 시간 동안 TCR의 V–C 도메인 경첩이 꺾이며 CD3 복합체가 열리고, Lck 키나아제가 ITAM을 인산화해 ZAP-70을 호출합니다. 이 일련의 순차적 시간 지연 검수(\textbf{Kinetic Proofreading}) 덕분에 미세한 결합 수명 차이가 디지털 ``켜짐/꺼짐'' 스위치로 증폭됩니다.
+\end{enumerate}
+
+따라서 \textbf{``강하게 붙지만 힘을 주면 바로 떨어지는 펩타이드''는 결합 실험에서는 양성, 활성화 실험에서는 음성(Decoy)}이 됩니다. Sibener et al. (Cell 2018)이 보여준 \texttt{6BJ3} vs \texttt{6BJ8} 시스템이 바로 이 현상의 교과서적 증거입니다.
+
+\subsection{지난 대회(\texttt{IMMREP25}) vs 이번 대회(\texttt{CASP-DREAM TAP})의 결정적 차이}
+동료 분들이 혼동하기 쉬운 부분이 두 대회의 평가 대상과 난이도 구조입니다. 최근 공개된 \texttt{IMMREP25} 프리프린트(Richardson et al., 2026)와 Adaptive Biotechnologies 데이터셋(Noakes et al., 2025)을 기준으로 정확히 대조하면 표 \ref{tab:comp_diff}와 같습니다.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{p{3.4cm} X X}
+    \toprule
+    \textbf{비교 항목} & \textbf{지난 대회: IMMREP25 (Kaggle)} & \textbf{이번 목표: CASP-DREAM TAP} \\
+    \midrule
+    \textbf{핵심 질문} & 이 TCR과 펩타이드–HLA가 \textbf{물리적으로 결합(Binding)}하는가? & 결합을 넘어 실제 \textbf{T세포 활성화(Activation)}가 일어나는가? \\
+    \textbf{데이터 특성} & MIRA + pairSEQ 기반 10,000쌍 (20종 미지 펩타이드 $\times$ 500쌍, 주로 HLA-$A^*02:01$, $B^*40:01$) & 다양한 HLA 및 TCR–pMHC 쌍; 비활성 결합체(Non-activating binders)가 음성군에 섞일 수 있음 \\
+    \textbf{문제의 단계} & \textbf{1단계 단일 관문:} 도킹 가능 여부 / 친화도 중심 & \textbf{2단계 복합 관문:} (1) 결합 성공 여부 $\times$ (2) 결합 후 기계적 신호 전달 여부 \\
+    \textbf{기존 최고 성적} & 126개 팀 제출 중 최고 \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$, TAPAS) & 현재 표준 3D 벤치마크 정립 중 (우리 5K VDJdb 코호트 내 기준선 Macro AUROC $= 0.613$) \\
+    \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{지난 \texttt{IMMREP25}와 \texttt{CASP-DREAM TAP} 과제의 구조적 차이.}
+  \label{tab:comp_diff}
+\end{table}
+
+\begin{graybox}{평가 지표 용어 통일: AUROC vs Raw $\text{AUC}_{0.1}$ vs McClish $\text{AUC}_{0.1}$}
+논문과 코드마다 ``$\text{AUC}_{0.1}$''(상위 10\% 오탐률 구간에서의 부분 면적)의 기준선이 달라 숫자를 직접 비교할 때 종종 혼선이 생깁니다. 앞으로 이 문서에서는 항상 두 스케일을 함께 표기해 헷갈리지 않도록 합니다.
+\begin{itemize}
+  \item \textbf{Raw $\text{AUC}_{0.1}$ (0.05-기준):} ROC 곡선에서 $\text{FPR} \in [0, 0.1]$ 구간의 원시 부분 면적을 최대 구간 폭(0.1)으로 정규화한 지표입니다(완전 무작위 $= \mathbf{0.050}$, 완벽 $= \mathbf{1.000}$). 우리 내부 파이프라인 최고치 \textbf{0.154}가 이 기준이며 무작위 대비 약 $3.1\times$ 상위 농축력을 뜻합니다.
+  \item \textbf{McClish 표준화 $\text{AUC}_{0.1}$ (0.50-기준):} \texttt{IMMREP25}와 \texttt{TAPAS} 논문이 사용하는 공식 지표로, $\text{AUC}_{0.1}^{\text{McClish}} = 0.5 + \frac{\text{raw} - 0.05}{2(1 - 0.05)}$ 변환을 적용해 \textbf{무작위 = 0.500}, \textbf{완벽 = 1.000}으로 맞춥니다. 우리 최고 모델(Raw 0.154)을 McClish 스케일로 환산하면 \textbf{0.555}에 해당합니다.
+\end{itemize}
+\end{graybox}
+
+또 한 가지 산술적 통찰이 중요합니다. 2단계 문제에서는 ``1단계 결합 판별''만으로도 이미 60점대 초중반의 난이도를 형성하므로, 1단계 정확도($\text{IMMREP25}$ 최고 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$)를 끌어올리지 않고 2단계만 다듬어서는 전체 점수의 천장에 막힙니다. 즉 \textbf{1단계(안정적 결합 여부)와 2단계(힘 하에서의 구조 안정화 및 각도·접촉 유지)를 모두 잡는 이중 파이프라인}이 대회 성적을 결정합니다.
+
+\newpage
+
+% ==================== SECTION 2 ====================
+\section{3일간의 사전 실험과 IMMREP25 우승팀 전략 해부}
+
+\begin{takeawaybox}{2장 핵심 요약 (3줄 정리)}
+\textbf{(1)} VDJdb 5K 정밀 벤치마크 검증 결과, 서열 모델과 스캐폴드 의존 모델이 높게 나오던 착시는 \textbf{Cross-HLA 혼입, CDR3 길이 편향, 사전학습 누수}라는 3대 함정 때문이었습니다.
+\textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 특징 + 5-시드 TAPAS 기하}를 결합하자, 미지 펩타이드 Macro AUROC \textbf{0.613} (6-Far \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154})을 달성했고 길이 잔차 통제 후에도 \textbf{0.607}을 유지했습니다.
+\textbf{(3)} \texttt{IMMREP25} 최고 전략 \texttt{TAPAS}는 AF3 신뢰도 4개(0.621) + 기하 11개(0.615)를 쓰지만, 우리 \textbf{Boltz-2 5K에서는 신뢰도가 0.83–0.99로 포화되어 단독으론 실패(0.499)}했고 \textbf{5-시드 앙상블 기하가 이를 구원}했습니다.
+\end{takeawaybox}
+
+\subsection{검증 벤치마크 설계와 ``모델이 속기 쉬운 3대 함정''}
+사전 조사의 첫 번째 원칙은 \textbf{``가짜 일반화 점수에 속지 않는 평가장 만들기''}였습니다.
+전체 VDJdb 코호트 \textbf{577,795쌍}(학습 443,837 / 테스트 133,958; 21개 HLA; 99.96\% paired $\alpha\beta$; 학습 183개 vs 테스트 14개 펩타이드, 최소 Levenshtein 편집 거리 $\ge 5$)에서 3D 구조 모델링을 위해 \textbf{5,000개 정밀 코호트(\texttt{cplx\_5k})}를 추출했고, Boltz-2로 각 복합체당 \textbf{5개 랜덤 시드(Seed)}씩 총 $\sim 25,000$개 3D 구조를 생성했습니다. 유효 구조는 4,996쌍(학습 3,139쌍 / 90개 클러스터, 테스트 1,857쌍 / 14개 펩타이드 · 8개 클러스터)입니다.
+
+특히 테스트에서 ``아무 관련 없는 다른 HLA의 TCR과 섞어 맞추는 쉬운 문제(Across-HLA)''를 배제하기 위해 \textbf{1:2 비율로 동일 HLA 내 미결합 대조군(Within-HLA negatives)}을 집중 배치했고, HLA-$A^*02$ 의존성을 완전히 끊은 \textbf{6-Far(비-$A^*02$ 미지 표적 6종)} 지표를 별도 추적했습니다.
+
+이 엄격한 잣대를 들이대자, 구조 예측 경험자도 반드시 피해야 할 \textbf{3가지 치명적 평가 함정}이 드러났습니다.
+
+\begin{trapbox}{함정 1 · 배경 스캐폴드 및 V-유전자 단축 경로 (Scaffold Shortcut)}
+\textbf{현상:} 전체 3D 구조에서 펩타이드와 상관없는 TCR 불변 도메인·HLA 뼈대(Scaffold) 정보 156차원을 쓰면 교차검증(CV)에서는 \textbf{0.700}이 나옵니다. 그러나 테스트(14p)에서는 \textbf{0.502}로 무작위와 같아집니다.\\
+\textbf{원인:} 특정 펩타이드 연구 논문마다 특정 V-gene(TRAV/TRBV)이나 실험 배치가 몰려 있어, 모델이 ``펩타이드와의 결합 물리'' 대신 ``어떤 HLA/V-gene 짝이 학습셋에 많았나''만 외웠기 때문입니다. 그림 \ref{fig:scaffold_trap}이 이 역설을 극명하게 보여줍니다.
+\end{trapbox}
+
+\begin{trapbox}{함정 2 · CDR3$\alpha$ 길이 편향 (Length Shortcut)}
+\textbf{현상:} 아무 모델도 쓰지 않고 오직 \texttt{-len(CDR3$\alpha$)} 숫자 하나만 점수로 내도 14개 전체 테스트 펩타이드 기준 Macro AUROC가 \textbf{0.622}나 나옵니다!\\
+\textbf{원인:} 14개 테스트 펩타이드 중 7개가 유사 변이체(\texttt{NLV*} 계열)여서 $A^*02$/\texttt{NLV*} 특이적 TCR 길이 분포만 타도 전체 평균이 부풀려지기 때문입니다. 실제로 비-$A^*02$ 원거리 표적인 \textbf{6-Far}에서는 길이 편향 점수가 정확히 \textbf{0.500(무작위)}으로 사라집니다. 따라서 우리는 모든 최종 모델에 대해 \textbf{CDR3 길이를 회귀로 빼고 남은 잔차(\texttt{\_residLen}) 성적}을 반드시 함께 검증했습니다.
+\end{trapbox}
+
+\begin{trapbox}{함정 3 · 사전학습 데이터 누수 및 서열 암기 (Sequence Overfitting)}
+\textbf{현상:} \texttt{NetTCR-2.2}, \texttt{ERGO-II}, \texttt{ESM-2} 미세조정은 학습 분할 내 검증(Seen CV)에서 \textbf{0.939–0.995}를 기록하고, 공개 사전학습 가중치를 그대로 평가하면 \textbf{0.633–0.756}처럼 보입니다.\\
+\textbf{원인:} 공개 모델의 사전학습 코퍼스 안에 우리 테스트 펩타이드가 이미 들어있었기 때문입니다. Levenshtein 거리 $\ge 4$인 진짜 미지 펩타이드로 자르거나 우리 데이터로 클린 학습 시키면 \textbf{0.471–0.523 (무작위)}으로 붕괴하며, 공식 NetTCR-2.2의 8-클러스터 Raw $\text{AUC}_{0.1}$은 \textbf{0.048} (McClish \textbf{0.499})에 불과합니다.
+\end{trapbox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/chart_scaffold_kr.png}
+  \caption{\textbf{스캐폴드 제거의 역설(Scaffold Removal Paradox).} 배경 스캐폴드 특징만 넣으면 학습 CV 점수는 0.700으로 가장 높지만 미지 펩타이드(14p)에서는 0.502로 붕괴한다. 반대로 스캐폴드를 떼어내고 순수 계면 물리·기하 특징만 남기면 학습 CV는 오히려 0.585–0.594로 내려가지만, 진짜 미지 펩타이드 일반화 성능은 \textbf{0.613}까지 솟구친다.}
+  \label{fig:scaffold_trap}
+\end{figure}
+
+\subsection{3일간의 실험 궤적: 무엇을 버리고(Drop) 무엇을 채택(Adopt)했는가?}
+그림 \ref{fig:prog_kr}은 서열 SOTA에서 시작해 함정을 하나씩 걷어내며 M31까지 도달한 전체 성적 궤적입니다. 동료들이 같은 시행착오를 반복하지 않도록 각 가설의 성패를 \textbf{채택 vs 폐기 결정 카드}로 정리합니다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_progression_kr.png}
+  \caption{\textbf{미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, $n=1,857$).} 빨간 막대(서열 SOTA·스캐폴드·GNN-Atchley)는 오른쪽 학습 CV(0.67–0.99)만 높고 실전에서 붕괴한다. 반면 파란·청록 막대(M21 $\rightarrow$ M23 $\rightarrow$ M29b $\rightarrow$ M30 $\rightarrow$ M31)로 갈수록 8-클러스터 및 6-Far 일반화 성능이 안정적으로 우상향하며 주황색 원(CDR3 길이 잔차 제거 \texttt{\_residLen})까지 함께 따라온다.}
+  \label{fig:prog_kr}
+\end{figure}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{trapbox}[equal height group=dropkr]{[폐기 · DROP] 순수 서열 \& 사전학습 모델}
+\textbf{가설:} ESM-2 임베딩이나 TCR 특화 트랜스포머/CNN(NetTCR-2.2, ERGO-II)이 아미노산 문법으로 미지 펩타이드를 맞출 것이다.\\
+\textbf{결과:} Seen CV 0.939–0.995 대비 미지 8-클러스터 \textbf{0.471–0.523}, 6-Far \textbf{0.464–0.517}.\\
+\textbf{결론:} 서열만으로는 펩타이드 바깥의 ``기억(Lookup)''만 학습됨. 단독 주력 모델에서 제외.
+\end{trapbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{trapbox}[equal height group=dropkr]{[폐기 · DROP] GNN(Atchley) \& pMHC 단독 비교}
+\textbf{가설:} (1) 계면 잔기 그래프 신경망(M25)이나 (2) 결합 전후 pMHC 단독 델타 변화(M24)를 넣으면 성능이 더 오를 것이다.\\
+\textbf{결과:} 잔기 아미노산 인자(Atchley)를 넣은 GNN은 다시 서열을 외워 \textbf{0.463}으로 추락했고, 아미노산 정체성을 뺀 순수 물리 GNN도 3,139개 샘플 규모에서는 \textbf{0.464}로 과소적합되었습니다. Unbound pMHC 델타(M24)도 8-클러스터를 \textbf{0.611 $\rightarrow$ 0.597}로 떨어뜨렸습니다.
+\end{trapbox}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{adoptbox}[equal height group=adoptkr]{[채택 · ADOPT] 스캐폴드 제거 + 계면 물리·전단 (M21–M29b)}
+\textbf{가설:} TCR–pMHC 접촉 계면의 3D 물리량($\Delta\text{SASA}$, 수소결합·염다리, 잔기 밀집도, PDE)과 5-시드 구조 요동(RMSD, 전단/회전 표준편차), NMA 정상모드 강성도 변화만 추려 TopPush 랭킹 손실로 학습한다.\\
+\textbf{결과:} M21(108d) \textbf{0.568} $\rightarrow$ M23(103d 순수 계면) \textbf{0.607} $\rightarrow$ M29b(+물리·전단 114d) \textbf{0.611}, 그리고 편향 제거(\texttt{\_residLen}) 후에도 \textbf{0.607} 달성.
+\end{adoptbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{adoptbox}[equal height group=adoptkr]{[채택 · ADOPT] Within-HLA 차분 + 5-시드 TAPAS 기하 (M30–M31)}
+\textbf{가설:} 학습 시 서로 다른 HLA 비교를 버리고 동일 HLA 내 양성/음성 차이만 가르치며(Within-only / Diff), TAPAS식 계면 각도와 고신뢰 5\AA{} 접촉의 5-시드 최솟값/평균을 추가한다.\\
+\textbf{결과:} \textbf{M31(126d)}이 8-클러스터 \textbf{0.613}, 6-Far \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish \textbf{0.555}]로 최고 기록. 특히 \texttt{\_residLen}에서도 8-Cl \textbf{0.607}, 6-Far \textbf{0.603}, Bias gap \textbf{+0.007}로 가장 깨끗함.
+\end{adoptbox}
+\end{minipage}
+
+\subsection{3D 구조 안에서 모델이 실제로 본 신호: PyMOL 시각화 비교}
+숫자만 보면 모호하지만, 실제 Boltz-2 5-시드 구조를 PyMOL로 겹쳐 보면 계면 물리와 5-시드 요동이 왜 신호를 잡는지 단번에 보입니다.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/01_ensemble_POS_C00028.png}
+    \centering\small (a) \textbf{양성(\texttt{C00028}) 5-시드 중첩:} 5개 예측 모델이 계면과 CDR3 고리에서 단단히 모인다.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/02_ensemble_NEG_C00040.png}
+    \centering\small (b) \textbf{동일 HLA 음성(\texttt{C00040}) 5-시드:} 겉보기에는 붙은 듯하지만 시드 간 각도와 접촉이 흩어진다.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/04_nma_stiffening_C00028.png}
+    \centering\small (c) \textbf{NMA 동역학 강성화(\texttt{C00028}):} 결합 시 CDR과 V–C 경첩 부위의 유연한 저주파 요동이 억제(파랑)된다.
+  \end{minipage}
+  \caption{\textbf{5-시드 앙상블 기하와 NMA 강성화(Stiffening)의 실물 PyMOL 비교.} M31 모델에서 가장 잘 작동한 \texttt{min(도킹 각도)}, \texttt{min(5\AA{} 펩타이드 접촉)}, \texttt{전단 표준편차}, \texttt{NMA 경첩 강성화}가 실제 3차원 구조에서 무엇을 포착하는지 보여준다.}
+\end{figure}
+
+\subsection{지난 대회(\texttt{IMMREP25}) 상위 팀 전략 해부: \texttt{TAPAS}, \texttt{enFoldX}, \texttt{TCRdock}}
+이제 시야를 밖으로 넓혀, 최근 공개된 \texttt{IMMREP25} (미지 펩타이드 20종 $\times$ 500쌍 = 10,000쌍)에서 경쟁 팀들이 실제로 무엇을 써서 최고 성적(McClish $\text{AUC}_{0.1} \approx 0.60$)을 냈는지 해부해 봅시다. 가장 투명하고 체계적인 분석을 제공한 상위 방법론 \texttt{TAPAS} (Kim et al., 2026)와 \texttt{enFoldX} (Lyudovyk, Levine et al., 2026), 그리고 구조 예측 전용 기반 모델(\texttt{TCRdock}, \texttt{TCRmodel2})의 핵심 아이디어는 다음과 같습니다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figs/fig_immrep_tapas_kr.png}
+  \caption{\textbf{IMMREP25 ($n=10,000$) 기준선에서의 TAPAS 피처 분해 성적 (Kim et al., 2026 공식 실험 결과).} ESM-2 서열 임베딩(288d PCA)만 쓰면 완전히 무작위(0.507 / 0.501)에 그치지만, AlphaFold 3의 계면 기하 11개(0.615)와 단 4개의 신뢰도 지표(0.621, $\text{AUC}_{0.1}$ 0.576)가 실질적인 예측력을 만든다. 여기에 펩타이드별 점수 정규화와 TCR 다양성 후처리를 더하면 AUROC 0.706, McClish $\text{AUC}_{0.1}$ 0.602까지 올라간다.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{\texttt{TAPAS} (AlphaFold 3 + TabPFN):} 복잡한 딥러닝 헤드를 새로 학습하지 않고, AF3 최상위 예측 구조(\texttt{ranking\_score})에서 단 \textbf{4개 신뢰도 지표}(\texttt{pDockQ2\_pMHC}, \texttt{pDockQ2\_TCR}, \texttt{avgipae\_pMHC}, \texttt{avgipae\_TCR}) + \textbf{11개 3D 계면 기하 지표}(도킹 각도, CDR3–펩타이드 5\AA{} 접촉 수, 그룹별 접촉 비율, 고신뢰 접촉 수 등) + 288차원 ESM-2 PCA를 추출해 \textbf{TabPFN 10-모델 앙상블}에 태웠습니다. 흥미롭게도 3D를 전혀 안 넣은 ESM-2는 0.507로 붕괴했고, \textbf{신뢰도 4개만으로도 McClish $\text{AUC}_{0.1}$ 0.576}이 나왔습니다.
+  \item \textbf{\texttt{enFoldX} (Levine et al., 2026):} 단일 스냅샷에 의존하는 대신, AF3에서 여러 앙상블 구조를 뽑아 \textbf{형태 안정성(Conformational stability)과 앙상블 분산}을 특징화한 접근입니다. 실제로 우리 3일간의 사전 실험도 초기에 `enFoldX` 철학(M13c)에서 출발해, 스캐폴드 제거와 5-시드 물리·각도 불변량을 더해 확장한 결과입니다.
+  \item \textbf{\texttt{TCRdock} (Bradley, 2023) \& \texttt{TCRmodel2} (Yin et al., 2023):} 두 모델 모두 일반 범용 단백질 도킹과 달리 \textbf{TCR–pMHC 고유의 표준화된 도킹 좌표계와 특화 템플릿}을 사용해 AlphaFold 계열의 계면 배치 오차를 줄이고, 인터페이스의 PAE 자체를 결합 확률 스코어로 활용하는 선구적 패러다임을 열었습니다.
+\end{itemize}
+
+\subsection{우리 팀만의 결정적 발견: Boltz-2 신뢰도 과포화 vs 5-시드 기하의 구원}
+그렇다면 우리도 \texttt{TAPAS}처럼 AF3 신뢰도 4개(\texttt{pDockQ2}, \texttt{avgipae})를 쓰면 바로 0.62를 넘을까요? 우리가 보유한 5,000개 \textbf{Boltz-2} 구조에서 TAPAS 206개 계면 피처를 정확히 재구현해 누수 없이 검증(M31b)한 결과, \textbf{구조 예측기 자체의 치명적 성격 차이}를 발견했습니다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_boltz_overconf_kr.png}
+  \caption{\textbf{왼쪽: Boltz-2의 신뢰도 포화 실측($n=5,000$).} 양성(초록)과 동일 HLA 내 음성(회색) 모두 \texttt{avgipae} 중앙값 0.992 vs 0.991, \texttt{pDockQ2\_pMHC} 평균 0.8315 vs 0.8301로 천장에 붙어 구별이 안 된다. \textbf{오른쪽: 5-시드 앙상블 기하의 구원.} 단일 최상위 시드의 \texttt{TAPAS Conf4}(0.499)와 \texttt{Geom11}(0.460)은 무너졌지만, 5개 시드에 걸친 \texttt{min(도킹 각도)}·\texttt{min(5\AA{} 접촉)}과 계면 물리를 합친 \textbf{M31}은 8-Cl \textbf{0.613}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}까지 도약했다.}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Boltz-2는 결합하지 않는 쌍도 ``너무 자신 있게'' 붙여 놓습니다.} 그림 왼쪽 실측치처럼 Boltz-2는 동일 HLA 음성 쌍에도 \texttt{avgipae\_pmhc} 중앙값 0.9913, \texttt{pDockQ2\_pmhc} 평균 0.8301, 고신뢰 잔기 비율(\texttt{pLDDT}$\ge 70$ \& \texttt{PAE}$\le 10$) 10분위–90분위 \textbf{전부 1.000}을 부여합니다. 신뢰도가 천장에 눌려 있으니 단일 시드 \texttt{TAPAS\_Conf4}의 테스트 AUROC가 \textbf{0.499}로 나오고, \texttt{TAPAS\_Geom11}도 \textbf{0.460}으로 떨어졌습니다.
+  \item \textbf{5개 시드 앙상블(\texttt{min} / \texttt{mean} / \texttt{std})은 Boltz-2의 과신을 뚫고 기하 신호를 살려냅니다.} 5개 시드 중 가장 나쁜 경우(\texttt{min\_tcr\_over\_peptide\_angle\_proxy}, \texttt{min\_cdr3\_all\_pep\_residue\_contacts\_5a})를 뽑자 5-시드 TAPAS만으로도 \textbf{0.595}까지 회복되었고, 물리·전단 특징(M29b)과 합친 \textbf{M31}은 Raw $\text{AUC}_{0.1}$을 M30(0.132)이나 M29b(0.129) 대비 약 +17–19\% 끌어올린 \textbf{0.154} (6-Far 0.140)를 기록했습니다!
+  \item \textbf{예측기 업그레이드의 거대한 잠재력:} 역으로 생각하면, 지금 M31은 신뢰도 점수가 완전히 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.613}을 낸 상태입니다. 따라서 \textbf{신뢰도 교정(Calibration)이 훨씬 잘 살아있는 AlphaFold 3 또는 Protenix2로 Co-folding 엔진을 교체}하면, 우리가 만든 5-시드 물리·각도 특징에 \texttt{TAPAS}식 신뢰도 4차원(AF3 기준 단독 0.621)이 \textit{곱해지는} 추가 상승 여력이 열립니다. (이를 검증하기 위해 현재 클러스터 GPU 8대로 IMMREP25 1,000쌍 파일럿 \texttt{Job 495566}이 가동 중입니다.)
+\end{enumerate}
+
+\newpage
+
+% ==================== SECTION 3 ====================
+\section{분야의 정설, MD 첫 검증 결과, 그리고 실전 우승 전략}
+
+\begin{takeawaybox}{3장 핵심 요약 (3줄 정리)}
+\textbf{(1)} 생물물리학의 확립된 정설은 \textbf{``pN 힘 하에서의 Catch bond + pMHC/TCR V–C 도메인 알로스테리''}가 결합 친화도와 별개로 활성화를 결정한다는 점입니다.
+\textbf{(2)} 우리 팀이 GROMACS로 직접 돌린 \texttt{6BJ3} 10 ns 정속 당김(SMD)에서 \textbf{TCR$\alpha$가 먼저 벗겨지고 CDR3$\beta$가 마지막 경첩으로 버티며}, 전체 변형의 \textbf{39\%(+1.75 nm)만 계면 분리}에 쓰이고 나머지는 도메인 연신과 들림에 쓰인다는 ML 피처 힌트를 얻었습니다.
+\textbf{(3)} 실전 대회에서는 \textbf{1단계(AF3/Protenix2 결합 게이트)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}를 결합하고, 모든 모델에 \textbf{Within-HLA 차분 학습 + 길이 잔차 감사}를 의무화해야 합니다.
+\end{takeawaybox}
+
+\subsection{면역 생물물리학계가 사실(Consensus)로 받아들이는 4가지 핵심 원리}
+지난 30년간 단일분자 힘 분광학(Biomembrane Force Probe, Optical Tweezers)과 NMR, X선 결정학, 분자동역학(MD)이 축적하며 사실로 정립한 4가지 지식을 팀 전체의 공통 출발선으로 공유합니다.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.52\textwidth}
+    \includegraphics[width=\textwidth]{figs/slide_cartoon_catchbond.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.45\textwidth}
+    \small
+    \textbf{실험으로 검증된 4대 물리 원리:}\\[4pt]
+    \begin{enumerate}
+      \item \textbf{Catch Bond vs Slip Bond (Liu 2014):} $\sim 10\text{ pN}$ 인장력을 걸면 가짜 항원은 수명이 지수적으로 감소(Slip)하지만, 진짜 작용제(Agonist)는 특정 힘 구간에서 수명이 최대치로 솟구칩니다(Catch).
+      \item \textbf{FG 고리와 $\beta$ 사슬 알로스테리 (Das 2015, Hwang 2020):} 힘이 가해지면 $C\beta$의 FG 고리가 지렛대 역할을 해 $V_\alpha\text{–}V_\beta$ 계면 흔들림을 억제하고 부하를 분산시킵니다.
+      \item \textbf{pMHC 자체의 역학적 재정렬 (Wu 2019):} TCR뿐 아니라 아래쪽 pMHC의 $\alpha_3$/$\beta_2\text{m}$ 도메인 기울어짐과 결합 홈 압착도 Catch bond 형성에 참여합니다.
+      \item \textbf{친화도 $\neq$ 활성화 능력 (Sibener 2018, Zhao 2022):} 고친화도 결합체라도 Catch bond가 없으면 신호가 꺼지며(\texttt{6BJ3}), 반대로 염다리 돌연변이 몇 개로 Catch bond만 복구하면(\texttt{6BJ8}) 저친화도로도 강하게 활성화됩니다.
+    \end{enumerate}
+  \end{minipage}
+  \caption{\textbf{힘-수명 곡선의 Catch bond vs Slip bond 분기.} 같은 정적 친화도를 갖더라도 세포골격의 인장력이 걸리는 순간 진짜 항원은 걸쇠처럼 잠기고(위), 비활성 결합체는 미끄러져 떨어진다(아래).}
+\end{figure}
+
+\subsection{우리 팀의 직접 MD 검증: \texttt{6BJ3} vs \texttt{6BJ8} 10 ns 정속 당김(SMD) 인사이트}
+문헌을 읽는 데서 멈추지 않고, 우리는 Sibener et al. (Cell 2018)의 대표적 대조쌍 \textbf{\texttt{6BJ3} (고친화도 결합·신호 미유발, Slip 경향)}과 \textbf{\texttt{6BJ8} (수 소수 잔기 변이·강력 활성화, Catch 경향)} 두 결정 구조를 직접 명시적 용매(CHARMM36m/GROMACS)로 세팅하고, 데스크톱 및 \texttt{ada} 클러스터 GPU에서 \textbf{10 ns 정속 당김($0.5\text{ nm/ns}$ SMD)}을 직접 수행했습니다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/6bj3_smd_cv_strip.png}
+  \caption{\textbf{\texttt{6BJ3} 10 ns SMD 파단 과정의 실제 PyMOL 궤적 스냅샷 ($0 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 8 \rightarrow 10\text{ ns}$).} $6\text{ ns}$ 피크 이후 TCR$\alpha$ 도메인이 먼저 pMHC에서 들려 떨어져 나가는 반면, CDR3$\beta$의 아르기닌(ARG94/96)과 펩타이드 글루탐산(GLU5/6/8)이 마지막 순간까지 경첩(Hinge) 역할을 하며 버티는 비대칭 파단 경로가 관찰된다.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_smd_compare_kr.png}
+  \caption{\textbf{GROMACS 10 ns 정속 당김($0.5\text{ nm/ns}$) 실측 곡선 및 변형 분해.} \textbf{왼쪽:} 20 ps 이동평균 힘–시간 곡선. \texttt{6BJ3}은 $6.01\text{ ns}$($dZ=2.20\text{ nm}$)에서 피크 $634\text{ pN}$ (원시 최대 $677\text{ pN}$, 총 일 $1,043\text{ kJ/mol}$)을 기록한 뒤 계면 박리가 진행된다. \textbf{오른쪽:} \texttt{6BJ3}의 총 $4.53\text{ nm}$ 신장은 순수 계면 분리(+1.75 nm, 39\%) 외에 TCR V–C 도메인 연신(+1.29 nm, 28\%)과 pMHC 바닥 들림(+1.14 nm, 25\%)이 53\%를 차지한다. \texttt{6BJ8} 1차 실행은 20 ns 무구속 평형화 중 복합체가 기울어진 점($z_0: 11.03\rightarrow 8.06\text{ nm}$)을 정직하게 병기한다.}
+\end{figure}
+
+이번 1차 MD 실험에서 구조 예측·머신러닝 팀원들에게 직접적으로 쓸모 있는 \textbf{3가지 물리적 발견}을 건졌습니다.
+\begin{enumerate}
+  \item \textbf{파단 비대칭성 ($\alpha$-먼저 박리 vs $\beta$-최종 경첩):} \texttt{6BJ3}에서 8 ns 시점에 TCR$\alpha$의 펩타이드 접촉은 완전히 0이 되지만, \textbf{CDR3$\beta$ (\texttt{ARG94/96})와 펩타이드 말단(\texttt{GLU5/6/8})의 극성 네트워크}가 최후의 회전 경첩으로 남습니다. 즉 ML 피처에서도 $\alpha$와 $\beta$ 접촉을 뭉뚱그리지 않고 \textbf{체인별 비대칭 접촉·염다리 분포}를 분리해 넣는 것이 생물물리학적으로 타당합니다.
+  \item \textbf{전체 신장의 절반 이상이 ``계면 바깥''에서 흡수됩니다:} $4.53\text{ nm}$를 당기는 동안 실제 TCR–pMHC 계면이 벌어진 거리는 $+1.75\text{ nm}$(39\%)뿐이었고, \textbf{TCR V–C 도메인 연신($+1.29\text{ nm}$, 28\%)과 pMHC 바닥 도메인 들림($+1.14\text{ nm}$, 25\%)}이 절반 이상을 흡수했습니다. 우리가 M17에서 계산한 NMA V–C 경첩 강성도와 M28의 전단 응력 모드가 왜 작동했는지를 완벽히 뒷받침합니다.
+  \item \textbf{방법론적 정직성과 후속 계획:} \texttt{6BJ8} 1차 실행에서는 20 ns 무구속 평형화 도중 복합체가 옆으로 누워 초기 $Z$ 거리가 $11.03\text{ nm} \rightarrow 8.06\text{ nm}$로 줄어들면서 당김 지렛대 각도가 달라졌습니다. 따라서 단 1회 실행만으로 ``6BJ3보다 피크 힘이 작다''고 단정해서는 안 되며, 그럼에도 \texttt{6BJ8}에서 극성 접촉(Pep-TCR $10 \rightarrow 11$, MHC-TCR $18 \rightarrow 23$)이 10 ns 끝까지 끊어지지 않고 유지된 점은 Catch-bond의 다접촉 버팀과 부합합니다. 후속 MD에서는 평형화 각도 구속과 \textbf{정힘(50/200 pN) 3반복 수명 분포}를 측정해 정량 비교할 예정입니다.
+\end{enumerate}
+
+\subsection{CASP-DREAM TAP 실전 2단계 우승 전략 및 팀 실행 로드맵}
+지금까지의 모든 증거(우리 5K 실험 + IMMREP25 TAPAS/enFoldX + 생물물리·MD)를 종합하면, 구조 예측 경험이 있는 우리 팀이 가장 빠르고 확실하게 경쟁력을 확보할 \textbf{2단계 실전 아키텍처}가 나옵니다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_kr.png}
+  \caption{\textbf{CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처.} 1단계에서 교정된 Co-folding 모델(AF3 / Protenix2)로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인.}
+\end{figure}
+
+\begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 4대 우선 과제}
+\begin{enumerate}
+  \item \textbf{[진행 중 · 1순위] Co-folding 예측기 교정 벤치마크 (\texttt{Job 495566}):} 현재 \texttt{syntax} 클러스터 GPU 8대로 IMMREP25 1,000쌍 파일럿(4종 미지 펩타이드 $\times$ 250쌍, 템플릿 포함, 5-샘플) \textbf{AlphaFold 3} 추론이 실행 중입니다. 목표는 (a) AF3 신뢰도 4개 지표가 우리 Boltz-2 과포화 문제(0.499)를 실제로 깨고 IMMREP25 수준의 0.62+를 재현하는지, (b) 거기에 우리 M31 5-시드 물리/각도 특징을 더했을 때 시너지가 나는지 즉시 확인하는 것입니다. 동일 1,000쌍에 \textbf{Protenix2}도 나란히 돌려 예측기 앙상블 효과를 검증할 수 있습니다.
+  \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-시드 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 시드에만 뽑지 말고, 5개 시드의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
+  \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-시드 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.
+  \item \textbf{[모델링/평가 담당] 학습 규율과 편향 차단:} Cross-HLA 혼합을 피하고 \textbf{Within-HLA 차분/TopPush 순위 손실}로 학습하며, \textbf{TabPFN + L2 정규화 선형 모델} 블렌딩을 채택합니다. 모든 실험은 반드시 \textbf{펩타이드 클러스터 분리, 6-Far, \texttt{\_residLen}(길이 통제), Raw \& McClish $\text{AUC}_{0.1}$} 4종 검사를 통과한 결과만 채택합니다.
+\end{enumerate}
+\end{strategybox}
+
+\subsection{실전 모델·제출 전 5분 품질 점검 체크리스트}
+새로운 피처나 Co-folding 모델을 테스트할 때마다 아래 5가지 질문 중 하나라도 통과하지 못하면 점수 상승을 ``가짜 신호''로 간주하고 폐기하는 것을 팀 내 표준 규율로 제안합니다.
+\begin{graybox}{Go / No-Go 검증 체크리스트}
+\begin{enumerate}
+  \item \textbf{미지 펩타이드 거리 검증:} 학습셋과 테스트셋 사이 최소 Levenshtein 편집 거리가 4 이상이며, 비-$A^*02$ 표적(\texttt{6-Far} 등)에서도 점수가 0.55 이상으로 유지되는가?
+  \item \textbf{CDR3 길이 및 V-gene 통제:} 각 펩타이드 내부에서 CDR3 길이를 선형 회귀로 제거한 뒤에도(\texttt{\_residLen}) AUROC가 0.58–0.60 이상 유지되는가?
+  \item \textbf{동일 HLA 대조군 구분력:} 서로 다른 HLA 짝을 섞지 않은 순수 \texttt{Within-HLA} 평가만으로도 유의미한 개선을 보이는가?
+  \item \textbf{상위 10\% 농축력 동시 보고:} 전체 AUROC뿐 아니라 Raw $\text{AUC}_{0.1}$(0.05-기준)과 McClish $\text{AUC}_{0.1}$(0.50-기준)이 함께 상승했는가?
+  \item \textbf{테스트 시간 누수(Test-time leakage) 차단:} 특징 선택, 표준화(Scaler), 펩타이드별 정규화 통계량이 학습 폴드 바깥의 전체 테스트 분포를 엿보지 않았는가?
+\end{enumerate}
+\end{graybox}
+
+\newpage
+
+% ==================== SECTION 4 ====================
+\section{핵심 레퍼런스 가이드 (아이디어 중심 요약)}
+
+앞으로 팀원들이 논문을 찾아볼 때 방향을 잃지 않도록, 본 조사에서 검증한 핵심 문헌들을 역할별로 묶고 \textbf{``이 논문은 한마디로 무슨 아이디어이며, 우리 대회 전략에 어떻게 쓰이는가''}만 깔끔히 정리했습니다.
+
+\subsection{A. T세포 활성화의 생물물리학 및 Catch Bond 정설}
+\begin{itemize}
+  \item \textbf{McKeithan (1995)}, \textit{PNAS} 92:5042–5046 — \textit{Kinetic proofreading in T-cell receptor signal transduction.} \\
+  \textbf{핵심 아이디어:} TCR–pMHC가 붙은 뒤 여러 단계의 비가역 인산화가 순서대로 완료되어야 신호가 켜진다는 이론. 이 덕분에 결합 수명의 미세한 차이가 활성화 유무의 거대한 스위치로 증폭된다.
+  \item \textbf{Liu, Chen, Evavold, Zhu (2014)}, \textit{Cell} 157:357–368 — \textit{Accumulation of dynamic catch bonds between TCR and agonist peptide-MHC triggers T cell signaling.} \\
+  \textbf{핵심 아이디어:} Biomembrane Force Probe로 단분자 힘을 가해, 진짜 항원만 $10\text{ pN}$ 안팎에서 결합 수명이 늘어나는 \textbf{Catch bond}를 형성함을 최초 입증. 정적 친화도만 봐선 안 되는 실험적 근거.
+  \item \textbf{Das et al. / Lang (2015)}, \textit{PNAS} 112:1517–1522 — \textit{Force-dependent transition in the T-cell receptor $\beta$-subunit allosterically regulates peptide discrimination and pMHC bond lifetime.} \\
+  \textbf{핵심 아이디어:} TCR $C\beta$ 도메인의 FG 고리가 기계적 힘 아래 형태 전이를 일으켜 펩타이드 판별을 돕는 알로스테릭 스위치 역할을 함을 광학 집게로 증명.
+  \item \textbf{Sibener et al. / Garcia (2018)}, \textit{Cell} 174:672–687 — \textit{Isolation of a structural mechanism for uncoupling T cell receptor signaling from peptide-MHC binding.} \\
+  \textbf{핵심 아이디어:} \texttt{6BJ3}(고친화도·비활성) vs \texttt{6BJ8}(소수 극성 돌연변이·강력 활성) 대조를 통해 \textbf{결합과 신호 유발이 분리됨}을 보이고, 그 차이가 힘 하에서의 Catch bond 형성(수소결합/염다리 네트워크)에서 옴을 입증. 본 문서 MD 검증의 출발점.
+  \item \textbf{Wu et al. / Chen, Lou (2019)}, \textit{Molecular Cell} 74:1255–1268 — \textit{Mechano-regulation of peptide-MHC class I conformations determines TCR antigen recognition.} \\
+  \textbf{핵심 아이디어:} 힘에 반응해 변하는 것은 TCR뿐 아니라 아래쪽 pMHC class I($\alpha_3/\beta_2\text{m}$ 분리 및 펩타이드 홈 틸트)도 함께 참여함을 MD와 실험으로 규명.
+  \item \textbf{Hwang et al. / Lang, Reinherz (2020)}, \textit{PNAS} 117:21336–21345 — \textit{Dynamic allostery controls force-regulated TCR–pMHC bonding.} \\
+  \textbf{핵심 아이디어:} 동적 알로스테리가 힘을 받아 $V_\alpha\text{–}V_\beta$ 내부 요동을 잠금으로써 펩타이드 결합 수명을 연장한다는 메커니즘. 우리 NMA 강성화(Stiffening) 피처의 직접적 근거.
+  \item \textbf{Zhao, Kolawole, Evavold, Garcia (2022)}, \textit{Science} 376:eabl5282 — \textit{Tuning T cell receptor sensitivity through catch bond engineering.} \\
+  \textbf{핵심 아이디어:} 단순 고친화도 설계는 정상 세포 교차반응 독성을 유발하지만, 친화도는 낮게 유지한 채 Catch bond만 엔지니어링하면 정밀한 항암 활성화가 가능함을 입증.
+\end{itemize}
+
+\subsection{B. \texttt{IMMREP25} 벤치마크 및 3D 기반 우승 전략}
+\begin{itemize}
+  \item \textbf{Noakes, May, Howie, Robins (2025)}, Figshare (\texttt{10.6084/m9.figshare.30491582}) \& \textbf{Richardson et al. (2026)}, \textit{bioRxiv} — \textit{IMMREP25: Benchmarking TCR-pMHC binding prediction on 10,000 unseen-peptide pairs.} \\
+  \textbf{핵심 아이디어:} MIRA + pairSEQ 기반 10,000개 미지 펩타이드 벤치마크에서 126개 제출 모델을 공정 평가한 결과, 서열 SOTA가 0.50대 초반에 갇히는 반면 3D 구조·신뢰도 기반 방법이 최고 McClish $\text{AUC}_{0.1} = 0.60$을 달성함을 보고.
+  \item \textbf{Kim et al. (2026)}, \textit{bioRxiv} — \textit{TAPAS: Structure-aware prediction of TCR-pMHC binding using AlphaFold 3 confidence and interface geometry.} \\
+  \textbf{핵심 아이디어:} AF3에서 뽑은 \textbf{4개 신뢰도(pDockQ2, avgipae) + 11개 계면 기하 + ESM-2 PCA}를 \textbf{TabPFN}에 넣고 펩타이드별 정규화를 거쳐 IMMREP25 기준 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$ 기록. 우리 M31에서 Boltz-2 한계를 진단하고 5-시드로 재설계할 때 직접 비교한 모델.
+  \item \textbf{Lyudovyk, Levine, Greenbaum, Morris et al. (2026)}, \textit{bioRxiv} — \textit{enFoldX: Conformational ensembles improve prediction of TCR-pMHC specificity.} \\
+  \textbf{핵심 아이디어:} 단일 AF3 구조가 아니라 다중 시드 구조 앙상블을 생성해 구조적 일관성과 요동을 측정함으로써 결합 여부를 가른 방법. 우리 5-시드 앙상블 기하·전단 설계의 출발선.
+  \item \textbf{Bradley (2023)}, \textit{eLife} 12:e82813 (\texttt{TCRdock}) \& \textbf{Yin et al. (2023)}, \textit{NAR} 51:W569–W576 (\texttt{TCRmodel2}) \\
+  \textbf{핵심 아이디어:} TCR–pMHC 특유의 도킹 좌표계와 특화 템플릿을 써서 AlphaFold 계면 예측의 정렬 오차를 줄이고 PAE를 직접 결합 점수로 사용한 3D 분야의 초석.
+\end{itemize}
+
+\subsection{C. Co-folding 구조 예측 엔진 \& 비교 서열 기준선}
+\begin{itemize}
+  \item \textbf{Abramson et al. (2024)}, \textit{Nature} (\texttt{AlphaFold 3}); \textbf{Wohlwend et al. (2024/2025)} (\texttt{Boltz-2}); \textbf{ByteDance AI for Science (2025/2026)} (\texttt{Protenix2}) \\
+  \textbf{핵심 아이디어:} 세 모델 모두 MSA/Diffusion 기반 다중 사슬 Co-folding 엔진이지만, 본 조사에서 Boltz-2는 동일 HLA 음성 쌍에서도 계면 신뢰도를 0.83–0.99로 과신하는 현상이 확인되어 AF3 및 Protenix2와의 직접 비교 교정(\texttt{Job 495566})을 진행 중.
+  \item \textbf{서열 비교 기준선:} \texttt{NetTCR-2.2} (Montemurro et al.), \texttt{ERGO-II} (Springer \& Louzoun), \texttt{TCRen} (Karnaukhov et al.), \texttt{TULIP} (Meynard-Piganeau et al.) \\
+  \textbf{핵심 아이디어:} 대규모 VDJdb/IEDB 서열로 1D CNN·LSTM·트랜스포머를 학습한 대표 모델들. 이미 본(Seen) 펩타이드에서는 0.94–0.99를 내지만, Levenshtein $\ge 4\text{–}5$ 미지 펩타이드에서는 0.50 부근으로 떨어져 3D 물리 모델 전환이 필수임을 입증하는 기준선 역할을 함.
+\end{itemize}
+
+\end{document}

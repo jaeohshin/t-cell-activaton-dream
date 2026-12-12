@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{report_style}
+
+\lhead{\small\color{SlateMuted} CASP-DREAM TAP Challenge · Pre-Research Briefing}
+\rhead{\small\color{SlateMuted} TCR–pMHC Activation Prediction}
+\cfoot{\small\color{SlateMuted} \thepage}
+
+\begin{document}
+
+% ==================== TITLE & EXECUTIVE BRIEF ====================
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=Navy, colframe=Navy, arc=4pt, left=14pt, right=14pt, top=14pt, bottom=14pt]
+  {\color{white}\small\bfseries PRE-RESEARCH TECHNICAL BRIEFING · CASP-DREAM TAP CHALLENGE}\\[6pt]
+  {\color{white}\LARGE\bfseries TCR–pMHC Activation Prediction:\\Three-Day Investigation, Winning Benchmarks \& Practical Roadmap}\\[8pt]
+  {\color{RuleLight}\normalsize A self-contained technical guide for teammates experienced in protein structure prediction (AF3 / Boltz / Protenix) who are new to T-cell receptor activation · December 2026}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{graybox}{How to Read This Document (Self-Contained Guide)}
+Every section below is written to stand on its own: you do not need to memorize Section 1 to follow Section 2 or Section 3. Rather than dumping internal script names or exhaustive logs, this report focuses strictly on \textbf{actionable decisions}—which modeling ideas survived rigorous leakage audits, why standard protein-folding heuristics fail, and what to build first for the competition.
+\end{graybox}
+
+\begin{takeawaybox}{30-Second Executive Summary}
+\begin{enumerate}
+  \item \textbf{Binding $\neq$ Activation:} Whereas \texttt{IMMREP25} asked only ``\textit{Do the TCR and pMHC bind?}'', \texttt{CASP-DREAM TAP} asks ``\textit{Does engagement trigger T-cell activation?}'' Because static high-affinity binders can remain signaling-dead (e.g., \texttt{6BJ3}), equilibrium structure prediction alone cannot solve the second gate.
+  \item \textbf{Why Current Models Collapse:} Sequence SOTA (\texttt{NetTCR-2.2}, \texttt{ERGO-II}, \texttt{ESM-2}) memorize seen peptides at \textbf{0.94–0.99} AUROC but collapse to \textbf{0.47–0.52} (near random) on genuinely unseen peptides. Even 3D models inflate CV scores via background protein scaffolds or CDR3 length bias unless explicitly stripped out.
+  \item \textbf{What Actually Generalizes:} Removing scaffold shortcuts and combining \textbf{clean interface physics + 5-seed conformational geometry} lifts unseen 8-cluster Macro AUROC to \textbf{0.613} (non-$A^*02$ \texttt{6-Far} \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish \textbf{0.555}]), retaining \textbf{0.607} even after CDR3-length residualization.
+  \item \textbf{Critical Bottleneck \& Opportunity:} On our 5K cohort, Boltz-2 confidence scores saturate near 0.83–0.99 for both positives and within-HLA negatives (\textbf{0.499} alone). Meanwhile, the top \texttt{IMMREP25} strategy \texttt{TAPAS} reached \textbf{0.621} using just four calibrated AlphaFold 3 confidence scores. Pairing \textbf{calibrated AF3/Protenix2 confidence} with our \textbf{5-seed physics/geometry features} offers the clearest path forward.
+\end{enumerate}
+\end{takeawaybox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/chart_audit_en.png}
+  \caption{\textbf{Investigation Snapshot After Leakage Controls:} Length shortcuts and sequence baselines collapse toward random (0.50) on unseen \texttt{6-Far} targets, whereas interface physics/shear (114d) and within-HLA difference models (\texttt{M30}, 103d; extended by 5-seed TAPAS in \texttt{M31} to \textbf{0.613}) preserve stable signal.}
+\end{figure}
+
+\begin{graybox}{10-Second Glossary \& Document Map (Quick Orientation for New Readers)}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{p{3.1cm} X}
+  \textbf{pMHC (Peptide–HLA)} & Antigen-presenting cleft (HLA + $\beta_2$m) displaying an 8–11 aa peptide to T cells. \\
+  \textbf{CDR3$\alpha,\beta$} & Hypervariable TCR loops forming the primary contact zone over the central peptide bulge. \\
+  \textbf{Catch vs. Slip Bond} & Tensile pN load stabilizes true agonist lifetimes (\textit{catch}) while detaching non-agonists (\textit{slip}). \\
+  \textbf{Within-HLA / 6-Far} & Hard negative controls sharing the exact HLA allele, plus 6 unseen non-$A^*02$ target peptides (\texttt{6-Far}). \\
+  \textbf{Sections 1–4} & Sec 1: Biology \& Tasks · Sec 2: Experiments \& IMMREP25 · Sec 3: Biophysics, MD \& Playbook · Sec 4: References. \\
+\end{tabularx}
+\end{graybox}
+
+\newpage
+
+% ==================== SECTION 1 ====================
+\section{Introduction: Biological System \& Problem Formulation}
+
+\begin{takeawaybox}{Section 1 Key Takeaway (3 Lines)}
+\textbf{(1)} T cells recognize diseased cells when an $\alpha\beta$ TCR docks onto a short peptide cradled inside an MHC (HLA) groove, yet \textbf{physical binding alone does not trigger signaling}.
+\textbf{(2)} True activation requires passing a \textbf{mechanical checkpoint}: excluding bulky CD45 phosphatases, forming force-resisting \textbf{catch bonds} under $\sim 10\text{ pN}$ cytoskeletal pull, and opening TCR/CD3 allosterically.
+\textbf{(3)} \texttt{IMMREP25} evaluated Stage-1 binding only; \texttt{CASP-DREAM TAP} couples Stage-1 binding with Stage-2 mechanical triggering, demanding dynamics beyond single-frame docking scores.
+\end{takeawaybox}
+
+\subsection{Anatomy of the Four-Chain TCR–pMHC Complex}
+For researchers coming from protein structure prediction (AlphaFold 3, Boltz-2, Protenix2), this challenge is best viewed as an \textbf{ultra-sensitive interface problem}: two large, structurally conserved scaffolds hold hands around a tiny, variable 8–11 amino acid peptide.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.55\textwidth}
+    \includegraphics[width=\textwidth]{figs/slide_cartoon_anatomy.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\textwidth}
+    \small
+    \textbf{Four Molecular Chains in Every Prediction:}\\[4pt]
+    \begin{itemize}
+      \item \textbf{HLA Class I + $\beta_2$m (The Display Tray):} Forms a stable cleft built from two flanking $\alpha$-helices over a $\beta$-sheet floor. It anchors the peptide at both ends.
+      \item \textbf{Peptide (8–11 aa Epitope):} The target fragment from a virus or tumor antigen. Its central 3–5 side chains bulge upward to face the TCR.
+      \item \textbf{TCR $\alpha$ and $\beta$ Chains (The Sensor):} Each chain carries variable ($V$) and constant ($C$) immunoglobulin-like domains. Six hypervariable loops (\textbf{CDR1/2/3$\alpha,\beta$}) form the footprint.
+      \item \textbf{CDR1/2 vs. CDR3 Division:} Germline-encoded \textbf{CDR1/2} mainly contact HLA helices; somatically recombined \textbf{CDR3} loops contact the central peptide directly.
+    \end{itemize}
+  \end{minipage}
+  \caption{\textbf{3D Architecture of the TCR–pMHC Complex.} Although the full four-chain assembly exceeds 800 residues ($\sim 100\text{ kDa}$), specificity is governed by a few hundred $\text{\AA}^2$ where central peptide side chains meet CDR3$\alpha$/CDR3$\beta$.}
+\end{figure}
+
+From a structural cofolding perspective, TCR–pMHC complexes pose two subtle difficulties compared to antibody–antigen interfaces.
+First, physiological TCR affinities are orders of magnitude weaker ($K_d \approx 1\text{–}100\,\mu\text{M}$ vs. nanomolar antibodies), leaving very sparse evolutionary co-variation across the peptide–TCR boundary.
+Second, positives and negatives sharing the same HLA allele differ by only a handful of atoms in the peptide or CDR3 core, so global metrics like whole-complex pLDDT or pTM almost always look uniformly high regardless of whether activation occurs.
+
+\subsection{Why Binding Alone Fails to Fire: The Five-Step Triggering Cascade}
+A common trap for newcomers is assuming that ``tight binding automatically turns the T cell on.'' Biophysics experiments have established that TCR behaves less like passive glue and more like a \textbf{tension-gated mechanical latch}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figs/fig_mech_en.png}
+  \caption{\textbf{Accepted Mechanistic Cascade of TCR Triggering.} Initial low-affinity docking (Step 1) leaves intracellular CD3 tails sequestered in the plasma membrane. Tight $13\text{–}15\text{ nm}$ junction formation excludes bulky $\sim 50\text{ nm}$ CD45 phosphatases (Step 2), cytoskeletal $\sim 10\text{ pN}$ tension selects agonist \textbf{catch bonds} over non-agonist slip bonds (Step 3), sustained force opens V–C/CD3 conformation allosterically (Step 4), and kinetic proofreading phosphorylates released ITAMs to recruit ZAP-70 (Step 5).}
+\end{figure}
+
+In simple intuition:
+\begin{enumerate}
+  \item \textbf{Steric Exclusion (Kinetic Segregation):} Once docked, the $13\text{–}15\text{ nm}$ complex pinches the APC–T-cell gap, physically squeezing out bulky inhibitory phosphatases (\textbf{CD45}, $\sim 50\text{ nm}$) so kinases gain an upper hand locally.
+  \item \textbf{Actin Pull Selects Catch Bonds:} Cytoskeletal myosin pulls at roughly $\sim 10\text{ pN}$ across the interface. Decoy binders (\textbf{slip bonds}) dissociate immediately under load, whereas true agonists (\textbf{catch bonds}) undergo subtle side-chain/backbone rearrangements that lock the interface and extend bond lifetime.
+  \item \textbf{Allosteric Opening \& Kinetic Proofreading:} Holding out under force flexes the TCR V–C hinge and exposes membrane-shielded CD3 ITAM tails to Lck phosphorylation. Multi-step kinetic proofreading then amplifies modest lifetime differences into an all-or-nothing activation response.
+\end{enumerate}
+
+Consequently, a complex can exhibit crisp docking geometry and high affinity in solution yet fail completely at T-cell activation—exactly what Sibener et al. (\textit{Cell}, 2018) demonstrated experimentally with PDB \texttt{6BJ3} vs. \texttt{6BJ8}.
+
+\subsection{\texttt{IMMREP25} vs. \texttt{CASP-DREAM TAP}: Two Distinct Questions}
+Table \ref{tab:comp_diff_en} clarifies how the recent Kaggle \texttt{IMMREP25} competition (Richardson et al., bioRxiv 2026; Noakes et al., 2025) compares to the \texttt{CASP-DREAM TAP} activation problem.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{p{3.4cm} X X}
+    \toprule
+    \textbf{Dimension} & \textbf{Prior Competition: IMMREP25} & \textbf{Current Target: CASP-DREAM TAP} \\
+    \midrule
+    \textbf{Core Prediction Target} & Does the TCR \textbf{physically bind} the peptide–HLA complex? (1-stage filter) & Does the encounter induce functional \textbf{T-cell activation}? (2-stage filter: bind $\times$ trigger) \\
+    \textbf{Benchmark Structure} & 10,000 MIRA + pairSEQ pairs (20 unseen peptides $\times$ 500; primarily HLA-$A^*02:01$, $B^*40:01$) & Diverse HLAs and TCR–pMHC pairs; non-activating binders can populate the negative class \\
+    \textbf{Recorded Ceiling} & Best of 126 submissions reached \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$ via TAPAS) & Active benchmark development (our 5K VDJdb baseline currently reaches \textbf{Macro AUROC $0.613$}) \\
+    \textbf{Primary Bottleneck} & Severe sequence overfitting on unseen peptides (most methods near 0.50) & Solving \textit{both} weak Stage-1 binding and Stage-2 force-coupled allostery \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Structural comparison between \texttt{IMMREP25} (binding) and \texttt{CASP-DREAM TAP} (activation).}
+  \label{tab:comp_diff_en}
+\end{table}
+
+\begin{graybox}{Metric Convention Box: Raw $\text{AUC}_{0.1}$ vs. McClish Standardized $\text{AUC}_{0.1}$}
+Literature and codebases report partial ROC area at $\text{FPR} \le 0.1$ on two different scales. We state both whenever citing top-10\% enrichment so teammates can compare papers without unit confusion:
+\begin{itemize}
+  \item \textbf{Raw $\text{AUC}_{0.1}$ (0.05-baseline):} Normalized partial area over $\text{FPR}\in[0,0.1]$ where random guessing scores \textbf{0.050} and perfect separation scores \textbf{1.000}. Our best 3D model achieves \textbf{0.154} ($\sim 3.1\times$ random enrichment in the top 10\%).
+  \item \textbf{McClish $\text{AUC}_{0.1}$ (0.50-baseline):} Used by \texttt{IMMREP25} and \texttt{TAPAS}, rescaled via $\text{AUC}_{0.1}^{\text{McClish}} = 0.5 + \frac{\text{raw} - 0.05}{2(1 - 0.05)}$ so \textbf{random = 0.500} and \textbf{perfect = 1.000}. On this scale, Raw 0.154 maps to \textbf{0.555}, while \texttt{TAPAS} on \texttt{IMMREP25} reaches \textbf{0.602}.
+\end{itemize}
+\end{graybox}
+
+Arithmetically, because Stage-1 binding itself remains hard (around 0.62–0.71 AUROC on unseen peptides), a practical predictor for \texttt{CASP-DREAM TAP} cannot bypass Stage 1: it needs a \textbf{two-stage architecture} that scores both calibrated docking confidence and downstream mechanical resilience.
+
+\newpage
+
+% ==================== SECTION 2 ====================
+\section{Three-Day Experiments \& Dissection of \texttt{IMMREP25} Winners}
+
+\begin{takeawaybox}{Section 2 Key Takeaway (3 Lines)}
+\textbf{(1)} On a strict 5K VDJdb 3D benchmark, apparent success of sequence/scaffold models traces directly to \textbf{three hidden traps}: cross-HLA mixing, CDR3$\alpha$ length shortcuts, and pretrained peptide leakage.
+\textbf{(2)} Stripping scaffolds and combining \textbf{clean interface physics + 5-seed ensemble geometry} lifts unseen 8-cluster AUROC to \textbf{0.613} (\texttt{6-Far} \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}), holding \textbf{0.607} after length residualization.
+\textbf{(3)} Top \texttt{IMMREP25} model \texttt{TAPAS} relies heavily on four AF3 confidence metrics (0.621 alone), whereas \textbf{Boltz-2 saturates near 0.83–0.99} on our 5K cohort (\textbf{0.499}); \textbf{5-seed ensemble geometry rescues performance} and points directly to AF3/Protenix2 as our highest-leverage upgrade.
+\end{takeawaybox}
+
+\subsection{Benchmark Discipline \& Three Traps That Fool Structure Predictors}
+Before trusting any modeling result, we constructed an honest stress test from the full VDJdb paired dataset (\textbf{577,795 pairs}; 443,837 train / 133,958 test; 21 HLA alleles; 99.96\% paired $\alpha\beta$; 183 train vs. 14 unseen test peptides at minimum Levenshtein distance $\ge 5$). From this cohort, we folded a focused \textbf{5,000-complex subset (\texttt{cplx\_5k})} across \textbf{5 Boltz-2 seeds} ($\sim 25,000$ structures; 4,996 valid: 3,139 train across 90 clusters, 1,857 test across 14 peptides / 8 clusters). Crucially, negatives prioritize \textbf{within-HLA decoys} (1:2 Pos:Within-HLA focus) and we separately track \textbf{\texttt{6-Far}}: six unseen non-HLA-$A^*02$ peptides where common allele priors cannot help.
+
+Running rigorous ablations uncovered \textbf{three evaluation traps} every team member must guard against:
+
+\begin{trapbox}{Trap 1 · Background Scaffold \& V-Gene Shortcuts}
+\textbf{Symptom:} Using 156 features solely from the TCR constant/framework regions and MHC floor yields \textbf{0.700} cross-validation AUROC—then crashes to \textbf{0.502} on the 14 unseen test peptides.\\
+\textbf{Mechanism:} Study cohorts often link specific V-genes (TRAV/TRBV) to particular peptides in training sets. Without isolating the contact interface, models simply memorize allele/V-gene pairings instead of molecular recognition (Figure \ref{fig:scaffold_en}).
+\end{trapbox}
+
+\begin{trapbox}{Trap 2 · CDR3$\alpha$ Length Bias}
+\textbf{Symptom:} A zero-learning heuristic using only \texttt{-len(CDR3$\alpha$)} scores \textbf{0.622} Macro AUROC across the 14 test peptides!\\
+\textbf{Mechanism:} Seven of the 14 test peptides belong to \texttt{NLV*} variants sharing $A^*02$ TCR repertoire length skews; on the six non-$A^*02$ \texttt{6-Far} targets, length alone drops to \textbf{0.500}. We therefore audit every candidate model after regressing out CDR3 length within each peptide (\texttt{\_residLen}).
+\end{trapbox}
+
+\begin{trapbox}{Trap 3 · Pretrained Leakage \& Sequence Memorization}
+\textbf{Symptom:} Fine-tuned \texttt{NetTCR-2.2}, \texttt{ERGO-II}, and \texttt{ESM-2} score \textbf{0.939–0.995} on seen validation folds, and off-the-shelf checkpoints appear to reach 0.633–0.756 on raw test splits.\\
+\textbf{Mechanism:} Public checkpoints were exposed to our test peptides during pretraining. Evaluated cleanly on strictly unseen peptides ($\text{Lev} \ge 4\text{–}5$), \texttt{NetTCR-2.2} (0.471; Raw $\text{AUC}_{0.1}$ \textbf{0.048} / McClish \textbf{0.499}), \texttt{ERGO-II} (0.495), and \texttt{ESM-2} (0.523) all hover around random chance.
+\end{trapbox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/chart_scaffold_en.png}
+  \caption{\textbf{The Scaffold Removal Paradox.} Models fed whole-protein background descriptors maximize Seen CV (0.700) yet fail unseen peptides (0.502). Removing background scaffolds drops Seen CV to 0.585–0.594 while driving genuine unseen generalization up to \textbf{0.613}.}
+  \label{fig:scaffold_en}
+\end{figure}
+
+\subsection{Experimental Trajectory: What to Adopt vs. What to Drop}
+Figure \ref{fig:prog_en} summarizes our entire progression from sequence SOTA through scaffold cleanup to 5-seed TAPAS+physics (\texttt{M31}), distilled below into four actionable decision cards.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_progression_en.png}
+  \caption{\textbf{Unseen-Peptide Generalization Trajectory (VDJdb 5K Test, $n=1,857$).} Red models (sequence SOTA, background scaffolds, Atchley-GNN) show high Seen CV badges (0.67–0.99) and fail unseen tests. Blue/teal models (\texttt{M21} $\rightarrow$ \texttt{M23} $\rightarrow$ \texttt{M29b} $\rightarrow$ \texttt{M30} $\rightarrow$ \texttt{M31}) climb steadily to \textbf{0.613} (\texttt{6-Far} \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}) with orange length-residualized markers confirming signal beyond length bias.}
+  \label{fig:prog_en}
+\end{figure}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{trapbox}[equal height group=dropen]{[DROP] Pure Sequence \& Fine-Tuned pLMs}
+\textbf{Hypothesis:} Sequence transformers (\texttt{ESM-2}) or 1D CNN/LSTMs (\texttt{NetTCR-2.2}, \texttt{ERGO-II}) generalize across peptides.\\
+\textbf{Outcome:} Seen CV 0.939–0.995 vs. Unseen 8-cluster \textbf{0.471–0.523}, \texttt{6-Far} \textbf{0.464–0.517}.\\
+\textbf{Decision:} Drop as standalone predictors; sequence space alone acts mostly as a repertoire lookup table.
+\end{trapbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{trapbox}[equal height group=dropen]{[DROP] Atchley-GNN \& Unbound pMHC Deltas}
+\textbf{Hypothesis:} An interface graph neural network (\texttt{M25}) or pre- vs. post-binding pMHC conformational deltas (\texttt{M24}) will outperform linear physics.\\
+\textbf{Outcome:} Atchley-node GNN re-memorized training sequences (CV 0.673 $\rightarrow$ test \textbf{0.463}); a pure-physics GNN without amino-acid identity underfit at $n=3,139$ (\textbf{0.464}). Unbound pMHC deltas dropped 8-cluster AUROC from 0.611 to \textbf{0.597}.
+\end{trapbox}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{adoptbox}[equal height group=adopten]{[ADOPT] Interface + Physics/Shear (\texttt{M21–M29b})}
+\textbf{Hypothesis:} Keep only 3D interface biophysics ($\Delta\text{SASA}$, H-bonds, salt bridges, vdW/electrostatics, PDE), 5-seed conformational spread (RMSD, shear/twist std), and NMA hinge stiffening under TopPush ranking loss.\\
+\textbf{Outcome:} \texttt{M21} (\textbf{0.568}) $\rightarrow$ \texttt{M23} clean 103d (\textbf{0.607}) $\rightarrow$ \texttt{M29b} +physics/shear 114d (\textbf{0.611}; length-residualized \textbf{0.607}).
+\end{adoptbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{adoptbox}[equal height group=adopten]{[ADOPT] Within-HLA Diff + 5-Seed TAPAS (\texttt{M30–M31})}
+\textbf{Hypothesis:} Train exclusively on within-HLA positive-vs-negative differences and add 5-seed min/mean docking angles and confident $5\text{\AA}$ contacts.\\
+\textbf{Outcome:} \textbf{\texttt{M31} (126d)} achieves our highest test scores: 8-cluster \textbf{0.613}, \texttt{6-Far} \textbf{0.607}, Raw $\text{AUC}_{0.1}$ \textbf{0.154} [McClish \textbf{0.555}], and cleanest residualized stability (\textbf{0.607}, bias gap $+0.007$).
+\end{adoptbox}
+\end{minipage}
+
+\subsection{Visualizing the 3D Signal in PyMOL: Ensemble Coherence \& NMA Stiffening}
+Inspecting 5-seed overlays directly explains why multi-seed statistics work even when single snapshots fail.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/01_ensemble_POS_C00028.png}
+    \centering\small (a) \textbf{Positive (\texttt{C00028}) 5-Seed Overlay:} Folded ensembles stay tightly locked across CDR3 loops and peptide contacts.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/02_ensemble_NEG_C00040.png}
+    \centering\small (b) \textbf{Within-HLA Negative (\texttt{C00040}):} Single poses appear docked, yet cross-seed crossing angle and contacts drift apart.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figs/04_nma_stiffening_C00028.png}
+    \centering\small (c) \textbf{NMA Stiffening (\texttt{C00028}):} Elastic network modes stiffen (blue) along the CDR footprint and V–C hinge upon recognition.
+  \end{minipage}
+  \caption{\textbf{PyMOL Inspection of 5-Seed Ensemble Spread and Normal Mode Stiffening.} Core invariants selected in \texttt{M31}—minimum docking angle, minimum $5\text{\AA}$ peptide contacts, shear fluctuation, and V–C hinge stiffening—capture physically distinct ensemble tightening in activating pairs.}
+\end{figure}
+
+\subsection{Dissecting Top \texttt{IMMREP25} Solutions: \texttt{TAPAS}, \texttt{enFoldX} \& \texttt{TCRdock}}
+Comparing our internal findings against the newly released \texttt{IMMREP25} results (126 submissions on 10,000 unseen-peptide pairs; Richardson et al., 2026) shows remarkable convergence on 3D interface signals—alongside one surprising contrast regarding AlphaFold 3 vs. Boltz-2.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figs/fig_immrep_tapas_en.png}
+  \caption{\textbf{IMMREP25 ($n=10,000$) TAPAS Feature Ablation (Kim et al., 2026).} ESM-2 embeddings alone perform at random (0.507 / 0.501). Adding 11 AF3 geometry features raises AUROC to 0.615, while just 4 AF3 confidence metrics reach 0.621 (McClish $\text{AUC}_{0.1}$ \textbf{0.576}). Combining all 303 features in TabPFN with per-peptide normalization and postprocessing achieves \textbf{0.706} AUROC and \textbf{0.602} McClish $\text{AUC}_{0.1}$.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{\texttt{TAPAS} (Kim et al., 2026):} Extracts \textbf{4 confidence metrics} (\texttt{pDockQ2} for pMHC \& TCR, \texttt{avgipae} for pMHC \& TCR), \textbf{11 interface geometry descriptors} (crossing angle, CDR3 $5\text{\AA}$ contacts, hydrophobic/polar fractions, confident contacts), and 288 ESM-2 PCA components from top-ranked AF3 models, then trains a 10-model \textbf{TabPFN} ensemble. Notably, those four AF3 confidence metrics carry massive early-enrichment power (\textbf{0.576} McClish $\text{AUC}_{0.1}$ alone).
+  \item \textbf{\texttt{enFoldX} (Lyudovyk, Levine et al., 2026):} Demonstrates that generating \textbf{multi-seed AF3 conformational ensembles} exposes binder vs. decoy instability invisible in single snapshots—the exact philosophy we extended with scaffold removal, NMA, and shear fluctuation in \texttt{M21–M31}.
+  \item \textbf{\texttt{TCRdock} (Bradley, 2023) \& \texttt{TCRmodel2} (Yin et al., 2023):} Introduce canonical TCR–pMHC docking frames and specialized templates to eliminate gross AF placement errors and turn interface PAE directly into a discriminative scoring axis.
+\end{itemize}
+
+\subsection{Our Key Discovery: Boltz-2 Confidence Saturation vs. 5-Seed Geometry Rescue}
+When we ported all 206 \texttt{TAPAS} interface and confidence features onto our 5,000 \textbf{Boltz-2} structures under strict leakage-free validation (\texttt{M31b}), a stark predictor gap appeared:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_boltz_overconf_en.png}
+  \caption{\textbf{Left: Measured Boltz-2 Confidence Saturation ($n=5,000$).} Both activated positives (green) and within-HLA negatives (gray) saturate near the ceiling (\texttt{avgipae} median 0.992 vs. 0.991; \texttt{pDockQ2\_pMHC} mean 0.8315 vs. 0.8301), leaving zero margin. \textbf{Right: Rescue via 5-Seed Geometry + Physics.} Best-seed \texttt{TAPAS\_Conf4} (0.499) and \texttt{Geom11} (0.460) fail on Boltz-2, whereas 5-seed min/mean geometry combined with interface physics (\texttt{M31}) surges to \textbf{0.613} (Raw $\text{AUC}_{0.1}$ \textbf{0.154}).}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Boltz-2 Overpredicts Interface Confidence:} Even non-binding within-HLA decoys receive median \texttt{avgipae} $= 0.9913$, mean \texttt{pDockQ2\_pMHC} $= 0.8301$, and 10th–90th percentile \texttt{confident\_frac} $= 1.000$. Because the confidence head is saturated, best-seed \texttt{TAPAS\_Conf4} scores \textbf{0.499}.
+  \item \textbf{Five-Seed Extremal Geometry Breaks the Tie:} Selecting worst-case geometry across five seeds—especially \texttt{min\_tcr\_over\_peptide\_angle\_proxy} and \texttt{min\_cdr3\_pep\_contacts\_5a}—recovers signal to 0.595 alone and reaches \textbf{0.613} (Raw $\text{AUC}_{0.1}$ \textbf{0.154}, up +17–19\% over \texttt{M30}/\texttt{M29b}) when fused into \texttt{M31}.
+  \item \textbf{Direct Upside from Switching Cofolding Engines:} Importantly, \texttt{M31} achieves 0.613 \textit{without} usable confidence scores! Moving to \textbf{AlphaFold 3 or Protenix2}—whose PAE/pDockQ2 distributions remain calibrated (0.621 in \texttt{TAPAS})—should combine calibrated Stage-1 confidence \textit{multiplicatively} with our Stage-2 5-seed physics. Our 1,000-pair IMMREP25 AF3 pilot (\texttt{Job 495566}) is already running on 8 cluster GPUs to test this directly.
+\end{enumerate}
+
+\newpage
+
+% ==================== SECTION 3 ====================
+\section{Accepted Biophysics, In-House SMD Insights \& Competition Strategy}
+
+\begin{takeawaybox}{Section 3 Key Takeaway (3 Lines)}
+\textbf{(1)} Four biophysical pillars are consensus in TCR immunology: \textbf{catch bonds}, \textbf{$\beta$-chain FG-loop/V–C allostery}, \textbf{pMHC mechano-regulation}, and \textbf{affinity–potency uncoupling}.
+\textbf{(2)} Our explicit-solvent 10 ns GROMACS SMD on \texttt{6BJ3} reveals \textbf{asymmetric unbinding}: \textbf{TCR$\alpha$ peels off first} while \textbf{CDR3$\beta$ (\texttt{ARG94/96} $\leftrightarrow$ \texttt{GLU5/6/8}) acts as the final hinge}, with 53\% of work absorbed outside the direct interface.
+\textbf{(3)} Our recommended \textbf{2-Stage Competition Playbook} couples calibrated AF3/Protenix2 cofolding (Stage 1) with 5-seed physics, NMA, and $\alpha$/$\beta$-asymmetry load proxies trained via within-HLA difference ranking (Stage 2).
+\end{takeawaybox}
+
+\subsection{Four Biophysical Principles Accepted as Consensus}
+Decades of Biomembrane Force Probe assays, optical tweezers, NMR, and steered MD establish four physical rules that explain why static docking scores leave signal on the table:
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.52\textwidth}
+    \includegraphics[width=\textwidth]{figs/slide_cartoon_catchbond.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.45\textwidth}
+    \small
+    \textbf{Consensus Mechanobiology Pillars:}\\[4pt]
+    \begin{enumerate}
+      \item \textbf{Catch vs. Slip Bonds (Liu 2014):} Under $\sim 10\text{ pN}$ tensile load, non-agonists rupture faster (slip bond), whereas true agonists prolong lifetime by 10–100$\times$ (catch bond).
+      \item \textbf{Ectodomain Allostery (Das 2015, Hwang 2020):} Load engages the $C\beta$ FG loop as a lever that dampens $V_\alpha\text{–}V_\beta$ fluctuations and transmits torque into CD3 chains.
+      \item \textbf{pMHC Participation (Wu 2019):} Tension also induces $\alpha_3/\beta_2\text{m}$ domain separation and groove compaction on the pMHC side, creating cooperative mechanical resistance.
+      \item \textbf{Affinity Does Not Equal Potency (Sibener 2018, Zhao 2022):} Engineered high-affinity binders lacking catch bonds fail to signal (\texttt{6BJ3}), while restoring a few polar catch-bond contacts (\texttt{6BJ8}) rescues activation even at lower baseline affinity.
+    \end{enumerate}
+  \end{minipage}
+  \caption{\textbf{Catch-Bond Bifurcation Under Load.} Two complexes with comparable zero-force affinity diverge sharply once cytoskeletal force engages: agonists lock into load-bearing contacts while decoys slip apart.}
+\end{figure}
+
+\subsection{In-House GROMACS SMD (\texttt{6BJ3} vs. \texttt{6BJ8}): Direct Structural Insights}
+To translate mechanobiology from qualitative papers into concrete ML features, we set up explicit-solvent CHARMM36m/GROMACS simulations of Sibener et al.'s canonical pair—\textbf{\texttt{6BJ3}} (high-affinity non-activating slip mutant) vs. \textbf{\texttt{6BJ8}} (catch-bond agonist)—and executed \textbf{10 ns constant-velocity SMD ($0.5\text{ nm/ns}$)} across our workstation and cluster GPUs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/6bj3_smd_cv_strip.png}
+  \caption{\textbf{PyMOL Snapshots of \texttt{6BJ3} 10 ns Unbinding Pathway ($0 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 8 \rightarrow 10\text{ ns}$).} Following the $6\text{ ns}$ force peak, the TCR$\alpha$ chain lifts off the peptide completely by $8\text{ ns}$, whereas CDR3$\beta$ (\texttt{ARG94/96}) stays anchored against peptide \texttt{GLU5/6/8} as the final mechanical hinge.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_smd_compare_en.png}
+  \caption{\textbf{Measured 10 ns Constant-Velocity SMD Force Curves \& Domain Breakdown.} \textbf{Left:} 20 ps moving-average force traces. \texttt{6BJ3} peaks at $634\text{ pN}$ (raw $677\text{ pN}$, $t=6.01\text{ ns}$, $dZ=2.20\text{ nm}$, work $1,043\text{ kJ/mol}$). \textbf{Right:} Only \textbf{39\% ($+1.75\text{ nm}$)} of \texttt{6BJ3}'s $4.53\text{ nm}$ extension occurs across the direct TCR–pMHC gap; TCR V–C extension ($+1.29\text{ nm}$, 28\%) and pMHC $\alpha_3/\beta_2\text{m}$ lift ($+1.14\text{ nm}$, 25\%) absorb \textbf{53\%} of deformation. Note that \texttt{6BJ8}'s first replica tilted during unrestrained 20 ns eq ($z_0: 11.03\rightarrow 8.06\text{ nm}$), precluding 1:1 peak-force ranking until angle-restrained replicates finish.}
+\end{figure}
+
+Three lessons from our MD trajectories directly guide ML feature design:
+\begin{enumerate}
+  \item \textbf{Chain-Asymmetric Unbinding ($\alpha$-Peel vs. $\beta$-Hinge):} In \texttt{6BJ3}, TCR$\alpha$ detaches first (0 peptide contacts by $8\text{ ns}$) while CDR3$\beta$ \texttt{ARG94/96} clings to peptide \texttt{GLU5/6/8}. Averaging contacts symmetrically across $\alpha$ and $\beta$ blurs this physics; tracking \textbf{CDR3$\alpha$ vs. CDR3$\beta$ lever-arm contact asymmetry} is biophysically grounded.
+  \item \textbf{More Than Half the Compliance Lives Outside the Interface:} Fifty-three percent of total $4.53\text{ nm}$ elongation comes from \textbf{TCR V–C ectodomain unfolding/extension ($+1.29\text{ nm}$) and pMHC floor tilting ($+1.14\text{ nm}$)}. This validates why \texttt{NMA} V–C hinge stiffening and shear-stress modes improve unseen-peptide predictions.
+  \item \textbf{Methodological Rigor on Multi-Replica Runs:} Unrestrained 20 ns equilibration tilted \texttt{6BJ8} sideways ($z_0$ dropped $11.03\rightarrow 8.06\text{ nm}$ vs. $10.47\text{ nm}$ in \texttt{6BJ3}), lowering its apparent lever arm ($436\text{ pN}$, $388\text{ kJ/mol}$). Even so, \texttt{6BJ8}'s polar interface remained intact ($10\rightarrow 11$ Pep-TCR, $18\rightarrow 23$ MHC-TCR) across all $10\text{ ns}$. Subsequent MD runs will enforce flat-bottom membrane orientation restraints and measure \textbf{constant-force ($50\text{ / }200\text{ pN}$) lifetime distributions across 3 replicates}.
+\end{enumerate}
+
+\subsection{Two-Stage Competition Strategy \& Team Execution Roadmap}
+Synthesizing our 5K benchmarks, \texttt{IMMREP25} lessons, and MD mechanobiology produces the two-stage pipeline shown in Figure \ref{fig:strat_en}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_en.png}
+  \caption{\textbf{Recommended Two-Stage Architecture for CASP-DREAM TAP.} Stage 1 restores calibrated structural binding confidence via AlphaFold 3 / Protenix2; Stage 2 overlays 5-seed extremal geometry, physics energies, NMA hinge stiffness, and MD-inspired $\alpha/\beta$ load-asymmetry descriptors trained under within-HLA difference ranking.}
+\end{figure}
+
+\begin{strategybox}{Immediate Parallel Workstreams for Teammates}
+\begin{enumerate}
+  \item \textbf{[Active Now · Priority 1] Predictor Calibration Pilot (\texttt{Job 495566}):} An 8-GPU AlphaFold 3 pilot on 1,000 \texttt{IMMREP25} pairs (4 unseen peptides $\times$ 250, 5 samples + templates) is running on \texttt{syntax}. This establishes (a) whether AF3 \texttt{pDockQ2}/\texttt{avgipae} cleanly breaks Boltz-2's 0.499 saturation to match \texttt{TAPAS}'s 0.62+, and (b) how much additional lift comes from stacking \texttt{M31}'s 5-seed physics on top of AF3 and \texttt{Protenix2}.
+  \item \textbf{[Structure Team] Multi-Seed \texttt{M31} Extraction on AF3/Protenix2:} Compute 5-seed \texttt{min}/\texttt{mean}/\texttt{std} of crossing angle, confident $5\text{\AA}$ contacts, $\Delta\text{SASA}$, H-bonds/salt bridges, and ENM/NMA V–C stiffening—never relying on single-snapshot confidence alone.
+  \item \textbf{[Biophysics / MD Team] Fast Catch-Bond Surrogates:} Implement static-ensemble proxies inspired by our \texttt{6BJ3} MD—specifically $\alpha$-peel vs. $\beta$-hinge contact torque and virtual $10\text{ pN}$ tensile perturbation stiffness—calibrated on multi-replica constant-force MD benchmarks.
+  \item \textbf{[ML / Eval Team] Non-Negotiable Leakage Hygiene:} Train with \textbf{Within-HLA difference or TopPush ranking objectives} (TabPFN + L2 linear blend) and reject any feature or checkpoint unless it passes all four gates: \textbf{peptide-cluster holdout}, non-$A^*02$ \textbf{\texttt{6-Far}}, \textbf{CDR3 length residualization (\texttt{\_residLen})}, and both \textbf{Raw \& McClish $\text{AUC}_{0.1}$}.
+\end{enumerate}
+\end{strategybox}
+
+\subsection{Pre-Submission 5-Minute Verification Checklist}
+Before promoting any new feature block or cofolding checkpoint into the competition pipeline, verify all five anti-leakage checks below:
+\begin{graybox}{Go / No-Go Quality Gate}
+\begin{enumerate}
+  \item \textbf{Unseen Distance Floor:} Minimum Levenshtein distance between training and test peptides is $\ge 4\text{–}5$, and non-$A^*02$ generalization (\texttt{6-Far}) remains clearly above 0.55.
+  \item \textbf{CDR3-Length Residual Check:} After regressing out CDR3 length within each peptide (\texttt{\_residLen}), AUROC still holds at $\sim 0.58\text{–}0.60+$.
+  \item \textbf{Pure Within-HLA Margin:} Improvement holds strictly within shared HLA alleles without relying on cross-HLA negative separation.
+  \item \textbf{Dual Early-Enrichment Metrics:} Both Raw $\text{AUC}_{0.1}$ (0.05-base) and McClish $\text{AUC}_{0.1}$ (0.50-base) move upward alongside overall Macro AUROC.
+  \item \textbf{Zero Test-Time Normalization Leakage:} Feature selection, scaling, and any per-peptide summary statistics are fit strictly on training/fold partitions or single-peptide test batches only when explicitly permitted by benchmark rules.
+\end{enumerate}
+\end{graybox}
+
+\newpage
+
+% ==================== SECTION 4 ====================
+\section{Key References \& Their Core Ideas}
+
+To help teammates dive into primary literature efficiently, each reference below is paired with a two-sentence summary of \textbf{its central idea and how we use it}.
+
+\subsection{A. T-Cell Mechanobiology \& Catch-Bond Physics}
+\begin{itemize}
+  \item \textbf{McKeithan (1995)}, \textit{PNAS} 92:5042–5046 — \textit{Kinetic proofreading in T-cell receptor signal transduction.} \\
+  \textbf{Core Idea:} Sequential, irreversible phosphorylation delays amplify modest TCR–pMHC bond lifetime gaps into sharp digital activation thresholds. Explains why small physical stability differences determine biological outcome.
+  \item \textbf{Liu, Chen, Evavold, Zhu (2014)}, \textit{Cell} 157:357–368 — \textit{Accumulation of dynamic catch bonds between TCR and agonist peptide-MHC triggers T cell signaling.} \\
+  \textbf{Core Idea:} Single-molecule force measurements showed that true agonists resist dissociation under $\sim 10\text{ pN}$ force (\textbf{catch bonds}) while non-agonists slip off rapidly. Experimental foundation for modeling force resistance rather than static affinity alone.
+  \item \textbf{Das et al. / Lang (2015)}, \textit{PNAS} 112:1517–1522 — \textit{Force-dependent transition in the T-cell receptor $\beta$-subunit allosterically regulates peptide discrimination and pMHC bond lifetime.} \\
+  \textbf{Core Idea:} Identified the TCR $C\beta$ FG loop as an allosteric lever that undergoes force-driven conformational transition to gate bond lifetime and peptide discrimination.
+  \item \textbf{Sibener et al. / Garcia (2018)}, \textit{Cell} 174:672–687 — \textit{Isolation of a structural mechanism for uncoupling T cell receptor signaling from peptide-MHC binding.} \\
+  \textbf{Core Idea:} Proved that binding affinity and triggering can be uncoupled (\texttt{6BJ3} vs. \texttt{6BJ8}) and traced activation directly to catch-bond formation via polar H-bond/salt-bridge networks under tension. Direct blueprint for our MD validation.
+  \item \textbf{Wu et al. / Chen, Lou (2019)}, \textit{Molecular Cell} 74:1255–1268 — \textit{Mechano-regulation of peptide-MHC class I conformations determines TCR antigen recognition.} \\
+  \textbf{Core Idea:} Demonstrated that tension induces conformational shifts inside pMHC class I itself ($\alpha_3/\beta_2\text{m}$ separation and peptide-groove tilt), helping drive catch-bond engagement from below.
+  \item \textbf{Hwang et al. / Lang, Reinherz (2020)}, \textit{PNAS} 117:21336–21345 — \textit{Dynamic allostery controls force-regulated TCR–pMHC bonding.} \\
+  \textbf{Core Idea:} Dynamic allostery across the $\alpha\beta$ TCR ectodomain suppresses $V_\alpha\text{–}V_\beta$ internal motion under mechanical load. Direct mechanistic justification for our normal-mode stiffening (\texttt{NMA}) features.
+  \item \textbf{Zhao, Kolawole, Evavold, Garcia (2022)}, \textit{Science} 376:eabl5282 — \textit{Tuning T cell receptor sensitivity through catch bond engineering.} \\
+  \textbf{Core Idea:} Showed that engineering catch bonds selectively restores potent signaling without raising equilibrium affinity or triggering off-target cellular toxicity.
+\end{itemize}
+
+\subsection{B. \texttt{IMMREP25} Benchmark \& Structure-Aware Winners}
+\begin{itemize}
+  \item \textbf{Noakes, May, Howie, Robins (2025)}, Figshare (\texttt{10.6084/m9.figshare.30491582}) \& \textbf{Richardson et al. (2026)}, \textit{bioRxiv} — \textit{IMMREP25 unseen-peptide benchmark.} \\
+  \textbf{Core Idea:} Evaluated 126 submissions across 10,000 MIRA+pairSEQ pairs (20 unseen peptides), establishing that sequence-only models linger near 0.50 while 3D structure/confidence methods reach a top McClish $\text{AUC}_{0.1} = 0.60$.
+  \item \textbf{Kim et al. (2026)}, \textit{bioRxiv} — \textit{TAPAS: AlphaFold 3 confidence + interface geometry + TabPFN.} \\
+  \textbf{Core Idea:} Showed that 4 AF3 confidence metrics (\texttt{pDockQ2}, \texttt{avgipae}), 11 interface geometric descriptors, and ESM-2 PCA fed into TabPFN with per-peptide normalization hit 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$. Key external benchmark behind our \texttt{M31} audit.
+  \item \textbf{Lyudovyk, Levine, Greenbaum, Morris et al. (2026)}, \textit{bioRxiv} — \textit{enFoldX.} \\
+  \textbf{Core Idea:} Replaced single predicted structures with multi-seed AF3 conformational ensembles to measure structural stability upon binding. Inspired our 5-seed ensemble geometry and variance pipeline.
+  \item \textbf{Bradley (2023)}, \textit{eLife} 12:e82813 (\texttt{TCRdock}) \& \textbf{Yin et al. (2023)}, \textit{NAR} 51:W569–W576 (\texttt{TCRmodel2}) \\
+  \textbf{Core Idea:} Standardized canonical TCR–pMHC docking geometry and template selection for AlphaFold models, proving that interface PAE directly ranks binding probability.
+\end{itemize}
+
+\subsection{C. Cofolding Engines \& Sequence Baselines}
+\begin{itemize}
+  \item \textbf{Abramson et al. (2024)}, \textit{Nature} (\texttt{AlphaFold 3}); \textbf{Wohlwend et al. (2024/2025)} (\texttt{Boltz-2}); \textbf{ByteDance AI for Science (2025/2026)} (\texttt{Protenix2}) \\
+  \textbf{Core Idea:} All-atom diffusion/MSA cofolding architectures capable of predicting four-chain TCR–pMHC complexes. Our 5K audit revealed severe confidence saturation in Boltz-2, motivating our live AF3 vs. Protenix2 calibration benchmark (\texttt{Job 495566}).
+  \item \textbf{Sequence Baselines:} \texttt{NetTCR-2.2} (Montemurro et al.), \texttt{ERGO-II} (Springer \& Louzoun), \texttt{TCRen} (Karnaukhov et al.), \texttt{TULIP} (Meynard-Piganeau et al.) \\
+  \textbf{Core Idea:} Representative 1D CNN, LSTM, energy-potential, and transformer baselines. They excel on previously seen peptides (0.94–0.99) but drop to $\sim 0.47\text{–}0.52$ on unseen clusters, confirming why 3D biophysical features are essential.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,658 @@
+"""
+Generate clean, self-contained bilingual (Korean + English) figures for the
+CASP-DREAM TAP Challenge pre-research report using SVG -> Inkscape (240 DPI PNG).
+
+Outputs inside /data/work/dream/report/figs/:
+  - fig_mech_en.png
+  - fig_progression_kr.png, fig_progression_en.png
+  - fig_immrep_tapas_kr.png, fig_immrep_tapas_en.png
+  - fig_boltz_overconf_kr.png, fig_boltz_overconf_en.png
+  - fig_smd_compare_kr.png, fig_smd_compare_en.png
+  - fig_strategy_pipeline_kr.png, fig_strategy_pipeline_en.png
+"""
+import html
+import os
+import subprocess
+import sys
+import numpy as np
+import pandas as pd
+
+ROOT = "/data/work/dream"
+FIG = f"{ROOT}/report/figs"
+os.makedirs(FIG, exist_ok=True)
+
+FONT = "Noto Sans CJK KR, Noto Sans, sans-serif"
+NAVY = "#1D4ED8"
+NAVY_DARK = "#1E3A8A"
+BLUE_MID = "#2F6FB5"
+TEAL = "#0D9488"
+GREEN = "#15803D"
+ORANGE = "#D97706"
+RED = "#DC2626"
+PURPLE = "#6C4BB0"
+SLATE = "#64748B"
+GRAY_LIGHT = "#E2E8F0"
+BORDER = "#CBD5E1"
+BG = "#FFFFFF"
+TEXT = "#0F172A"
+MUTED = "#475569"
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def svg_header(w, h):
+    return [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+        f'<rect width="{w}" height="{h}" fill="{BG}"/>',
+        f'<style>text {{ font-family: {FONT}; fill: {TEXT}; }}</style>',
+    ]
+
+
+def to_png(svg_path, png_path, dpi=240):
+    subprocess.run(
+        [
+            "inkscape",
+            svg_path,
+            "--export-type=png",
+            f"--export-filename={png_path}",
+            f"--export-dpi={dpi}",
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+
+def write_and_render(name, lines, dpi=240):
+    svg_path = f"{FIG}/{name}.svg"
+    png_path = f"{FIG}/{name}.png"
+    with open(svg_path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    to_png(svg_path, png_path, dpi=dpi)
+    print(f"Wrote {png_path}")
+
+
+def make_fig_mech_en():
+    """Faithful English counterpart of results/figs/fig_mech.svg."""
+    with open(f"{ROOT}/results/figs/fig_mech.svg", encoding="utf-8") as fh:
+        s = fh.read()
+
+    replacements = [
+        ("T세포 활성화 — 현재 가장 잘 받아들여지는 메커니즘",
+         "T-Cell Activation — Five-Step Mechanistic Cascade"),
+        ("지금 가장 잘 받아들여지는 그림",
+         "Accepted Physical Mechanism of TCR Triggering"),
+        ("결합 하나로 켜지는 게 아니라, 다섯 단계가 겹쳐서 켜진다.",
+         "Binding alone does not flip the switch: five physical stages must align."),
+        ("TCR이 펩타이드를 들고 있는 HLA에 붙는다. 결합력 자체는 약하고, 붙었다는 사실만으로는 아무것도",
+         "TCR binds the peptide–HLA complex weakly (µM range). Docking alone cannot initiate signaling,"),
+        ("켜지지 않는다. 신호를 내는 CD3 꼬리는 아직 막에 붙어 가려져 있다.",
+         "because the intracellular CD3 ITAM tails remain tucked into the lipid bilayer."),
+        ("결합한 복합체의 높이는 13~15 nm다. 신호를 끄는 효소 CD45는 ~50 nm로 훨씬 커서 그 좁은 틈에",
+         "The TCR–pMHC span (13–15 nm) pinches the cell junction. Bulky CD45 phosphatases (~50 nm) are"),
+        ("들어오지 못하고 바깥으로 밀려난다. 그 자리만 켜는 쪽으로 균형이 기운다.",
+         "sterically pushed out, tipping the local kinase/phosphatase balance toward phosphorylation."),
+        ("T세포는 결합을 가만히 두지 않고 세포골격으로 pN 단위로 당긴다. 진짜 항원은 당길수록 오히려 더",
+         "Actin cytoskeleton pulls at ~10 pN across the bond. True agonists form catch bonds that resist"),
+        ("오래 버티고(초록), 가짜는 당기는 즉시 떨어진다(빨강). 작던 차이가 크게 벌어진다.",
+         "rupture (green), while non-agonists slip off immediately (red), amplifying tiny affinity gaps."),
+        ("버티는 동안 수용체 복합체가 닫힌 형태에서 열린 형태로 바뀐다. 형태를 고정해 두면 활성화가 되지",
+         "Sustained tension triggers an allosteric opening across V-C domains and CD3 chains. Locking"),
+        ("않는다 — 곁다리가 아니라 원인임이 실험으로 확인된 단계다.",
+         "this transition experimentally aborts signaling—proving conformation change is causal, not passive."),
+        ("열리면 세포 안쪽 꼬리가 막에서 풀려 인산화되고(P), ZAP-70부터 하류가 차례로 켜진다. 이어지는",
+         "Opening frees CD3 ITAM tails for Lck phosphorylation (P), recruiting ZAP-70. Sequential"),
+        ("회로가 약한 차이를 날카로운 켜짐/꺼짐으로 바꾼다.",
+         "proofreading steps convert analog lifetime differences into a digital T-cell activation switch."),
+        ("판정 기준은 ‘얼마나 세게 붙나’가 아니다.",
+         "Core Criterion: Not 'How tightly does it bind in equilibrium?'"),
+        ("‘힘을 받으면서 얼마나 버티는가’, 그리고 ‘그게 수용체의 형태를 바꾸는가’이다. 2~4단계가 판별의 핵심이고, 서열에서 바로 읽히지 않는 부분도 여기다.",
+         "It is whether the interface holds under pN load and shifts TCR/CD3 conformation (Steps 2–4)—signals invisible in static sequences alone."),
+        ("끄는 효소가 밀려난다", "2. Kinetic Segregation Excludes CD45"),
+        ("안쪽 꼬리가 켜지고 증폭된다", "5. ITAM Release, ZAP-70 &amp; Kinetic Proofreading"),
+        ("약하게 붙는다", "1. Initial Low-Affinity Docking"),
+        ("세포가 당긴다", "3. Piconewton Force &amp; Catch-Bond Selection"),
+        ("수용체가 열린다", "4. Allosteric Receptor Conformational Opening"),
+        ("꼬리는 막에 붙어 차폐", "CD3 tails shielded in membrane"),
+        ("닫힘 (쉬는 상태)", "Closed (Resting)"),
+        ("열림 (활성 가능)", "Open (Active)"),
+        ("액틴이 아래로 당긴다", "Cytoskeleton pulls"),
+        ("결합력은 약하다", "Affinity is low"),
+        ("붙어도 아직", "Docking alone"),
+        ("아무 일도 없다", "starts nothing"),
+        ("항원제시세포", "APC (Target)"),
+        ("펩타이드–HLA", "Peptide–HLA"),
+        ("13~15 nm", "13–15 nm"),
+        ("CD45 ~50 nm", "CD45 ~50 nm"),
+        ("밀려난다", "Excluded"),
+        ("✕ 못 들어옴", "✕ Blocked"),
+        ("진짜 항원", "Agonist"),
+        ("가짜", "Decoy"),
+        ("항원+힘", "Load + Ag"),
+        ("출력", "Signal"),
+        ("T세포", "T Cell"),
+    ]
+    for old, new in replacements:
+        assert old in s, f"Missing string in fig_mech.svg: {old}"
+        s = s.replace(old, new)
+    s = s.replace('<text x="248" y="380" font-size="9.86" fill="#5b6676">수명</text>',
+                  '<text x="252" y="376" font-size="9.2" fill="#5b6676" text-anchor="end">Life</text>')
+    svg_path = f"{FIG}/fig_mech_en.svg"
+    png_path = f"{FIG}/fig_mech_en.png"
+    with open(svg_path, "w", encoding="utf-8") as fh:
+        fh.write(s)
+    to_png(svg_path, png_path, dpi=240)
+    print(f"Wrote {png_path}")
+
+
+def make_fig_progression(lang):
+    """M0..M31 verified benchmark progression on unseen 5K peptides (n=1,857)."""
+    is_kr = lang == "kr"
+    # Rows: (label, tag, cv, a8cl, a6far, resid8cl)
+    rows = [
+        ("NetTCR-2.2 (서열 SOTA)" if is_kr else "NetTCR-2.2 (Sequence SOTA)", "seq", 0.995, 0.471, 0.464, None),
+        ("ERGO-II (서열 SOTA)" if is_kr else "ERGO-II (Sequence SOTA)", "seq", 0.994, 0.495, 0.467, None),
+        ("ESM-2 미세조정 (서열)" if is_kr else "ESM-2 Finetune (Sequence)", "seq", 0.939, 0.523, 0.517, None),
+        ("배경 스캐폴드만 156d (M21)" if is_kr else "Scaffold Only 156d (M21 trap)", "trap", 0.700, 0.520, 0.519, None),
+        ("GNN + Atchley (M25 과적합)" if is_kr else "GNN + Atchley (M25 overfit)", "trap", 0.673, 0.463, 0.448, None),
+        ("전체 enFoldX 212d (M13c)" if is_kr else "Full enFoldX 212d (M13c)", "base", 0.698, 0.548, 0.539, None),
+        ("계면 전용 108d (M21)" if is_kr else "Interface Only 108d (M21)", "base", 0.666, 0.568, 0.546, 0.573),
+        ("확장 3D 계면 103d (M23)" if is_kr else "Clean 3D Iface 103d (M23)", "good", 0.585, 0.607, 0.601, 0.597),
+        ("+물리·전단 114d (M29b)" if is_kr else "+Physics & Shear 114d (M29b)", "good", 0.593, 0.611, 0.597, 0.607),
+        ("Within-HLA 차분 103d (M30)" if is_kr else "Within-HLA Diff 103d (M30)", "good", 0.594, 0.610, 0.605, 0.599),
+        ("+TAPAS 5-시드 126d (M31 ★)" if is_kr else "+TAPAS 5-Seed 126d (M31 ★)", "best", 0.592, 0.613, 0.607, 0.607),
+    ]
+
+    W, H = 1280, 740
+    ml, mr, mt, mb = 290, 85, 118, 62
+    pw, ph = W - ml - mr, H - mt - mb
+    xmin, xmax = 0.42, 0.74
+    # Break axis > 0.74 visually for CV 0.93-0.99 or plot unseen [0.42..0.74] + annotation badge for Seen CV!
+    # Plotting unseen generalization cleanly on [0.42..0.66] with Seen CV column gives crystal clarity!
+    xmin, xmax = 0.42, 0.66
+    x_cv_col = ml + pw - 95
+    pw_bar = pw - 135
+
+    def sx(v):
+        return ml + (v - xmin) / (xmax - xmin) * pw_bar
+
+    svg = svg_header(W, H)
+    title = ("미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, n = 1,857)" if is_kr
+             else "Unseen-Peptide Generalization Trajectory (VDJdb 5K Test, n = 1,857)")
+    sub = ("기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 후 3D 계면+5시드 기하가 0.613 달성"
+           if is_kr else
+           "Sequence & scaffold models memorize Seen CV (0.70–0.99) then collapse on unseen peptides; interface physics + 5-seed geometry reach 0.613")
+    svg.append(f'<text x="36" y="40" font-size="21" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    # Legend
+    leg_items = [
+        (NAVY, "8-클러스터 Macro AUROC" if is_kr else "8-Cluster Macro AUROC"),
+        (TEAL, "6-Far (비 A*02 미지 표적)" if is_kr else "6-Far (Non-A*02 Unseen)"),
+        (ORANGE, "CDR3 길이 잔차 제거 (_residLen)" if is_kr else "CDR3-Length Residualized (_residLen)"),
+    ]
+    lx = ml
+    for col, lbl in leg_items:
+        svg.append(f'<rect x="{lx}" y="86" width="16" height="10" rx="2" fill="{col}"/>')
+        svg.append(f'<text x="{lx+22}" y="95" font-size="12.5" font-weight="600">{esc(lbl)}</text>')
+        lx += 260 if is_kr else 270
+
+    # Grid & 0.50 random line
+    for tick in [0.45, 0.50, 0.55, 0.60, 0.65]:
+        x = sx(tick)
+        dash = 'stroke-dasharray="5,4"' if tick == 0.50 else ""
+        stroke = RED if tick == 0.50 else GRAY_LIGHT
+        sw = "1.6" if tick == 0.50 else "1"
+        svg.append(f'<line x1="{x:.1f}" y1="{mt}" x2="{x:.1f}" y2="{mt+ph}" stroke="{stroke}" stroke-width="{sw}" {dash}/>')
+        svg.append(f'<text x="{x:.1f}" y="{mt+ph+22}" font-size="12" text-anchor="middle" fill="{MUTED}">{tick:.2f}</text>')
+
+    svg.append(f'<text x="{sx(0.50):.1f}" y="{mt-8}" font-size="11.5" text-anchor="middle" fill="{RED}" font-weight="700">{"무작위 0.50" if is_kr else "Random 0.50"}</text>')
+    svg.append(f'<text x="{sx(0.54):.1f}" y="{mt+ph+45}" font-size="13" text-anchor="middle" font-weight="700">{"미지 펩타이드 테스트 AUROC (높을수록 우수)" if is_kr else "Unseen-Peptide Test AUROC (Higher is better)"}</text>')
+    svg.append(f'<text x="{x_cv_col+45}" y="{mt-8}" font-size="12" text-anchor="middle" font-weight="700" fill="{MUTED}">{"학습 CV" if is_kr else "Seen CV"}</text>')
+
+    n = len(rows)
+    rh = ph / n
+    for i, (lbl, tag, cv, a8, a6, res) in enumerate(rows):
+        yc = mt + (i + 0.5) * rh
+        if i % 2 == 0:
+            svg.append(f'<rect x="28" y="{yc-rh*0.46:.1f}" width="{W-56}" height="{rh*0.92:.1f}" rx="4" fill="#F8FAFC"/>')
+        if tag == "best":
+            svg.append(f'<rect x="28" y="{yc-rh*0.46:.1f}" width="{W-56}" height="{rh*0.92:.1f}" rx="4" fill="#EFF6FF" stroke="{NAVY}" stroke-width="1.2"/>')
+
+        lbl_col = RED if tag in ("seq", "trap") else (NAVY_DARK if tag == "best" else TEXT)
+        fw = "700" if tag == "best" else "500"
+        svg.append(f'<text x="{ml-14}" y="{yc+5:.1f}" font-size="13" text-anchor="end" font-weight="{fw}" fill="{lbl_col}">{esc(lbl)}</text>')
+
+        # Bars for 8-cluster & 6-far
+        x0 = sx(xmin)
+        c8 = RED if tag in ("seq", "trap") else (NAVY_DARK if tag == "best" else NAVY)
+        c6 = "#FCA5A5" if tag in ("seq", "trap") else TEAL
+        w8 = max(2, sx(a8) - x0)
+        w6 = max(2, sx(a6) - x0)
+        svg.append(f'<rect x="{x0:.1f}" y="{yc-13:.1f}" width="{w8:.1f}" height="11" rx="2" fill="{c8}"/>')
+        if res is not None:
+            xr = sx(res)
+            svg.append(f'<circle cx="{xr:.1f}" cy="{yc-7.5:.1f}" r="4.8" fill="{ORANGE}" stroke="#FFFFFF" stroke-width="1.3"/>')
+            tx = max(x0 + w8, xr) + 8
+        else:
+            tx = x0 + w8 + 6
+        svg.append(f'<text x="{tx:.1f}" y="{yc-3.5:.1f}" font-size="11.5" font-weight="700" fill="{c8}">{a8:.3f}</text>')
+
+        svg.append(f'<rect x="{x0:.1f}" y="{yc+2:.1f}" width="{w6:.1f}" height="10" rx="2" fill="{c6}"/>')
+        svg.append(f'<text x="{x0+w6+6:.1f}" y="{yc+11:.1f}" font-size="11" fill="{c6 if tag not in ("seq","trap") else RED}">{a6:.3f}</text>')
+
+        # Seen CV badge
+        cv_col = RED if cv > 0.70 and a8 < 0.54 else MUTED
+        cv_bg = "#FEE2E2" if cv > 0.70 and a8 < 0.54 else "#F1F5F9"
+        svg.append(f'<rect x="{x_cv_col+12}" y="{yc-11:.1f}" width="66" height="22" rx="11" fill="{cv_bg}"/>')
+        svg.append(f'<text x="{x_cv_col+45}" y="{yc+4:.1f}" font-size="12" text-anchor="middle" font-weight="700" fill="{cv_col}">{cv:.3f}</text>')
+
+    # Callout for M31 AUC0.1
+    badge = ("★ M31 AUC₀.₁ = 0.154 [McClish 0.555], 6-Far 0.140" if is_kr
+             else "★ M31 AUC₀.₁ = 0.154 [McClish 0.555], 6-Far 0.140")
+    svg.append(f'<rect x="{ml+12}" y="{mt+ph-40}" width="380" height="26" rx="13" fill="#DCFCE7" stroke="{GREEN}" stroke-width="1"/>')
+    svg.append(f'<text x="{ml+202}" y="{mt+ph-23}" font-size="12" text-anchor="middle" font-weight="700" fill="{GREEN}">{esc(badge)}</text>')
+    svg.append("</svg>")
+    write_and_render(f"fig_progression_{lang}", svg)
+
+
+def make_fig_immrep_tapas(lang):
+    """IMMREP25 n=10,000 TAPAS ablation benchmark (exact numbers from complete_feature_ablation_summary.csv)."""
+    is_kr = lang == "kr"
+    rows = [
+        ("ESM-2 서열 임베딩만 (288d PCA)" if is_kr else "ESM-2 Embeddings Only (288d PCA)", 0.507, 0.501, SLATE),
+        ("AF3 3D 기하 피처만 (11d)" if is_kr else "AF3 Geometry Only (11d)", 0.615, 0.527, TEAL),
+        ("AF3 신뢰도 피처만 (4d: pDockQ2/ipAE)" if is_kr else "AF3 Confidence Only (4d: pDockQ2/ipAE)", 0.621, 0.576, BLUE_MID),
+        ("TAPAS 전체 (303d, Raw 예측)" if is_kr else "Full TAPAS (303d, Raw TabPFN)", 0.639, 0.585, ORANGE),
+        ("TAPAS 전체 (+펩타이드별 정규화)" if is_kr else "Full TAPAS (+Per-Peptide Norm)", 0.697, 0.594, NAVY),
+        ("TAPAS 최종 (+TCR 다양성 후처리 ★)" if is_kr else "Final TAPAS (+Postprocessing ★)", 0.706, 0.602, NAVY_DARK),
+    ]
+    W, H = 1200, 560
+    ml, mr, mt, mb = 330, 80, 112, 65
+    pw, ph = W - ml - mr, H - mt - mb
+    xmin, xmax = 0.48, 0.73
+
+    def sx(v):
+        return ml + (v - xmin) / (xmax - xmin) * pw
+
+    svg = svg_header(W, H)
+    title = ("IMMREP25 (n = 10,000) 우승 전략 TAPAS 피처 분해 결과" if is_kr
+             else "IMMREP25 (n = 10,000) Benchmark: TAPAS Feature Ablation (Kim et al., 2026)")
+    sub = ("미지 펩타이드 20종 × 500쌍 · 서열만으로는 0.507에 머물고, AF3 신뢰도 4d + 기하 11d가 성능 도약을 만듦 (McClish AUC₀.₁ 기준 0.50 = 무작위)"
+           if is_kr else
+           "20 unseen peptides × 500 pairs · Sequence embeddings alone sit at 0.507; AF3 confidence (4d) + 3D geometry (11d) drive the leap (McClish AUC₀.₁: 0.50 = random)")
+    svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    svg.append(f'<rect x="{ml}" y="82" width="16" height="10" rx="2" fill="{NAVY}"/>')
+    svg.append(f'<text x="{ml+22}" y="91" font-size="12.5" font-weight="600">{"전체 AUROC" if is_kr else "Overall AUROC"}</text>')
+    svg.append(f'<rect x="{ml+220}" y="82" width="16" height="10" rx="2" fill="{ORANGE}"/>')
+    svg.append(f'<text x="{ml+242}" y="91" font-size="12.5" font-weight="600">{"McClish AUC₀.₁ (0.50 = 무작위)" if is_kr else "McClish AUC₀.₁ (0.50 = Random)"}</text>')
+
+    for tick in [0.50, 0.55, 0.60, 0.65, 0.70]:
+        x = sx(tick)
+        dash = 'stroke-dasharray="5,4"' if tick == 0.50 else ""
+        stroke = RED if tick == 0.50 else GRAY_LIGHT
+        svg.append(f'<line x1="{x:.1f}" y1="{mt}" x2="{x:.1f}" y2="{mt+ph}" stroke="{stroke}" stroke-width="{1.5 if tick==0.5 else 1}" {dash}/>')
+        svg.append(f'<text x="{x:.1f}" y="{mt+ph+22}" font-size="12" text-anchor="middle" fill="{MUTED}">{tick:.2f}</text>')
+    svg.append(f'<text x="{sx(0.605):.1f}" y="{mt+ph+45}" font-size="13" text-anchor="middle" font-weight="700">{"성능 지표 (AUROC / McClish AUC₀.₁)" if is_kr else "Performance Score (AUROC / McClish AUC₀.₁)"}</text>')
+
+    n = len(rows)
+    rh = ph / n
+    x0 = sx(xmin)
+    for i, (lbl, auroc, auc01, col) in enumerate(rows):
+        yc = mt + (i + 0.5) * rh
+        if i == n - 1:
+            svg.append(f'<rect x="28" y="{yc-rh*0.44:.1f}" width="{W-56}" height="{rh*0.88:.1f}" rx="4" fill="#EFF6FF" stroke="{NAVY}" stroke-width="1"/>')
+        elif i % 2 == 0:
+            svg.append(f'<rect x="28" y="{yc-rh*0.44:.1f}" width="{W-56}" height="{rh*0.88:.1f}" rx="4" fill="#F8FAFC"/>')
+
+        svg.append(f'<text x="{ml-14}" y="{yc+5:.1f}" font-size="13" text-anchor="end" font-weight="{"700" if i==n-1 else "500"}">{esc(lbl)}</text>')
+        w1 = max(2, sx(auroc) - x0)
+        w2 = max(2, sx(auc01) - x0)
+        svg.append(f'<rect x="{x0:.1f}" y="{yc-13:.1f}" width="{w1:.1f}" height="12" rx="2" fill="{col}"/>')
+        svg.append(f'<text x="{x0+w1+7:.1f}" y="{yc-2.5:.1f}" font-size="12" font-weight="700" fill="{col}">{auroc:.3f}</text>')
+        svg.append(f'<rect x="{x0:.1f}" y="{yc+2:.1f}" width="{w2:.1f}" height="11" rx="2" fill="{ORANGE}"/>')
+        svg.append(f'<text x="{x0+w2+7:.1f}" y="{yc+12:.1f}" font-size="11.5" font-weight="700" fill="{ORANGE}">{auc01:.3f}</text>')
+
+    svg.append("</svg>")
+    write_and_render(f"fig_immrep_tapas_{lang}", svg)
+
+
+def make_fig_boltz_overconf(lang):
+    """Verify Boltz-2 confidence saturation on 5K Pos vs Within-Neg, contrasted with 5-seed ensemble geometry."""
+    is_kr = lang == "kr"
+    sys.path.insert(0, f"{ROOT}/src")
+    from m23_stage1_eval import IDX_5K
+    idx = pd.read_csv(IDX_5K)
+    t5 = pd.read_csv(f"{ROOT}/data/processed/tapas_iface_features_5k.csv")
+    m = idx.merge(t5, on="complex_id", how="inner")
+    pos = m[m["label"] == 1]
+    wneg = m[(m["label"] == 0) & (m["neg_type"] == "within")]
+
+    metrics = [
+        ("avgipae_pmhc", "평균 ipAE (pMHC)" if is_kr else "avgipae (pMHC)"),
+        ("pDockQ2_pMHC", "pDockQ2 (pMHC-TCR)" if is_kr else "pDockQ2 (pMHC-TCR)"),
+        ("pDockQ2_TCR", "pDockQ2 (CDR-TCR)" if is_kr else "pDockQ2 (CDR-TCR)"),
+    ]
+    cols_map = {
+        "avgipae_pmhc": "tapas_best_avgipae_pmhc",
+        "pDockQ2_pMHC": "tapas_best_pdockq2_pmhc",
+        "pDockQ2_TCR": "tapas_best_pdockq2_tcr",
+    }
+    stats = []
+    for k, lbl in metrics:
+        c = cols_map[k]
+        p = pos[c].dropna()
+        w = wneg[c].dropna()
+        stats.append((lbl, p.quantile(0.25), p.median(), p.quantile(0.75), w.quantile(0.25), w.median(), w.quantile(0.75)))
+
+    W, H = 1280, 560
+    svg = svg_header(W, H)
+    title = ("왜 단일 Boltz-2 신뢰도는 실패하고, 5-시드 앙상블 기하는 작동하는가" if is_kr
+             else "Why Single-Best Boltz-2 Confidence Saturates — and How 5-Seed Geometry Rescues It")
+    sub = ("동일 VDJdb 5K 코호트 실측 · Boltz-2는 동일 HLA 내 양성/음성 모두 0.83~0.99로 과신하지만, 5개 시드 최소 각도·접촉·물리 요동은 차이를 분리"
+           if is_kr else
+           "Measured on 5K VDJdb cohort · Boltz-2 assigns 0.83–0.99 confidence to both Pos & Within-HLA Neg; 5-seed ensemble geometry/physics recovers signal")
+    svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    # Left panel: Boltz-2 saturation (IQR box + median bars)
+    svg.append(f'<rect x="36" y="88" width="585" height="440" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    ltitle = "① Boltz-2 신뢰도 포화 (단일 최상위 모델 기준)" if is_kr else "1. Boltz-2 Confidence Saturation (Best-Seed Score)"
+    svg.append(f'<text x="58" y="118" font-size="15.5" font-weight="700" fill="{RED}">{esc(ltitle)}</text>')
+    svg.append(f'<rect x="58" y="132" width="14" height="10" rx="2" fill="{GREEN}"/>')
+    svg.append(f'<text x="78" y="141" font-size="12" font-weight="600">{"양성 (Activated)" if is_kr else "Positive (Activated)"}</text>')
+    svg.append(f'<rect x="235" y="132" width="14" height="10" rx="2" fill="{SLATE}"/>')
+    svg.append(f'<text x="255" y="141" font-size="12" font-weight="600">{"동일 HLA 음성 (Within-Neg)" if is_kr else "Within-HLA Negative"}</text>')
+
+    l_x0, l_pw = 165, 420
+    l_mt, l_ph = 165, 310
+    for tk in [0.4, 0.6, 0.8, 1.0]:
+        x = l_x0 + (tk - 0.35) / 0.68 * l_pw
+        svg.append(f'<line x1="{x:.1f}" y1="{l_mt}" x2="{x:.1f}" y2="{l_mt+l_ph}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{x:.1f}" y="{l_mt+l_ph+20}" font-size="11.5" text-anchor="middle" fill="{MUTED}">{tk:.1f}</text>')
+    svg.append(f'<text x="{l_x0+l_pw*0.5:.1f}" y="{l_mt+l_ph+42}" font-size="12" text-anchor="middle" font-weight="600">{"단일 구조 신뢰도 (중앙값 & IQR)" if is_kr else "Single-Structure Confidence (Median & IQR)"}</text>')
+
+    def lsx(v):
+        return l_x0 + (v - 0.35) / 0.68 * l_pw
+
+    for i, (lbl, pq25, pmed, pq75, wq25, wmed, wq75) in enumerate(stats):
+        yc = l_mt + (i + 0.5) * (l_ph / 3.0)
+        svg.append(f'<text x="{l_x0-12}" y="{yc+4:.1f}" font-size="12.5" text-anchor="end" font-weight="600">{esc(lbl)}</text>')
+        # Pos IQR bar + median dot
+        svg.append(f'<rect x="{lsx(pq25):.1f}" y="{yc-18:.1f}" width="{max(3, lsx(pq75)-lsx(pq25)):.1f}" height="12" rx="3" fill="#BBF7D0" stroke="{GREEN}" stroke-width="1.2"/>')
+        svg.append(f'<circle cx="{lsx(pmed):.1f}" cy="{yc-12:.1f}" r="5" fill="{GREEN}"/>')
+        svg.append(f'<text x="{lsx(pq75)+6:.1f}" y="{yc-8:.1f}" font-size="11" font-weight="700" fill="{GREEN}">{pmed:.3f}</text>')
+        # WNeg IQR bar + median dot
+        svg.append(f'<rect x="{lsx(wq25):.1f}" y="{yc+4:.1f}" width="{max(3, lsx(wq75)-lsx(wq25)):.1f}" height="12" rx="3" fill="#CBD5E1" stroke="{SLATE}" stroke-width="1.2"/>')
+        svg.append(f'<circle cx="{lsx(wmed):.1f}" cy="{yc+10:.1f}" r="5" fill="{SLATE}"/>')
+        svg.append(f'<text x="{lsx(wq75)+6:.1f}" y="{yc+14:.1f}" font-size="11" font-weight="700" fill="{SLATE}">{wmed:.3f}</text>')
+
+    # Right panel: Model performance comparison (Boltz-2 Conf4 vs Geom11 vs 5-Seed + M31)
+    svg.append(f'<rect x="642" y="88" width="602" height="440" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    rtitle = "② 해결책: 5-시드 앙상블 기하 + 계면 물리 (5K 테스트)" if is_kr else "2. Rescue: 5-Seed Ensemble Geometry + Physics (5K Test)"
+    svg.append(f'<text x="664" y="118" font-size="15.5" font-weight="700" fill="{NAVY_DARK}">{esc(rtitle)}</text>')
+
+    r_rows = [
+        ("TAPAS 신뢰도 4d만 (단일 시드)" if is_kr else "TAPAS Conf4 Only (Best Seed)", 0.499, 0.044, RED),
+        ("TAPAS 기하 11d만 (단일 시드)" if is_kr else "TAPAS Geom11 Only (Best Seed)", 0.460, 0.053, RED),
+        ("TAPAS 5-시드 전체 (164d)" if is_kr else "TAPAS 5-Seed Ensemble (164d)", 0.595, 0.121, TEAL),
+        ("물리·전단 114d (M29b)" if is_kr else "Physics & Shear 114d (M29b)", 0.611, 0.129, NAVY),
+        ("M31 결합 모델 ★ (126d)" if is_kr else "Combined M31 ★ (126d)", 0.613, 0.154, NAVY_DARK),
+    ]
+    r_x0, r_pw = 855, 295
+    r_mt, r_ph = 165, 290
+    badge_cx = 1196
+
+    def rsx(v):
+        return r_x0 + (v - 0.42) / 0.22 * r_pw
+
+    for tk in [0.45, 0.50, 0.55, 0.60]:
+        x = rsx(tk)
+        dash = 'stroke-dasharray="5,4"' if tk == 0.50 else ""
+        sc = RED if tk == 0.50 else GRAY_LIGHT
+        svg.append(f'<line x1="{x:.1f}" y1="{r_mt}" x2="{x:.1f}" y2="{r_mt+r_ph}" stroke="{sc}" stroke-width="{1.5 if tk==0.5 else 1}" {dash}/>')
+        svg.append(f'<text x="{x:.1f}" y="{r_mt+r_ph+20}" font-size="11.5" text-anchor="middle" fill="{MUTED}">{tk:.2f}</text>')
+    svg.append(f'<text x="{badge_cx}" y="{r_mt-6}" font-size="11.5" text-anchor="middle" font-weight="700" fill="{ORANGE}">Raw AUC₀.₁</text>')
+    svg.append(f'<text x="{r_x0+r_pw*0.5:.1f}" y="{r_mt+r_ph+42}" font-size="12" text-anchor="middle" font-weight="600">{"8-클러스터 Macro AUROC" if is_kr else "8-Cluster Macro AUROC"}</text>')
+
+    for i, (lbl, auroc, auc01, col) in enumerate(r_rows):
+        yc = r_mt + (i + 0.5) * (r_ph / len(r_rows))
+        svg.append(f'<text x="{r_x0-10}" y="{yc+4:.1f}" font-size="12" text-anchor="end" font-weight="{"700" if i==len(r_rows)-1 else "500"}">{esc(lbl)}</text>')
+        bx = rsx(0.42)
+        bw = max(4, rsx(auroc) - bx)
+        svg.append(f'<rect x="{bx:.1f}" y="{yc-10:.1f}" width="{bw:.1f}" height="20" rx="3" fill="{col}"/>')
+        svg.append(f'<text x="{bx+bw+6:.1f}" y="{yc+4:.1f}" font-size="12" font-weight="700" fill="{col}">{auroc:.3f}</text>')
+        # AUC0.1 badge in dedicated column on right
+        svg.append(f'<rect x="{badge_cx-30}" y="{yc-10:.1f}" width="60" height="20" rx="10" fill="#FEF3C7"/>')
+        svg.append(f'<text x="{badge_cx}" y="{yc+4:.1f}" font-size="11" text-anchor="middle" font-weight="700" fill="{ORANGE}">{auc01:.3f}</text>')
+
+    note = ("※ 핵심 시사점: AF3/Protenix2로 예측기 교체 시 신뢰도 신호 자체가 되살아날 잠재력 큼" if is_kr
+            else "※ Takeaway: AF3/Protenix2 can restore calibrated confidence while keeping 5-seed gains")
+    svg.append(f'<text x="660" y="514" font-size="11.2" font-weight="700" fill="{ORANGE}">{esc(note)}</text>')
+    svg.append("</svg>")
+    write_and_render(f"fig_boltz_overconf_{lang}", svg)
+
+
+def make_fig_smd_compare(lang):
+    """Exact 6BJ3 (Slip) vs 6BJ8 (Catch) 10 ns smd_cv force-time trace + 6BJ3 4.53 nm domain extension breakdown."""
+    is_kr = lang == "kr"
+    data = {}
+    for name in ["6bj3", "6bj8"]:
+        pf = np.loadtxt(f"{ROOT}/data/md_sibener_2018/sys_{name}/smd_cv_pullf.xvg", comments=["#", "@"])
+        px = np.loadtxt(f"{ROOT}/data/md_sibener_2018/sys_{name}/smd_cv_pullx.xvg", comments=["#", "@"])
+        t_ns = pf[:, 0] / 1000.0
+        f_pn = pf[:, 1] / 0.602214
+        # 20 ps moving average (200 steps @ 0.1 ps), stride=80 (8 ps) so peak 634 pN sits right on the plotted curve
+        k = 200
+        sm = np.convolve(f_pn, np.ones(k) / k, mode="same")
+        step = 80
+        t_ds = t_ns[::step]
+        f_ds = sm[::step]
+        peak_sm_idx = int(np.argmax(sm))
+        ds_peak_idx = int(np.argmax(f_ds))
+        work = float(np.trapezoid(pf[:, 1], px[:, 1] - px[0, 1])) if hasattr(np, "trapezoid") else float(np.trapz(pf[:, 1], px[:, 1] - px[0, 1]))
+        data[name] = {
+            "t": t_ds,
+            "f": f_ds,
+            "peak_raw": float(f_pn.max()),
+            "peak_sm": float(sm.max()),
+            "t_peak": float(t_ns[np.argmax(sm)]),
+            "work": work,
+            "z0": float(px[0, 1]),
+        }
+
+    W, H = 1280, 560
+    svg = svg_header(W, H)
+    title = ("GROMACS 10 ns 정속 당김(SMD) 실측: 6BJ3(Slip) vs 6BJ8(Catch)" if is_kr
+             else "GROMACS 10 ns Constant-Velocity SMD (0.5 nm/ns): 6BJ3 vs 6BJ8")
+    sub = ("Sibener et al. (2018) 대표 시스템을 데스크톱·ada 클러스터 GPU에서 직접 시뮬레이션한 힘-시간 곡선 (20 ps 이동평균) 및 6BJ3 도메인별 연신 분해"
+           if is_kr else
+           "Direct force–time curves (20 ps moving avg) measured in our explicit-solvent GROMACS runs + 6BJ3 4.53 nm extension breakdown")
+    svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    # Left panel: Force vs Time curve
+    lx, ly, lw, lh = 105, 110, 650, 340
+    svg.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" fill="#FCFDFE" stroke="{BORDER}"/>')
+
+    def sx(t):
+        return lx + (t / 10.0) * lw
+
+    def sy(f):
+        return ly + lh - (f / 720.0) * lh
+
+    for ft in [0, 150, 300, 450, 600]:
+        y = sy(ft)
+        svg.append(f'<line x1="{lx}" y1="{y:.1f}" x2="{lx+lw}" y2="{y:.1f}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{lx-10}" y="{y+4:.1f}" font-size="11.5" text-anchor="end" fill="{MUTED}">{ft}</text>')
+    for tt in [0, 2, 4, 6, 8, 10]:
+        x = sx(tt)
+        svg.append(f'<line x1="{x:.1f}" y1="{ly}" x2="{x:.1f}" y2="{ly+lh}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{x:.1f}" y="{ly+lh+20}" font-size="11.5" text-anchor="middle" fill="{MUTED}">{tt} ns</text>')
+
+    svg.append(f'<text x="{lx+lw*0.5:.1f}" y="{ly+lh+46}" font-size="13" text-anchor="middle" font-weight="700">{"당김 시간 (ns, 속도 0.5 nm/ns)" if is_kr else "Pulling Time (ns, velocity = 0.5 nm/ns)"}</text>')
+    svg.append(f'<text x="42" y="{ly+lh*0.5:.1f}" font-size="13" text-anchor="middle" font-weight="700" transform="rotate(-90 42 {ly+lh*0.5:.1f})">{"당김 힘 (pN)" if is_kr else "Pulling Force (pN)"}</text>')
+
+    for name, col, label in [
+        ("6bj8", TEAL, f"6BJ8 (Catch-bond mutant · z0={data['6bj8']['z0']:.2f} nm, Work={data['6bj8']['work']:.0f} kJ/mol)"),
+        ("6bj3", RED, f"6BJ3 (Slip WT · Peak {data['6bj3']['peak_sm']:.0f} pN @ {data['6bj3']['t_peak']:.1f} ns, Work={data['6bj3']['work']:.0f} kJ/mol)"),
+    ]:
+        pts = " ".join(f"{sx(t):.1f},{sy(max(0.0, f)):.1f}" for t, f in zip(data[name]["t"], data[name]["f"]))
+        svg.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.6" stroke-linejoin="round"/>')
+
+    # Legend inside top-left, cleanly ending before t=6.01ns (x=495.6)
+    svg.append(f'<rect x="{lx+12}" y="{ly+10}" width="372" height="50" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="{BORDER}"/>')
+    svg.append(f'<line x1="{lx+20}" y1="{ly+27}" x2="{lx+42}" y2="{ly+27}" stroke="{RED}" stroke-width="3"/>')
+    svg.append(f'<text x="{lx+48}" y="{ly+31}" font-size="10.4" font-weight="700" fill="{RED}">6BJ3: {data["6bj3"]["peak_sm"]:.0f} pN @ {data["6bj3"]["t_peak"]:.2f} ns · W={data["6bj3"]["work"]:.0f} kJ/mol</text>')
+    svg.append(f'<line x1="{lx+20}" y1="{ly+46}" x2="{lx+42}" y2="{ly+46}" stroke="{TEAL}" stroke-width="3"/>')
+    svg.append(f'<text x="{lx+48}" y="{ly+50}" font-size="10.4" font-weight="700" fill="{TEAL}">6BJ8: {data["6bj8"]["peak_sm"]:.0f} pN @ {data["6bj8"]["t_peak"]:.2f} ns · W={data["6bj8"]["work"]:.0f} kJ/mol</text>')
+
+    # Callout for 6BJ3 alpha-peel placed cleanly in upper-right clear zone
+    px_pk, py_pk = sx(data["6bj3"]["t_peak"]), sy(data["6bj3"]["peak_sm"])
+    svg.append(f'<circle cx="{px_pk:.1f}" cy="{py_pk:.1f}" r="5.5" fill="{RED}" stroke="#FFFFFF" stroke-width="1.5"/>')
+    svg.append(f'<line x1="{px_pk+4:.1f}" y1="{py_pk-4:.1f}" x2="{px_pk+28:.1f}" y2="{py_pk-22:.1f}" stroke="{RED}" stroke-width="1.3"/>')
+    pk_lbl = "TCRα 먼저 박리 → CDR3β 경첩 버팀" if is_kr else "TCRα peels first; CDR3β hinge holds"
+    svg.append(f'<text x="{px_pk+32:.1f}" y="{py_pk-24:.1f}" font-size="11.2" text-anchor="start" font-weight="700" fill="{RED}">{esc(pk_lbl)}</text>')
+
+    # Right panel: 6BJ3 4.53 nm extension decomposition + honest 6BJ8 caveat box
+    rx, ry, rw, rh = 790, 110, 454, 340
+    svg.append(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    rtitle = "6BJ3 총 4.53 nm 변형 분해 & 물리적 해석" if is_kr else "6BJ3 Extension Breakdown (4.53 nm) & MD Caveat"
+    svg.append(f'<text x="{rx+18}" y="{ry+28}" font-size="15" font-weight="700" fill="{NAVY_DARK}">{esc(rtitle)}</text>')
+
+    segs = [
+        ("계면(TCR–pMHC) 실제 분리" if is_kr else "Actual Interface Gap (TCR–pMHC)", 1.75, RED),
+        ("TCR 내부 V–C 도메인 연신" if is_kr else "TCR V–C Ectodomain Extension", 1.29, ORANGE),
+        ("pMHC α3/β2m 부양 (Lift)" if is_kr else "pMHC Floor Lift (α3/β2m Tilt)", 1.14, NAVY),
+        ("잔여 도메인 재배향" if is_kr else "Residual Domain Reorientation", 0.35, SLATE),
+    ]
+    bx0 = rx + 22
+    bw_tot = rw - 44
+    # Stacked horizontal bar
+    cur_x = bx0
+    for lbl, val, col in segs:
+        sw_b = (val / 4.53) * bw_tot
+        svg.append(f'<rect x="{cur_x:.1f}" y="{ry+50}" width="{sw_b:.1f}" height="32" fill="{col}"/>')
+        if val >= 0.9:
+            svg.append(f'<text x="{cur_x+sw_b*0.5:.1f}" y="{ry+71}" font-size="12" text-anchor="middle" font-weight="700" fill="#FFFFFF">+{val:.2f} nm</text>')
+        cur_x += sw_b
+
+    # Individual legend rows
+    for i, (lbl, val, col) in enumerate(segs):
+        yy = ry + 105 + i * 28
+        svg.append(f'<rect x="{bx0}" y="{yy-10}" width="13" height="13" rx="2" fill="{col}"/>')
+        svg.append(f'<text x="{bx0+20}" y="{yy+1}" font-size="12" font-weight="600">{esc(lbl)}: +{val:.2f} nm ({val/4.53*100:.0f}%)</text>')
+
+    # Caveat box for 6BJ8 initial tilt + next MD actions
+    svg.append(f'<rect x="{bx0}" y="{ry+222}" width="{bw_tot}" height="104" rx="6" fill="#FEF3C7" stroke="{ORANGE}" stroke-width="1.2"/>')
+    if is_kr:
+        c1 = "정직한 MD 해석 주의 (6BJ8 1차 실행)"
+        c2 = "• 무구속 20 ns 평형화 중 복합체가 누워 초기 거리 8.06 nm로 감소"
+        c3 = "  (6BJ3 10.47 nm 대비 지렛대 각도가 달라 피크 힘 직접 비교 불가)"
+        c4 = "• 그럼에도 극성 접촉(Pep-TCR 10→11, MHC-TCR 18→23) 10 ns 유지"
+        c5 = "• 후속: pMHC 각도 구속 평형화 + 정힘(50/200 pN) 수명 분포 3반복"
+    else:
+        c1 = "Honest MD Caveat (6BJ8 1st Replica)"
+        c2 = "• 20 ns unrestrained eq tilted 6BJ8 (z0: 11.03→8.06 nm vs 10.47),"
+        c3 = "  changing lever-arm angle so peak force is not 1:1 comparable."
+        c4 = "• Polar contacts still held (10→11 Pep, 18→23 MHC) over 10 ns."
+        c5 = "• Next: flat-bottom angle restraint + constant-force replicas."
+    for k, ln in enumerate([c1, c2, c3, c4, c5]):
+        svg.append(f'<text x="{bx0+10}" y="{ry+240+k*17}" font-size="{11.3 if k==0 else 10.2}" font-weight="{"700" if k==0 else "400"}" fill="{TEXT}">{esc(ln)}</text>')
+
+    svg.append("</svg>")
+    write_and_render(f"fig_smd_compare_{lang}", svg)
+
+
+def make_fig_strategy_pipeline(lang):
+    """Concrete 2-Stage Competition Playbook for CASP-DREAM TAP."""
+    is_kr = lang == "kr"
+    W, H = 1280, 480
+    svg = svg_header(W, H)
+    title = ("CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처" if is_kr
+             else "Recommended Two-Stage Architecture for CASP-DREAM TAP")
+    sub = ("결합 여부(1단계)와 활성화·전단 민감도(2단계)를 분리하고, 예측기 신뢰도 보정(AF3/Protenix2)과 5-시드 앙상블 기하를 결합"
+           if is_kr else
+           "Decouple Stage-1 binding probability from Stage-2 mechanical activation using calibrated AF3/Protenix2 cofolding + 5-seed interface physics")
+    svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    boxes = [
+        (36, 98, 260, 320, "#EFF6FF", NAVY,
+         "입력: 4-체인 복합체" if is_kr else "Input: 4-Chain Complex",
+         [
+             "• TCRα · TCRβ (가변/불변 도메인)" if is_kr else "• TCRα · TCRβ (V+C ectodomains)",
+             "• 펩타이드 + HLA Class I + β2m" if is_kr else "• Peptide + HLA Class I + β2m",
+             "• 필수 위생 검사 (Leakage 차단):" if is_kr else "• Mandatory Hygiene Guards:",
+             "  - 스캐폴드/V-gene 단독 신호 배제" if is_kr else "  - Drop scaffold / V-gene shortcuts",
+             "  - CDR3 길이 편향 잔차 검증" if is_kr else "  - Audit via CDR3-length residual",
+             "  - Within-HLA 비교군 우선 평가" if is_kr else "  - Train/eval on Within-HLA pairs",
+         ]),
+        (340, 98, 280, 320, "#ECFDF5", TEAL,
+         "1단계: 3D 공동접힘 + 결합 필터" if is_kr else "Stage 1: Cofolding + Binding Gate",
+         [
+             "• 5-시드 구조 생성기 비교/전환:" if is_kr else "• 5-Seed Multi-Predictor Cofolding:",
+             "  - AlphaFold 3 / Protenix2 (템플릿)" if is_kr else "  - AlphaFold 3 / Protenix2 (templates)",
+             "  - [파일럿 1K GPU 실행 중: Job 495566]" if is_kr else "  - [1K AF3 pilot active: Job 495566]",
+             "• TAPAS 핵심 결합 신호 (4d+11d):" if is_kr else "• Calibrated Binding Features:",
+             "  - pDockQ2 (pMHC/TCR), avgipAE" if is_kr else "  - pDockQ2 (pMHC/TCR), avgipAE",
+             "  - 고신뢰 접촉 비율 (pLDDT≥70)" if is_kr else "  - Confident 5Å contacts (PAE≤10)",
+         ]),
+        (664, 98, 300, 320, "#FFF7ED", ORANGE,
+         "2단계: 기계적 활성화 특징 (5-시드)" if is_kr else "Stage 2: Activation Physics (5-Seed)",
+         [
+             "• 3D 계면 기하 & 각도 불변량:" if is_kr else "• 3D Interface Geometry & Min-Pool:",
+             "  - min(TCR–펩타이드 도킹 각도)" if is_kr else "  - min(TCR-over-peptide angle)",
+             "  - ΔSASA / 수소결합 / 염다리 / 전단 요동" if is_kr else "  - ΔSASA / H-bonds / salt bridges",
+             "• 동역학 & 알로스테리 반응:" if is_kr else "• Dynamics & Allosteric Stiffening:",
+             "  - NMA V–C 힌지 강성도 & 모드 변화" if is_kr else "  - ENM/NMA V–C hinge stiffening",
+             "  - MD 인사이트 기반 전단 비대칭(α vs β)" if is_kr else "  - α-peel vs β-hinge load metrics",
+         ]),
+        (1008, 98, 236, 320, "#F5F3FF", PURPLE,
+         "학습·검증 & 앙상블 출력" if is_kr else "Training & Submission Head",
+         [
+             "• 목적함수:" if is_kr else "• Learning Objective:",
+             "  - Within-HLA 순위 / 차분 손실" if is_kr else "  - Within-HLA TopPush / Diff loss",
+             "  - TabPFN + 정규화 선형 블렌딩" if is_kr else "  - TabPFN + Regularized Linear",
+             "• 누수 없는 교차검증:" if is_kr else "• Leakage-Free Validation:",
+             "  - 펩타이드 클러스터 & 비-A*02 분리" if is_kr else "  - Cluster- & 6-Far split",
+             "  - Raw + McClish AUC₀.₁ 동시 추적" if is_kr else "  - Track AUROC + McClish AUC₀.₁",
+         ]),
+    ]
+
+    for i, (bx, by, bw, bh, bg, bc, btitle, lines) in enumerate(boxes):
+        svg.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="8" fill="{bg}" stroke="{bc}" stroke-width="1.6"/>')
+        svg.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="38" rx="8" fill="{bc}"/>')
+        svg.append(f'<text x="{bx+bw*0.5:.1f}" y="{by+24}" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">{esc(btitle)}</text>')
+        for j, ln in enumerate(lines):
+            fw = "700" if ln.startswith("•") else "400"
+            svg.append(f'<text x="{bx+12}" y="{by+66+j*37}" font-size="11.6" font-weight="{fw}" fill="{TEXT}">{esc(ln)}</text>')
+        if i < len(boxes) - 1:
+            ax1 = bx + bw + 4
+            ax2 = boxes[i + 1][0] - 4
+            ay = by + bh * 0.5
+            svg.append(f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{TEXT}" stroke-width="2.4"/>')
+            svg.append(f'<polygon points="{ax2},{ay} {ax2-9},{ay-6} {ax2-9},{ay+6}" fill="{TEXT}"/>')
+
+    foot = ("목표: 단일 구조·서열 한계(0.50)와 현재 3D 기준선(0.613)을 넘어, 보정된 예측기 + 활성화 물리로 대회 SOTA 돌파"
+            if is_kr else
+            "Goal: Bridge from sequence baseline (0.50) and our Boltz-2 3D baseline (0.613) to calibrated AF3/Protenix2 + catch-bond physics")
+    svg.append(f'<rect x="36" y="432" width="1208" height="32" rx="6" fill="#F1F5F9" stroke="{BORDER}"/>')
+    svg.append(f'<text x="640" y="453" font-size="12.5" text-anchor="middle" font-weight="700" fill="{NAVY_DARK}">{esc(foot)}</text>')
+    svg.append("</svg>")
+    write_and_render(f"fig_strategy_pipeline_{lang}", svg)
+
+
+if __name__ == "__main__":
+    make_fig_mech_en()
+    for lang in ("kr", "en"):
+        make_fig_progression(lang)
+        make_fig_immrep_tapas(lang)
+        make_fig_boltz_overconf(lang)
+        make_fig_smd_compare(lang)
+        make_fig_strategy_pipeline(lang)
+    print("All report figures generated cleanly.")

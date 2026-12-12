@@ -1,5 +1,7 @@
 # TCR–pMHC 기계적 활성화 예측: 4자 복합체 3D 앙상블, 계면 물리, 스캐폴드 제거 연구
 
+> **사전 조사 종합 보고서 (PDF & LaTeX, 17p):** [report.pdf](report.pdf) / [report/report_kr.pdf](report/report_kr.pdf) ([LaTeX](report/report_kr.tex)) · [report/report_en.pdf](report/report_en.pdf) ([LaTeX](report/report_en.tex))
+
 > **한 줄 요약:** 아미노산 서열만으로는 한 번도 본 적 없는 항원(peptide)에 대한 T세포 반응 예측이 사실상 랜덤(`AUROC ~0.47–0.52`)으로 무너집니다. 우리는 **TCRα–TCRβ–peptide–HLA 4자 복합체 전체를 Boltz-2로 5-시드 폴딩(5,000개 = 25,000개 3D 구조)**한 뒤, TCR·HLA 배경(스캐폴드) 피처를 제거하고 **직접 접촉면의 3D 구조 분산(RMSD/PDE)·매몰 표면적($\Delta\text{SASA}$)·연속 물리 에너지·전단력 파단 일관성·`within-HLA` 차분 랭킹 학습**을 결합해 **독립 항원 클러스터(`8-Cluster 0.610–0.611`), 완전 미지 비-A\*02 항원(`6-Far 0.601–0.605`), 동일 HLA 구별(`within-HLA 0.590`)**까지 도약했습니다.
 
 ---

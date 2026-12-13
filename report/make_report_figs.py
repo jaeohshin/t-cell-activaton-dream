@@ -9,6 +9,7 @@ Outputs inside /data/work/dream/report/figs/:
   - fig_boltz_overconf_kr.png, fig_boltz_overconf_en.png
   - fig_smd_compare_kr.png, fig_smd_compare_en.png
   - fig_strategy_pipeline_kr.png, fig_strategy_pipeline_en.png
+  - fig_3engine_kr.png, fig_3engine_en.png
 """
 import html
 import os
@@ -759,6 +760,115 @@ def make_fig_engine_4way(lang):
     write_and_render(f"fig_engine_4way_{lang}", svg)
 
 
+def make_fig_3engine(lang):
+    """Three-engine zero-shot consensus vs supervised fusion (vdjdb test, n=1,857)."""
+    is_kr = lang == "kr"
+    W, H = 1280, 580
+    svg = svg_header(W, H)
+    title = ("3-엔진 공동폴딩 합의: 학습 파라미터 0개의 등가중 순위 평균 (VDJdb 미지 테스트, n = 1,857쌍)" if is_kr
+             else "Three-Engine Cofolding Consensus: Zero-Parameter Equal-Weight Rank Mean (VDJdb unseen test, n = 1,857)")
+    sub = ("단일 엔진 최고 0.627 → 3-엔진 합의 0.674 · 반대로 같은 데이터로 융합을 지도학습하면 모두 단순 평균 이하로 떨어진다"
+           if is_kr else
+           "Best single engine 0.627 -> three-engine consensus 0.674, while every supervised fusion trained on the same data lands below the simple mean")
+    svg.append(f'<text x="36" y="40" font-size="20" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+
+    # ---------------- Left panel: 8-Cluster AUROC ----------------
+    svg.append(f'<rect x="36" y="88" width="700" height="462" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    ltitle = ("① 8-클러스터 Macro AUROC (주황 원: 완전 미지 6-Far)" if is_kr
+              else "1. 8-Cluster Macro AUROC (Orange Dot: 6-Far, Fully Unseen)")
+    svg.append(f'<text x="58" y="118" font-size="15" font-weight="700" fill="{NAVY_DARK}">{esc(ltitle)}</text>')
+
+    l_rows = [
+        ("Boltz-2 HLA-only · M32b (131d, 지도학습)" if is_kr else "Boltz-2 HLA-only M32b (131d, supervised)", 0.615, 0.611, NAVY),
+        ("AF3 + MMseqs2 (Zero-Shot 4Conf+Hbond)" if is_kr else "AF3 + MMseqs2 (zero-shot 4Conf+Hbond)", 0.622, 0.573, TEAL),
+        ("Protenix-v2 + MMseqs2 (Zero-Shot)" if is_kr else "Protenix-v2 + MMseqs2 (zero-shot)", 0.627, 0.581, TEAL),
+        ("M33 지도학습 융합 최고 (3,139쌍 학습)" if is_kr else "Best supervised fusion M33 (trained on 3,139)", 0.656, 0.623, PURPLE),
+        ("2-Way: Boltz-2 + AF3" if is_kr else "2-Way: Boltz-2 + AF3", 0.658, 0.628, BLUE_MID),
+        ("2-Way: Boltz-2 + Protenix-v2" if is_kr else "2-Way: Boltz-2 + Protenix-v2", 0.658, 0.630, BLUE_MID),
+        ("3-Way 등가중 순위 평균 ★ (파라미터 0개)" if is_kr else "3-Way equal-weight rank mean (0 params)", 0.674, 0.636, NAVY_DARK),
+    ]
+    lx0, lpw, lmt, lph = 356, 300, 152, 336
+    xmin, xmax = 0.55, 0.70
+
+    def lsx(v):
+        return lx0 + (v - xmin) / (xmax - xmin) * lpw
+
+    for tk in (0.55, 0.60, 0.65, 0.70):
+        x = lsx(tk)
+        svg.append(f'<line x1="{x:.1f}" y1="{lmt}" x2="{x:.1f}" y2="{lmt+lph}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{x:.1f}" y="{lmt+lph+20}" font-size="11.5" text-anchor="middle" fill="{MUTED}">{tk:.2f}</text>')
+    svg.append(f'<text x="{lx0+lpw*0.5:.1f}" y="{lmt+lph+42}" font-size="12" text-anchor="middle" font-weight="600">{esc("8-클러스터 Macro AUROC (동일 1,857쌍)" if is_kr else "8-Cluster Macro AUROC (same 1,857 pairs)")}</text>')
+
+    for i, (lbl, auc, far, col) in enumerate(l_rows):
+        yc = lmt + (i + 0.5) * (lph / len(l_rows))
+        if i == len(l_rows) - 1:
+            svg.append(f'<rect x="50" y="{yc-20:.1f}" width="672" height="40" rx="5" fill="#EFF6FF" stroke="{NAVY}" stroke-width="1"/>')
+        svg.append(f'<text x="{lx0-10}" y="{yc+4:.1f}" font-size="11.5" text-anchor="end" font-weight="{"700" if i==len(l_rows)-1 else "500"}">{esc(lbl)}</text>')
+        x0 = lsx(xmin)
+        bw = max(4, lsx(auc) - x0)
+        svg.append(f'<rect x="{x0:.1f}" y="{yc-10:.1f}" width="{bw:.1f}" height="20" rx="3" fill="{col}"/>')
+        xf = lsx(far)
+        svg.append(f'<circle cx="{xf:.1f}" cy="{yc:.1f}" r="5" fill="{ORANGE}" stroke="#FFFFFF" stroke-width="1.3"/>')
+        tx = max(x0 + bw, xf) + 8
+        svg.append(f'<text x="{tx:.1f}" y="{yc+4:.1f}" font-size="11.5" font-weight="700" fill="{col}">{auc:.3f} ({far:.3f})</text>')
+
+    # ---------------- Right panel: CV -> test inversion ----------------
+    svg.append(f'<rect x="756" y="88" width="488" height="462" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
+    rtitle = ("② 학습 CV는 일반화를 순위화하지 못한다" if is_kr
+              else "2. Training CV Does Not Rank Generalization")
+    svg.append(f'<text x="778" y="118" font-size="15" font-weight="700" fill="{NAVY_DARK}">{esc(rtitle)}</text>')
+    svg.append(f'<rect x="778" y="132" width="13" height="10" rx="2" fill="{SLATE}"/>')
+    svg.append(f'<text x="796" y="141" font-size="11.5" font-weight="600">{esc("학습 5-Fold CV" if is_kr else "Training 5-fold CV")}</text>')
+    svg.append(f'<rect x="920" y="132" width="13" height="10" rx="2" fill="{RED}"/>')
+    svg.append(f'<text x="938" y="141" font-size="11.5" font-weight="600">{esc("미지 펩타이드 테스트" if is_kr else "Unseen-peptide test")}</text>')
+
+    inv = [
+        ("ESM-2 TCR16 추가" if is_kr else "Adding ESM-2 TCR16", 0.716, 0.595, "shortcut_gap < 0"),
+        ("Early fusion 151d" if is_kr else "Early fusion 151d", 0.649, 0.594, "6-Far 0.611 -> 0.594"),
+        ("Early fusion 167d TabPFN" if is_kr else "Early fusion 167d TabPFN", 0.676, 0.632, "6-Far 0.577 (최악)" if is_kr else "6-Far 0.577 (worst)"),
+    ]
+    rx0, rpw, rmt, rph = 948, 180, 162, 186
+    for tk in (0.55, 0.65, 0.75):
+        x = rx0 + (tk - 0.55) / 0.20 * rpw
+        svg.append(f'<line x1="{x:.1f}" y1="{rmt}" x2="{x:.1f}" y2="{rmt+rph}" stroke="{GRAY_LIGHT}" stroke-width="1"/>')
+        svg.append(f'<text x="{x:.1f}" y="{rmt+rph+17}" font-size="11" text-anchor="middle" fill="{MUTED}">{tk:.2f}</text>')
+
+    def rsx(v):
+        return (v - 0.55) / 0.20 * rpw
+
+    for i, (lbl, cv, te, note) in enumerate(inv):
+        yc = rmt + (i + 0.5) * (rph / 3.0)
+        svg.append(f'<text x="{rx0-10}" y="{yc-2:.1f}" font-size="11.5" text-anchor="end" font-weight="600">{esc(lbl)}</text>')
+        svg.append(f'<text x="{rx0-10}" y="{yc+13:.1f}" font-size="10" text-anchor="end" fill="{MUTED}">{esc(note)}</text>')
+        svg.append(f'<rect x="{rx0:.1f}" y="{yc-14:.1f}" width="{max(4, rsx(cv)):.1f}" height="11" rx="2" fill="{SLATE}"/>')
+        svg.append(f'<text x="{rx0+max(4, rsx(cv))+5:.1f}" y="{yc-5:.1f}" font-size="10.5" font-weight="700" fill="{SLATE}">{cv:.3f}</text>')
+        svg.append(f'<rect x="{rx0:.1f}" y="{yc+2:.1f}" width="{max(4, rsx(te)):.1f}" height="11" rx="2" fill="{RED}"/>')
+        svg.append(f'<text x="{rx0+max(4, rsx(te))+5:.1f}" y="{yc+11:.1f}" font-size="10.5" font-weight="700" fill="{RED}">{te:.3f}</text>')
+
+    svg.append(f'<rect x="778" y="392" width="444" height="140" rx="6" fill="#ECFDF5" stroke="{TEAL}" stroke-width="1.2"/>')
+    notes = [
+        "36시간 스프린트가 확정한 실전 규칙 5가지:",
+        "1) 엔진 추가(18h, +0.059) >> 피처 추가(3주, +0.005)",
+        "2) 융합은 등가중 순위 평균 — 지도학습 융합 전부 기각",
+        "3) 엔진마다 MSA 레시피가 다르다 (Boltz-2는 HLA-only 고정)",
+        "4) 채택 1차 기준은 정확도가 아니라 양성/음성 분리",
+        "5) 모델 선택은 CV가 아니라 클러스터 분리 홀드아웃으로",
+    ] if is_kr else [
+        "Five Rules Fixed By The 36-Hour Sprint:",
+        "1) Adding engines (18h, +0.059) >> adding features (3wk, +0.005)",
+        "2) Fuse by equal-weight rank mean; all supervised fusion rejected",
+        "3) MSA recipe is engine-specific (keep Boltz-2 HLA-only)",
+        "4) Screen on positive/negative separation, not accuracy",
+        "5) Select models on a cluster-disjoint holdout, never on CV",
+    ]
+    for k, ln in enumerate(notes):
+        svg.append(f'<text x="790" y="{414+k*21}" font-size="{12 if k==0 else 11}" font-weight="{"700" if k==0 else "500"}" fill="{TEXT}">{esc(ln)}</text>')
+
+    svg.append("</svg>")
+    write_and_render(f"fig_3engine_{lang}", svg)
+
+
 if __name__ == "__main__":
     make_fig_mech_en()
     for lang in ("kr", "en"):
@@ -766,6 +876,7 @@ if __name__ == "__main__":
         make_fig_immrep_tapas(lang)
         make_fig_boltz_overconf(lang)
         make_fig_engine_4way(lang)
+        make_fig_3engine(lang)
         make_fig_smd_compare(lang)
         make_fig_strategy_pipeline(lang)
     print("All report figures generated cleanly.")

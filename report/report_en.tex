@@ -25,8 +25,9 @@ Every section below is written to stand on its own: you do not need to memorize 
 \begin{enumerate}
   \item \textbf{Binding $\neq$ Activation:} Whereas \texttt{IMMREP25} asked only ``\textit{Do the TCR and pMHC bind?}'', \texttt{CASP-DREAM TAP} asks ``\textit{Does engagement trigger T-cell activation?}'' Because static high-affinity binders can remain signaling-dead (e.g., \texttt{6BJ3}), equilibrium structure prediction alone cannot solve the second gate.
   \item \textbf{Why Current Models Collapse:} Sequence SOTA (\texttt{NetTCR-2.2}, \texttt{ERGO-II}, \texttt{ESM-2}) memorize seen peptides at \textbf{0.94–0.99} AUROC but collapse to \textbf{0.47–0.52} (near random) on genuinely unseen peptides. Even 3D models inflate CV scores via background protein scaffolds or CDR3 length bias unless explicitly stripped out.
-  \item \textbf{What Actually Generalizes:} Removing scaffold shortcuts and combining \textbf{clean interface physics + 5-seed conformational geometry + 5 MD-inspired $\alpha/\beta$ asymmetry features (\texttt{M32b})} lifts unseen 8-cluster Macro AUROC to \textbf{0.615} (non-$A^*02$ \texttt{6-Far} \textbf{0.611}, Raw $\text{AUC}_{0.1}$ \textbf{0.141} [McClish \textbf{0.548}]; \texttt{M31} achieves 0.613 / Raw $\text{AUC}_{0.1}$ 0.154 [McClish 0.555]), retaining \textbf{0.609} (\texttt{6-Far} \textbf{0.610}) after CDR3-length residualization.
-  \item \textbf{Critical Bottleneck \& Today's Empirical Proof:} Boltz-2 confidence scores saturate near 0.82–0.99 for both positives and within-HLA negatives (\textbf{0.451–0.499} alone). In our 100-pair 4-way benchmark, \textbf{AF3 + fast GPU MMseqs2 (3m 08s MSA)} restores calibrated confidence (\texttt{pDockQ2} median Pos 0.095 vs. Neg 0.059) and \textbf{stacking 50:50 with Boltz-2 (HLA-only \texttt{M32b}) lifts Macro 4p AUROC from 0.587/0.557 to 0.610 (\texttt{\_residLen} 0.613, Blend McClish $\text{AUC}_{0.1}$ 0.570)}.
+  \item \textbf{What Actually Generalizes:} Removing scaffold shortcuts and combining \textbf{clean interface physics + 5-seed conformational geometry + 5 MD-inspired $\alpha/\beta$ asymmetry features (\texttt{M32b})} lifts unseen 8-cluster Macro AUROC to \textbf{0.615} (non-$A^*02$ \texttt{6-Far} \textbf{0.611}). But this is where the \textbf{single-engine route saturated}: three weeks of feature work from \texttt{M30} to \texttt{M32b} bought only \textbf{+0.005}.
+  \item \textbf{The Real Breakthrough Was Engine Orthogonality:} Folding the same complex with \textbf{three different cofolding engines (Boltz-2 · AF3 · Protenix-v2)} and combining their scores through a \textbf{zero-parameter equal-weight rank mean} reaches \textbf{8-cluster 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243 (McClish 0.602)}. The best single engine scores 0.627; the three together reach 0.674, \textbf{because each engine fails on different complexes}. Adding two engines took 18 hours and was more than \textbf{10$\times$} as efficient as three weeks of feature engineering.
+  \item \textbf{What We Discarded (5 Gate Rejections):} \textbf{Boltz-2 with full MSA} (\texttt{pDockQ2} saturates at 0.863/0.871), \textbf{AF3 with jackhmmer + templates} (2.5 h, 7.5\% of positives undocked), \textbf{ESM-2 TCR16} (CV 0.716 but test 0.595, negative \texttt{shortcut\_gap}), \textbf{non-linear heads alone} (zero gain), and \textbf{supervised multi-engine fusion} (trained on 3,139 pairs, best 0.656, below the simple mean). The last one followed from a \textbf{CV-to-test inversion that recurred three times}, and it is the single most important lesson for the competition.
 \end{enumerate}
 \end{takeawaybox}
 
@@ -141,7 +142,7 @@ Arithmetically, because Stage-1 binding itself remains hard (around 0.62–0.71 
 \begin{takeawaybox}{Section 2 Key Takeaway (3 Lines)}
 \textbf{(1)} On a strict 5K VDJdb 3D benchmark, apparent success of sequence/scaffold models traces directly to \textbf{three hidden traps}: cross-HLA mixing, CDR3$\alpha$ length shortcuts, and pretrained peptide leakage.
 \textbf{(2)} Stripping scaffolds and combining \textbf{clean interface physics + 5-seed geometry + 5 MD-asymmetry descriptors (\texttt{M32b})} lifts unseen 8-cluster AUROC to \textbf{0.615} (\texttt{6-Far} \textbf{0.611}, retaining \textbf{0.609} / \textbf{0.610} after length residualization).
-\textbf{(3)} Our 100-pair 4-way audit proves that giving full MSA to \textbf{Boltz-2} worsens saturation (\textbf{0.451}, stack \textbf{0.512}), whereas \textbf{AF3 + GPU MMseqs2 (3m 08s)} recovers calibrated confidence and lifts the \textbf{50:50 stack with Boltz-2 \texttt{M32b} to 0.610 (\texttt{\_residLen} 0.613)}.
+\textbf{(3)} Our 100-pair 4-way audit proves that giving full MSA to \textbf{Boltz-2} worsens saturation (\textbf{0.451}, stack \textbf{0.512}), whereas \textbf{AF3 + GPU MMseqs2 (3m 08s)} recovers calibrated confidence; extending this to \textbf{Protenix-v2} in a 36-hour sprint lifted the \textbf{three-engine equal-weight rank mean to 8-cluster 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)} with \textbf{zero trained fusion parameters}.
 \end{takeawaybox}
 
 \subsection{Benchmark Discipline \& Three Traps That Fool Structure Predictors}
@@ -306,6 +307,51 @@ Four concrete engineering rules follow directly from this benchmark:
   \label{fig:sixway_en}
 \end{figure}
 
+\subsection{The 36-Hour Sprint: Locking In Three-Engine Consensus and Rejecting Supervised Fusion}
+\label{sec:threeengine_en}
+Immediately after the 100-pair pilot showed that mixing engines helps, we added \textbf{Protenix-v2 (464M)} as a third engine and scaled to the full \textbf{1,857} unseen test pairs and \textbf{3,139} training pairs (Figure \ref{fig:threeengine_en}). Two sentences summarize the result: \textbf{adding engines was more than ten times as efficient as adding features, and the less we trained their combination, the better it performed.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_3engine_en.png}
+  \caption{\textbf{Three-engine cofolding consensus (same 1,857 unseen test pairs).} \textbf{Left:} the best single engine (\texttt{Protenix-v2}, 0.627) is lifted to \textbf{0.674} (\texttt{6-Far} \textbf{0.636}) by the equal-weight rank mean, while the best fusion trained on 3,139 pairs (0.656) falls short of it. \textbf{Right:} three cases where training CV failed to rank generalization — each time CV rose while unseen-peptide test performance fell.}
+  \label{fig:threeengine_en}
+\end{figure}
+
+\textbf{(1) Each engine is strongest on a different axis.} Compared on the identical cohort, the winner changes with the metric (Table \ref{tab:threeengine_en}). Only \texttt{Boltz-2} holds up on fully unseen targets (\texttt{6-Far} 0.611); \texttt{AF3} has by far the lowest shortcut dependence (\texttt{shortcut\_gap} 0.009) and the best top-10\% enrichment (Raw $\text{AUC}_{0.1}$ 0.194); \texttt{Protenix-v2} is the cheapest and leads on 8-cluster alone (0.627). On the independent \texttt{IMMREP25} cohort, the \texttt{HLDD} epitope is captured only by \texttt{Boltz-2} (0.591 vs. 0.495--0.517), whereas \texttt{GILGFVFTL} is captured by \texttt{AF3} (0.893) and \texttt{PT2} (0.967). \textbf{They fail on different complexes, which is exactly why combining them works.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{p{5.0cm} c c c c X}
+    \toprule
+    \textbf{Engine / Combination (same 1,857)} & \textbf{8-Cl} & \textbf{6-Far} & \textbf{Raw $\text{AUC}_{0.1}$} & \textbf{\texttt{gap}} & \textbf{Character} \\
+    \midrule
+    \texttt{Boltz-2 (HLA-only)} · \texttt{M32b} 131d & 0.615 & \textbf{0.611} & 0.149 & 0.034 & Only engine robust on fully unseen targets (\textbf{supervision helps}) \\
+    \texttt{AF3 + MMseqs2} · zero-shot & 0.622 & 0.573 & \textbf{0.194} & \textbf{0.009} & Best-calibrated; best early enrichment \\
+    \texttt{Protenix-v2 + MMseqs2} · zero-shot & \textbf{0.627} & 0.581 & 0.186 & 0.040 & Cheapest (23 min / 100 pairs); crossing-angle geometry \\
+    \midrule
+    Best supervised fusion \texttt{M33} (3,139) & 0.656 & 0.623 & 0.225 & 0.046 & Below the simple mean (\textbf{rejected}) \\
+    \textbf{3-Way equal-weight rank mean (0 params)} & \textbf{0.674} & \textbf{0.636} & \textbf{0.243} & 0.049 & \textbf{Production scorer} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Three-engine comparison and consensus (\texttt{results/M33\_final\_comparison.csv}). The consensus also reaches McClish $\text{AUC}_{0.1}$ \textbf{0.602} and Within-HLA \textbf{0.642}. \texttt{gap} is \texttt{shortcut\_gap}; lower means less shortcut dependence.}
+  \label{tab:threeengine_en}
+\end{table}
+
+\textbf{(2) Not training the combination won.} The production scorer simply converts each engine's score to ranks and averages them. We compared operators as well: arithmetic \textbf{0.674} > min-veto 0.662 > geometric 0.656 > harmonic 0.643. Against this, five supervised model families trained on 3,139 pairs with per-fold feature selection \textbf{all failed to beat the simple mean}. Under a paired eight-cluster bootstrap (10,000 draws) even the best candidate sat at $-0.018$ \texttt{[-0.039, +0.007]} (indistinguishable), while AF3-only supervision landed at $-0.100$ to $-0.121$ (\textbf{significantly worse}). AF3 features drop from 0.622 zero-shot to 0.574 when supervised.
+
+\begin{strategybox}{Why Training Backfires — The Lesson To Carry Into The Competition}
+Engine confidence scores live on \textbf{a different scale for every antigen}. Rank conversion erases that scale; supervised learning \textbf{memorizes the scale of the training peptides} (\texttt{pt2\_mean\_iptm} correlates with peptide length at $|r| = 0.255$). Consequently the \textbf{model ranked first by training CV produced the worst \texttt{6-Far} (0.577) on test}, and the same inversion recurred \textbf{three times} — \texttt{ESM-2} (CV 0.716 / test 0.595), \texttt{151d}, and \texttt{167d}. $\Rightarrow$ \textbf{Never select models on CV; select on pre-registered gates plus a peptide-cluster-disjoint holdout.}
+\end{strategybox}
+
+\textbf{(3) It replicated on an independent cohort.} The same conclusion held on a \textbf{1,000-pair} pilot over four \texttt{IMMREP25} epitopes ($2\times A^*02{:}01$ + $2\times B^*40{:}01$), unrelated to VDJdb. Cofolding with MSA (\texttt{AF3+MMseqs2} 0.573, \texttt{PT2+MMseqs2} 0.581) beat MSA-free \texttt{TAPAS} (0.533), and \textbf{top-10\% enrichment nearly tripled, from Raw $\text{AUC}_{0.1}$ 0.056 to 0.163}.
+
+\begin{graybox}{Interpretation Limits (Required Team Context)}
+\small The 1,857-pair test set has already informed several experimental decisions, so these comparisons are \textbf{exploratory} rather than an untouched confirmatory validation. Bootstrap intervals resample only eight clusters and are not adjusted for multiple comparisons. The rank mean also uses \textbf{the distribution of the whole prediction batch}: if the competition requires per-sample submission, a fixed reference distribution or separate calibration is needed (\textbf{not yet implemented; top priority}). Reproduce with \texttt{bash src/run\_final\_3engine.sh} $\rightarrow$ \texttt{src/finalize\_3engine\_report.py}; input hashes and leakage audits live in \texttt{runs/final\_3engine/}.
+\end{graybox}
+
 \newpage
 
 % ==================== SECTION 3 ====================
@@ -314,7 +360,7 @@ Four concrete engineering rules follow directly from this benchmark:
 \begin{takeawaybox}{Section 3 Key Takeaway (3 Lines)}
 \textbf{(1)} Four biophysical pillars are consensus in TCR immunology: \textbf{catch bonds}, \textbf{$\beta$-chain FG-loop/V–C allostery}, \textbf{pMHC mechano-regulation}, and \textbf{affinity–potency uncoupling}.
 \textbf{(2)} Our explicit-solvent 10 ns GROMACS SMD on \texttt{6BJ3} reveals \textbf{asymmetric unbinding}: \textbf{TCR$\alpha$ peels off first} while \textbf{CDR3$\beta$ (\texttt{ARG94/96} $\leftrightarrow$ \texttt{GLU5/6/8}) acts as the final hinge}, with 53\% of work absorbed outside the direct interface.
-\textbf{(3)} Our recommended \textbf{2-Stage Competition Playbook} couples calibrated AF3/Protenix2 cofolding (Stage 1) with 5-seed physics, NMA, and $\alpha$/$\beta$-asymmetry load proxies trained via within-HLA difference ranking (Stage 2).
+\textbf{(3)} Our recommended \textbf{2-Stage Competition Playbook} couples a \textbf{three-engine cofolding consensus (Boltz-2 + AF3 + Protenix-v2, equal-weight rank mean)} in Stage 1 with 5-seed physics, NMA, and $\alpha$/$\beta$-asymmetry load proxies trained via within-HLA difference ranking in Stage 2, under mandatory pre-registered gates.
 \end{takeawaybox}
 
 \subsection{Four Biophysical Principles Accepted as Consensus}
@@ -371,7 +417,8 @@ Synthesizing our 5K benchmarks, \texttt{IMMREP25} lessons, and MD mechanobiology
 
 \begin{strategybox}{Immediate Parallel Workstreams for Teammates}
 \begin{enumerate}
-  \item \textbf{[Active Now · Priority 1] Scaling to Full 1,858 VDJdb Test \& \texttt{Protenix-v2}:} Building on the 100-pair stack (\textbf{0.610}), full \texttt{AF3 + GPU MMseqs2} inference across all 1,858 unseen VDJdb test complexes (\texttt{Jobs 496003/496004}) and a 100-pair \texttt{Protenix-v2} probe (\texttt{Job 496017}) are running on the cluster. Pending Go/No-Go gates, we scale to the 3,142 training pairs (\texttt{M33}) and run a 1,000-pair \texttt{IMMREP25} pilot against \texttt{TAPAS}.
+  \item \textbf{[Completed · Former Priority 1] Full 1,857-Pair Scale-Up \& \texttt{Protenix-v2} Cross-Check:} Done (\S\ref{sec:threeengine_en}). \texttt{AF3 + MMseqs2} and \texttt{Protenix-v2 + MMseqs2} now cover all 1,857 unseen test and 3,139 training pairs, locking in the \textbf{three-engine equal-weight consensus at 0.674}, and the 1,000-pair \texttt{IMMREP25} benchmark confirmed the advantage over \texttt{TAPAS} (0.533 $\rightarrow$ 0.581; Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). The jointly supervised \texttt{M33} model was \textbf{rejected at its gate and is not being pursued further}.
+  \item \textbf{[New Priority 1 · Evaluation Team] Sealed Confirmatory Holdout and Single-Sample Calibration:} The 1,857-pair set has been spent on earlier decisions and can no longer support a confirmatory claim. The moment competition data opens, \textbf{carve out a cluster-disjoint holdout, seal it, and open it once} at the end. In parallel, implement \textbf{single-sample calibration} of the rank mean (a fixed reference distribution); this is currently missing and is fatal under per-sample submission formats.
   \item \textbf{[Structure Team] Multi-Seed \texttt{M31} Extraction on AF3/Protenix2:} Compute 5-seed \texttt{min}/\texttt{mean}/\texttt{std} of crossing angle, confident $5\text{\AA}$ contacts, $\Delta\text{SASA}$, H-bonds/salt bridges, and ENM/NMA V–C stiffening—never relying on single-snapshot confidence alone.
   \item \textbf{[Biophysics / MD Team] Fast Catch-Bond Surrogates:} Implement static-ensemble proxies inspired by our \texttt{6BJ3} MD—specifically $\alpha$-peel vs. $\beta$-hinge contact torque and virtual $10\text{ pN}$ tensile perturbation stiffness—calibrated on multi-replica constant-force MD benchmarks.
   \item \textbf{[ML / Eval Team] Non-Negotiable Leakage Hygiene:} Train with \textbf{Within-HLA difference or TopPush ranking objectives} (TabPFN + L2 linear blend) and reject any feature or checkpoint unless it passes all four gates: \textbf{peptide-cluster holdout}, non-$A^*02$ \textbf{\texttt{6-Far}}, \textbf{CDR3 length residualization (\texttt{\_residLen})}, and both \textbf{Raw \& McClish $\text{AUC}_{0.1}$}.
@@ -387,6 +434,8 @@ Before promoting any new feature block or cofolding checkpoint into the competit
   \item \textbf{Pure Within-HLA Margin:} Improvement holds strictly within shared HLA alleles without relying on cross-HLA negative separation.
   \item \textbf{Dual Early-Enrichment Metrics:} Both Raw $\text{AUC}_{0.1}$ (0.05-base) and McClish $\text{AUC}_{0.1}$ (0.50-base) move upward alongside overall Macro AUROC.
   \item \textbf{Zero Test-Time Normalization Leakage:} Feature selection, scaling, and any per-peptide summary statistics are fit strictly on training/fold partitions or single-peptide test batches only when explicitly permitted by benchmark rules.
+  \item \textbf{CV and Test Move Together:} If training CV rises while unseen-peptide performance (\texttt{6-Far} / \texttt{8-Cl}) falls, \textbf{discard immediately}. We hit this inversion three times (\texttt{ESM-2}, \texttt{151d}, \texttt{167d}). \textbf{CV is not a selection criterion.}
+  \item \textbf{Beats The Simple Mean:} Every new fusion or head is compared against the \textbf{equal-weight rank-mean baseline} and adopted only when a paired cluster bootstrap interval excludes zero. Write the rejection threshold (e.g. ``discard below 0.54'') into the protocol \textbf{before} running the experiment.
 \end{enumerate}
 \end{graybox}
 

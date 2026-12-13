@@ -29,8 +29,9 @@
 \begin{enumerate}
   \item \textbf{무엇이 다른가:} 지난 대회(\texttt{IMMREP25})가 ``TCR과 pMHC가 \textit{붙는가(Binding)}''만 예측했다면, \texttt{CASP-DREAM TAP}은 ``붙은 뒤 \textit{T세포를 켜는가(Activation)}''까지 예측하는 2단계 문제입니다. 결합해도 신호를 못 켜는 복합체(예: 6BJ3 등)가 많아 구조만 예쁘게 접히는 것으로는 부족합니다.
   \item \textbf{왜 기존 모델은 망가지는가:} 서열 기반 SOTA(NetTCR-2.2, ERGO-II, ESM-2)는 학습 펩타이드는 0.94–0.99로 외우지만 \textbf{처음 보는 펩타이드(Unseen)에서는 0.47–0.52(무작위 수준)}로 붕괴합니다. 3D 특징이라도 단백질 배경 스캐폴드나 CDR3 길이 편향을 통제하지 않으면 가짜 점수만 오릅니다.
-  \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학 + MD 비대칭 5종(\texttt{M32b})}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.615} (비-$A^*02$ 원거리 표적 \texttt{6-Far} \textbf{0.611}, Raw $\text{AUC}_{0.1}$ \textbf{0.141} [McClish \textbf{0.548}]; \texttt{M31}은 0.613 / Raw $\text{AUC}_{0.1}$ 0.154 [McClish 0.555])까지 상승했고, 길이 편향을 제거해도 \textbf{0.609} (\texttt{6-Far} \textbf{0.610})가 유지되었습니다.
-  \item \textbf{결정적 병목과 실증 돌파구:} Boltz-2 단일 구조 신뢰도(\texttt{avgipae} $\approx 0.99$, \texttt{pDockQ2} $\approx 0.82\text{–}0.87$)는 과포화되어 단독으론 실패(\texttt{0.451–0.499})합니다. 100쌍 4종 교차 실험에서 \textbf{AF3 + 고속 GPU MMseqs2(196체인 3분 08초)}는 신뢰도를 복원했고(\texttt{pDockQ2} 중앙값 Pos 0.095 vs Neg 0.059), \textbf{Boltz-2(HLA-only M32b)와 50:50 결합 시 0.587 $\rightarrow$ 0.610 (\texttt{\_residLen} 0.613, Blend McClish $\text{AUC}_{0.1}$ 0.570)}으로 상호보완 시너지를 입증했습니다.
+  \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학 + MD 비대칭 5종(\texttt{M32b})}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.615}(비-$A^*02$ 원거리 표적 \texttt{6-Far} \textbf{0.611})까지 올랐습니다. 다만 여기서 \textbf{단일 엔진 노선은 포화}됐습니다 — \texttt{M30}$\rightarrow$\texttt{M32b} 3주간의 피처 추가가 \textbf{+0.005}에 그쳤습니다.
+  \item \textbf{실제 돌파구는 ``엔진 직교성''이었다:} 같은 복합체를 \textbf{서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AF3 · Protenix-v2)}으로 각각 접고, 세 점수를 \textbf{학습 파라미터 0개의 등가중 순위 평균}으로 합치자 \textbf{8-클러스터 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243(McClish 0.602)}에 도달했습니다. 단일 엔진 최고가 0.627인데 셋을 합치면 0.674입니다 — \textbf{엔진마다 실패하는 복합체가 다르기} 때문입니다. 엔진 2개를 추가한 18시간이 피처 3주보다 \textbf{10배 이상} 효율적이었습니다.
+  \item \textbf{무엇을 버렸는가 (게이트 기각 5건):} \textbf{Boltz-2 + 전체 MSA}(\texttt{pDockQ2} 과포화 0.863/0.871), \textbf{AF3 + Jackhmmer/템플릿}(2.5시간, 양성 7.5\% 미도킹), \textbf{ESM-2 TCR16}(CV 0.716이지만 테스트 0.595, \texttt{shortcut\_gap} 음수), \textbf{비선형 헤드 단독}(이득 0), 그리고 \textbf{지도학습 다엔진 융합}(3,139쌍 학습, 최고 0.656으로 단순 평균 미달)입니다. 특히 마지막 항목은 \textbf{``학습 CV 1위 모델이 테스트 최하위''}라는 역전이 세 번 반복된 결과이며, 대회 전략의 핵심 교훈입니다.
 \end{enumerate}
 \end{takeawaybox}
 
@@ -147,7 +148,7 @@
 \begin{takeawaybox}{2장 핵심 요약 (3줄 정리)}
 \textbf{(1)} VDJdb 5K 정밀 벤치마크 검증 결과, 서열 모델과 스캐폴드 의존 모델이 높게 나오던 착시는 \textbf{Cross-HLA 혼입, CDR3 길이 편향, 사전학습 누수}라는 3대 함정 때문이었습니다.
 \textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 + 5-시드 TAPAS 기하 + MD 비대칭 5종(\texttt{M32b})}을 결합하자, 미지 펩타이드 8-클러스터 AUROC \textbf{0.615} (6-Far \textbf{0.611}, 길이 잔차 통제 후에도 8-Cl \textbf{0.609} · 6-Far \textbf{0.610})을 달성했습니다.
-\textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면, \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원해 \textbf{Boltz-2(HLA-only M32b) + AF3 결합 시 0.610 (\texttt{\_residLen} 0.613)}을 달성했습니다.
+\textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면 \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원했고, 이를 \textbf{Protenix-v2}까지 확장한 36시간 스프린트에서 \textbf{3-엔진 등가중 순위 평균이 8-클러스터 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)}로 도약했습니다 — \textbf{학습 파라미터 0개}로.
 \end{takeawaybox}
 
 \subsection{검증 벤치마크 설계와 ``모델이 속기 쉬운 3대 함정''}
@@ -315,6 +316,51 @@
   \label{fig:sixway_kr}
 \end{figure}
 
+\subsection{36시간 스프린트: 3-엔진 합의 확정과 지도학습 융합의 기각}
+\label{sec:threeengine_kr}
+100쌍 파일럿이 ``엔진을 섞으면 오른다''를 보여준 직후, \textbf{Protenix-v2(464M)}를 세 번째 엔진으로 투입하고 전체 미지 테스트 \textbf{1,857쌍}과 학습 \textbf{3,139쌍}으로 확장했습니다(그림 \ref{fig:threeengine_kr}). 결론은 두 문장입니다 — \textbf{엔진을 더하는 것이 피처를 더하는 것보다 10배 이상 효율적이었고, 그 결합은 학습시키지 않을수록 좋았습니다.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_3engine_kr.png}
+  \caption{\textbf{3-엔진 공동폴딩 합의 (동일 1,857쌍 미지 테스트).} \textbf{왼쪽:} 단일 엔진 최고 \texttt{Protenix-v2} 0.627에서 3-엔진 등가중 순위 평균 \textbf{0.674}(\texttt{6-Far} \textbf{0.636})로 상승하며, 3,139쌍으로 학습시킨 융합 최고치(0.656)는 오히려 이를 밑돈다. \textbf{오른쪽:} 학습 CV가 일반화를 순위화하지 못한 세 사례 — 세 번 모두 CV는 오르고 미지 펩타이드 테스트는 떨어졌다.}
+  \label{fig:threeengine_kr}
+\end{figure}
+
+\textbf{(1) 엔진별 강점이 서로 다른 축에 있습니다.} 세 엔진을 동일 코호트에서 비교하면 1등이 지표마다 바뀝니다(표 \ref{tab:threeengine_kr}). \texttt{Boltz-2}만 완전 미지 표적(\texttt{6-Far} 0.611)을 지키고, \texttt{AF3}는 지름길 의존도가 가장 낮으며(\texttt{shortcut\_gap} 0.009) 상위 10\% 농축이 최고이고(Raw $\text{AUC}_{0.1}$ 0.194), \texttt{Protenix-v2}는 가장 싸면서 8-클러스터 단독 1위(0.627)입니다. 실제로 \texttt{IMMREP25} 독립 코호트의 \texttt{HLDD} 항원은 \texttt{Boltz-2}만 맞히고(0.591, AF3/PT2는 0.495--0.517), \texttt{GILGFVFTL}은 \texttt{AF3} 0.893 · \texttt{PT2} 0.967입니다. \textbf{서로 다른 복합체에서 실패하기 때문에} 합치면 오릅니다.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{p{4.9cm} c c c c X}
+    \toprule
+    \textbf{엔진 / 결합 (동일 1,857쌍)} & \textbf{8-Cl} & \textbf{6-Far} & \textbf{Raw $\text{AUC}_{0.1}$} & \textbf{\texttt{gap}} & \textbf{성격} \\
+    \midrule
+    \texttt{Boltz-2 (HLA-only)} · \texttt{M32b} 131d & 0.615 & \textbf{0.611} & 0.149 & 0.034 & 완전 미지 표적에 유일하게 강함 (\textbf{지도학습 유효}) \\
+    \texttt{AF3 + MMseqs2} · Zero-Shot & 0.622 & 0.573 & \textbf{0.194} & \textbf{0.009} & 가장 교정된 신뢰도 · 조기 농축 최고 \\
+    \texttt{Protenix-v2 + MMseqs2} · Zero-Shot & \textbf{0.627} & 0.581 & 0.186 & 0.040 & 최저 비용(100쌍 23분) · 교차각 기하 신호 \\
+    \midrule
+    \texttt{M33} 지도학습 융합 최고 (3,139쌍) & 0.656 & 0.623 & 0.225 & 0.046 & 단순 평균 미달 (\textbf{기각}) \\
+    \textbf{3-Way 등가중 순위 평균 (파라미터 0개)} & \textbf{0.674} & \textbf{0.636} & \textbf{0.243} & 0.049 & \textbf{최종 주력 스코어러} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{3-엔진 비교 및 합의 결과(\texttt{results/M33\_final\_comparison.csv}). 결합 시 McClish $\text{AUC}_{0.1}$ \textbf{0.602}, Within-HLA \textbf{0.642}. \texttt{gap}은 \texttt{shortcut\_gap}(낮을수록 지름길 의존이 적음).}
+  \label{tab:threeengine_kr}
+\end{table}
+
+\textbf{(2) 결합은 학습시키지 않는 쪽이 이겼습니다.} 세 엔진 점수를 각각 순위로 바꿔 \textbf{단순 평균}한 것이 최종 주력입니다. 연산자도 모두 비교했습니다 — 산술 \textbf{0.674} > Min-Veto 0.662 > 기하 0.656 > 조화 0.643. 반면 3,139쌍으로 폴드별 피처 선택까지 적용해 학습시킨 5개 모델 패밀리는 \textbf{단 하나도 이 단순 평균을 넘지 못했습니다}. 8개 클러스터 짝지은 부트스트랩(10,000회) 기준으로 최고 후보조차 $-0.018$ \texttt{[-0.039, +0.007]}로 구분 불가였고, \texttt{AF3} 전용 지도학습은 $-0.100 \sim -0.121$로 \textbf{유의하게 악화}되었습니다. \texttt{AF3} 피처는 zero-shot 0.622에서 지도학습 0.574로 떨어집니다.
+
+\begin{strategybox}{왜 학습이 역효과인가 — 대회에 그대로 적용할 핵심 교훈}
+엔진이 내놓는 신뢰도 점수는 \textbf{항원마다 기준(스케일)이 다릅니다.} 순위 변환은 그 기준 차이를 지우지만, 지도학습은 \textbf{학습 펩타이드의 기준을 외워버립니다}(\texttt{pt2\_mean\_iptm}의 펩타이드 길이 상관 $|r| = 0.255$). 그 결과 \textbf{학습 CV 1위 모델이 테스트에서 가장 나쁜 \texttt{6-Far}(0.577)}를 기록했고, 같은 역전이 \texttt{ESM-2}(CV 0.716 / 테스트 0.595) · \texttt{151d} · \texttt{167d}에서 \textbf{세 번} 반복됐습니다. $\Rightarrow$ \textbf{모델 선택을 CV로 하지 말고, 사전 등록된 게이트 + 펩타이드 클러스터 분리 홀드아웃으로 하십시오.}
+\end{strategybox}
+
+\textbf{(3) 독립 코호트에서 재현되었습니다.} VDJdb와 무관한 \texttt{IMMREP25} 4에피토프(2$\times A^*02{:}01$ + 2$\times B^*40{:}01$) \textbf{1,000쌍} 파일럿에서도 같은 결론이 나왔습니다. MSA를 붙인 co-folding(\texttt{AF3+MMseqs2} 0.573, \texttt{PT2+MMseqs2} 0.581)이 MSA 없는 \texttt{TAPAS}(0.533)를 앞섰고, \textbf{상위 10\% 농축(Raw $\text{AUC}_{0.1}$)이 0.056 $\rightarrow$ 0.163으로 거의 3배}가 되었습니다.
+
+\begin{graybox}{해석의 한계 (팀 내 공유 필수)}
+\small 위 1,857쌍 테스트셋은 이미 여러 실험 결정에 사용되었으므로 이 비교는 \textbf{탐색적(exploratory)}이며, 손대지 않은 확증용 홀드아웃이 아닙니다. 부트스트랩 구간은 8개 클러스터만 재표집하며 다중비교 보정을 하지 않았습니다. 또한 순위 평균은 \textbf{예측 배치 전체의 분포}를 사용하므로, 대회에서 한 건씩 제출하는 형식이라면 참조 분포 고정 또는 별도 보정이 필요합니다(\textbf{현재 미구현 · 최우선 과제}). 재현: \texttt{bash src/run\_final\_3engine.sh} $\rightarrow$ \texttt{src/finalize\_3engine\_report.py}, 입력 sha256·누수 감사는 \texttt{runs/final\_3engine/}.
+\end{graybox}
+
 \newpage
 
 % ==================== SECTION 3 ====================
@@ -323,7 +369,7 @@
 \begin{takeawaybox}{3장 핵심 요약 (3줄 정리)}
 \textbf{(1)} 생물물리학의 확립된 정설은 \textbf{``pN 힘 하에서의 Catch bond + pMHC/TCR V–C 도메인 알로스테리''}가 결합 친화도와 별개로 활성화를 결정한다는 점입니다.
 \textbf{(2)} 우리 팀이 GROMACS로 직접 돌린 \texttt{6BJ3} 10 ns 정속 당김(SMD)에서 \textbf{TCR$\alpha$가 먼저 벗겨지고 CDR3$\beta$가 마지막 경첩으로 버티며}, 전체 변형의 \textbf{39\%(+1.75 nm)만 계면 분리}에 쓰이고 나머지는 도메인 연신과 들림에 쓰인다는 ML 피처 힌트를 얻었습니다.
-\textbf{(3)} 실전 대회에서는 \textbf{1단계(AF3/Protenix2 결합 게이트)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}를 결합하고, 모든 모델에 \textbf{Within-HLA 차분 학습 + 길이 잔차 감사}를 의무화해야 합니다.
+\textbf{(3)} 실전 대회에서는 \textbf{1단계(3-엔진 공동폴딩 합의: Boltz-2 + AF3 + Protenix-v2 등가중 순위 평균)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}를 결합하고, 모든 모델에 \textbf{Within-HLA 차분 학습 + 길이 잔차 감사 + 사전 등록 게이트}를 의무화해야 합니다.
 \end{takeawaybox}
 
 \subsection{면역 생물물리학계가 사실(Consensus)로 받아들이는 4가지 핵심 원리}
@@ -375,12 +421,13 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_kr.png}
-  \caption{\textbf{CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처.} 1단계에서 교정된 Co-folding 모델(AF3 / Protenix2)로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인.}
+  \caption{\textbf{CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인.}
 \end{figure}
 
 \begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 4대 우선 과제}
 \begin{enumerate}
-  \item \textbf{[진행 중 · 1순위] 1,858쌍 전체 VDJdb 확장 \& \texttt{Protenix-v2} 교차 검증:} 100쌍 4종 실험(\texttt{0.610})을 전체 VDJdb 미지 테스트 1,858쌍으로 확장하는 \texttt{AF3 + GPU MMseqs2} 추론(\texttt{Jobs 496003/496004})과 \texttt{Protenix-v2} 100쌍 파일럿(\texttt{Job 496017})이 현재 클러스터에서 가동 중입니다. 게이트 통과 시 학습셋 3,142쌍까지 확장해 \texttt{M33} 공동 모델을 학습하고, \texttt{IMMREP25} 1,000쌍 독립 벤치마크로 \texttt{TAPAS} 대비 우위를 검증합니다.
+  \item \textbf{[완료 · 1순위였던 과제] 1,857쌍 전체 확장 \& \texttt{Protenix-v2} 교차 검증:} 완료되었습니다(\S\ref{sec:threeengine_kr}). \texttt{AF3 + MMseqs2} 및 \texttt{Protenix-v2 + MMseqs2}를 미지 테스트 1,857쌍과 학습 3,139쌍 전체에 적용해 \textbf{3-엔진 등가중 합의 0.674}를 확정했고, \texttt{IMMREP25} 1,000쌍 독립 벤치마크에서 \texttt{TAPAS} 대비 우위(0.533 $\rightarrow$ 0.581, Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163)를 검증했습니다. 공동 지도학습 모델(\texttt{M33})은 게이트에서 기각되었으므로 \textbf{더 이상 추진하지 않습니다.}
+  \item \textbf{[신규 1순위 · 평가 담당] 손대지 않은 확증용 홀드아웃 확보와 단건 제출 보정:} 현재 1,857쌍은 이미 여러 결정에 소모되어 확증 주장에 쓸 수 없습니다. 대회 데이터가 열리는 즉시 \textbf{클러스터 분리 홀드아웃을 떼어 봉인}하고 종료 시 1회만 개봉하십시오. 동시에 순위 평균의 \textbf{단건(single-sample) 제출 보정}(참조 분포 고정)을 구현해야 합니다 — 현재 미구현 상태이며 제출 형식에 따라 치명적입니다.
   \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-시드 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 시드에만 뽑지 말고, 5개 시드의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
   \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-시드 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.
   \item \textbf{[모델링/평가 담당] 학습 규율과 편향 차단:} Cross-HLA 혼합을 피하고 \textbf{Within-HLA 차분/TopPush 순위 손실}로 학습하며, \textbf{TabPFN + L2 정규화 선형 모델} 블렌딩을 채택합니다. 모든 실험은 반드시 \textbf{펩타이드 클러스터 분리, 6-Far, \texttt{\_residLen}(길이 통제), Raw \& McClish $\text{AUC}_{0.1}$} 4종 검사를 통과한 결과만 채택합니다.
@@ -396,6 +443,8 @@
   \item \textbf{동일 HLA 대조군 구분력:} 서로 다른 HLA 짝을 섞지 않은 순수 \texttt{Within-HLA} 평가만으로도 유의미한 개선을 보이는가?
   \item \textbf{상위 10\% 농축력 동시 보고:} 전체 AUROC뿐 아니라 Raw $\text{AUC}_{0.1}$(0.05-기준)과 McClish $\text{AUC}_{0.1}$(0.50-기준)이 함께 상승했는가?
   \item \textbf{테스트 시간 누수(Test-time leakage) 차단:} 특징 선택, 표준화(Scaler), 펩타이드별 정규화 통계량이 학습 폴드 바깥의 전체 테스트 분포를 엿보지 않았는가?
+  \item \textbf{CV 상승이 테스트 상승과 같은 방향인가:} 학습 CV만 오르고 미지 펩타이드(\texttt{6-Far}/\texttt{8-Cl})가 내려가면 \textbf{즉시 폐기}합니다. 우리는 이 역전을 \texttt{ESM-2} · \texttt{151d} · \texttt{167d}에서 세 번 겪었습니다. \textbf{CV는 선택 기준이 아닙니다.}
+  \item \textbf{단순 평균보다 나은가:} 새 융합·새 헤드는 반드시 \textbf{등가중 순위 평균 기준선}과 비교하고, 짝지은 클러스터 부트스트랩 구간이 0을 제외할 때만 채택합니다. 그리고 기각 기준(예: ``0.54 미달이면 폐기'')은 \textbf{실험 전에} 문서에 적어 둡니다.
 \end{enumerate}
 \end{graybox}
 

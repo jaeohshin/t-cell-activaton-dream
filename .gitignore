@@ -24,3 +24,16 @@ runs/*.lock
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# CatBoost 학습 로그 (재생성 가능)
+catboost_info/
+
+# 외부 레포 체크아웃 (nested git repo, 17M)
+immrep25/TAPAS/
+
+# 엔진 피처 행렬 (총 58M, 구조에서 재생성 가능).
+# sha256 은 runs/final_3engine/data_audit.json 에 고정 기록됨
+immrep25/results/*_features.csv
+
+# PyMOL 세션 (하위 디렉토리까지)
+results/pymol/**/*.pse

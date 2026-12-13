@@ -1,0 +1,65 @@
+{
+  "files": {
+    "vdjdb_af3_mmseqs_train3139_features.csv": {
+      "sha256": "66b04d168a1c3f507fd4ae7e73d1b88118583f964e5883b55d2288afca77dd42",
+      "rows": 3139,
+      "columns": 410,
+      "missing_fraction": 0.0,
+      "all_missing_columns": []
+    },
+    "vdjdb_af3_test1858_mmseqs_features.csv": {
+      "sha256": "e367a660ad1c2cd64bdf57035dc009dff84d0ec0e9a3d09757d592e738de89fc",
+      "rows": 1857,
+      "columns": 410,
+      "missing_fraction": 0.0,
+      "all_missing_columns": []
+    },
+    "vdjdb_pt2_train3139_features.csv": {
+      "sha256": "a4cb1054ff73c81c7aab29eaeb5b9f1a0788a0ce659ada4d3082fcd4869bcd2a",
+      "rows": 3139,
+      "columns": 125,
+      "missing_fraction": 0.0,
+      "all_missing_columns": []
+    },
+    "vdjdb_pt2_test1858_features.csv": {
+      "sha256": "45096939085d1e9e372e9c40488dd590157dbcc343a657f80cae5a6811de9637",
+      "rows": 1857,
+      "columns": 125,
+      "missing_fraction": 0.0,
+      "all_missing_columns": []
+    },
+    "data/processed/extra_3d_features_5k.csv": {
+      "sha256": "330a7f18c0e44dfcf23d2cea5ded1b63d262d55e52b86a691063917ac4358f8f",
+      "rows": 4996
+    },
+    "data/processed/physics_energy_5k.csv": {
+      "sha256": "347c54d348097a20f13dceb664551d6d138b88374a8d37fdba57df8c3d4659ad",
+      "rows": 5000
+    },
+    "data/processed/shear_catchbond_5k.csv": {
+      "sha256": "6dff8f3bc8dc0e8b87c7f2994a7651e849d88778cd0dfa2d4aee952abde4110c",
+      "rows": 5000
+    },
+    "data/processed/nma_features_5k.csv": {
+      "sha256": "bc52d3f5fd091df00d129c8020fa8cf5cf629274b7a8bc6d4b31813e7df74114",
+      "rows": 5000
+    },
+    "data/processed/tapas_iface_features_5k.csv": {
+      "sha256": "8af927d5f55bbc6c9f37d4cc73d5ea4b92510b4d6609638b37232e3ef552384b",
+      "rows": 5000
+    }
+  },
+  "checks": {
+    "engine_ids_equal": true,
+    "train_test_ids_disjoint": true,
+    "train_test_peptides_disjoint": true,
+    "cv_clusters_disjoint": true,
+    "excluded_index_ids": [
+      "C5_01336",
+      "C5_02263",
+      "C5_03501",
+      "C5_03510"
+    ]
+  },
+  "scope": "Existing structures only; no new folding"
+}

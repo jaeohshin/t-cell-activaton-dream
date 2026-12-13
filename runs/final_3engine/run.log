@@ -1,0 +1,79 @@
+Loaded M33 dataset: train=3139, test=1857, has_pt2=True, has_af3=True
+[M32b_BoltzOnly] fold 0, 131 features
+[M32b_BoltzOnly] fold 1, 131 features
+[M32b_BoltzOnly] fold 2, 131 features
+[M32b_BoltzOnly] fold 3, 131 features
+[M32b_BoltzOnly] fold 4, 131 features
+[M32b_BoltzOnly] 5-Fold CV 8cl: LinearRank=0.592, Blend50=0.602
+Selected 14 PT2 len-clean features: ['pt2_min_crossing_angle', 'pt2_std_crossing_angle', 'pt2_max_pae_min_tcrpep', 'pt2_mean_pae_min_tcrpep', 'pt2_min_pae_min_tcrpep', 'pt2_best_pae_min_tcrpep', 'pt2_std_pae_min_tcrpep', 'pt2_min_pae_min_trbpep', 'pt2_std_plddt', 'pt2_std_pae_min_trapep', 'pt2_min_iptm_tcrpmhc', 'pt2_min_ranking_score', 'pt2_mean_pae_min_tcrpmhc', 'pt2_best_pae_min_trbpep']
+[M33_PT2_Supervised] fold 0, 14 features
+[M33_PT2_Supervised] fold 1, 14 features
+[M33_PT2_Supervised] fold 2, 14 features
+[M33_PT2_Supervised] fold 3, 14 features
+[M33_PT2_Supervised] fold 4, 14 features
+[M33_PT2_Supervised] 5-Fold CV 8cl: LinearRank=0.587, Blend50=0.601
+Joint Boltz+PT2 features: 151 (x_sel=['pt2_eng_conf_over_gpde', 'pt2_eng_dist_x_gpde_std', 'x_angle_diff_bz_pt2', 'x_dist_diff_bz_pt2', 'x_hbond_sum_bz_pt2', 'pt2_eng_pae_a_minus_b'])
+[M33_Joint_Boltz_PT2] fold 0, 151 features
+[M33_Joint_Boltz_PT2] fold 1, 151 features
+[M33_Joint_Boltz_PT2] fold 2, 151 features
+[M33_Joint_Boltz_PT2] fold 3, 151 features
+[M33_Joint_Boltz_PT2] fold 4, 151 features
+[M33_Joint_Boltz_PT2] 5-Fold CV 8cl: LinearRank=0.628, Blend50=0.648
+Selected 14 AF3 len-clean features: ['af3_max_cdr3_all_mhc_confident_residue_contacts_5a', 'af3_best_cdr3_all_mhc_confident_residue_contacts_5a', 'af3_max_cdr3a_pep_confident_residue_contacts_5a', 'af3_mean_cdr3_all_mhc_confident_residue_contacts_5a', 'af3_mean_cdr3a_pep_confident_residue_contacts_5a', 'af3_best_cdr3a_pep_confident_residue_contacts_5a', 'af3_best_cdr3_all_pep_confident_residue_contacts_5a', 'af3_max_cdr3_all_pep_confident_residue_contacts_5a', 'af3_min_cdr3_all_mhc_confident_residue_contacts_5a', 'af3_best_pep_plddt', 'af3_max_pep_plddt', 'af3_min_pep_plddt', 'af3_ens_rmsd_mean_pep', 'af3_std_cdr3_all_mhc_confident_residue_contacts_5a']
+[M33_AF3_Supervised] fold 0, 14 features
+[M33_AF3_Supervised] fold 1, 14 features
+[M33_AF3_Supervised] fold 2, 14 features
+[M33_AF3_Supervised] fold 3, 14 features
+[M33_AF3_Supervised] fold 4, 14 features
+[M33_AF3_Supervised] 5-Fold CV 8cl: LinearRank=0.615, Blend50=0.623
+[M33_Joint_All3Engines] fold 0, 167 features
+[M33_Joint_All3Engines] fold 1, 167 features
+[M33_Joint_All3Engines] fold 2, 167 features
+[M33_Joint_All3Engines] fold 3, 167 features
+[M33_Joint_All3Engines] fold 4, 167 features
+[M33_Joint_All3Engines] 5-Fold CV 8cl: LinearRank=0.655, Blend50=0.671
+
+=== M33 Multi-Engine Results (n=3,139 Train -> n=1,857 Unseen Test) ===
+                                                model  macro_auroc_14p  macro_auroc_8cl  macro_auc01_8cl  mc_auc01_8cl  macro_auroc_6far  mc_auc01_6far  auroc_within  shortcut_gap
+                M32b_BoltzOnly__LinearRank (CV=0.592)            0.606            0.615            0.149         0.552             0.611          0.547         0.588         0.034
+       M32b_BoltzOnly__LinearRank (CV=0.592)_residLen            0.596            0.611            0.145         0.550             0.613          0.547         0.590         0.013
+                               M32b_BoltzOnly__TabPFN            0.613            0.585            0.124         0.539             0.572          0.523         0.575         0.035
+                      M32b_BoltzOnly__TabPFN_residLen            0.594            0.582            0.123         0.539             0.574          0.528         0.579         0.014
+                   M32b_BoltzOnly__Blend50 (CV=0.602)            0.616            0.608            0.143         0.549             0.600          0.539         0.587         0.036
+          M32b_BoltzOnly__Blend50 (CV=0.602)_residLen            0.603            0.605            0.143         0.549             0.601          0.546         0.592         0.014
+            M33_PT2_Supervised__LinearRank (CV=0.587)            0.582            0.596            0.189         0.573             0.548          0.527         0.587         0.020
+   M33_PT2_Supervised__LinearRank (CV=0.587)_residLen            0.574            0.588            0.182         0.569             0.550          0.530         0.585         0.031
+                           M33_PT2_Supervised__TabPFN            0.590            0.598            0.197         0.577             0.545          0.528         0.591         0.009
+                  M33_PT2_Supervised__TabPFN_residLen            0.575            0.585            0.184         0.570             0.542          0.528         0.593         0.037
+               M33_PT2_Supervised__Blend50 (CV=0.601)            0.588            0.599            0.188         0.573             0.549          0.524         0.591         0.016
+      M33_PT2_Supervised__Blend50 (CV=0.601)_residLen            0.585            0.589            0.131         0.543             0.549          0.534         0.584         0.027
+           M33_Joint_Boltz_PT2__LinearRank (CV=0.628)            0.642            0.639            0.201         0.580             0.597          0.534         0.625         0.031
+  M33_Joint_Boltz_PT2__LinearRank (CV=0.628)_residLen            0.625            0.632            0.196         0.577             0.602          0.546         0.620         0.022
+                          M33_Joint_Boltz_PT2__TabPFN            0.642            0.629            0.201         0.579             0.580          0.533         0.616         0.040
+                 M33_Joint_Boltz_PT2__TabPFN_residLen            0.626            0.624            0.189         0.573             0.586          0.536         0.613         0.044
+              M33_Joint_Boltz_PT2__Blend50 (CV=0.648)            0.648            0.639            0.206         0.582             0.594          0.536         0.625         0.036
+     M33_Joint_Boltz_PT2__Blend50 (CV=0.648)_residLen            0.631            0.632            0.175         0.566             0.598          0.558         0.619         0.033
+                      M33_Joint_Boltz_PT2__4HeadBlend            0.634            0.636            0.203         0.580             0.594          0.537         0.618         0.037
+             M33_Joint_Boltz_PT2__4HeadBlend_residLen            0.624            0.630            0.180         0.569             0.597          0.555         0.617         0.028
+                      M33_LateFuse_BoltzLin_PT2SupLin            0.617            0.635            0.188         0.573             0.607          0.552         0.613         0.039
+             M33_LateFuse_BoltzLin_PT2SupLin_residLen            0.612            0.630            0.174         0.565             0.611          0.557         0.610         0.031
+              M33_LateFuse_BoltzLin_PT2SupBlend_PT2ZS            0.640            0.656            0.225         0.592             0.623          0.562         0.628         0.046
+     M33_LateFuse_BoltzLin_PT2SupBlend_PT2ZS_residLen            0.632            0.647            0.194         0.576             0.623          0.561         0.621         0.045
+            M33_AF3_Supervised__LinearRank (CV=0.615)            0.588            0.574            0.151         0.553             0.536          0.522         0.553         0.030
+   M33_AF3_Supervised__LinearRank (CV=0.615)_residLen            0.594            0.567            0.139         0.547             0.533          0.521         0.573         0.010
+                           M33_AF3_Supervised__TabPFN            0.573            0.553            0.169         0.563             0.503          0.527         0.539         0.018
+                  M33_AF3_Supervised__TabPFN_residLen            0.578            0.544            0.158         0.557             0.502          0.528         0.564         0.014
+               M33_AF3_Supervised__Blend50 (CV=0.623)            0.579            0.563            0.159         0.557             0.519          0.524         0.545         0.024
+      M33_AF3_Supervised__Blend50 (CV=0.623)_residLen            0.589            0.553            0.116         0.535             0.516          0.523         0.558         0.015
+         M33_Joint_All3Engines__LinearRank (CV=0.655)            0.654            0.644            0.220         0.589             0.598          0.541         0.620         0.047
+M33_Joint_All3Engines__LinearRank (CV=0.655)_residLen            0.637            0.633            0.191         0.574             0.597          0.537         0.621         0.038
+                        M33_Joint_All3Engines__TabPFN            0.649            0.632            0.220         0.590             0.577          0.535         0.615         0.030
+               M33_Joint_All3Engines__TabPFN_residLen            0.632            0.624            0.200         0.579             0.579          0.536         0.615         0.043
+            M33_Joint_All3Engines__Blend50 (CV=0.671)            0.655            0.641            0.216         0.588             0.591          0.535         0.620         0.039
+   M33_Joint_All3Engines__Blend50 (CV=0.671)_residLen            0.642            0.632            0.158         0.557             0.592          0.542         0.618         0.037
+                    M33_Joint_All3Engines__4HeadBlend            0.649            0.641            0.214         0.586             0.594          0.538         0.616         0.047
+           M33_Joint_All3Engines__4HeadBlend_residLen            0.643            0.633            0.165         0.560             0.593          0.540         0.619         0.039
+                          M33_LateFuse_3Engine_SupLin            0.626            0.637            0.168         0.562             0.604          0.530         0.605         0.048
+                 M33_LateFuse_3Engine_SupLin_residLen            0.627            0.629            0.154         0.555             0.604          0.537         0.613         0.039
+                        M33_LateFuse_3Engine_SupBlend            0.629            0.629            0.161         0.558             0.590          0.525         0.600         0.046
+               M33_LateFuse_3Engine_SupBlend_residLen            0.629            0.622            0.152         0.554             0.590          0.535         0.609         0.037

@@ -1,0 +1,124 @@
+{
+  "train_top12_tapas_ens": [
+    "tapas_min_tcr_over_peptide_angle_proxy",
+    "tapas_min_cdr3_all_pep_residue_contacts_5a",
+    "tapas_mean_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_mean_tcr_over_peptide_angle_proxy",
+    "tapas_mean_cdr3_all_pep_residue_contacts_5a",
+    "tapas_min_cdr3_all_pep_confident_residue_contacts_5a",
+    "tapas_mean_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_best_cdr3_all_pep_confident_residue_contacts_5a",
+    "tapas_min_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_best_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3a_pep_residue_contacts_5a"
+  ],
+  "train_top20_tapas_ens": [
+    "tapas_min_tcr_over_peptide_angle_proxy",
+    "tapas_min_cdr3_all_pep_residue_contacts_5a",
+    "tapas_mean_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_mean_tcr_over_peptide_angle_proxy",
+    "tapas_mean_cdr3_all_pep_residue_contacts_5a",
+    "tapas_min_cdr3_all_pep_confident_residue_contacts_5a",
+    "tapas_mean_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_best_cdr3_all_pep_confident_residue_contacts_5a",
+    "tapas_min_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_best_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3a_pep_residue_contacts_5a",
+    "tapas_best_cdr3_all_pep_residue_contacts_5a",
+    "tapas_mean_cdr3_all_pep_confident_residue_contacts_5a",
+    "tapas_mean_cdr3a_pep_residue_contacts_5a",
+    "tapas_best_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_min_tcr_pep_group1_contact_fraction_5a",
+    "tapas_mean_cdr3a_pep_confident_residue_contacts_5a",
+    "tapas_std_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3a_pep_confident_residue_contacts_5a"
+  ],
+  "train_top10_tapas_pure_geom": [
+    "tapas_min_tcr_over_peptide_angle_proxy",
+    "tapas_min_cdr3_all_pep_residue_contacts_5a",
+    "tapas_max_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_max_tcr_over_peptide_angle_proxy",
+    "tapas_mean_cdr3a_pep_group2_contact_fraction_5a",
+    "tapas_mean_tcr_over_peptide_angle_proxy",
+    "tapas_mean_cdr3_all_pep_residue_contacts_5a",
+    "tapas_mean_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3_all_pep_group2_contact_fraction_5a",
+    "tapas_min_cdr3a_pep_group2_contact_fraction_5a"
+  ],
+  "controlled_coefs": {
+    "Base_M30_ExtClean103_withinOnly": {
+      "coef_controlling_pep_V_len": 0.36647445817940677,
+      "spearman_vs_len_cdr3a": 0.06568757725724143
+    },
+    "Base_M29b_114d_stdRank": {
+      "coef_controlling_pep_V_len": 0.4365958590033156,
+      "spearman_vs_len_cdr3a": 0.09371857558927706
+    },
+    "TAPAS_Conf4_best_withinOnly": {
+      "coef_controlling_pep_V_len": -0.012329787459654606,
+      "spearman_vs_len_cdr3a": 0.07551056122969968
+    },
+    "TAPAS_Geom11_best_withinOnly": {
+      "coef_controlling_pep_V_len": -0.06015305124605155,
+      "spearman_vs_len_cdr3a": 0.10177504507510671
+    },
+    "TAPAS_15_best_withinOnly": {
+      "coef_controlling_pep_V_len": 0.04976560071909679,
+      "spearman_vs_len_cdr3a": 0.1389450721219258
+    },
+    "TAPAS_15_best_stdRank": {
+      "coef_controlling_pep_V_len": 0.07521805631514085,
+      "spearman_vs_len_cdr3a": 0.18823739199515496
+    },
+    "TAPAS_AllEns_Top20_withinOnly": {
+      "coef_controlling_pep_V_len": 0.0532590322246155,
+      "spearman_vs_len_cdr3a": 0.12690407392019415
+    },
+    "TAPAS_AllEns_stdRank": {
+      "coef_controlling_pep_V_len": 0.4362850073312986,
+      "spearman_vs_len_cdr3a": 0.10843803950146931
+    },
+    "M30_plus_TAPAS_Conf4_best": {
+      "coef_controlling_pep_V_len": 0.35853506018712206,
+      "spearman_vs_len_cdr3a": 0.07293550428379886
+    },
+    "M30_plus_TAPAS_Geom11_best": {
+      "coef_controlling_pep_V_len": 0.3359866067387707,
+      "spearman_vs_len_cdr3a": 0.06414139902977052
+    },
+    "M30_plus_TAPAS_15_best": {
+      "coef_controlling_pep_V_len": 0.32321347343787116,
+      "spearman_vs_len_cdr3a": 0.06609141871638538
+    },
+    "M30_plus_TAPAS_PureGeom_Top10": {
+      "coef_controlling_pep_V_len": 0.36099174605325157,
+      "spearman_vs_len_cdr3a": 0.10100490315332224
+    },
+    "M30_plus_TAPAS_Ens_Top12_withinOnly": {
+      "coef_controlling_pep_V_len": 0.3431333105650607,
+      "spearman_vs_len_cdr3a": 0.10079533427703297
+    },
+    "M30_plus_TAPAS_Ens_Top12_stdRank": {
+      "coef_controlling_pep_V_len": 0.3384621894890859,
+      "spearman_vs_len_cdr3a": 0.1191610308861705
+    },
+    "M29b_plus_TAPAS_15_best_stdRank": {
+      "coef_controlling_pep_V_len": 0.3856337839435152,
+      "spearman_vs_len_cdr3a": 0.14365353835160552
+    },
+    "M29b_plus_TAPAS_15_best_withinOnly": {
+      "coef_controlling_pep_V_len": 0.40217643954024596,
+      "spearman_vs_len_cdr3a": 0.09058220165971893
+    },
+    "M29b_plus_TAPAS_Ens_Top12_stdRank": {
+      "coef_controlling_pep_V_len": 0.41351105628887336,
+      "spearman_vs_len_cdr3a": 0.1276289879378116
+    },
+    "M29b_plus_TAPAS_Ens_Top12_withinOnly": {
+      "coef_controlling_pep_V_len": 0.4007645570702761,
+      "spearman_vs_len_cdr3a": 0.10639084816256383
+    }
+  }
+}

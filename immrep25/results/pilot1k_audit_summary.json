@@ -1,0 +1,84 @@
+{
+  "n_total": 1000,
+  "n_pos": 200,
+  "n_neg": 800,
+  "peptides": {},
+  "docked_5a_pos": 0.065,
+  "docked_5a_neg": 0.0725,
+  "pae10_pos": 0.265,
+  "pae10_neg": 0.22875,
+  "len_trap": {
+    "cdr3a": {
+      "macro_auroc": 0.417625,
+      "macro_raw_auc01": 0.03215735294117647,
+      "macro_mc_auc01": 0.490609133126935,
+      "pooled_auroc": 0.4191437499999999,
+      "per_pep": [
+        {
+          "peptide": "FEAQPGALL",
+          "hla": "B*40:01",
+          "auroc": 0.3669,
+          "raw_auc01": 0.0335,
+          "mc_auc01": 0.4913157894736842
+        },
+        {
+          "peptide": "FLDCKSYIL",
+          "hla": "A*02:01",
+          "auroc": 0.4363,
+          "raw_auc01": 0.0345,
+          "mc_auc01": 0.4918421052631579
+        },
+        {
+          "peptide": "GENALTYAL",
+          "hla": "B*40:01",
+          "auroc": 0.38494999999999996,
+          "raw_auc01": 0.025529411764705884,
+          "mc_auc01": 0.4871207430340557
+        },
+        {
+          "peptide": "HLDDYPYLM",
+          "hla": "A*02:01",
+          "auroc": 0.48235000000000006,
+          "raw_auc01": 0.035100000000000006,
+          "mc_auc01": 0.4921578947368421
+        }
+      ]
+    },
+    "cdr3b": {
+      "macro_auroc": 0.4891999999999999,
+      "macro_raw_auc01": 0.045226349511275986,
+      "macro_mc_auc01": 0.4974875523743558,
+      "pooled_auroc": 0.486465625,
+      "per_pep": [
+        {
+          "peptide": "FEAQPGALL",
+          "hla": "B*40:01",
+          "auroc": 0.47129999999999994,
+          "raw_auc01": 0.029513513513513515,
+          "mc_auc01": 0.4892176386913229
+        },
+        {
+          "peptide": "FLDCKSYIL",
+          "hla": "A*02:01",
+          "auroc": 0.53125,
+          "raw_auc01": 0.0872962962962963,
+          "mc_auc01": 0.5196296296296297
+        },
+        {
+          "peptide": "GENALTYAL",
+          "hla": "B*40:01",
+          "auroc": 0.60125,
+          "raw_auc01": 0.00847058823529412,
+          "mc_auc01": 0.4781424148606811
+        },
+        {
+          "peptide": "HLDDYPYLM",
+          "hla": "A*02:01",
+          "auroc": 0.353,
+          "raw_auc01": 0.055625,
+          "mc_auc01": 0.5029605263157895
+        }
+      ]
+    }
+  }
+}

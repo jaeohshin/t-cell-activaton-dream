@@ -1,0 +1,5 @@
+{
+  "criterion": "training OOF macro_auroc_8cl",
+  "selected": "M33_Joint_All3Engines__TabPFN",
+  "note": "Previously examined test set; no confirmatory claim. 4HeadBlend has no OOF and is not selectable."
+}

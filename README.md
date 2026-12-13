@@ -70,3 +70,5 @@ T세포는 가만히 있을 때 얼마나 세게 붙느냐($K_d$)가 아니라, 
   2. [벤치마크 설계, 서열 모델 실패 원인, 4대 평가 함정](docs/02_benchmark_and_traps.md)
   3. [5,000개 복합체 검증, 스캐폴드 제거, 교란변수 사후 감사 (`M21`~`M30`)](docs/03_validation_and_audit.md)
   4. [재현 가이드 및 코드·산출물 인덱스](docs/04_reproduction_guide.md)
+  5. [공동폴딩 엔진 플레이북 — Boltz-2 / AF3 / Protenix-v2 특성과 최적 세팅](docs/05_engine_playbook.md)
+  6. [교훈 종합과 대회 준비 체크리스트](docs/06_lessons_learned.md)

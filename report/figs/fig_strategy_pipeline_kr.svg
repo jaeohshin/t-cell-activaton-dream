@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480">
+<rect width="1280" height="480" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<text x="36" y="40" font-size="20.5" font-weight="700">CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처</text>
+<text x="36" y="65" font-size="13" fill="#475569">결합 여부(1단계)와 활성화·전단 민감도(2단계)를 분리하고, 예측기 신뢰도 보정(AF3/Protenix2)과 5-시드 앙상블 기하를 결합</text>
+<rect x="36" y="98" width="260" height="320" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="36" y="98" width="260" height="38" rx="8" fill="#1D4ED8"/>
+<text x="166.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">입력: 4-체인 복합체</text>
+<text x="48" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• TCRα · TCRβ (가변/불변 도메인)</text>
+<text x="48" y="201" font-size="11.6" font-weight="700" fill="#0F172A">• 펩타이드 + HLA Class I + β2m</text>
+<text x="48" y="238" font-size="11.6" font-weight="700" fill="#0F172A">• 필수 위생 검사 (Leakage 차단):</text>
+<text x="48" y="275" font-size="11.6" font-weight="400" fill="#0F172A">  - 스캐폴드/V-gene 단독 신호 배제</text>
+<text x="48" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - CDR3 길이 편향 잔차 검증</text>
+<text x="48" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - Within-HLA 비교군 우선 평가</text>
+<line x1="300" y1="258.0" x2="336" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
+<polygon points="336,258.0 327,252.0 327,264.0" fill="#0F172A"/>
+<rect x="340" y="98" width="280" height="320" rx="8" fill="#ECFDF5" stroke="#0D9488" stroke-width="1.6"/>
+<rect x="340" y="98" width="280" height="38" rx="8" fill="#0D9488"/>
+<text x="480.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">1단계: 3D 공동접힘 + 결합 필터</text>
+<text x="352" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• 5-시드 구조 생성기 비교/전환:</text>
+<text x="352" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - AlphaFold 3 (MMseqs2 고속 MSA)</text>
+<text x="352" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - Boltz-2 (HLA-only 5-시드 유지)</text>
+<text x="352" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• TAPAS 핵심 결합 신호 (4d+11d):</text>
+<text x="352" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - pDockQ2 (pMHC/TCR), avgipAE</text>
+<text x="352" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - 고신뢰 접촉 비율 (pLDDT≥70)</text>
+<line x1="624" y1="258.0" x2="660" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
+<polygon points="660,258.0 651,252.0 651,264.0" fill="#0F172A"/>
+<rect x="664" y="98" width="300" height="320" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
+<rect x="664" y="98" width="300" height="38" rx="8" fill="#D97706"/>
+<text x="814.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">2단계: 기계적 활성화 특징 (5-시드)</text>
+<text x="676" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• 3D 계면 기하 &amp; 각도 불변량:</text>
+<text x="676" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - min(TCR–펩타이드 도킹 각도)</text>
+<text x="676" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - ΔSASA / 수소결합 / 염다리 / 전단 요동</text>
+<text x="676" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• 동역학 &amp; 알로스테리 반응:</text>
+<text x="676" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - NMA V–C 힌지 강성도 &amp; 모드 변화</text>
+<text x="676" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - MD 인사이트 기반 전단 비대칭(α vs β)</text>
+<line x1="968" y1="258.0" x2="1004" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
+<polygon points="1004,258.0 995,252.0 995,264.0" fill="#0F172A"/>
+<rect x="1008" y="98" width="236" height="320" rx="8" fill="#F5F3FF" stroke="#6C4BB0" stroke-width="1.6"/>
+<rect x="1008" y="98" width="236" height="38" rx="8" fill="#6C4BB0"/>
+<text x="1126.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">학습·검증 &amp; 앙상블 출력</text>
+<text x="1020" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• 목적함수:</text>
+<text x="1020" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - Within-HLA 순위 / 차분 손실</text>
+<text x="1020" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - TabPFN + 정규화 선형 블렌딩</text>
+<text x="1020" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• 누수 없는 교차검증:</text>
+<text x="1020" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - 펩타이드 클러스터 &amp; 비-A*02 분리</text>
+<text x="1020" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - Raw + McClish AUC₀.₁ 동시 추적</text>
+<rect x="36" y="432" width="1208" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="640" y="453" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1E3A8A">목표: Boltz-2 3D 최고선(M32b: 8-Cl 0.615, 6-Far 0.611)과 교정된 AF3+MMseqs2 결합(0.610 파일럿)을 1,858 테스트·IMMREP25로 확장</text>
+</svg>

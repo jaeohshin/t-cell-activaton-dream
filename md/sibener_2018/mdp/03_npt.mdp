@@ -1,0 +1,41 @@
+; 03_npt.mdp - 500 ps NPT equilibration at 310 K, 1 bar with heavy-atom position restraints
+define          = -DPOSRES
+integrator      = md
+dt              = 0.002
+nsteps          = 250000    ; 500 ps
+
+nstxout-compressed = 5000   ; every 10 ps
+nstenergy          = 1000
+nstlog             = 1000
+
+continuation    = yes
+constraint_algorithm = lincs
+constraints     = h-bonds
+lincs_iter      = 1
+lincs_order     = 4
+
+cutoff-scheme   = Verlet
+ns_type         = grid
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau_t           = 0.1     0.1
+ref_t           = 310     310
+
+pcoupl          = C-rescale
+pcoupltype      = isotropic
+tau_p           = 2.0
+ref_p           = 1.0
+compressibility = 4.5e-5
+refcoord_scaling = com
+
+pbc             = xyz
+gen_vel         = no
+

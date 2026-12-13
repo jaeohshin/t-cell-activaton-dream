@@ -1,0 +1,57 @@
+; 05_smd_cv.mdp - Constant-Velocity Steered MD (0.5 nm/ns along +Z, NVT @ 310 K)
+; Run AFTER 04_eq equilibration (use -t eq.cpt or equilibrated eq.gro).
+; Anchors HLA-B35 C-terminal stalk via -DPOSRES_ANCHOR; MHC groove, peptide & TCR remain unrestrained.
+define          = -DPOSRES_ANCHOR
+integrator      = md
+dt              = 0.002
+nsteps          = 5000000   ; 10 ns -> 5.0 nm total pull extension
+
+nstxout-compressed = 5000   ; every 10 ps
+compressed-x-grps  = Protein
+nstenergy          = 2500
+nstlog             = 2500
+
+continuation    = yes
+constraint_algorithm = lincs
+constraints     = h-bonds
+lincs_iter      = 1
+lincs_order     = 4
+
+cutoff-scheme   = Verlet
+ns_type         = grid
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau_t           = 0.1     0.1
+ref_t           = 310     310
+
+pcoupl          = no        ; Required for direction-periodic SMD
+pbc             = xyz
+gen_vel         = no
+
+; Pull code: Constant-velocity umbrella spring attached to TCR C-termini
+pull                    = yes
+pull-ncoords            = 1
+pull-ngroups            = 2
+pull-pbc-ref-prev-step-com = yes
+pull-group1-name        = Anchor_pMHC_Cterm
+pull-group1-pbcatom     = __PBCATOM1__
+pull-group2-name        = Pull_TCR_Cterm
+pull-group2-pbcatom     = __PBCATOM2__
+pull-coord1-type        = umbrella
+pull-coord1-geometry    = direction-periodic
+pull-coord1-groups      = 1 2
+pull-coord1-vec         = 0.0 0.0 1.0
+pull-coord1-start       = yes
+pull-coord1-rate        = 0.0005    ; 0.0005 nm/ps = 0.5 nm/ns = 5 A/ns
+pull-coord1-k           = 500.0     ; kJ / (mol * nm^2)
+pull-nstxout            = 50        ; every 0.1 ps
+pull-nstfout            = 50        ; every 0.1 ps
+

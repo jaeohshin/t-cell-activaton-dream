@@ -1,0 +1,56 @@
+; 06_smd_cf_200pN.mdp - Constant-Force Steered MD (200 pN along +Z, NVT @ 310 K)
+; Unit conversion: 1 pN = 0.602214 kJ / (mol * nm).
+; GROMACS sign rule for constant-force: pull-coord1-k = -F_applied.
+; Thus 200 pN pulling along +vec (0,0,1) corresponds to pull-coord1-k = -120.44.
+define          = -DPOSRES_ANCHOR
+integrator      = md
+dt              = 0.002
+nsteps          = 10000000  ; 20 ns
+
+nstxout-compressed = 5000   ; every 10 ps
+compressed-x-grps  = Protein
+nstenergy          = 2500
+nstlog             = 2500
+
+continuation    = yes
+constraint_algorithm = lincs
+constraints     = h-bonds
+lincs_iter      = 1
+lincs_order     = 4
+
+cutoff-scheme   = Verlet
+ns_type         = grid
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau_t           = 0.1     0.1
+ref_t           = 310     310
+
+pcoupl          = no        ; Required for direction-periodic SMD
+pbc             = xyz
+gen_vel         = no
+
+pull                    = yes
+pull-ncoords            = 1
+pull-ngroups            = 2
+pull-pbc-ref-prev-step-com = yes
+pull-group1-name        = Anchor_pMHC_Cterm
+pull-group1-pbcatom     = __PBCATOM1__
+pull-group2-name        = Pull_TCR_Cterm
+pull-group2-pbcatom     = __PBCATOM2__
+pull-coord1-type        = constant-force
+pull-coord1-geometry    = direction-periodic
+pull-coord1-groups      = 1 2
+pull-coord1-vec         = 0.0 0.0 1.0
+pull-coord1-start       = yes
+pull-coord1-k           = -120.44   ; 200 pN along +Z
+pull-nstxout            = 50
+pull-nstfout            = 50
+

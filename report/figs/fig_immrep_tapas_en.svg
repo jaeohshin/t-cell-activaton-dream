@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<text x="36" y="40" font-size="20.5" font-weight="700">IMMREP25 (n = 10,000) Benchmark: TAPAS Feature Ablation (Kim et al., 2026)</text>
+<text x="36" y="65" font-size="13" fill="#475569">20 unseen peptides × 500 pairs · Sequence embeddings alone sit at 0.507; AF3 confidence (4d) + 3D geometry (11d) drive the leap (McClish AUC₀.₁: 0.50 = random)</text>
+<rect x="330" y="82" width="16" height="10" rx="2" fill="#1D4ED8"/>
+<text x="352" y="91" font-size="12.5" font-weight="600">Overall AUROC</text>
+<rect x="550" y="82" width="16" height="10" rx="2" fill="#D97706"/>
+<text x="572" y="91" font-size="12.5" font-weight="600">McClish AUC₀.₁ (0.50 = Random)</text>
+<line x1="393.2" y1="112" x2="393.2" y2="495" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="393.2" y="517" font-size="12" text-anchor="middle" fill="#475569">0.50</text>
+<line x1="551.2" y1="112" x2="551.2" y2="495" stroke="#E2E8F0" stroke-width="1" />
+<text x="551.2" y="517" font-size="12" text-anchor="middle" fill="#475569">0.55</text>
+<line x1="709.2" y1="112" x2="709.2" y2="495" stroke="#E2E8F0" stroke-width="1" />
+<text x="709.2" y="517" font-size="12" text-anchor="middle" fill="#475569">0.60</text>
+<line x1="867.2" y1="112" x2="867.2" y2="495" stroke="#E2E8F0" stroke-width="1" />
+<text x="867.2" y="517" font-size="12" text-anchor="middle" fill="#475569">0.65</text>
+<line x1="1025.2" y1="112" x2="1025.2" y2="495" stroke="#E2E8F0" stroke-width="1" />
+<text x="1025.2" y="517" font-size="12" text-anchor="middle" fill="#475569">0.70</text>
+<text x="725.0" y="540" font-size="13" text-anchor="middle" font-weight="700">Performance Score (AUROC / McClish AUC₀.₁)</text>
+<rect x="28" y="115.8" width="1144" height="56.2" rx="4" fill="#F8FAFC"/>
+<text x="316" y="148.9" font-size="13" text-anchor="end" font-weight="500">ESM-2 Embeddings Only (288d PCA)</text>
+<rect x="330.0" y="130.9" width="85.3" height="12" rx="2" fill="#64748B"/>
+<text x="422.3" y="141.4" font-size="12" font-weight="700" fill="#64748B">0.507</text>
+<rect x="330.0" y="145.9" width="66.4" height="11" rx="2" fill="#D97706"/>
+<text x="403.4" y="155.9" font-size="11.5" font-weight="700" fill="#D97706">0.501</text>
+<text x="316" y="212.8" font-size="13" text-anchor="end" font-weight="500">AF3 Geometry Only (11d)</text>
+<rect x="330.0" y="194.8" width="426.6" height="12" rx="2" fill="#0D9488"/>
+<text x="763.6" y="205.2" font-size="12" font-weight="700" fill="#0D9488">0.615</text>
+<rect x="330.0" y="209.8" width="148.5" height="11" rx="2" fill="#D97706"/>
+<text x="485.5" y="219.8" font-size="11.5" font-weight="700" fill="#D97706">0.527</text>
+<rect x="28" y="243.5" width="1144" height="56.2" rx="4" fill="#F8FAFC"/>
+<text x="316" y="276.6" font-size="13" text-anchor="end" font-weight="500">AF3 Confidence Only (4d: pDockQ2/ipAE)</text>
+<rect x="330.0" y="258.6" width="445.6" height="12" rx="2" fill="#2F6FB5"/>
+<text x="782.6" y="269.1" font-size="12" font-weight="700" fill="#2F6FB5">0.621</text>
+<rect x="330.0" y="273.6" width="303.4" height="11" rx="2" fill="#D97706"/>
+<text x="640.4" y="283.6" font-size="11.5" font-weight="700" fill="#D97706">0.576</text>
+<text x="316" y="340.4" font-size="13" text-anchor="end" font-weight="500">Full TAPAS (303d, Raw TabPFN)</text>
+<rect x="330.0" y="322.4" width="502.4" height="12" rx="2" fill="#D97706"/>
+<text x="839.4" y="332.9" font-size="12" font-weight="700" fill="#D97706">0.639</text>
+<rect x="330.0" y="337.4" width="331.8" height="11" rx="2" fill="#D97706"/>
+<text x="668.8" y="347.4" font-size="11.5" font-weight="700" fill="#D97706">0.585</text>
+<rect x="28" y="371.2" width="1144" height="56.2" rx="4" fill="#F8FAFC"/>
+<text x="316" y="404.2" font-size="13" text-anchor="end" font-weight="500">Full TAPAS (+Per-Peptide Norm)</text>
+<rect x="330.0" y="386.2" width="685.7" height="12" rx="2" fill="#1D4ED8"/>
+<text x="1022.7" y="396.8" font-size="12" font-weight="700" fill="#1D4ED8">0.697</text>
+<rect x="330.0" y="401.2" width="360.2" height="11" rx="2" fill="#D97706"/>
+<text x="697.2" y="411.2" font-size="11.5" font-weight="700" fill="#D97706">0.594</text>
+<rect x="28" y="435.0" width="1144" height="56.2" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+<text x="316" y="468.1" font-size="13" text-anchor="end" font-weight="700">Final TAPAS (+Postprocessing ★)</text>
+<rect x="330.0" y="450.1" width="714.2" height="12" rx="2" fill="#1E3A8A"/>
+<text x="1051.2" y="460.6" font-size="12" font-weight="700" fill="#1E3A8A">0.706</text>
+<rect x="330.0" y="465.1" width="385.5" height="11" rx="2" fill="#D97706"/>
+<text x="722.5" y="475.1" font-size="11.5" font-weight="700" fill="#D97706">0.602</text>
+</svg>

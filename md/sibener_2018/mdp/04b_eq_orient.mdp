@@ -1,0 +1,38 @@
+; 04b_eq_orient.mdp - 10 ns orientation-stabilized equilibration (310 K NVT from npt.gro)
+; Restrains HLA-B35 C-terminal stalk (1000 kJ/mol/nm^2 XYZ) + weak XY tether (200 kJ/mol/nm^2)
+; on HLA alpha3 base (185-268 CA), leaving groove (1-180), peptide, and TCR completely unrestrained.
+define          = -DPOSRES_ORIENT
+integrator      = md
+dt              = 0.002
+nsteps          = 5000000   ; 10 ns
+
+nstxout-compressed = 10000  ; every 20 ps
+compressed-x-grps  = Protein
+nstenergy          = 5000
+nstlog             = 5000
+
+continuation    = yes
+constraint_algorithm = lincs
+constraints     = h-bonds
+lincs_iter      = 1
+lincs_order     = 4
+
+cutoff-scheme   = Verlet
+ns_type         = grid
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau_t           = 0.1     0.1
+ref_t           = 310     310
+
+pcoupl          = no
+pbc             = xyz
+gen_vel         = no
+

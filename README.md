@@ -1,6 +1,6 @@
 # TCR–pMHC 기계적 활성화 예측: 다엔진 공동폴딩 합의, 4자 복합체 3D 앙상블, 계면 물리
 
-> **사전 조사 종합 보고서 (PDF & LaTeX, 17p):** [report.pdf](report.pdf) / [report/report_kr.pdf](report/report_kr.pdf) ([LaTeX](report/report_kr.tex)) · [report/report_en.pdf](report/report_en.pdf) ([LaTeX](report/report_en.tex))
+> **사전 조사 종합 보고서 (PDF & LaTeX, KR 22p / EN 24p):** [report.pdf](report.pdf) / [report/report_kr.pdf](report/report_kr.pdf) ([LaTeX](report/report_kr.tex)) · [report/report_en.pdf](report/report_en.pdf) ([LaTeX](report/report_en.tex))
 
 > **한 줄 요약:** 아미노산 서열만으로는 한 번도 본 적 없는 항원(peptide)에 대한 T세포 반응 예측이 사실상 랜덤(`AUROC ~0.47–0.52`)으로 무너집니다. 우리는 **TCRα–TCRβ–peptide–HLA 4자 복합체 전체를 서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AlphaFold3 · Protenix-v2)으로 반복 폴딩**한 뒤, TCR·HLA 배경(스캐폴드) 피처를 제거하고 **직접 접촉면의 3D 구조 분산(RMSD/PDE)·매몰 표면적($\Delta\text{SASA}$)·연속 물리 에너지·전단력 파단 일관성·`within-HLA` 차분 랭킹 학습**을 결합했습니다. 결정적인 도약은 **엔진들의 실패 방식이 서로 다르다는 직교성**에서 나왔습니다 — 세 엔진의 점수를 **학습 파라미터 0개의 등가중 순위 평균**으로 합치자, 단일 엔진 최고 `0.627`에서 **독립 항원 클러스터 `8-Cluster 0.674`, 완전 미지 비-A\*02 항원 `6-Far 0.636`, 동일 HLA 구별 `within-HLA 0.642`, 조기 농축 `AUC₀.₁ 0.243`**으로 올라갔습니다. 반대로 같은 데이터로 **융합을 지도학습시킨 모델은 전부 이 단순 평균을 넘지 못했습니다.**
 
@@ -9,6 +9,10 @@
 ## 1. 무엇을 풀고 왜 어려운가?
 
 4가지 입력 서열(`CDR3α`, `CDR3β`, `peptide`, `HLA`)로부터 **T세포 활성화 여부**를 맞히는 과제입니다.
+
+> **⚠️ 성적 해석 범위 (중요).** 아래 보고하는 모든 수치(`8-Cluster 0.674` 포함)는 **VDJdb 기반 결합·특이성 판별 성적이며 활성화 예측 성적이 아닙니다.** 활성화 라벨에 대한 평가는 아직 수행하지 않았습니다 — 최대 공개 활성화 자원인 `BATCAVE`(22,000쌍, Banerjee et al., *Cell Syst* 2025)는 commit `37d8d1b`로 고정해 1차 감사만 끝난 상태입니다([`results/batcave/FOLLOWUP_KR.md`](results/batcave/FOLLOWUP_KR.md)).
+>
+> 또한 **"구조 예측으로 활성화를 맞힌다"는 신규 발견이 아닙니다.** 구조 기반 `HERMES`가 TCR–pMHC에 직접 학습하지 않고도 결합과 T세포 활성을 상관 0.72까지 예측했습니다(Visani et al., *PNAS* 2025). **"엔진 간 합의를 신호로 쓴다"**는 착상도 AF3 계열 벤치마크에 선례가 있습니다(Zhou et al., bioRxiv 2025 — inter-model consistency가 최적 예측 선별 지표로 작동). 우리 기여의 정확한 경계선은 보고서 §4.D를 보십시오.
 
 실제 면역 치료나 신약 개발에서 모델이 풀어야 할 상황은 이미 본 항원이 아니라 **학습 데이터와 전혀 다른 새로운 펩타이드(Unseen Peptide)**에 반응하는 TCR을 찾는 것입니다. 본 연구의 벤치마크(VDJdb 2026-11-06 기반, 총 577,795쌍)는 테스트의 모든 14종 펩타이드가 학습 펩타이드 183종과 **Levenshtein 편집거리 ≥ 5** 떨어져 있도록 엄격히 분리했습니다.
 

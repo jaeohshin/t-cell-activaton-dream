@@ -33,6 +33,8 @@
   \item \textbf{실제 돌파구는 ``엔진 직교성''이었다:} 같은 복합체를 \textbf{서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AF3 · Protenix-v2)}으로 각각 접고, 세 점수를 \textbf{학습 파라미터 0개의 등가중 순위 평균}으로 합치자 \textbf{8-클러스터 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243(McClish 0.602)}에 도달했습니다. 단일 엔진 최고가 0.627인데 셋을 합치면 0.674입니다 — \textbf{엔진마다 실패하는 복합체가 다르기} 때문입니다. 엔진 2개를 추가한 18시간이 피처 3주보다 \textbf{10배 이상} 효율적이었습니다.
   \item \textbf{무엇을 버렸는가 (게이트 기각 5건):} \textbf{Boltz-2 + 전체 MSA}(\texttt{pDockQ2} 과포화 0.863/0.871), \textbf{AF3 + Jackhmmer/템플릿}(2.5시간, 양성 7.5\% 미도킹), \textbf{ESM-2 TCR16}(CV 0.716이지만 테스트 0.595, \texttt{shortcut\_gap} 음수), \textbf{비선형 헤드 단독}(이득 0), 그리고 \textbf{지도학습 다엔진 융합}(3,139쌍 학습, 최고 0.656으로 단순 평균 미달)입니다. 특히 마지막 항목은 \textbf{``학습 CV 1위 모델이 테스트 최하위''}라는 역전이 세 번 반복된 결과이며, 대회 전략의 핵심 교훈입니다.
 \end{enumerate}
+\vspace{2pt}
+\textbf{\color{RuleLight}범위 주의:} 위 \textbf{모든 수치는 VDJdb 기반 결합·특이성 판별 성적}이며 활성화 예측 성적이 아닙니다. 활성화 라벨(\texttt{BATCAVE}, 22,000쌍)에 대한 평가는 아직 수행하지 않았습니다. 또한 ``구조로 활성화를 예측한다''와 ``엔진 간 합의를 신호로 쓴다''는 둘 다 선행연구가 있습니다 — 정확한 경계선은 §4.D를 보십시오.
 \end{takeawaybox}
 
 \begin{figure}[H]
@@ -122,7 +124,7 @@
     \textbf{핵심 질문} & 이 TCR과 펩타이드–HLA가 \textbf{물리적으로 결합(Binding)}하는가? & 결합을 넘어 실제 \textbf{T세포 활성화(Activation)}가 일어나는가? \\
     \textbf{데이터 특성} & MIRA + pairSEQ 기반 10,000쌍 (20종 미지 펩타이드 $\times$ 500쌍, 주로 HLA-$A^*02:01$, $B^*40:01$) & 다양한 HLA 및 TCR–pMHC 쌍; 비활성 결합체(Non-activating binders)가 음성군에 섞일 수 있음 \\
     \textbf{문제의 단계} & \textbf{1단계 단일 관문:} 도킹 가능 여부 / 친화도 중심 & \textbf{2단계 복합 관문:} (1) 결합 성공 여부 $\times$ (2) 결합 후 기계적 신호 전달 여부 \\
-    \textbf{기존 최고 성적} & 126개 팀 제출 중 최고 \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$, TAPAS) & 현재 표준 3D 벤치마크 정립 중 (우리 5K VDJdb 코호트 내 기준선 Macro AUROC $= 0.613$) \\
+    \textbf{기존 최고 성적} & 126개 팀 제출 중 최고 \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$, TAPAS) & 미지 항원 대규모 표준 벤치마크는 아직 없음. 활성화 라벨의 최대 공개 자원은 \texttt{BATCAVE}(22,000쌍, 기준 항원 파생 변이 한정; Banerjee et al., \textit{Cell Syst} 2025). 우리 5K VDJdb 코호트 수치(Macro AUROC $= 0.613$)는 \textbf{결합 판별 기준선이며 활성화 성적이 아님} \\
     \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
     \bottomrule
   \end{tabularx}
@@ -453,7 +455,7 @@
 % ==================== SECTION 4 ====================
 \section{핵심 레퍼런스 가이드 (아이디어 중심 요약)}
 
-앞으로 팀원들이 논문을 찾아볼 때 방향을 잃지 않도록, 본 조사에서 검증한 핵심 문헌들을 역할별로 묶고 \textbf{``이 논문은 한마디로 무슨 아이디어이며, 우리 대회 전략에 어떻게 쓰이는가''}만 깔끔히 정리했습니다.
+앞으로 팀원들이 논문을 찾아볼 때 방향을 잃지 않도록, 본 조사에서 검증한 핵심 문헌들을 역할별로 묶고 \textbf{``이 논문은 한마디로 무슨 아이디어이며, 우리 대회 전략에 어떻게 쓰이는가''}만 깔끔히 정리했습니다. 특히 \textbf{D절은 우리 기여를 과대 서술하지 않기 위한 경계선}이므로, 외부 발표나 논문 초고를 쓰기 전에 반드시 먼저 읽어 주십시오.
 
 \subsection{A. T세포 활성화의 생물물리학 및 Catch Bond 정설}
 \begin{itemize}
@@ -492,5 +494,30 @@
   \item \textbf{서열 비교 기준선:} \texttt{NetTCR-2.2} (Montemurro et al.), \texttt{ERGO-II} (Springer \& Louzoun), \texttt{TCRen} (Karnaukhov et al.), \texttt{TULIP} (Meynard-Piganeau et al.) \\
   \textbf{핵심 아이디어:} 대규모 VDJdb/IEDB 서열로 1D CNN·LSTM·트랜스포머를 학습한 대표 모델들. 이미 본(Seen) 펩타이드에서는 0.94–0.99를 내지만, Levenshtein $\ge 4\text{–}5$ 미지 펩타이드에서는 0.50 부근으로 떨어져 3D 물리 모델 전환이 필수임을 입증하는 기준선 역할을 함.
 \end{itemize}
+
+\subsection{D. 활성화(Activation) 예측 선행연구 — 우리 주장의 경계선}
+\begin{itemize}
+  \item \textbf{Visani, Pun, Minervina, Bradley, Thomas, Nourmohammad (2025)}, \textit{PNAS} 122(42):e2504783122 — \textit{T cell receptor specificity landscape revealed through de novo peptide design.} \\
+  \textbf{핵심 아이디어:} 구조 기반 모델 \texttt{HERMES}는 TCR–pMHC 데이터에 \textbf{직접 학습하지 않고도} 결합 친화도와 \textbf{T세포 활성}을 여러 바이러스·암 epitope에서 실험값 대비 상관 \textbf{0.72}까지 예측했고, 3개 TCR–MHC 시스템에서 설계 펩타이드의 활성화를 실험 검증했습니다. \textbf{본 조사에서 가장 중요한 선행연구}이며, ``구조 예측으로 활성화를 맞출 수 있는가''는 이미 부분적으로 긍정 답이 나온 질문임을 뜻합니다. 따라서 우리 기여를 ``구조로 활성화를 예측한다''로 서술하면 안 됩니다.
+  \item \textbf{Banerjee, Pattinson, \dots, Navlakha, Meyer (2025)}, \textit{Cell Systems} 16(8):101345 — \textit{T cell receptor cross-reactivity prediction improved by a comprehensive mutational scan database} (\texttt{BATCAVE} / \texttt{BATMAN}). \\
+  \textbf{핵심 아이디어:} 25개 기준 epitope, 151개 인간·마우스 TCR, \textbf{22,000쌍 이상}의 단일 아미노산 변이 스캔에 대한 \textbf{실측 연속 활성화} 데이터베이스와, 이를 학습한 베이지안 모델. 활성화 라벨의 최대 공개 자원이지만 평가 대상이 \textbf{기준 항원에서 파생된 변이}에 한정됩니다. 본 조사는 commit \texttt{37d8d1b}를 고정해 1차 감사를 완료했습니다(\texttt{results/batcave/}).
+  \item \textbf{Drost et al. (2024)}, \textit{Cell Genomics} 4(9):100634 — \textit{Predicting T cell receptor functionality against mutant epitopes} (\texttt{P-TEAM}). \\
+  \textbf{핵심 아이디어:} 3개 모델 epitope(SIINFEKL, VPSVWRSSL, NLVPMVATV)의 변이 스캔 \textbf{9,690쌍}으로 미관측 단일 변이와 미지 TCR에 대한 활성화를 정량 예측. 역시 \textbf{기준 WT가 주어진} 설정입니다.
+  \item \textbf{Wang et al. (2026)}, \textit{Nature Biotechnology} — \textit{Deep peptide recognition profiling decodes TCR specificity.} \\
+  \textbf{핵심 아이디어:} 효모 디스플레이로 TCR별 펩타이드 인식 프로파일(PRP)을 뽑아 미세조정한 pLM이 \textbf{AlphaFold3·tFold-TCR보다 T세포 활성화 예측에서 우세}했습니다. 단, 활성화 검증은 모델이 선별한 상위 소수 펩타이드 패널에 한정됩니다. \textbf{서열 모델을 조기에 폐기하면 안 된다는 반례}로 읽어야 합니다.
+  \item \textbf{Zhou et al. (2025)}, \textit{bioRxiv} — \textit{Benchmarking AlphaFold3-like Methods for Protein-Peptide Complex Prediction.} \\
+  \textbf{핵심 아이디어:} AF3·Protenix·Chai-1·Boltz-1을 교차 비교해 \textbf{다중 모델 조합이 단일 모델을 넘고, 모델 간 일치도(inter-model consistency)가 최적 예측 선별 지표로 작동}함을 보고. 즉 \textbf{``엔진 간 합의를 신호로 쓴다''는 착상 자체는 선례가 있습니다} — 우리 \texttt{0.674}의 새로움은 합의 아이디어가 아니라 그 합의를 미지 항원 코호트에서 정량화한 지점에 있습니다.
+\end{itemize}
+
+\begin{takeawaybox}{본 문서가 주장하는 것과 주장하지 않는 것 (정확한 범위)}
+\begin{itemize}
+  \item \textbf{주장함 (1):} 서로 다른 co-folding 엔진 3종은 \textbf{서로 다른 복합체에서 실패}하며, 학습 파라미터 0개의 등가중 순위 평균이 미지 펩타이드 코호트(\texttt{n = 1{,}857}, 8-클러스터)에서 단일 엔진 최고치 \texttt{0.627}을 \texttt{0.674}로 끌어올립니다.
+  \item \textbf{주장함 (2):} 이 문제에서 학습 CV는 일반화를 순위화하지 못하며, 학습된 융합은 단순 순위 평균을 넘지 못했습니다(5개 모델 패밀리 전부).
+  \item \textbf{주장하지 않음 (1):} \textbf{위 수치는 전부 VDJdb 기반 결합·특이성 판별 성적이며 활성화 예측 성적이 아닙니다.} 활성화 라벨에 대한 평가는 \texttt{results/batcave/} 1차 감사 이후 아직 수행하지 않았습니다.
+  \item \textbf{주장하지 않음 (2):} ``구조 예측으로 T세포 활성화를 예측할 수 있다''는 신규 발견이 아닙니다. HERMES(PNAS 2025)가 선행합니다. ``엔진 간 합의를 신호로 쓴다''도 Zhou et al.(2025)에 선례가 있습니다.
+  \item \textbf{주장하지 않음 (3):} 10 ns 정속 SMD의 최대 파단력과 접촉 변화만으로 Catch bond를 판정하지 않습니다. 또한 Pettmann et al.(\textit{EMBO J} 2023)은 외력이 오히려 항원 간 $k_{\text{off}}$ 차이를 줄여 판별력을 떨어뜨릴 수 있음을 보고했으므로, Catch bond는 \textbf{경쟁 가설 중 하나}로 다룹니다.
+  \item \textbf{아직 열려 있는 gap:} 기준 WT 정보 없이 $P(A \mid \text{TCR}_\alpha, \text{TCR}_\beta, p, \text{HLA})$ 형태로 \textbf{수천 쌍 규모의 미지 항원 활성화}를 평가한 공개 연구는 본 조사 범위에서 찾지 못했습니다. 이것이 \texttt{CASP-DREAM TAP} 블라인드 데이터의 실제 가치입니다.
+\end{itemize}
+\end{takeawaybox}
 
 \end{document}

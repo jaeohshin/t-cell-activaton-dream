@@ -152,3 +152,4 @@ VDJdb와 무관한 `IMMREP25` 4에피토프(2× A\*02:01 + 2× B\*40:01) 1,000�
   4. [재현 가이드 및 코드·산출물 인덱스](docs/04_reproduction_guide.md)
   5. [공동폴딩 엔진 플레이북 — Boltz-2 / AF3 / Protenix-v2 특성과 최적 세팅](docs/05_engine_playbook.md)
   6. [교훈 종합과 대회 준비 체크리스트](docs/06_lessons_learned.md)
+  7. [맹점 감사 — `0.674` 평균 뒤에 숨은 것 (클러스터별 2배 격차, 가설 경쟁)](docs/07_blindspot_audit.md)

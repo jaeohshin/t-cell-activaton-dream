@@ -1,0 +1,316 @@
+{
+  "caveats": [
+    "테스트셋 n=1,857은 이미 다수 결정에 소모되어 아래는 진단이지 확정 주장이 아니다.",
+    "클러스터가 8개뿐이라 클러스터 단위 상관의 표본이 매우 작다.",
+    "ipTM은 예측기 자기보고 신뢰도이며 실측 구조 정확도가 아니다.",
+    "A3 대립유전자와 염기성 C말단을 끊어주는 항원이 RIAAWMATY 하나뿐이라 둘의 분리는 불완전하다."
+  ],
+  "stack": {
+    "macro_auroc_8cluster": 0.6683557360638956,
+    "best_single_engine": 0.6229135623638196,
+    "oracle_best_engine_per_cluster": 0.6538977180754503,
+    "oracle_per_complex_upper_bound": 0.9679282066598414,
+    "cross_engine_spearman": {
+      "Boltz2_M32b|AF3_Inv8": 0.04454665874773498,
+      "Boltz2_M32b|PT2_Inv8": 0.08021366167493106,
+      "AF3_Inv8|PT2_Inv8": 0.30716249806785423
+    },
+    "note": "stack이 oracle 선택기보다 높다 => 이득의 출처는 엔진 선택이 아니라 분산 감소"
+  },
+  "disagreement_probe": {
+    "result": "REJECTED",
+    "detail": {
+      "global": {
+        "auroc_of_negative_disagreement_alone": 0.5078247117570904,
+        "stack_auroc_by_disagreement_quartile": [
+          0.6959908513305714,
+          0.6336999190118047,
+          0.6949159110261083,
+          0.6234646954285112
+        ]
+      },
+      "within_peptide": {
+        "auroc_of_negative_disagreement_alone": 0.517343081003456,
+        "stack_auroc_by_disagreement_quartile": [
+          0.7079107960872543,
+          0.6474828245341497,
+          0.6157728020582823,
+          0.664977728239371
+        ]
+      },
+      "within_cluster": {
+        "auroc_of_negative_disagreement_alone": 0.5170617091495036,
+        "stack_auroc_by_disagreement_quartile": [
+          0.704872399321728,
+          0.641149400566629,
+          0.6109534353125412,
+          0.6685784445965521
+        ]
+      }
+    },
+    "note": "세 정규화 모두 0.51 부근(무작위). 사분위 패턴도 단조롭지 않다."
+  },
+  "feature_signal": {
+    "a3_clusters": [
+      "AVFDRKSDAK",
+      "IVTDFSVIK",
+      "KLGGALQAK",
+      "RLRAEAQVK"
+    ],
+    "per_feature": [
+      {
+        "feature": "af3_mean_iptm_tcrpmhc_mean",
+        "non_a3": 0.6951555166636739,
+        "a3": 0.49378472222222225,
+        "delta": -0.20137079444145167
+      },
+      {
+        "feature": "af3_mean_pae_min_tcrpep",
+        "non_a3": 0.7035329163619857,
+        "a3": 0.5011604774535809,
+        "delta": -0.20237243890840473
+      },
+      {
+        "feature": "af3_mean_pdockq2_pmhc",
+        "non_a3": 0.7052830037757736,
+        "a3": 0.49546308576480996,
+        "delta": -0.2098199180109636
+      },
+      {
+        "feature": "af3_mean_avgipae_pep",
+        "non_a3": 0.7175194763797841,
+        "a3": 0.49220177571470675,
+        "delta": -0.22531770066507734
+      },
+      {
+        "feature": "af3_min_pep_plddt",
+        "non_a3": 0.7064986504178199,
+        "a3": 0.5136562407898615,
+        "delta": -0.1928424096279584
+      },
+      {
+        "feature": "af3_min_cdr3_all_pep_confident_residue_contacts_5a",
+        "non_a3": 0.7194442568891031,
+        "a3": 0.5115483163866784,
+        "delta": -0.20789594050242466
+      },
+      {
+        "feature": "af3_std_tcr_pep_centroid_dist",
+        "non_a3": 0.7117384096286581,
+        "a3": 0.5026797819039198,
+        "delta": -0.20905862772473827
+      },
+      {
+        "feature": "af3_mean_tcr_pmhc_hbonds_35a",
+        "non_a3": 0.6362118125526541,
+        "a3": 0.5371220159151193,
+        "delta": -0.09908979663753481
+      },
+      {
+        "feature": "pt2_mean_iptm_tcrpmhc",
+        "non_a3": 0.7129278411202772,
+        "a3": 0.5161805555555556,
+        "delta": -0.19674728556472154
+      },
+      {
+        "feature": "pt2_best_pae_mean_tcrpep",
+        "non_a3": 0.7188258904267433,
+        "a3": 0.5374821323312703,
+        "delta": -0.18134375809547298
+      },
+      {
+        "feature": "pt2_max_gpde_tcrpmhc",
+        "non_a3": 0.7276647656097045,
+        "a3": 0.5293746315944592,
+        "delta": -0.1982901340152453
+      },
+      {
+        "feature": "pt2_std_gpde_tcrpep",
+        "non_a3": 0.7124309918099314,
+        "a3": 0.5238743368700265,
+        "delta": -0.18855665493990492
+      },
+      {
+        "feature": "pt2_std_cdr3_pep_min_dist",
+        "non_a3": 0.6916989571216491,
+        "a3": 0.5313712054229296,
+        "delta": -0.1603277516987195
+      },
+      {
+        "feature": "pt2_min_crossing_angle",
+        "non_a3": 0.6005191811717581,
+        "a3": 0.5268318965517241,
+        "delta": -0.07368728462003393
+      },
+      {
+        "feature": "pt2_max_beta_alpha_pep_asym",
+        "non_a3": 0.5216514736036427,
+        "a3": 0.4740699602122016,
+        "delta": -0.04758151339144112
+      },
+      {
+        "feature": "pt2_mean_tcr_pmhc_hbonds_35a",
+        "non_a3": 0.6112547499672083,
+        "a3": 0.50084760904804,
+        "delta": -0.11040714091916826
+      }
+    ],
+    "note": "모든 피처가 A3에서 0.5 부근으로 수렴(소멸)하며 0.5 미만으로 역전되지 않는다 => 부호 문제가 아니라 입력 구조가 잡음"
+  },
+  "docking_vs_accuracy": {
+    "spearman_iptm_vs_auroc": 0.7619047619047621,
+    "spearman_pae_vs_auroc": -0.7619047619047621,
+    "spearman_len_vs_auroc": -0.545544725589981,
+    "spearman_basic_cterm_vs_auroc": -0.8728715609439696,
+    "n_clusters": 8
+  },
+  "hypothesis_contest": {
+    "verdict": "allele(쟁반) 가설 기각 — 길이·앵커 통제 후 설명력 기여 0. 길이가 도킹 품질의 최대 교란, 앵커는 최종 성적과 더 강하게 연동.",
+    "iptm_by_peptide_length": {
+      "8": {
+        "median_iptm": 0.5169999999999999,
+        "median_pae": 4.506,
+        "n": 212,
+        "n_epitopes": 5
+      },
+      "9": {
+        "median_iptm": 0.46825,
+        "median_pae": 5.101,
+        "n": 3802,
+        "n_epitopes": 99
+      },
+      "10": {
+        "median_iptm": 0.388,
+        "median_pae": 6.57,
+        "n": 787,
+        "n_epitopes": 25
+      },
+      "11": {
+        "median_iptm": 0.3305,
+        "median_pae": 7.459999999999999,
+        "n": 195,
+        "n_epitopes": 8
+      }
+    },
+    "iptm_by_length_confounder_free": {
+      "8": {
+        "median_iptm": 0.5169999999999999,
+        "n": 212,
+        "n_epitopes": 5
+      },
+      "9": {
+        "median_iptm": 0.488,
+        "n": 3015,
+        "n_epitopes": 91
+      },
+      "10": {
+        "median_iptm": 0.43699999999999994,
+        "n": 561,
+        "n_epitopes": 23
+      },
+      "11": {
+        "median_iptm": 0.3305,
+        "n": 195,
+        "n_epitopes": 8
+      }
+    },
+    "nine_mer_2x2": {
+      "a3=0,basic_cterm=0": {
+        "median_iptm": 0.488,
+        "n": 3015,
+        "n_epitopes": 91
+      },
+      "a3=0,basic_cterm=1": null,
+      "a3=1,basic_cterm=0": {
+        "median_iptm": 0.49800000000000005,
+        "n": 35,
+        "n_epitopes": 1
+      },
+      "a3=1,basic_cterm=1": {
+        "median_iptm": 0.414,
+        "n": 752,
+        "n_epitopes": 7
+      }
+    },
+    "weighted_ols": {
+      "n_epitopes": 121,
+      "r2": 0.153813661765686,
+      "coef": {
+        "intercept": 1.0233156442298592,
+        "pep_len": -0.059917359519403544,
+        "basic_cterm": -0.10453852428283751,
+        "a3_allele": 0.01394059144477256
+      },
+      "leave_one_out": {
+        "pep_len": {
+          "r2_without": 0.08626310941269832,
+          "r2_loss": 0.06755055235298768
+        },
+        "basic_cterm": {
+          "r2_without": 0.14937183276890165,
+          "r2_loss": 0.004441828996784358
+        },
+        "a3_allele": {
+          "r2_without": 0.15373253444295487,
+          "r2_loss": 8.112732273113377e-05
+        }
+      }
+    }
+  },
+  "pdb_coverage": {
+    "n_structures_parsed": 221,
+    "per_test_epitope": {
+      "AVFDRKSDAK": 0,
+      "GILGFVFTL": 9,
+      "IVTDFSVIK": 0,
+      "KLGGALQAK": 0,
+      "LTDEMIAQY": 0,
+      "NLIPMVATV": 0,
+      "RAKFKQLL": 0,
+      "RLRAEAQVK": 0
+    },
+    "top10_overall": [
+      [
+        "ELAGIGILTV",
+        9
+      ],
+      [
+        "GILGFVFTL",
+        9
+      ],
+      [
+        "SLLMWITQC",
+        6
+      ],
+      [
+        "QLSPFPFDL",
+        5
+      ],
+      [
+        "SLLMWITQV",
+        5
+      ],
+      [
+        "AAGIGILTV",
+        5
+      ],
+      [
+        "LPEPLPQGQLTAY",
+        4
+      ],
+      [
+        "YLQPRTFLL",
+        4
+      ],
+      [
+        "VVGAVGVGK",
+        4
+      ],
+      [
+        "HPVGEADYFEY",
+        4
+      ]
+    ],
+    "note": "최고 성적 GILGFVFTL은 보유 구조 공동 1위(9개), 나머지 테스트 항원은 0개. 최고점 하나는 설명하나 A3 격차는 설명하지 못한다."
+  }
+}

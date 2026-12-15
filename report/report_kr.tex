@@ -498,7 +498,13 @@
 \subsection{D. 활성화(Activation) 예측 선행연구 — 우리 주장의 경계선}
 \begin{itemize}
   \item \textbf{Visani, Pun, Minervina, Bradley, Thomas, Nourmohammad (2025)}, \textit{PNAS} 122(42):e2504783122 — \textit{T cell receptor specificity landscape revealed through de novo peptide design.} \\
-  \textbf{핵심 아이디어:} 구조 기반 모델 \texttt{HERMES}는 TCR–pMHC 데이터에 \textbf{직접 학습하지 않고도} 결합 친화도와 \textbf{T세포 활성}을 여러 바이러스·암 epitope에서 실험값 대비 상관 \textbf{0.72}까지 예측했고, 3개 TCR–MHC 시스템에서 설계 펩타이드의 활성화를 실험 검증했습니다. \textbf{본 조사에서 가장 중요한 선행연구}이며, ``구조 예측으로 활성화를 맞출 수 있는가''는 이미 부분적으로 긍정 답이 나온 질문임을 뜻합니다. 따라서 우리 기여를 ``구조로 활성화를 예측한다''로 서술하면 안 됩니다.
+  \textbf{핵심 아이디어:} \texttt{HERMES}는 \textbf{inverse folding} 모델입니다 — 단백질 전체(protein universe)로 ``잔기를 지웠을 때 주변 10 \AA{} 환경에 어떤 아미노산이 어울리는가''를 학습했고, TCR 데이터는 전혀 보지 않았습니다. 이를 펩타이드 잔기마다 적용해 TCR·MHC에 둘러싸인 자리의 적합도를 합산한 것이 \textbf{peptide energy} $E(\sigma) = \sum_i E(\sigma_i \mid \text{TCR}, \text{MHC}, \sigma_{/i})$입니다. 결합 데이터 부족을 \textbf{일반 단백질 물리로 우회}한 발상입니다.
+
+  \textbf{성적의 정확한 범위 (2026-12-16 원문 정독 후 정정).} 널리 인용되는 $\rho = 0.72$는 \textbf{활성화가 아니라 결합 친화도}(1G4 TCR, SPR $K_d$)입니다. 활성화(EC$_{50}$) 쪽 최고치는 CMV epitope의 \textbf{TCR2에서 0.71}이지만, 흑색종 자가항원 gp100에서는 \textbf{0.42}, 췌장암 신항원에서는 \textbf{유의한 상관 없음}으로 편차가 큽니다. \texttt{ProteinMPNN}이 통계적으로 구분되지 않는 성적을 내므로 \textbf{HERMES 고유의 능력이 아니라 일반 inverse folding이 포착하는 신호}입니다.
+
+  \textbf{결정적 제약.} 같은 TCR·같은 MHC의 \textbf{복합체 구조 템플릿이 반드시 필요합니다}(결정구조 또는 AF3 모델). 그 템플릿의 펩타이드를 치환해가며 점수를 매기는 \textbf{단일 변이 스캔} 설정이므로, \texttt{BATMAN}·\texttt{P-TEAM}과 같은 ``기준 항원이 주어진'' 문제이며 \textbf{서열만으로 예측하는 모델이 아닙니다}. 따라서 우리 문제($P(A \mid \text{TCR}_\alpha, \text{TCR}_\beta, p, \text{HLA})$)를 직접 선점하지는 않습니다.
+
+  \textbf{우리 \S4의 맹점 감사를 외부에서 지지합니다.} 저자들이 스스로 적은 한계가 ``\textit{structural approaches hinge on a reliable structure as input}''입니다. 구체적으로 AF3 신뢰도가 가장 낮았던 TCR4에서는 \textbf{BLOSUM62 치환행렬이 구조 기반 모델을 이겼고}, p53 사례에서 결정구조를 AF3 모델로 교체하자 AF3가 복합체를 계속 오도킹해 성능이 크게 떨어졌습니다. 반대로 구조가 양호하면 결정구조$\rightarrow$AF3 교체에도 성능이 유지되었습니다. \textbf{접근법도 데이터도 다른 연구가 우리와 같은 벽에 부딪힌 것}이며, 이는 \texttt{docs/07\_blindspot\_audit.md}의 결론(도킹 품질이 모든 하위 피처를 통제한다)에 대한 독립적 증거입니다.
   \item \textbf{Banerjee, Pattinson, \dots, Navlakha, Meyer (2025)}, \textit{Cell Systems} 16(8):101345 — \textit{T cell receptor cross-reactivity prediction improved by a comprehensive mutational scan database} (\texttt{BATCAVE} / \texttt{BATMAN}). \\
   \textbf{핵심 아이디어:} 25개 기준 epitope, 151개 인간·마우스 TCR, \textbf{22,000쌍 이상}의 단일 아미노산 변이 스캔에 대한 \textbf{실측 연속 활성화} 데이터베이스와, 이를 학습한 베이지안 모델. 활성화 라벨의 최대 공개 자원이지만 평가 대상이 \textbf{기준 항원에서 파생된 변이}에 한정됩니다. 본 조사는 commit \texttt{37d8d1b}를 고정해 1차 감사를 완료했습니다(\texttt{results/batcave/}).
   \item \textbf{Drost et al. (2024)}, \textit{Cell Genomics} 4(9):100634 — \textit{Predicting T cell receptor functionality against mutant epitopes} (\texttt{P-TEAM}). \\
@@ -514,7 +520,7 @@
   \item \textbf{주장함 (1):} 서로 다른 co-folding 엔진 3종은 \textbf{서로 다른 복합체에서 실패}하며, 학습 파라미터 0개의 등가중 순위 평균이 미지 펩타이드 코호트(\texttt{n = 1{,}857}, 8-클러스터)에서 단일 엔진 최고치 \texttt{0.627}을 \texttt{0.674}로 끌어올립니다.
   \item \textbf{주장함 (2):} 이 문제에서 학습 CV는 일반화를 순위화하지 못하며, 학습된 융합은 단순 순위 평균을 넘지 못했습니다(5개 모델 패밀리 전부).
   \item \textbf{주장하지 않음 (1):} \textbf{위 수치는 전부 VDJdb 기반 결합·특이성 판별 성적이며 활성화 예측 성적이 아닙니다.} 활성화 라벨에 대한 평가는 \texttt{results/batcave/} 1차 감사 이후 아직 수행하지 않았습니다.
-  \item \textbf{주장하지 않음 (2):} ``구조 예측으로 T세포 활성화를 예측할 수 있다''는 신규 발견이 아닙니다. HERMES(PNAS 2025)가 선행합니다. ``엔진 간 합의를 신호로 쓴다''도 Zhou et al.(2025)에 선례가 있습니다.
+  \item \textbf{주장하지 않음 (2):} ``구조에서 뽑은 양을 T세포 활성화와 연결할 수 있다''는 신규 발견이 아닙니다. HERMES(PNAS 2025)가 선행합니다 — 단, HERMES는 \textbf{TCR·MHC별 구조 템플릿을 요구하는 단일 변이 스캔}이므로 서열만 받는 우리 설정까지 선점하지는 않습니다(\S4.D). ``엔진 간 합의를 신호로 쓴다''도 Zhou et al.(2025)에 선례가 있습니다.
   \item \textbf{주장하지 않음 (3):} 10 ns 정속 SMD의 최대 파단력과 접촉 변화만으로 Catch bond를 판정하지 않습니다. 또한 Pettmann et al.(\textit{EMBO J} 2023)은 외력이 오히려 항원 간 $k_{\text{off}}$ 차이를 줄여 판별력을 떨어뜨릴 수 있음을 보고했으므로, Catch bond는 \textbf{경쟁 가설 중 하나}로 다룹니다.
   \item \textbf{아직 열려 있는 gap:} 기준 WT 정보 없이 $P(A \mid \text{TCR}_\alpha, \text{TCR}_\beta, p, \text{HLA})$ 형태로 \textbf{수천 쌍 규모의 미지 항원 활성화}를 평가한 공개 연구는 본 조사 범위에서 찾지 못했습니다. 이것이 \texttt{CASP-DREAM TAP} 블라인드 데이터의 실제 가치입니다.
 \end{itemize}

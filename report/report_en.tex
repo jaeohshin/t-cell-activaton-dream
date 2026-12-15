@@ -30,7 +30,7 @@ Every section below is written to stand on its own: you do not need to memorize 
   \item \textbf{What We Discarded (5 Gate Rejections):} \textbf{Boltz-2 with full MSA} (\texttt{pDockQ2} saturates at 0.863/0.871), \textbf{AF3 with jackhmmer + templates} (2.5 h, 7.5\% of positives undocked), \textbf{ESM-2 TCR16} (CV 0.716 but test 0.595, negative \texttt{shortcut\_gap}), \textbf{non-linear heads alone} (zero gain), and \textbf{supervised multi-engine fusion} (trained on 3,139 pairs, best 0.656, below the simple mean). The last one followed from a \textbf{CV-to-test inversion that recurred three times}, and it is the single most important lesson for the competition.
 \end{enumerate}
 \vspace{2pt}
-\textbf{\color{RuleLight}Scope caveat:} \textbf{Every number above is binding/specificity discrimination on VDJdb}, not activation performance. No evaluation against activation labels (\texttt{BATCAVE}, 22,000 pairs) has been run yet. Both ``structure predicts activation'' and ``cross-engine agreement as signal'' have published precedents — see §4.D for the exact boundary.
+\textbf{\color{RuleLight}Scope caveat:} \textbf{Every number above is binding/specificity discrimination on VDJdb}, not activation performance. No evaluation against activation labels (\texttt{BATCAVE}, 22,000 pairs) has been run yet. Both ``structure predicts activation'' and ``cross-engine agreement as signal'' have published precedents — see §4.D for the exact boundary. \textbf{And this \texttt{0.674} splits from 0.898 to 0.460 across clusters, with all 16 features going dead in the weak ones — read §5 alongside it.}
 \end{takeawaybox}
 
 \begin{figure}[H]
@@ -516,5 +516,173 @@ To help teammates dive into primary literature efficiently, each reference below
   \item \textbf{Still-open gap:} We found no public study evaluating $P(A \mid \text{TCR}_\alpha, \text{TCR}_\beta, p, \text{HLA})$ — activation for \textbf{unseen antigens at thousands-of-pairs scale, without a given reference WT}. That is the real value of the \texttt{CASP-DREAM TAP} blind data.
 \end{itemize}
 \end{takeawaybox}
+
+\newpage
+
+% ==================== SECTION 5 ====================
+\section{Follow-Up Audit: What the \texttt{0.674} Average Was Hiding (15–16 Dec 2026)}
+
+With the reference review finished, we audited the three-engine consensus model using \textbf{no new folding and no new training} — re-reading only features already extracted. The reproduction script is \texttt{src/m37\_blindspot\_audit.py}; full detail lives in \texttt{docs/07\_blindspot\_audit.md}.
+
+\begin{graybox}{Status of this section}
+The test set \texttt{n = 1{,}857} has already been spent on many decisions from \texttt{M21} through \texttt{M35}. What follows is \textbf{diagnosis, not a confirmatory claim}. Only 8 clusters exist, so cluster-level correlations rest on a very small sample, and \texttt{ipTM} is the predictor's self-reported confidence rather than measured structural accuracy.
+\end{graybox}
+
+\subsection{A Twofold Gap Concealed by the Average}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{llccrrr}
+    \toprule
+    \textbf{Epitope} & \textbf{HLA} & \textbf{Len} & \textbf{C-term} & \textbf{\texttt{ipTM}} & \textbf{\texttt{PAE}} & \textbf{Stack AUROC} \\
+    \midrule
+    GILGFVFTL  & A*02:01 & 9  & L & 0.515 & 4.34 & \textbf{0.898} \\
+    LTDEMIAQY  & A*01:01 & 9  & Y & 0.551 & 3.67 & \textbf{0.828} \\
+    RAKFKQLL   & B*08:01 & 8  & L & 0.466 & 4.69 & \textbf{0.794} \\
+    NLIPMVATV  & A*02:01 & 9  & V & 0.594 & 3.54 & 0.631 \\
+    IVTDFSVIK  & A*11:01 & 9  & K & 0.428 & 5.97 & 0.629 \\
+    RLRAEAQVK  & A*03:01 & 9  & K & 0.303 & 8.39 & 0.586 \\
+    KLGGALQAK  & A*03:01 & 9  & K & 0.460 & 5.53 & 0.521 \\
+    AVFDRKSDAK & A*11:01 & 10 & K & 0.283 & 8.84 & \textbf{0.460} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\texttt{8-Cluster 0.674} decomposed per cluster. Top and bottom differ by \textbf{0.44}, and \textbf{the worst cluster is below random}. \texttt{ipTM} and \texttt{PAE} are AF3 medians.}
+  \label{tab:blindspot_en}
+\end{table}
+
+Pooling the four A*03:01 / A*11:01 clusters (hereafter \texttt{A3}) gives \textbf{0.549} (\texttt{n = 839}) against \textbf{0.788} (\texttt{n = 1{,}018}) for the rest. So \texttt{0.674} is the average of ``0.79 on one side, 0.55 on the other,'' and this is the identity of the previously undiagnosed \texttt{6-Far 0.636} weakness.
+
+\subsection{The Signal Vanishes Rather Than Inverting — Docking Quality Gates Everything}
+
+We measured each of the production scorer's \textbf{16 features individually} by within-cluster AUROC.
+
+\begin{center}
+\small
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{Feature group} & \textbf{Non-A3} & \textbf{A3} \\
+  \midrule
+  AF3 \texttt{Inv8}, 8 features & 0.636 -- 0.719 & \textbf{0.492 -- 0.537} \\
+  PT2 \texttt{Inv8}, 8 features & 0.522 -- 0.728 & \textbf{0.474 -- 0.537} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{All 16 converge to roughly 0.5, and none inverts below it} (minimum 0.474). The distinction is decisive: an \textbf{inverted} signal is a sign or calibration problem and can be fixed, whereas a \textbf{vanished} signal means the numbers in that regime are noise and there is nothing in the scorer to fix.
+
+Input structure quality is indeed worse there — median \texttt{ipTM} \textbf{0.564 $\rightarrow$ 0.376}, interface \texttt{PAE} \textbf{3.75 $\rightarrow$ 6.78} (nearly double), peptide \texttt{pLDDT} 87.1 $\rightarrow$ 81.3. Across the 8 clusters, docking quality tracks final accuracy at Spearman \texttt{ipTM} \textbf{+0.762} and \texttt{PAE} \textbf{−0.762}.
+
+\begin{trapbox}{The central consequence}
+\textbf{Where the cofolding engines cannot place the TCR onto the peptide, every physical and geometric feature built on top of that structure goes dead.} All three engines fail in the \textbf{same} regime, so \textbf{adding another engine of the same family will probably not fill this gap} — orthogonality is a property of the global average, not of this regime.
+\end{trapbox}
+
+\subsection{Hypothesis Contest: Allele vs. Anchor vs. Peptide Length}
+
+To ask why docking fails specifically on \texttt{A3}, we contested three explanations, decomposing docking confidence over the full train+test cohort (\texttt{n = 4{,}996}, 137 unique epitopes) with an epitope-level weighted OLS and measuring the $R^2$ lost when each variable is dropped.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+  \toprule
+  \textbf{Variable dropped} & \textbf{Coefficient} & \textbf{$R^2$ loss} \\
+  \midrule
+  Peptide length (+1 aa) & $-0.0599$ & \textbf{0.0676} \\
+  Basic (K/R) C-terminus & $-0.1045$ & 0.0044 \\
+  \textbf{A3 allele} & $+0.0139$ & \textbf{0.0001} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Verdict 1 — the allele hypothesis is rejected.} The allele itself contributes \textbf{nothing}. A 2$\times$2 restricted to 9-mers is the direct evidence: non-A3 with a non-basic C-terminus gives \texttt{ipTM} \textbf{0.488} (91 epitopes), the single \textbf{A3 epitope ending in Y} — RIAAWMATY — gives \textbf{0.498} (1 epitope), and A3 with a K/R terminus gives \textbf{0.414} (7 epitopes). \textbf{An A*03:01 complex docks like any other as long as its C-terminus is not K/R.} (The non-A3 $\times$ K/R cell is empty for biological reasons.)
+
+\textbf{Verdict 2 — length is the largest confounder of docking quality.} This was not anticipated. Across the cohort \texttt{ipTM} falls monotonically: 8-mer \textbf{0.517}, 9-mer \textbf{0.468}, 10-mer \textbf{0.388}, 11-mer \textbf{0.331}; restricting to the 127 ``clean'' epitopes that are neither A3 nor K/R-terminal preserves it (0.517 $\rightarrow$ 0.488 $\rightarrow$ 0.437 $\rightarrow$ 0.331), at roughly 0.06 per residue. A longer peptide bulges out of the groove instead of lying flat in it, raising conformational freedom so the predictor cannot converge on one pose — and the worst cluster, AVFDRKSDAK, being a 10-mer fits this.
+
+\textbf{Verdict 3 — the two factors act at different points.} Docking quality is governed by \textbf{length} ($R^2$ loss 0.068 vs 0.004), while the final call is governed more by the \textbf{anchor} (8-cluster rank correlation \textbf{−0.873} vs −0.546 for length).
+
+\textbf{Remaining limits.} All three variables together explain only \textbf{15.4\%} of between-epitope variance. Just \textbf{one epitope} (RIAAWMATY) breaks the A3/basic-anchor confound, so ``because of the anchor'' is unsettled; what is settled is \textbf{``not the allele itself.''}
+
+\subsection{Two Rejections — Engine Disagreement, and the ``Engine Selection'' Picture}
+
+\textbf{(1) Cross-engine disagreement is not an uncertainty signal.} We tested whether the spread across the three engine scores works as a reliability metric (at zero additional cost).
+
+\begin{center}
+\small
+\begin{tabular}{lcl}
+  \toprule
+  \textbf{Rank normalization} & \textbf{AUROC of $-$disagreement} & \textbf{Stack by disagreement quartile (low$\rightarrow$high)} \\
+  \midrule
+  Global & 0.508 & 0.696 / 0.634 / 0.695 / 0.623 \\
+  Within peptide & 0.517 & 0.708 / 0.647 / 0.616 / 0.665 \\
+  Within cluster & 0.517 & 0.705 / 0.641 / 0.611 / 0.669 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+All three normalizations sit at random and the quartile pattern is not monotonic. \textbf{Rejected.} (Do not confuse this with \texttt{enFoldX}-style \textit{within-seed} variance — what is rejected here is \textit{between-engine} variance.)
+
+\textbf{(2) The consensus gain is variance reduction, not engine selection.} Best single engine \textbf{0.623}; an oracle that picks the best engine per cluster \textbf{0.654}; the actual equal-weight stack \textbf{0.668} — \textbf{the stack beats the oracle selector}. The reason is near-orthogonality: cross-engine Spearman is \texttt{Boltz2|AF3} \textbf{0.045}, \texttt{Boltz2|PT2} \textbf{0.080}, \texttt{AF3|PT2} \textbf{0.307}.
+
+\begin{adoptbox}{This resolves the open puzzle from \S2.7}
+It explains why \textbf{all five} supervised fusion families failed to beat the equal-weight mean: \textbf{we were teaching a model to choose when there is nothing to choose between}. Accordingly, \textbf{we will not attempt learned weights or selectors again.}
+\end{adoptbox}
+
+\subsection{The Structural-Coverage Hypothesis Explains Only the Top Score}
+
+Recovering antigen-chain sequences from 221 STCRDab class-I TCR complexes, our best epitope \textbf{GILGFVFTL holds 9 solved structures — tied for first in the database} — while the other seven test epitopes hold \textbf{none}. Allele coverage runs A2 $\approx$ 135 / A1 25 / B*35 21 / B27 18 / B8 11 / \textbf{A3 4 / A11 essentially absent}. So ``the predictors do well on complexes they have seen often'' \textbf{explains GILGFVFTL's outlier status but not the A3 gap} — LTDEMIAQY (0.828) and RAKFKQLL (0.794) score well with zero solved structures.
+
+\subsection{External Corroboration — Prior Work at the Same Wall}
+
+Reading the \texttt{HERMES} paper in full (\S4.D) showed a study with an entirely different method (inverse-folding peptide energy) and different data (single-mutation scans) \textbf{reporting the same phenomenon independently}. The authors' stated limitation is that ``\textit{structural approaches hinge on a reliable structure as input},'' evidenced by (1) \textbf{the BLOSUM62 substitution matrix beating the structure-based models} on \texttt{TCR4}, their lowest AF3 interface confidence, and (2) performance dropping sharply when the p53 crystal structure was replaced by an AF3 model that persistently misdocks that complex — whereas the same swap cost nothing where structures were good.
+
+That \textbf{structure-based methods fall below sequence- and matrix-based ones wherever structure prediction is unreliable} therefore reproduces outside our cohort. This looks less like a quirk of one HLA or of our pipeline than \textbf{a limit of structure-based TCR prediction in general}.
+
+\subsection{First \texttt{BATCAVE} Analysis — How Much of Activation Binding Explains}
+
+Using no structure prediction at all, we measured \textbf{how much of activation is explained by binding} on the \texttt{BATCAVE} subset carrying both measured $K_d$ and measured activation. Excluding censored values and rows of unresolved provenance leaves two clean cohorts: \textbf{868Z11} (\texttt{n = 163}, NFAT-luc2, directly measured $K_d$ from the source supplement) and \textbf{TIL1383I} (\texttt{n = 134}, ELISA, though its $K_d$ is reconstructed from a figure).
+
+\textbf{(1) Binding is necessary but not sufficient.} For 868Z11, Spearman(binding, activity) $= 0.694$. Among the weakest-binding half, variants reaching $\geq$50\% of WT activity number \textbf{0 of 81} — binding is strictly required — while among the strongest-binding half, variants at $\leq$10\% of WT activity number \textbf{29 of 82} (35\%).
+
+\textbf{(2) Those 29 are almost all MHC anchor mutants.} Within the strong-binding half, anchor (P2/P9) mutants split 23 dead / 8 alive against 6 dead / 44 alive for non-anchor positions — \textbf{odds ratio 21.1, $p = 2.4 \times 10^{-8}$} (Fisher exact). Anchor side chains point \textit{into} the groove, so TCR binding is best preserved exactly there (P2 and P9 show the highest binding medians, 7.67 and 8.06). Hence:
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+  \toprule
+  \textbf{868Z11 Spearman(binding, activity)} & \\
+  \midrule
+  All variants (\texttt{n = 162}) & 0.689 \\
+  \textbf{Excluding anchor mutants} (\texttt{n = 126}) & \textbf{0.902} \\
+  Anchor mutants only (\texttt{n = 36}) & 0.713 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Because $K_d$ was measured against a \textbf{disulfide-stabilized HLA} (\texttt{DS-A*02:01}), a peptide whose anchors are destroyed still sits in the groove in vitro and the TCR still binds — but on a real cell, presentation itself collapses. In this system, much of ``binds yet does not fire'' therefore looks like \textbf{failed peptide presentation rather than fine-grained signalling discrimination}.
+
+\begin{graybox}{Priority check — little of this is new}
+The \texttt{BATMAN} paper already reports it: ``\textit{there are exceptions; for example, for TCR 868Z11, \textbf{which binds the disulfide-stabilized HLA-A02:01 molecule}, we found that strong TCR-pMHC binding of many mutants is not sufficient for TCR activation}'' — the exception and the DS-HLA caveat appear in one sentence. Anchors feature throughout, and the dataset was designed around them: for \textbf{50 of 151 TCRs only non-anchor mutants were collected}. We did not find the quantification above (odds ratio 21, $0.689 \rightarrow 0.902$) stated in that form, but the only methodological difference is \textbf{conditioning on measured $K_d$ to isolate the strong binders first}. The authors' global analysis instead pooled 41 TCRs by NetMHCpan \textit{predicted} binding class and found a \textbf{weak} relationship — strong-activating fraction 0.18 (non-binders) $\rightarrow$ 0.23 (weak) $\rightarrow$ 0.29 (strong) — with mutants ``distributed over all nine categories.'' Rather than a contradiction, this leaves two live possibilities: \textbf{their global analysis diluted the structure}, or \textbf{ours is local to one TCR with an unusual construct} (bispecific TCR plus DS-HLA). The present data cannot separate them, so \textbf{``add NetMHCpan to activation prediction'' is not yet a supported prescription either.}
+\end{graybox}
+
+\subsection{Binding Performance Does Not Transfer to Activation}
+
+The same \texttt{BATMAN} paper supplies the number that matters most to us. Its section is titled ``\textit{Existing TCR-pMHC models poorly predict TCR activation by mutant peptides},'' and \textbf{15 pretrained models} trained on VDJdb, McPAS and similar databases scored \textbf{``only marginally better than random''} on \texttt{BATCAVE} — the best being \texttt{TITAN} at \textbf{AUC 0.56} (MHC-I) / 0.52 (MHC-II) and \texttt{ImRex} at \textbf{0.55} (MHC-I) — with \textbf{most models' scores uncorrelated with true activation}. General immunogenicity tools that ignore TCR sequence placed none in the top six.
+
+\begin{trapbox}{Interpretive limit on every number in this report}
+\textbf{Every score in this report, \texttt{0.674} included, is binding and specificity discrimination on VDJdb, not activation performance} (see the scope box in \S4.D). The benchmark above indicates that binding performance \textbf{does not simply transfer} to activation. Combined with \S5.2 the outlook is more conservative still: activation turns on \textbf{finer} structural differences than binding does (6BJ3 vs 6BJ8 being the example), and \textbf{one cannot resolve whether a complex fires in a regime where the structure is too poor to resolve whether it even binds}. This inference is itself untested and must be checked against \texttt{BATCAVE} measurements.
+\end{trapbox}
+
+\subsection{What This Audit Changes, and What Remains Open}
+
+Our standing account was that ``sequence models memorize peptides and collapse on unseen antigens, whereas we read 3D physics and generalize.'' \textbf{It is half right.} Generalization to unseen \textbf{peptides} holds, but in \textbf{complexes that are hard to assemble} every feature goes dead. Dependence on memorization did not disappear; it \textbf{moved one step upstream, from our model into the cofolding engines}.
+
+\begin{enumerate}
+  \item \textbf{Why a K/R anchor penalizes the final call.} Testable with contact features already extracted.
+  \item \textbf{Fully separating anchor from allele.} More \texttt{A*03/A*11 $\times$ non-basic terminus} epitopes (currently 1) and \texttt{non-A3 $\times$ K/R terminus} epitopes (currently 0) are needed.
+  \item \textbf{The unexplained 84.6\%.} Candidates beyond length, anchor and allele remain to be found.
+  \item \textbf{A \texttt{BATCAVE} activation benchmark.} The comparison is now well defined — \texttt{TITAN 0.56}, \texttt{ImRex 0.55}, and \texttt{BATMAN}. Where our three-engine consensus falls among them answers whether structure-based beats sequence-based for activation. The blocking prerequisite is fixing domain boundaries and MHC constructs for 34 TCRs.
+  \item \textbf{An untried axis: inverse folding.} Our features span only three kinds — predictor confidence, interface geometry, classical physics. The \texttt{HERMES}/\texttt{ProteinMPNN} question, ``does this amino acid belong in this environment,'' is a fourth kind never tried in this project, and it reuses the 25,000 structures already folded, so no new folding is required. Given \S5.2, however, we expect it \textbf{not} to repair the A3 blind spot.
+\end{enumerate}
 
 \end{document}

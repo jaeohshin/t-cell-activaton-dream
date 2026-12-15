@@ -1,0 +1,229 @@
+{
+  "source": "BATCAVE / BATMAN-paper commit 37d8d1ba23921d90736418b7b6cd62a5cdf68a91",
+  "citation": "Banerjee et al., Cell Systems 16(8):101345 (2025), doi:10.1016/j.cels.2025.101345",
+  "thresholds": {
+    "dead_fraction_of_wt": 0.1,
+    "alive_fraction_of_wt": 0.5
+  },
+  "caveats": [
+    "깨끗한 코호트는 TCR 2개뿐이며 868Z11은 bispecific TCR + DS-HLA라는 특이 구성이다.",
+    "TIL1383I의 K_d는 그림에서 복원한 값이고, 이 실험은 앵커 위치를 스캔하지 않았다.",
+    "앵커 위치는 A*02:01의 교과서적 P2/P9 가정이며 제시 예측으로 확인하지 않았다.",
+    "현상 자체는 BATMAN 원논문이 DS-HLA 단서와 함께 이미 보고했다.",
+    "저자들의 전역 NetMHCpan 분석은 제시-활성화 관계가 약하다고 본다(0.18/0.23/0.29)."
+  ],
+  "cohorts": {
+    "868Z11": {
+      "assay": "NFAT-luc2 luminescence",
+      "mhc": "DS-A*02:01",
+      "kd_provenance": "source_supplement_table",
+      "index_peptide": "SLYNTVATL",
+      "n_rows": 163,
+      "wt_activity": 161.5292181069959,
+      "spearman_bind_act_all": 0.6944326789861905,
+      "necessity_sufficiency": {
+        "strong_binders": 82,
+        "strong_but_dead": 29,
+        "weak_binders": 81,
+        "weak_but_active": 0,
+        "note": "weak_but_active == 0 이면 결합은 필요조건"
+      },
+      "per_position": [
+        {
+          "position": 1,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 7.4411551296881395,
+          "median_act": 42.76543209876543,
+          "n_dead": 7
+        },
+        {
+          "position": 2,
+          "is_anchor": true,
+          "n": 18,
+          "median_bind": 7.671104096161223,
+          "median_act": 0.954320987654321,
+          "n_dead": 16
+        },
+        {
+          "position": 3,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 6.086930839136997,
+          "median_act": 0.9596707818930041,
+          "n_dead": 15
+        },
+        {
+          "position": 4,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 6.265281381337241,
+          "median_act": 0.9679012345679012,
+          "n_dead": 16
+        },
+        {
+          "position": 5,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 6.27288641289469,
+          "median_act": 1.0152263374485597,
+          "n_dead": 12
+        },
+        {
+          "position": 6,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 6.75204676570028,
+          "median_act": 1.7740740740740741,
+          "n_dead": 13
+        },
+        {
+          "position": 7,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 6.2556783266448,
+          "median_act": 2.6580246913580248,
+          "n_dead": 10
+        },
+        {
+          "position": 8,
+          "is_anchor": false,
+          "n": 18,
+          "median_bind": 7.87367055524969,
+          "median_act": 78.96748971193415,
+          "n_dead": 4
+        },
+        {
+          "position": 9,
+          "is_anchor": true,
+          "n": 18,
+          "median_bind": 8.058097394459761,
+          "median_act": 1.2925925925925927,
+          "n_dead": 12
+        }
+      ],
+      "anchor_vs_death_among_strong_binders": {
+        "anchor_dead": 23,
+        "anchor_alive": 8,
+        "nonanchor_dead": 6,
+        "nonanchor_alive": 44,
+        "odds_ratio": 21.083333333333332,
+        "fisher_p": 2.4410687529191982e-08
+      },
+      "spearman_by_anchor_stratum": {
+        "all_single_mut": {
+          "spearman": 0.6890066674179322,
+          "n": 162
+        },
+        "excluding_anchor": {
+          "spearman": 0.9024892600353965,
+          "n": 126
+        },
+        "anchor_only": {
+          "spearman": 0.7133020157636908,
+          "n": 36
+        }
+      },
+      "kd_is_directly_measured": true,
+      "assumed_anchor_positions": [
+        2,
+        9
+      ]
+    },
+    "TIL1383I": {
+      "assay": "ELISA",
+      "mhc": "HLA-A*02:01",
+      "kd_provenance": "digitized_ddg_converted_at_298K",
+      "index_peptide": "YMDGTMSQV",
+      "n_rows": 134,
+      "wt_activity": 3592.14,
+      "spearman_bind_act_all": 0.71988749743593,
+      "necessity_sufficiency": {
+        "strong_binders": 68,
+        "strong_but_dead": 1,
+        "weak_binders": 66,
+        "weak_but_active": 9,
+        "note": "weak_but_active == 0 이면 결합은 필요조건"
+      },
+      "per_position": [
+        {
+          "position": 1,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 4.418306115800128,
+          "median_act": 2866.42,
+          "n_dead": 0
+        },
+        {
+          "position": 3,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 2.328641839648118,
+          "median_act": 1083.42,
+          "n_dead": 8
+        },
+        {
+          "position": 4,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 2.5724360051991857,
+          "median_act": 1021.64,
+          "n_dead": 8
+        },
+        {
+          "position": 5,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 2.4679527913915855,
+          "median_act": 0.0,
+          "n_dead": 10
+        },
+        {
+          "position": 6,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 2.08484767409705,
+          "median_act": 0.0,
+          "n_dead": 14
+        },
+        {
+          "position": 7,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 3.234163025980656,
+          "median_act": 3172.13,
+          "n_dead": 2
+        },
+        {
+          "position": 8,
+          "is_anchor": false,
+          "n": 19,
+          "median_bind": 3.4431294535958568,
+          "median_act": 3109.73,
+          "n_dead": 3
+        }
+      ],
+      "anchor_vs_death_among_strong_binders": {
+        "anchor_dead": 0,
+        "anchor_alive": 0,
+        "nonanchor_dead": 1,
+        "nonanchor_alive": 66
+      },
+      "spearman_by_anchor_stratum": {
+        "all_single_mut": {
+          "spearman": 0.7159128313870702,
+          "n": 133
+        },
+        "excluding_anchor": {
+          "spearman": 0.7159128313870702,
+          "n": 133
+        }
+      },
+      "kd_is_directly_measured": false,
+      "assumed_anchor_positions": [
+        2,
+        9
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "commit": "37d8d1ba23921d90736418b7b6cd62a5cdf68a91",
+  "total": {
+    "rows": 22827,
+    "tcr_names": 151,
+    "index_peptides": 25,
+    "activity_numeric": 22827,
+    "paired_cdr3": 17821,
+    "paired_variable_sequences": 5798,
+    "mhc_annotation": 22827,
+    "activity_mhc_variable_sequences": 5798,
+    "kd_matched_rows": 432,
+    "kd_uncensored_unique_rows": 365
+  },
+  "by_mhc_class": {
+    "I": {
+      "rows": 17097,
+      "tcr_names": 104,
+      "index_peptides": 21,
+      "activity_numeric": 17097,
+      "paired_cdr3": 15817,
+      "paired_variable_sequences": 5798,
+      "mhc_annotation": 17097,
+      "activity_mhc_variable_sequences": 5798,
+      "kd_matched_rows": 297,
+      "kd_uncensored_unique_rows": 297
+    },
+    "II": {
+      "rows": 5730,
+      "tcr_names": 47,
+      "index_peptides": 4,
+      "activity_numeric": 5730,
+      "paired_cdr3": 2004,
+      "paired_variable_sequences": 0,
+      "mhc_annotation": 5730,
+      "activity_mhc_variable_sequences": 0,
+      "kd_matched_rows": 135,
+      "kd_uncensored_unique_rows": 68
+    }
+  },
+  "kd_source_rows": 560,
+  "kd_source_tcr_names": [
+    "868Z11",
+    "B3K506",
+    "B3K508",
+    "TCR2W1S12-20.4",
+    "TCR75-1",
+    "TIL1383I",
+    "YAe5-62.8",
+    "c259"
+  ],
+  "kd_duplicate_keys": 1,
+  "kd_unmatched_keys": 127,
+  "duplicate_tcr_index_peptide_mhc_keys": 0,
+  "provisional_index_groups_ed2": 24,
+  "species": {
+    "human": 12731,
+    "mouse": 10096
+  },
+  "kd_provenance_counts": {
+    "source_supplement_table": 163,
+    "digitized_ddg_converted_at_298K": 134,
+    "mixed_table_and_digitized_ddg_row_provenance_unresolved": 135
+  },
+  "limits": [
+    "KD is in M per author plotting code; assay/construct comparability still requires review.",
+    "MHC annotation is not a resolved MHC sequence.",
+    "Variable sequence syntax is not a complete construct audit.",
+    "No activation binary threshold has been assigned.",
+    "Index groups are provisional; no evaluation folds are frozen."
+  ]
+}

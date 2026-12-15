@@ -1,0 +1,21 @@
+{
+  "vdjdb_total_index": 5000,
+  "vdjdb_train_clean": 3139,
+  "vdjdb_test_clean": 1857,
+  "vdjdb_stop_codon_excluded": [
+    "C5_01336",
+    "C5_02263",
+    "C5_03501",
+    "C5_03510"
+  ],
+  "min_train_test_peptide_edit_distance": 5,
+  "pt2_train_matched": 3139,
+  "af3_train_matched": 3139,
+  "pt2_test_matched": 1857,
+  "af3_test_matched": 1857,
+  "immrep25_n": 1000,
+  "immrep25_pt2_matched": 1000,
+  "immrep25_af3_mmseqs_matched": 1000,
+  "immrep25_boltz_matched": 1000,
+  "immrep25_vdjdb_peptide_overlap": []
+}

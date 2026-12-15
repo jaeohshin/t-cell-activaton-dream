@@ -1,0 +1,16 @@
+assay,rows,tcr_names,index_peptides,activity_numeric,paired_cdr3,paired_variable_sequences,mhc_annotation,activity_mhc_variable_sequences,kd_matched_rows,kd_uncensored_unique_rows
+CD137 expression,1204,7,3,1204,1204,1204,1204,1204,0,0
+CD69-GFP,344,2,1,344,0,0,344,0,0,0
+DNA barcode enrichment,382,2,2,382,0,0,382,0,0,0
+ELISA,1545,9,7,1545,991,475,1545,475,134,134
+ELISpot,516,3,1,516,516,0,516,0,0,0
+IFNg,172,1,1,172,172,0,172,0,0,0
+NFAT luminescence,10956,69,4,10956,10956,3440,10956,3440,0,0
+NFAT-GFP,764,4,1,764,764,0,764,0,0,0
+NFAT-luc2 luminescence,163,1,1,163,163,163,163,163,163,163
+T cell proliferation,4206,43,2,4206,480,0,4206,0,135,68
+T-Scan,344,2,1,344,344,0,344,0,0,0
+TCR-MAP,172,1,1,172,172,172,172,172,0,0
+TNF Secretion,191,1,1,191,191,0,191,0,0,0
+TScan II,1524,4,2,1524,1524,0,1524,0,0,0
+minigene depletion,344,2,1,344,344,344,344,344,0,0

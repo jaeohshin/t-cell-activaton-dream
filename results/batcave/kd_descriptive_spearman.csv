@@ -1,0 +1,8 @@
+tcr,n,spearman_negative_log_kd_vs_activity,activity_min,activity_max,assay,mhc,kd_provenance
+868Z11,163,0.6944326789861905,0.8024691358024691,249.70205761316873,NFAT-luc2 luminescence,DS-A*02:01,source_supplement_table
+B3K506,11,0.6067798762169179,0.25,1.0,T cell proliferation,I-Ab,mixed_table_and_digitized_ddg_row_provenance_unresolved
+B3K508,6,0.7717436331412897,0.02,1.0,T cell proliferation,I-Ab,mixed_table_and_digitized_ddg_row_provenance_unresolved
+TCR2W1S12-20.4,12,-0.043902177858136375,0.75,1.0,T cell proliferation,I-Ab,mixed_table_and_digitized_ddg_row_provenance_unresolved
+TCR75-1,17,0.43996950915794314,0.02,1.0,T cell proliferation,I-Ab,mixed_table_and_digitized_ddg_row_provenance_unresolved
+TIL1383I,134,0.71988749743593,0.0,4431.0,ELISA,HLA-A*02:01,digitized_ddg_converted_at_298K
+YAe5-62.8,22,0.5567093228657901,0.02,1.0,T cell proliferation,I-Ab,mixed_table_and_digitized_ddg_row_provenance_unresolved

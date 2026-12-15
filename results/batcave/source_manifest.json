@@ -1,0 +1,86 @@
+{
+  "repository": "meyer-lab-cshl/BATMAN-paper",
+  "commit": "37d8d1ba23921d90736418b7b6cd62a5cdf68a91",
+  "files": [
+    {
+      "path": "LICENSE",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "199a68380e004dd36486b62d74172ce3feb3cd8c",
+      "size": 2381,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/199a68380e004dd36486b62d74172ce3feb3cd8c"
+    },
+    {
+      "path": "README.md",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8cf3ea7ab6fd14a11c81855fe2c0fb0c6f848f2b",
+      "size": 4944,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/8cf3ea7ab6fd14a11c81855fe2c0fb0c6f848f2b"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/raw_data_fig_1e.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08dcb5f524ff173ebe8158169c77ff521e412af8",
+      "size": 119356,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/08dcb5f524ff173ebe8158169c77ff521e412af8"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/tcr_pmhc_binding_datasets/tcr_pmhc_kd.xlsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02bff09466c89f0aa7379a200556c626108f2cb1",
+      "size": 26877,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/02bff09466c89f0aa7379a200556c626108f2cb1"
+    },
+    {
+      "path": "results_batman/tcr_epitope_datasets/mutational_scan_datasets/database/TCR_pMHCII_mutational_scan_database.xlsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8aede29731094b1bb1de5028a7f71a41baf0c15",
+      "size": 330155,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/f8aede29731094b1bb1de5028a7f71a41baf0c15"
+    },
+    {
+      "path": "results_batman/tcr_epitope_datasets/mutational_scan_datasets/database/TCR_pMHCI_mutational_scan_database.xlsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60b601692718e575ad5318d3145bb3dacb5fffa6",
+      "size": 1356746,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/60b601692718e575ad5318d3145bb3dacb5fffa6"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/plot_activation_vs_binding_for_1e.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fb4ef4301fe5f1665f87070afc5ce120a8b6808",
+      "size": 3600,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/9fb4ef4301fe5f1665f87070afc5ce120a8b6808"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/tcr_pmhc_binding_dataset_notes.docx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b3ad1d79cea071e9c9ce712b65494d64d437ace",
+      "size": 16812,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/0b3ad1d79cea071e9c9ce712b65494d64d437ace"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/tcr_pmhc_binding_datasets/3K-TCRs/extracted_data_to_Kd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff71c73e661d1b3c52f67bda2d5be82c83cc3d16",
+      "size": 2574,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/ff71c73e661d1b3c52f67bda2d5be82c83cc3d16"
+    },
+    {
+      "path": "results_batman/paper_figures/figure_1/1e/tcr_pmhc_binding_datasets/TIL1383I/TIL1383I_Kd_data_input.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abc320daf6b8c1ed0136041ca590b2f62da9eb10",
+      "size": 3109,
+      "url": "https://api.github.com/repos/meyer-lab-cshl/BATMAN-paper/git/blobs/abc320daf6b8c1ed0136041ca590b2f62da9eb10"
+    }
+  ]
+}

@@ -21,7 +21,7 @@
 | **Stage 2** | Sun 00:35–11:15 | *(Gate 1 PASSED)* `Protenix-v2 + MMseqs2` (`3,139/3,139` **DONE**, `(3139, 125)`) + `AF3 + MMseqs2` (`8 GPUs`, `496096` **DONE**, `(3139, 410)`) on `3,139` clean train pairs -> complete 5K cohort + train joint `M33`. | Compare `M33` vs `M32b` (`8cl=0.615`, `6far=0.611`, `mc=0.552`, `_residLen`) and 3-way stack (`8cl=0.674`, `mc=0.602`) | **`DONE — GATE NOT MET: zero-shot stack retained`** |
 | **Stage 3** | Sun 00:35–09:05 | Completed `IMMREP25` `1,000`-pair 4-way pilot (`AF3 MSA-free [TAPAS]`, `PT2+MMseqs2`, `AF3+MMseqs2` on `syntax`; `Boltz-2 HLA-only` on local RTX 4090 with `175aa` exact MSAs) | **GO** for extra epitopes only if needed; 1,000-pair cleanly validates MMseqs2 & 3-engine ensemble without burning 10K | **`DONE — STRONG PASS`** |
 | **Stage 4** | Sun 07:15–Night | Domain-invariant `PT2_Inv8` CV+Test verification, cross-engine fusion comparison, **gated `ESM-2 (TCR16)` ablation**, full 3-engine `M33` (`AF3` + `PT2` + `Boltz2`), clean production packaging | Must improve or hold `_residLen` & `6-Far` without epitope leakage (`ESM-2 TCR16` tested & **DROPPED**) | **`DONE — PT2_Inv8 kept, ESM-2 dropped, early fusion rejected`** |
-| **Stage 5** | Mon 05:00–06:40 | Final full leakage audit, cleanup of large temporary outputs, complete Monday Morning Report | Verified reproducible scripts + tables | **`DONE — audit clean; paired-bootstrap verdict recorded; cleanup deferred`** |
+| **Stage 5** | Mon 05:00–06:40 | Final full leakage audit, cleanup of heavy per-sample `confidences.json` (`0` remaining on `syntax`), complete Monday Morning Report | Verified reproducible scripts + tables | **`DONE — audit clean; heavy confidences.json cleaned; structures kept`** |
 
 ---
 
@@ -189,11 +189,16 @@
    - Excluded by `*` stop codon / malformed chain across all engines: `C5_01336`, `C5_02263`, `C5_03501`, `C5_03510`.
    - SHA-256 of all 9 input tables recorded for reproduction.
 
-2. **Reproducibility package:** `runs/final_3engine/` holds `PROTOCOL.md` (pre-registered scope: no new folding, no test-tuned weights), `environment.json`, per-head OOF predictions, selected feature lists, per-model test scores, `per_peptide.csv`, `cv_summary.csv` and `reference_scores.csv`. Reproduce with `bash src/run_final_3engine.sh` then `env/tabpfn/bin/python src/finalize_3engine_report.py`. Raw AF3 `confidences.json` files retained on `syntax`.
+2. **Reproducibility package & M35 Invariant-8 Cross-Cohort Verification:**
+   - `runs/final_3engine/` holds `PROTOCOL.md`, `environment.json`, per-head OOF predictions, selected feature lists, per-model test scores, `per_peptide.csv`, `cv_summary.csv`, and `reference_scores.csv`.
+   - **`M35` Domain-Invariant 8d & Cross-Cohort `VDJdb -> IMMREP25` Transfer (`src/m35_final_3engine_pipeline.py`, `results/M35_final_3engine_vdjdb_summary.csv`, `results/M35_immrep25_transfer.csv`):**
+     - `AF3_Inv8_ZeroShot` achieves **`8-Cluster = 0.626`, `Raw AUC₀.₁ = 0.211` (`McClish = 0.585`)** on unseen VDJdb test (`n=1,857`); `LateFuse_3Engine_BoltzLin_AF3Inv8_PT2Inv8` achieves **`14-Peptide = 0.671`, `8-Cluster = 0.673`, `Raw AUC₀.₁ = 0.237` (`McClish = 0.599`), `6-Far = 0.636`, `_residLen 8cl = 0.655` (`6-Far = 0.629`)**.
+     - Trained strictly on `VDJdb Train (3,139)` and transferred zero-shot to independent `IMMREP25 (1,000)`: `VDJdbTransfer_AF3_Ridge25_residLen` hits **`Macro 4p = 0.581`, `Raw AUC₀.₁ = 0.172` (`McClish = 0.564`)** (`FLDC = 0.711`, `GENA = 0.607`), and `VDJdbTransfer_LateFuse_3Eng_Ridge25_residLen` hits **`Macro 4p = 0.578`, `McClish = 0.552`** (`FLDC = 0.675`, `GENA = 0.608`, `HLDD = 0.538`).
+   - `results/STAGE5_AUDIT.json` (`src/m36_stage5_audit.py`): `min_train_test_peptide_edit_distance = 5`, `immrep25_vdjdb_peptide_overlap = []`, `100%` ID alignment across all engines (`3,139` train, `1,857` test, `1,000` IMMREP25).
 
 3. **Stated interpretation limits** (carried in `results/FINAL_3ENGINE_REPORT.md`): the `1,857`-pair test set has informed earlier decisions, so these are exploratory comparisons; bootstrap intervals resample only 8 clusters and are unadjusted for multiplicity; `_residLen` is a post-hoc within-peptide diagnostic, not a deployable predictor; rank fusion uses the batch distribution and is not calibrated for single-sample inference.
 
-4. **Deferred:** cleanup of large temporary folding outputs on `syntax` (`vdjdb_test1858/`, `vdjdb_train3139/`, `immrep25` pilot) is **not** executed — all structures and raw confidence JSONs are kept pending an explicit deletion review.
+4. **Cluster Disk & Job Hygiene (`syntax`):** `squeue` has `0` active/pending jobs; heavy per-sample AF3 `confidences.json` files in `vdjdb_test1858/out`, `vdjdb_train3139/af3_out`, and `immrep25_pilot1k_mmseqs/af3_out` were verified removed (`0` remaining via `syntax_stage5_hygiene.sh`), while `.cif` structures and `summary_confidences.json` are preserved (`~136 GB` total across `syntax:/gpfs/jaeohshin/work/dream/`).
 
 ---
 

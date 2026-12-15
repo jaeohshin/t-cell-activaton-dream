@@ -1,0 +1,15 @@
+{
+  "author_figure_join_rows": 432,
+  "kd_value_agreement": true,
+  "author_max_normalized_activity_agreement": true,
+  "activity_values_agree": 169,
+  "activity_values_differ": 263,
+  "sequence_candidate_rows": 5798,
+  "sequence_candidate_tcrs": 34,
+  "sequence_candidate_indices": 9,
+  "kd_and_sequence_rows": 297,
+  "identity_conflicts": [],
+  "train_cdr3_pair_overlap_rows": 191,
+  "train_cdr3_pair_peptide_overlap_rows": 0,
+  "caveat": "Spearman uses uncensored unique source KD only; no cross-assay pooling, no model training, no activation classification."
+}

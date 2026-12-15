@@ -34,7 +34,7 @@
   \item \textbf{무엇을 버렸는가 (게이트 기각 5건):} \textbf{Boltz-2 + 전체 MSA}(\texttt{pDockQ2} 과포화 0.863/0.871), \textbf{AF3 + Jackhmmer/템플릿}(2.5시간, 양성 7.5\% 미도킹), \textbf{ESM-2 TCR16}(CV 0.716이지만 테스트 0.595, \texttt{shortcut\_gap} 음수), \textbf{비선형 헤드 단독}(이득 0), 그리고 \textbf{지도학습 다엔진 융합}(3,139쌍 학습, 최고 0.656으로 단순 평균 미달)입니다. 특히 마지막 항목은 \textbf{``학습 CV 1위 모델이 테스트 최하위''}라는 역전이 세 번 반복된 결과이며, 대회 전략의 핵심 교훈입니다.
 \end{enumerate}
 \vspace{2pt}
-\textbf{\color{RuleLight}범위 주의:} 위 \textbf{모든 수치는 VDJdb 기반 결합·특이성 판별 성적}이며 활성화 예측 성적이 아닙니다. 활성화 라벨(\texttt{BATCAVE}, 22,000쌍)에 대한 평가는 아직 수행하지 않았습니다. 또한 ``구조로 활성화를 예측한다''와 ``엔진 간 합의를 신호로 쓴다''는 둘 다 선행연구가 있습니다 — 정확한 경계선은 §4.D를 보십시오.
+\textbf{\color{RuleLight}범위 주의:} 위 \textbf{모든 수치는 VDJdb 기반 결합·특이성 판별 성적}이며 활성화 예측 성적이 아닙니다. 활성화 라벨(\texttt{BATCAVE}, 22,000쌍)에 대한 평가는 아직 수행하지 않았습니다. 또한 ``구조로 활성화를 예측한다''와 ``엔진 간 합의를 신호로 쓴다''는 둘 다 선행연구가 있습니다 — 정확한 경계선은 §4.D를 보십시오. \textbf{그리고 이 \texttt{0.674}는 클러스터별로 0.898에서 0.460까지 갈라지며, 하위 구간에서는 피처 16개 전부가 무력해집니다 — 반드시 §5를 함께 읽으십시오.}
 \end{takeawaybox}
 
 \begin{figure}[H]
@@ -525,5 +525,173 @@
   \item \textbf{아직 열려 있는 gap:} 기준 WT 정보 없이 $P(A \mid \text{TCR}_\alpha, \text{TCR}_\beta, p, \text{HLA})$ 형태로 \textbf{수천 쌍 규모의 미지 항원 활성화}를 평가한 공개 연구는 본 조사 범위에서 찾지 못했습니다. 이것이 \texttt{CASP-DREAM TAP} 블라인드 데이터의 실제 가치입니다.
 \end{itemize}
 \end{takeawaybox}
+
+\newpage
+
+% ==================== SECTION 5 ====================
+\section{후속 감사: \texttt{0.674} 평균 뒤에 숨은 것 (2026-12-15/16)}
+
+레퍼런스 정리를 마친 뒤, \textbf{새 폴딩도 새 학습도 없이} 이미 추출한 피처만 다시 읽어 3엔진 합의 모델을 감사했습니다. 재현 스크립트는 \texttt{src/m37\_blindspot\_audit.py}, 상세는 \texttt{docs/07\_blindspot\_audit.md}에 있습니다.
+
+\begin{graybox}{이 장의 지위}
+테스트셋 \texttt{n = 1{,}857}은 \texttt{M21}부터 \texttt{M35}까지 이미 다수 결정에 소모되었습니다. 아래는 \textbf{진단이지 확정 주장이 아닙니다}. 클러스터가 8개뿐이라 클러스터 단위 상관의 표본은 매우 작고, \texttt{ipTM}은 예측기의 자기보고 신뢰도이지 실측 구조 정확도가 아닙니다.
+\end{graybox}
+
+\subsection{평균이 가린 2배의 격차}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{llccrrr}
+    \toprule
+    \textbf{항원} & \textbf{HLA} & \textbf{길이} & \textbf{C말단} & \textbf{\texttt{ipTM}} & \textbf{\texttt{PAE}} & \textbf{stack AUROC} \\
+    \midrule
+    GILGFVFTL  & A*02:01 & 9  & L & 0.515 & 4.34 & \textbf{0.898} \\
+    LTDEMIAQY  & A*01:01 & 9  & Y & 0.551 & 3.67 & \textbf{0.828} \\
+    RAKFKQLL   & B*08:01 & 8  & L & 0.466 & 4.69 & \textbf{0.794} \\
+    NLIPMVATV  & A*02:01 & 9  & V & 0.594 & 3.54 & 0.631 \\
+    IVTDFSVIK  & A*11:01 & 9  & K & 0.428 & 5.97 & 0.629 \\
+    RLRAEAQVK  & A*03:01 & 9  & K & 0.303 & 8.39 & 0.586 \\
+    KLGGALQAK  & A*03:01 & 9  & K & 0.460 & 5.53 & 0.521 \\
+    AVFDRKSDAK & A*11:01 & 10 & K & 0.283 & 8.84 & \textbf{0.460} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\texttt{8-Cluster 0.674}의 클러스터별 분해. 최상위와 최하위 사이가 \textbf{0.44}이며 \textbf{최하위는 무작위보다 못합니다}. \texttt{ipTM}·\texttt{PAE}는 AF3 중앙값.}
+  \label{tab:blindspot}
+\end{table}
+
+A*03:01 / A*11:01 네 묶음(이하 \texttt{A3})만 모으면 \textbf{0.549}(\texttt{n = 839}), 나머지는 \textbf{0.788}(\texttt{n = 1{,}018})입니다. 즉 \texttt{0.674}는 ``한쪽에서 0.79, 다른 쪽에서 0.55''의 평균이며, 기존에 진단만 해두었던 \texttt{6-Far 0.636}의 정체가 이것입니다.
+
+\subsection{신호는 역전이 아니라 소멸한다 — 도킹 품질이 모든 하위 피처의 관문}
+
+생산 스코어러의 피처 \textbf{16개를 하나씩} 클러스터 내부 AUROC로 측정했습니다.
+
+\begin{center}
+\small
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{피처 묶음} & \textbf{비-A3} & \textbf{A3} \\
+  \midrule
+  AF3 \texttt{Inv8} 8개 & 0.636 -- 0.719 & \textbf{0.492 -- 0.537} \\
+  PT2 \texttt{Inv8} 8개 & 0.522 -- 0.728 & \textbf{0.474 -- 0.537} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{16개 전부가 0.5 부근으로 수렴하며, 0.5 미만으로 역전된 것은 없습니다}(최저 0.474). 이 구분이 결정적입니다 --- 신호가 \textbf{역전}됐다면 부호·보정 문제이므로 고칠 수 있지만, \textbf{소멸}했다면 그 구간의 숫자 자체가 잡음이므로 스코어러 쪽에서 고칠 것이 없습니다.
+
+그리고 입력 구조의 품질이 실제로 나쁩니다 --- \texttt{ipTM} 중앙값 \textbf{0.564 $\rightarrow$ 0.376}, 계면 \texttt{PAE} \textbf{3.75 $\rightarrow$ 6.78}(거의 2배), 펩타이드 \texttt{pLDDT} 87.1 $\rightarrow$ 81.3. 8개 클러스터에서 도킹 품질과 최종 성적의 순위상관은 \texttt{ipTM} \textbf{+0.762}, \texttt{PAE} \textbf{−0.762}입니다.
+
+\begin{trapbox}{핵심 귀결}
+\textbf{co-folding 엔진이 TCR을 펩타이드 위에 올려놓지 못하는 구간에서는 그 위에 쌓은 물리·기하 피처가 전부 무력해집니다.} 세 엔진이 \textbf{같은} 구간에서 함께 실패하므로, \textbf{같은 계열 엔진을 추가해도 이 구간은 메워지지 않을 가능성이 높습니다} --- 직교성은 전역 평균의 성질이지 이 구간의 성질이 아닙니다.
+\end{trapbox}
+
+\subsection{가설 경쟁: 쟁반(대립유전자) vs 앵커 vs 길이}
+
+``왜 하필 \texttt{A3}에서 조립을 못 하는가''에 세 가설을 경쟁시켰습니다. train+test 전체 코호트(\texttt{n = 4{,}996}, 고유 항원 137종)의 도킹 신뢰도를 항원 수준 가중 OLS로 분해하고, 각 변수를 하나씩 빼 설명력 손실을 쟀습니다.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+  \toprule
+  \textbf{뺀 변수} & \textbf{계수} & \textbf{$R^2$ 손실} \\
+  \midrule
+  펩타이드 길이 (+1 aa) & $-0.0599$ & \textbf{0.0676} \\
+  C말단 K/R 앵커 & $-0.1045$ & 0.0044 \\
+  \textbf{A3 대립유전자} & $+0.0139$ & \textbf{0.0001} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{판정 1 --- 쟁반 가설 기각.} 대립유전자 자체의 설명력 기여는 \textbf{0}입니다. 길이를 9-mer로 고정한 2$\times$2가 직접 증거입니다: 비-A3·비염기성 말단 \texttt{ipTM} \textbf{0.488}(항원 91종), \textbf{A3인데 말단이 Y}인 RIAAWMATY \textbf{0.498}(1종), A3·말단 K/R \textbf{0.414}(7종). \textbf{A*03:01이라도 말단이 K/R만 아니면 비-A3와 똑같이 조립됩니다.} (비-A3 $\times$ K/R 칸은 생물학적으로 0종입니다.)
+
+\textbf{판정 2 --- 길이가 도킹 품질의 최대 교란.} 예상하지 못한 결과입니다. 전체 코호트에서 \texttt{ipTM}이 8-mer \textbf{0.517}, 9-mer \textbf{0.468}, 10-mer \textbf{0.388}, 11-mer \textbf{0.331}로 단조 감소하며, A3도 K/R 말단도 아닌 ``깨끗한'' 항원 127종만 봐도 유지됩니다(0.517 $\rightarrow$ 0.488 $\rightarrow$ 0.437 $\rightarrow$ 0.331). 한 잔기당 약 0.06입니다. 긴 펩타이드는 홈에 다 들어가지 않고 가운데가 솟아 형태 자유도가 커지므로 예측기가 한 포즈로 수렴하지 못한다는 해석이 자연스럽고, 최하위 AVFDRKSDAK가 하필 10-mer인 것도 이와 맞습니다.
+
+\textbf{판정 3 --- 두 요인의 작용 지점이 다릅니다.} 도킹 품질은 \textbf{길이}가($R^2$ 손실 0.068 vs 0.004), 최종 성적은 \textbf{앵커}가(8클러스터 순위상관 \textbf{−0.873} vs 길이 −0.546) 더 강하게 좌우합니다.
+
+\textbf{남은 한계.} 세 변수를 다 합쳐도 항원 간 분산의 \textbf{15.4\%만} 설명합니다. A3와 염기성 앵커를 끊어주는 항원이 \textbf{RIAAWMATY 하나뿐}이므로 ``앵커 때문''은 미확정이고, 확정된 것은 \textbf{``대립유전자 자체는 아니다''}까지입니다.
+
+\subsection{기각 2건 --- 엔진 불일치, 그리고 ``엔진 선택''이라는 그림}
+
+\textbf{(1) 엔진 간 불일치는 불확실성 신호가 아닙니다.} 세 엔진 점수가 갈리는 정도를 신뢰도 지표로 쓸 수 있는지 검정했습니다(추가 비용 0).
+
+\begin{center}
+\small
+\begin{tabular}{lcl}
+  \toprule
+  \textbf{순위 정규화} & \textbf{−불일치 단독 AUROC} & \textbf{불일치 사분위별 stack (저$\rightarrow$고)} \\
+  \midrule
+  전역 & 0.508 & 0.696 / 0.634 / 0.695 / 0.623 \\
+  펩타이드 내부 & 0.517 & 0.708 / 0.647 / 0.616 / 0.665 \\
+  클러스터 내부 & 0.517 & 0.705 / 0.641 / 0.611 / 0.669 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+세 정규화 모두 무작위 수준이고 사분위 패턴도 단조롭지 않습니다. \textbf{기각합니다.} (\texttt{enFoldX} 계열의 \textit{시드 내} 분산과 혼동하지 마십시오 --- 여기서 기각된 것은 \textit{엔진 간} 분산입니다.)
+
+\textbf{(2) 합의의 이득은 ``엔진 선택''이 아니라 ``분산 감소''입니다.} 단일 엔진 최고 \textbf{0.623}, 클러스터별 최고 엔진을 미리 알고 고르는 oracle 선택기 \textbf{0.654}, 실제 등가중 stack \textbf{0.668} --- \textbf{stack이 oracle 선택기보다 높습니다}. 엔진 간 Spearman 상관이 \texttt{Boltz2|AF3} \textbf{0.045}, \texttt{Boltz2|PT2} \textbf{0.080}, \texttt{AF3|PT2} \textbf{0.307}로 거의 직교하기 때문입니다.
+
+\begin{adoptbox}{\S2.7의 미해결 수수께끼가 풀립니다}
+학습된 융합 5개 패밀리가 \textbf{전부} 등가중 평균을 못 이긴 이유가 이것입니다 --- \textbf{고를 것이 없는데 고르는 법을 배우게 한 셈}입니다. 따라서 \textbf{가중치·선택기 학습은 더 시도하지 않습니다.}
+\end{adoptbox}
+
+\subsection{구조 보유량 가설은 최고점 하나만 설명한다}
+
+STCRDab class-I TCR 복합체 221개에서 항원 사슬 서열을 복원해 세었습니다. 최고 성적 \textbf{GILGFVFTL은 보유 구조 9개로 데이터베이스 공동 1위}이고, 나머지 테스트 항원 7개는 \textbf{전부 0개}입니다. 대립유전자 분포는 A2 계열 약 135개 / A1 25 / B*35 21 / B27 18 / B8 11 / \textbf{A3 4 / A11 사실상 없음}. 따라서 ``구조 예측기가 많이 본 복합체에서 잘한다''는 가설은 \textbf{GILGFVFTL의 돌출은 설명하지만 A3 격차는 설명하지 못합니다} --- LTDEMIAQY(0.828)와 RAKFKQLL(0.794)은 보유 구조가 0개인데도 잘 맞힙니다.
+
+\subsection{외부 지지 증거 --- 같은 벽에 부딪힌 선행연구}
+
+\texttt{HERMES}(\S4.D) 원문을 정독한 결과, 접근법(inverse folding peptide energy)도 데이터(단일 변이 스캔)도 전혀 다른 연구가 \textbf{같은 현상을 독립적으로 보고}하고 있었습니다. 저자들이 명시한 한계가 ``\textit{structural approaches hinge on a reliable structure as input}''이며, 근거는 (1) AF3 계면 신뢰도가 가장 낮았던 \texttt{TCR4}에서 \textbf{BLOSUM62 치환행렬이 구조 기반 모델을 이겼고}, (2) p53 사례에서 결정구조를 AF3 모델로 교체하자 AF3가 복합체를 일관되게 오도킹해 성능이 크게 떨어졌다는 것입니다(구조가 양호한 계에서는 교체해도 성능 유지).
+
+즉 \textbf{구조 예측이 부실한 구간에서는 구조 기반 방법이 서열·치환행렬 기반보다도 못해진다}는 것이 우리 코호트 밖에서도 재현됩니다. 특정 HLA나 우리 파이프라인의 문제가 아니라 \textbf{구조 기반 TCR 예측 전반의 한계}로 보입니다.
+
+\subsection{\texttt{BATCAVE} 1차 분석 --- 활성화 중 결합이 설명하는 몫}
+
+구조 예측 없이, 실측 $K_d$와 실측 활성화가 함께 있는 \texttt{BATCAVE} 부분집합만으로 \textbf{``활성화 중 결합으로 설명되는 몫''}을 쟀습니다. 검열값과 출처 불명 행을 제외하면 깨끗한 코호트는 \textbf{868Z11}(\texttt{n = 163}, NFAT-luc2, 원 논문 보충표의 직접 측정 $K_d$)과 \textbf{TIL1383I}(\texttt{n = 134}, ELISA, 단 $K_d$는 그림에서 복원한 값)입니다.
+
+\textbf{(1) 결합은 필요조건이되 충분조건이 아닙니다.} 868Z11에서 Spearman(결합, 활성) $= 0.694$. 결합 하위 50\% 중 활성이 WT의 50\% 이상인 변이는 \textbf{81개 중 0개}(결합은 반드시 필요), 결합 상위 50\% 중 활성이 WT의 10\% 이하인 변이는 \textbf{82개 중 29개}(35\%)입니다.
+
+\textbf{(2) 그 29개는 거의 전부 MHC 앵커 변이였습니다.} 강한 결합군 안에서 앵커(P2/P9) 변이 23개 사망 / 8개 생존, 비앵커 6개 사망 / 44개 생존 --- \textbf{오즈비 21.1, $p = 2.4 \times 10^{-8}$}(Fisher exact). 앵커 자리는 홈 \textit{안쪽}을 향하므로 TCR 결합은 가장 잘 보존됩니다(P2 \texttt{ipTM} 등가 결합 7.67, P9 8.06으로 전체 최고). 그 결과:
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+  \toprule
+  \textbf{868Z11 Spearman(결합, 활성)} & \\
+  \midrule
+  전체 (\texttt{n = 162}) & 0.689 \\
+  \textbf{앵커 변이 제외} (\texttt{n = 126}) & \textbf{0.902} \\
+  앵커 변이만 (\texttt{n = 36}) & 0.713 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+$K_d$를 잰 대상이 \textbf{이황화결합으로 고정한 HLA}(\texttt{DS-A*02:01})이므로, 못(앵커)이 망가진 펩타이드도 시험관에서는 얹혀 있고 TCR도 붙습니다. 그러나 실제 세포에서는 제시 자체가 무너집니다. 즉 이 계에서 ``붙는데 안 켜진다''의 상당 부분은 \textbf{신호전달의 정교한 판별이 아니라 펩타이드 제시 실패}로 보입니다.
+
+\begin{graybox}{선행성 확인 --- 새로움은 거의 없습니다}
+\texttt{BATMAN} 원문을 확인한 결과 \textbf{저자들이 이미 보고한 내용}입니다: ``\textit{there are exceptions; for example, for TCR 868Z11, \textbf{which binds the disulfide-stabilized HLA-A02:01 molecule}, we found that strong TCR-pMHC binding of many mutants is not sufficient for TCR activation}'' --- 예외도 DS-HLA도 한 문장에 같이 적혀 있습니다. 앵커 역시 전반에서 다루며, \textbf{151개 TCR 중 50개는 비앵커 위치 변이만} 수집하도록 데이터셋을 설계했습니다. 위 정량화(오즈비 21, $0.689 \rightarrow 0.902$) 형태는 논문에서 찾지 못했으나, 차이는 \textbf{측정 $K_d$로 강한 결합군을 먼저 조건 지은 것}뿐입니다. 저자들의 전역 분석은 NetMHCpan \textit{예측} 등급으로 41개 TCR을 한데 모아 보았고, 강한 활성화 비율이 비결합 0.18 $\rightarrow$ 약한 결합 0.23 $\rightarrow$ 강한 결합 0.29로 \textbf{약한 관계}이며 ``변이가 9개 칸 전부에 분포''한다고 보고합니다. 두 결과가 모순이라기보다 \textbf{전역 분석이 이 구조를 희석했을 가능성}과 \textbf{우리 쪽이 TCR 하나·특이 구성(bispecific + DS-HLA)의 국소 현상일 가능성}이 모두 남아 있으며, 현 데이터로는 가릴 수 없습니다. 따라서 \textbf{``활성화 예측에 NetMHCpan을 넣어야 한다''는 처방도 아직 근거가 충분하지 않습니다.}
+\end{graybox}
+
+\subsection{결합 성적은 활성화로 전이되지 않는다}
+
+같은 \texttt{BATMAN} 논문이 우리에게 가장 중요한 숫자를 제공합니다. 절 제목이 ``\textit{Existing TCR-pMHC models poorly predict TCR activation by mutant peptides}''이며, VDJdb·McPAS 등으로 학습한 \textbf{사전학습 모델 15종}을 \texttt{BATCAVE}에 걸었더니 \textbf{``무작위보다 겨우 나은 수준''}이었습니다 --- 최고가 \texttt{TITAN} \textbf{AUC 0.56}(MHC-I) / 0.52(MHC-II), \texttt{ImRex} \textbf{0.55}(MHC-I)이고, \textbf{대부분 모델의 점수는 실제 활성화 값과 무관}했습니다. TCR 서열을 쓰지 않는 일반 면역원성 예측 도구는 상위 6위 안에 하나도 들지 못했습니다.
+
+\begin{trapbox}{이 보고서 전체 수치의 해석 한계}
+\textbf{본 보고서의 모든 성적(\texttt{0.674} 포함)은 VDJdb 기반 결합·특이성 판별이며 활성화 예측 성적이 아닙니다}(\S4.D의 범위 박스 참조). 위 벤치마크는 결합 성적이 활성화로 \textbf{그냥 전이되지 않는다}는 쪽을 가리킵니다. 더구나 \S5.2의 결론과 합치면 전망은 더 보수적입니다 --- 활성화는 결합보다 \textbf{미세한} 구조 차이에 걸려 있는데(6BJ3/6BJ8이 그 예), \textbf{붙는지조차 가리지 못할 만큼 구조가 부실한 구간에서 켜지는지를 가릴 수는 없습니다}. 이는 아직 검증되지 않은 추론이며, \texttt{BATCAVE} 실측으로 확인해야 합니다.
+\end{trapbox}
+
+\subsection{이 감사가 바꾸는 서술과 남은 질문}
+
+기존 서술은 ``서열 모델은 펩타이드를 암기하므로 미지 항원에서 붕괴하지만, 3차원 물리를 보는 우리는 일반화한다''였습니다. \textbf{절반만 맞습니다.} 미지 \textbf{펩타이드}로의 일반화는 성립하지만, \textbf{조립이 어려운 복합체}에서는 피처가 전부 무력해집니다. 암기 의존이 사라진 것이 아니라 \textbf{우리 모델에서 co-folding 엔진으로 한 단계 이동}했을 뿐입니다.
+
+\begin{enumerate}
+  \item \textbf{K/R 앵커가 왜 최종 판별에 불리한가.} 이미 추출된 접촉 피처로 검정 가능합니다.
+  \item \textbf{앵커와 대립유전자의 완전 분리.} \texttt{A*03/A*11 $\times$ 비염기성 말단}(현재 1종)과 \texttt{비-A3 $\times$ K/R 말단}(현재 0종) 항원을 더 확보해야 합니다.
+  \item \textbf{미설명 84.6\%.} 길이·앵커·대립유전자 밖의 후보를 찾아야 합니다.
+  \item \textbf{\texttt{BATCAVE} 활성화 벤치마크.} 비교 기준이 명확해졌습니다 --- \texttt{TITAN 0.56}, \texttt{ImRex 0.55}, 그리고 \texttt{BATMAN}. 우리 3엔진이 그 사이 어디에 떨어지는지가 곧 ``구조 기반이 서열 기반보다 활성화에서 나은가''에 대한 답입니다. 선행 블로커는 34개 TCR의 도메인 경계·MHC construct 확정입니다.
+  \item \textbf{미시도 축: inverse folding.} 현재 피처는 예측기 신뢰도·계면 기하·고전 물리 세 종류뿐입니다. \texttt{HERMES}/\texttt{ProteinMPNN}류의 ``이 환경에 이 아미노산이 어울리는가''는 네 번째 종류이며 이 프로젝트에서 한 번도 시도하지 않았습니다. 이미 접어둔 25,000개 구조를 재사용하므로 추가 폴딩이 없습니다. 다만 \S5.2에 비추어 \textbf{A3 맹점을 고치지는 못할 것}으로 예상합니다.
+\end{enumerate}
 
 \end{document}

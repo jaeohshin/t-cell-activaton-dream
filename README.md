@@ -1,6 +1,6 @@
 # TCR–pMHC 기계적 활성화 예측: 다엔진 공동폴딩 합의, 4자 복합체 3D 앙상블, 계면 물리
 
-> **사전 조사 종합 보고서 (PDF & LaTeX, KR 22p / EN 25p):** [report.pdf](report.pdf) / [report/report_kr.pdf](report/report_kr.pdf) ([LaTeX](report/report_kr.tex)) · [report/report_en.pdf](report/report_en.pdf) ([LaTeX](report/report_en.tex))
+> **사전 조사 종합 보고서 (PDF & LaTeX, KR 26p / EN 25p):** [report.pdf](report.pdf) / [report/report_kr.pdf](report/report_kr.pdf) ([LaTeX](report/report_kr.tex)) · [report/report_en.pdf](report/report_en.pdf) ([LaTeX](report/report_en.tex), §5 후속 감사 미반영)
 
 > **한 줄 요약:** 아미노산 서열만으로는 한 번도 본 적 없는 항원(peptide)에 대한 T세포 반응 예측이 사실상 랜덤(`AUROC ~0.47–0.52`)으로 무너집니다. 우리는 **TCRα–TCRβ–peptide–HLA 4자 복합체 전체를 서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AlphaFold3 · Protenix-v2)으로 반복 폴딩**한 뒤, TCR·HLA 배경(스캐폴드) 피처를 제거하고 **직접 접촉면의 3D 구조 분산(RMSD/PDE)·매몰 표면적($\Delta\text{SASA}$)·연속 물리 에너지·전단력 파단 일관성·`within-HLA` 차분 랭킹 학습**을 결합했습니다. 결정적인 도약은 **엔진들의 실패 방식이 서로 다르다는 직교성**에서 나왔습니다 — 세 엔진의 점수를 **학습 파라미터 0개의 등가중 순위 평균**으로 합치자, 단일 엔진 최고 `0.627`에서 **독립 항원 클러스터 `8-Cluster 0.674`, 완전 미지 비-A\*02 항원 `6-Far 0.636`, 동일 HLA 구별 `within-HLA 0.642`, 조기 농축 `AUC₀.₁ 0.243`**으로 올라갔습니다. 반대로 같은 데이터로 **융합을 지도학습시킨 모델은 전부 이 단순 평균을 넘지 못했습니다.**
 

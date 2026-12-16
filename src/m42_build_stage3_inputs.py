@@ -28,6 +28,7 @@ A02 = f"{ROOT}/data/structures/cplx_5k/msa/HLA-A_02_01.a3m"
 B40 = f"{ROOT}/data/immrep25/boltz_pilot1k/msa/HLA-B_40_01.a3m"
 
 CHUNK = {"af3": 25, "pt2": 50, "boltz": 100}
+SHUFFLE_SEED = 20261216
 
 
 def main():
@@ -37,6 +38,18 @@ def main():
     s3 = s3[~s3.pair_id.isin(set(probe.pair_id))].reset_index(drop=True)
     assert len(s3) == 7900, len(s3)
     assert s3.pair_id.is_unique
+
+    # Shuffle once, deterministically, BEFORE chunking. The csv arrives sorted by
+    # hla/peptide/tcr, so consecutive chunks would otherwise hold one peptide each
+    # and whichever machine drained the queue early would own whole peptides.
+    # Boltz-2 run on the same input with the same seed agrees between the local
+    # 4090 and a syntax H100 to within 0.006 on ipTM, with the sign varying by
+    # complex (cross-check job 497762: IMF_01494 +0.0026, IMF_06229 -0.0057), so
+    # the residual is GPU-architecture float noise and not a code difference --
+    # the package is byte-identical on both sides. Shuffling makes which machine
+    # folded a row independent of its peptide and its label, so that noise cannot
+    # line up with anything we score.
+    s3 = s3.sample(frac=1.0, random_state=SHUFFLE_SEED).reset_index(drop=True)
 
     for e in CHUNK:
         os.makedirs(f"{OUT}/queue/{e}", exist_ok=True)
@@ -72,6 +85,7 @@ def main():
         "peptides": int(s3.peptide.nunique()),
         "unique_chains": {c: int(s3[c].nunique()) for c in ("chain_a", "chain_b", "chain_m")},
         "excluded_probe_rows": len(probe),
+        "shuffle_seed": SHUFFLE_SEED,
     }
     json.dump(manifest, open(f"{OUT}/manifest.json", "w"), indent=2)
     print(json.dumps(manifest, indent=2))

@@ -110,6 +110,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--remote", action="store_true",
+                    help="scan the syntax queues over ssh (all three engines live there)")
     ap.add_argument("--engines", default="")
     ap.add_argument("--requeue-failed", action="store_true")
     ap.add_argument("--requeue-stale", type=int, default=0)
@@ -117,7 +119,17 @@ def main():
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
 
-    if a.all:
+    if a.remote:
+        root = a.root or SYNTAX
+        r = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "syntax-jaeohshin",
+             f"python3 -I - --root {root} --engines af3,pt2,boltz --json"],
+            input=open(__file__).read(), capture_output=True, text=True, timeout=180)
+        if r.returncode != 0 or not r.stdout.strip():
+            print(r.stderr.strip() or "ssh returned nothing", file=sys.stderr)
+            sys.exit(1)
+        rep = {k: v for k, v in json.loads(r.stdout).items() if v}
+    elif a.all:
         rep = {}
         rep["boltz"] = scan(LOCAL, ["boltz"]).get("boltz", {})
         try:

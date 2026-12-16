@@ -11,10 +11,17 @@
 #     AF3   A10       55.6 s
 #     PT2   H100      22.3 s   (50 rows in 18.6 min)
 #     PT2   A100      24.3 s   (50 rows in 20.2 min)
+#     Boltz 4090      19.5 s
 #
 # So AF3 is strongly GPU-bound and Protenix is not. Submit AF3-preferring
 # workers to the fast partitions only, and Protenix-preferring workers to every
 # partition, since for Protenix an A40 costs almost nothing extra.
+#
+# Boltz-2 runs here from /gpfs/jaeohshin/work/dream/boltz_wheel, a byte-identical
+# copy of the local 2.2.1 package (all 107 .py files md5-matched). The venv's own
+# editable install is a different commit (b1ebfc4) whose confidence.py,
+# confidencev2.py and boltz2.py differ from the wheel, so PYTHONPATH must point
+# at the copy and the job logs which file it imported.
 #
 # Each worker prefers the engine it started on and only switches when that
 # engine's queue is empty, so the per-invocation start-up cost (AF3 JAX compile,
@@ -46,6 +53,10 @@ export PROTENIX_ROOT_DIR=/gpfs/jaeohshin/work/dream/vdjdb_af3_100/pt2_test100/pr
 export PATH="/gpfs/jaeohshin/casp17_mosaic/mosaic-pl/.venvs/protenix/bin:$PATH"
 export PYTHONPATH="$PTX_REPO:${PYTHONPATH:-}"
 export LAYERNORM_TYPE=torch
+BOLTZ_PY=/gpfs/jaeohshin/casp17_mosaic/mosaic-pl/.venvs/boltz/bin/python
+BOLTZ_PKG=/gpfs/jaeohshin/work/dream/boltz_wheel
+BOLTZ_CACHE_DIR=$HOME/.boltz
+PYTHONPATH="$BOLTZ_PKG" "$BOLTZ_PY" -c "import boltz; print('boltz imported from:', boltz.__file__)"
 
 mkdir -p "$S/jc/$ID"
 SRC=/gpfs/jaeohshin/work/dream/immrep25_af3/fast_bench/jax_cache
@@ -58,6 +69,7 @@ fi
 # two workers racing for the same chunk exactly one wins and the other moves on.
 claim() {
   local e=$1 c n
+  [ -d "$S/queue/$e" ] || return 1
   for c in "$S/queue/$e"/chunk_*; do
     [ -e "$c" ] || continue
     n=$(basename "$c"); n=${n%.json}
@@ -80,6 +92,20 @@ run_af3() {
       --norun_data_pipeline --run_inference --force_output_dir
 }
 
+run_boltz() {
+  ( cd "$S" && PYTHONPATH="$BOLTZ_PKG" "$BOLTZ_PY" -c "from boltz.main import cli; cli()" \
+      predict "queue/boltz/$1" \
+      --out_dir out \
+      --cache "$BOLTZ_CACHE_DIR" \
+      --model boltz2 \
+      --recycling_steps 3 \
+      --sampling_steps 200 \
+      --diffusion_samples 5 \
+      --output_format pdb \
+      --write_full_pae \
+      --num_workers 2 )
+}
+
 run_pt2() {
   ( cd "$PTX_REPO" && "$PTX_PY" "$PTX_REPO/runner/inference.py" \
       --model_name protenix-v2 \
@@ -93,20 +119,27 @@ run_pt2() {
 }
 
 # PREFER comes from --export on the sbatch line; see src/launch_stage3.sh.
+# ENGINES is the fallback order once the preferred engine's queue is empty.
 PREFER=${PREFER:-af3}
-if [ "$PREFER" = af3 ]; then OTHER=pt2; else OTHER=af3; fi
+ENGINES=${ENGINES:-af3 pt2 boltz}
 NDONE=0; NFAIL=0
 
 while true; do
-  ENG=$PREFER
-  CH=$(claim "$ENG") || { ENG=$OTHER; CH=$(claim "$ENG"); } || break
+  ENG=""; CH=""
+  for e in $PREFER $ENGINES; do
+    if CH=$(claim "$e"); then ENG=$e; break; fi
+  done
+  [ -z "$ENG" ] && break
   [ -z "${CH:-}" ] && break
   PREFER=$ENG
-  if [ "$ENG" = af3 ]; then OTHER=pt2; else OTHER=af3; fi
 
   T0=$(date +%s)
   echo "CLAIM worker=$ID engine=$ENG chunk=$CH at=$(date -Is)"
-  if [ "$ENG" = af3 ]; then run_af3 "$CH"; RC=$?; else run_pt2 "$CH"; RC=$?; fi
+  case "$ENG" in
+    af3)   run_af3   "$CH"; RC=$? ;;
+    pt2)   run_pt2   "$CH"; RC=$? ;;
+    boltz) run_boltz "$CH"; RC=$? ;;
+  esac
   EL=$(( $(date +%s) - T0 ))
 
   if [ "$RC" -eq 0 ]; then

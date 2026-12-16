@@ -21,17 +21,65 @@
 Every section below is written to stand on its own: you do not need to memorize Section 1 to follow Section 2 or Section 3. Rather than dumping internal script names or exhaustive logs, this report focuses strictly on \textbf{actionable decisions}—which modeling ideas survived rigorous leakage audits, why standard protein-folding heuristics fail, and what to build first for the competition.
 \end{graybox}
 
-\begin{takeawaybox}{30-Second Executive Summary}
-\begin{enumerate}
-  \item \textbf{Binding $\neq$ Activation:} Whereas \texttt{IMMREP25} asked only ``\textit{Do the TCR and pMHC bind?}'', \texttt{CASP-DREAM TAP} asks ``\textit{Does engagement trigger T-cell activation?}'' Because static high-affinity binders can remain signaling-dead (e.g., \texttt{6BJ3}), equilibrium structure prediction alone cannot solve the second gate.
-  \item \textbf{Why Current Models Collapse:} Sequence SOTA (\texttt{NetTCR-2.2}, \texttt{ERGO-II}, \texttt{ESM-2}) memorize seen peptides at \textbf{0.94–0.99} AUROC but collapse to \textbf{0.47–0.52} (near random) on genuinely unseen peptides. Even 3D models inflate CV scores via background protein scaffolds or CDR3 length bias unless explicitly stripped out.
-  \item \textbf{What Actually Generalizes:} Removing scaffold shortcuts and combining \textbf{clean interface physics + 5-seed conformational geometry + 5 MD-inspired $\alpha/\beta$ asymmetry features (\texttt{M32b})} lifts unseen 8-cluster Macro AUROC to \textbf{0.615} (non-$A^*02$ \texttt{6-Far} \textbf{0.611}). But this is where the \textbf{single-engine route saturated}: three weeks of feature work from \texttt{M30} to \texttt{M32b} bought only \textbf{+0.005}.
-  \item \textbf{The Real Breakthrough Was Engine Orthogonality:} Folding the same complex with \textbf{three different cofolding engines (Boltz-2 · AF3 · Protenix-v2)} and combining their scores through a \textbf{zero-parameter equal-weight rank mean} reaches \textbf{8-cluster 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243 (McClish 0.602)}. The best single engine scores 0.627; the three together reach 0.674, \textbf{because each engine fails on different complexes}. Adding two engines took 18 hours and was more than \textbf{10$\times$} as efficient as three weeks of feature engineering.
-  \item \textbf{What We Discarded (5 Gate Rejections):} \textbf{Boltz-2 with full MSA} (\texttt{pDockQ2} saturates at 0.863/0.871), \textbf{AF3 with jackhmmer + templates} (2.5 h, 7.5\% of positives undocked), \textbf{ESM-2 TCR16} (CV 0.716 but test 0.595, negative \texttt{shortcut\_gap}), \textbf{non-linear heads alone} (zero gain), and \textbf{supervised multi-engine fusion} (trained on 3,139 pairs, best 0.656, below the simple mean). The last one followed from a \textbf{CV-to-test inversion that recurred three times}, and it is the single most important lesson for the competition.
-\end{enumerate}
+\section*{Summary --- What We Have Established, and What We Still Do Not Know}
+\addcontentsline{toc}{section}{Summary}
+
+\textbf{What this competition asks.}
+A T cell patrols the body carrying a \textbf{TCR} (T-cell receptor) on its surface. A diseased or infected cell chops up the proteins made inside it and displays one fragment --- a \textbf{peptide} --- on a tray-like molecule called \textbf{HLA}. That ``tray plus fragment'' is a \textbf{pMHC}. When a passing T cell meets a pMHC its TCR fits, the two stick together; only if a signal then fires on the inside of the cell does the order to act go out.
+
+The point to hold onto is that \textbf{sticking and firing are not the same event}. Pairs exist that bind quite firmly and yet never fire. The textbook example, solved to atomic resolution, is \texttt{6BJ3} (silent) versus \texttt{6BJ8} (firing) --- superimpose the two complexes and you can barely tell them apart. The previous round, \texttt{IMMREP25}, effectively asked ``are this TCR and this peptide a match?''; \texttt{CASP-DREAM TAP} goes one step further and asks ``once bound, does it \textit{fire}?'' (What each dataset's labels actually measure is set out in \S\ref{sec:datasets_en} with the organizers' own wording quoted; the sentence you just read is a \textbf{simplification}.)
+
+\vspace{4pt}
+\textbf{Why it is hard --- a rising score is not necessarily skill.}
+The most common failure in this field comes not from a bad model but from \textbf{a badly built evaluation}. On our own test set, using no model at all and simply guessing ``the shorter the \texttt{CDR3}$\alpha$ loop, the more likely a positive'' yields an AUROC of \textbf{0.622}. Feeding in only the parts that have nothing to do with the peptide --- the TCR constant domains, the HLA scaffold --- pushes cross-validation to \textbf{0.700}. Neither is skill: both memorize \textbf{how the data was collected}, because which lab studied which peptide with which TCR is heavily clustered in these databases. Half of this report is therefore not about models at all, but about \textbf{the procedure for asking ``did this score come through a shortcut?''}
+
+\vspace{4pt}
+\textbf{What we actually did over three days.}
+We drew \textbf{5,000} TCR--pMHC pairs from \texttt{VDJdb} and folded each with \texttt{Boltz-2} under five random seeds, giving roughly \textbf{25,000} three-dimensional structures. From those we stripped the background away and extracted only \textbf{what happens at the contact interface}: buried area, hydrogen bonds and salt bridges, the angle at which the TCR crosses the peptide, and how far the five seeds disagree with one another. We then folded the same complexes with \texttt{AlphaFold 3} and \texttt{Protenix-v2} as well, to see what happens when \textbf{three different engines' scores are combined}.
+
+\vspace{4pt}
+\textbf{\color{Navy}Two things we believe relatively firmly, because the evidence is layered}
+
+\textbf{(1) Sequence-only models do not work on peptides they have never seen.} They score 0.94--0.99 on peptides used in training, but swap in genuinely unseen peptides at a controlled edit distance and they fall to \textbf{0.47--0.52} --- a coin flip. This is not only our observation: in the public \texttt{IMMREP25} results, six off-the-shelf sequence models landed \textbf{uniformly at 0.500--0.510}, and when the \texttt{BATMAN} authors ran 15 pre-trained models against activation data the best reached 0.56.
+
+\textbf{(2) If the structure predictor cannot place the TCR correctly onto the peptide, every feature built on top of it becomes meaningless.} Practically, this is the most important item in the report. Broken out by our eight test antigens, performance ranges from \textbf{0.898 down to 0.460}, and what separates the good end from the bad is not the features but \textbf{the quality of the input structure} (rank correlation between docking confidence \texttt{ipTM} and final score: \textbf{+0.762}). In the weak regime \textbf{all 16} features converge to about 0.5. One distinction is worth stating: the signal is not \textbf{inverted}, it is \textbf{absent}. An inverted signal can be fixed by recalibration; an absent one leaves nothing for the scorer to do. The \texttt{HERMES} work, different in both method and data, reports the same wall independently.
+
+\vspace{4pt}
+\textbf{\color{Navy}What we saw once, in one cohort --- still a hypothesis}
+
+Converting three engines' scores to ranks and simply \textbf{averaging them, with nothing trained}, raised the best single engine from \textbf{0.627} to \textbf{0.674}. Since the engines' scores correlate only 0.045--0.307, the natural reading is that \textbf{each engine goes wrong on different complexes and they cover for one another}. But \textbf{running the same method on a 1,000-pair \texttt{IMMREP25} pilot made the gain disappear} --- three engines \textbf{0.553} versus a single engine \textbf{0.559}. The two cohorts differ in the character of their labels, their HLA composition and their peptide composition, so \textbf{we cannot decide which reading is right at this point.} The multi-engine gain is therefore recorded as \textbf{a hypothesis to be re-measured per cohort}, not as an established property.
+
+A related note: every attempt to combine engine scores by \textbf{training} a fusion --- five model families --- failed to beat the plain average. We only learned why later: with almost no correlation between engines, we had been \textbf{teaching a selector to choose when there is nothing to choose} (\S\ref{sec:threeengine_en}, and \S5.4).
+
+\vspace{4pt}
+\textbf{\color{Navy}What we have not done --- the largest gap in this report}
+
+\textbf{Every number here is a binding/specificity score, not an activation score.} We have never once scored against activation-labelled data (\texttt{BATCAVE}, 22,000 pairs). The yardstick is already known --- the best prior models reach \texttt{TITAN} 0.56 and \texttt{ImRex} 0.55. Where our three engines fall relative to those would be the first real answer to ``is structure-based better than sequence-based at activation'', and we do not have it. Separately, a rank mean uses \textbf{the distribution of the whole submission batch}, so it cannot be used as-is if entries are submitted one at a time --- and that calibration is \textbf{not yet implemented}. The Stage-2 activation head is \textbf{designed but unvalidated}.
+
+\begin{graybox}{How Strongly Each Main Claim Is Supported --- How Far To Trust What You Read}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{X p{4.0cm} p{2.7cm}}
+  \textbf{Claim} & \textbf{Evidence} & \textbf{Status} \\
+  \hline
+  Sequence models are near random on unseen peptides & Our cohort + public \texttt{IMMREP25} results + \texttt{BATMAN} 15 models & \textbf{Reproduced repeatedly} \\
+  Weak structures render all downstream features inert & Our 8-cluster breakdown + independent \texttt{HERMES} report & \textbf{Two layers} \\
+  Length and scaffold must be controlled in evaluation & Direct measurement in our cohort (0.622 / 0.700) & Ours once, cause clear \\
+  Combining engines raises performance & \texttt{VDJdb} $+0.047$ / \texttt{IMMREP25} $-0.006$ & \textbf{Conflicting --- open} \\
+  Structure-based beats sequence-based at activation & None & \textbf{Untested} \\
+\end{tabularx}
+\end{graybox}
+
 \vspace{2pt}
-\textbf{\color{RuleLight}Scope caveat:} \textbf{Every number above is binding/specificity discrimination on VDJdb}, not activation performance. No evaluation against activation labels (\texttt{BATCAVE}, 22,000 pairs) has been run yet. Both ``structure predicts activation'' and ``cross-engine agreement as signal'' have published precedents — see §4.D for the exact boundary. \textbf{And this \texttt{0.674} splits from 0.898 to 0.460 across clusters, with all 16 features going dead in the weak ones — read §5 alongside it.}
-\end{takeawaybox}
+\textbf{The first three things a colleague should do.}
+\begin{enumerate}[leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item \textbf{Read \S\ref{sec:donotretry_en} (17 rejections) first.} These are things we actually ran and set aside, each recorded with why we set it aside and what would make it worth revisiting. Reading it before designing a new experiment cuts down on repeats.
+  \item \textbf{Carve out and seal an untouched confirmatory holdout.} Most numbers here come from $n = 1{,}857$ (eight peptide clusters), and that test set has already been spent on decisions from \texttt{M21} through \texttt{M37}. As things stand, \textbf{no confirmatory claim can be made.}
+  \item \textbf{Implement single-sample calibration for the rank mean.} The whole of Stage 1 rests on it and it is empty.
+\end{enumerate}
+
+\vspace{3pt}
+{\color{RuleLight}\small\textbf{Status of this document:} it is a \textbf{record} of three days of pre-research, not a results report. Most of its numbers come from an \textbf{exploratory} test set already spent on decisions. Both ``structure predicts activation'' and ``cross-engine agreement as signal'' have published precedents, so \S4.D states where others' work ends and ours begins.}
 
 \begin{figure}[H]
   \centering
@@ -47,7 +95,7 @@ Every section below is written to stand on its own: you do not need to memorize 
   \textbf{CDR3$\alpha,\beta$} & Hypervariable TCR loops forming the primary contact zone over the central peptide bulge. \\
   \textbf{Catch vs. Slip Bond} & Tensile pN load stabilizes true agonist lifetimes (\textit{catch}) while detaching non-agonists (\textit{slip}). \\
   \textbf{Within-HLA / 6-Far} & Hard negative controls sharing the exact HLA allele, plus 6 unseen non-$A^*02$ target peptides (\texttt{6-Far}). \\
-  \textbf{Sections 1–4} & Sec 1: Biology \& Tasks · Sec 2: Experiments \& IMMREP25 · Sec 3: Biophysics, MD \& Playbook · Sec 4: References. \\
+  \textbf{Sections 1–5} & Sec 1: Biology, Tasks \& the two datasets · Sec 2: Experiments, IMMREP25 \& \textbf{the rejection list} · Sec 3: Biophysics, MD \& draft playbook · Sec 4: References · Sec 5: \textbf{Follow-up audit --- what the average hid}. \\
 \end{tabularx}
 \end{graybox}
 
@@ -136,7 +184,7 @@ Literature and codebases report partial ROC area at $\text{FPR} \le 0.1$ on two 
 
 Arithmetically, because Stage-1 binding itself remains hard (around 0.62–0.71 AUROC on unseen peptides), a practical predictor for \texttt{CASP-DREAM TAP} cannot bypass Stage 1: it needs a \textbf{two-stage architecture} that scores both calibrated docking confidence and downstream mechanical resilience.
 
-\subsection{The Two Datasets Behind Every Number: \texttt{VDJdb} (Binding) and \texttt{IMMREP25} (Activation)}
+\subsection{The Two Datasets Behind Every Number: \texttt{VDJdb} and \texttt{IMMREP25} --- What Differs and What Does Not}
 \label{sec:datasets_en}
 The numbers in this report come from \textbf{two datasets of different character}. Reading them as one reverses the conclusion, so we separate them up front. An external review did in fact read \textbf{``\texttt{0.674} on eight unseen-peptide clusters of \texttt{IMMREP25}''}, whereas \texttt{0.674} is a \textbf{\texttt{VDJdb} binding-discrimination score} and the eight clusters are a structure of the \texttt{VDJdb} test split. \texttt{IMMREP25} has no eight-cluster structure at all.
 
@@ -148,7 +196,7 @@ The numbers in this report come from \textbf{two datasets of different character
     \toprule
     \textbf{Dimension} & \textbf{\texttt{VDJdb} 5K cohort (basis of \S2--\S5)} & \textbf{\texttt{IMMREP25} 10K cohort (being scaled now)} \\
     \midrule
-    \textbf{What the label measures} & \textbf{Binding / recognition} --- TCR--peptide pairs reported in the literature & \textbf{T-cell activation} --- organizers define labels as \textit{``observed to result in T cell activation''} \\
+    \textbf{What the label measures} & \textbf{Binding / recognition} --- TCR--peptide pairs reported in the literature & \textbf{Specificity} --- MIRA reads it off an \textit{activation} signal, but what the label establishes is ``is this TCR specific to this peptide'', and the value the competition collects is a \textbf{binding probability} (see the terminology box at the end of this section) \\
     \textbf{Basis of negatives} & \textbf{Assumption} --- absence of a record is treated as a negative & \textbf{Measurement} --- the MIRA assay observed no response \\
     \textbf{Difficulty of negatives} & Mixed \texttt{within-HLA} + \texttt{across-HLA} (test enriched 1:2 for \texttt{within}) & \textbf{Entirely \texttt{within-HLA}} (audited). No easy negatives exist \\
     \textbf{Size} & 5,000 complexes drawn from a 577,795-pair population (4,996 valid) & 10,000 rows = 1,000 positive / 9,000 negative \\
@@ -159,15 +207,112 @@ The numbers in this report come from \textbf{two datasets of different character
     \textbf{Current status} & Folded and analyzed; \textbf{spent} on decisions & 16 sealed peptides / 8,000 rows \textbf{currently folding}, unopened \\
     \bottomrule
   \end{tabularx}
-  \caption{Structural differences between the two datasets. The first two rows matter most: \textbf{\texttt{VDJdb} measures ``does it bind?'', \texttt{IMMREP25} measures ``does it fire?''}}
+  \caption{Structural differences between the two datasets. \textbf{The row that matters most is ``basis of negatives''}: both effectively ask ``is this pair specific?'', but \texttt{VDJdb}'s negatives are an \textbf{assumption} while \texttt{IMMREP25}'s are a \textbf{measurement}. For what the labels measure, see the terminology box at the end of this section.}
   \label{tab:datasets_en}
 \end{table}
 
 \textbf{\texttt{VDJdb} 5K cohort --- large, but its negatives are an assumption.} From 577,795 pairs (\texttt{VDJdb}, 2026-11-06) we stratified 5,000 complexes amenable to 3D modeling (4,996 valid = 3,139 train / 1,857 test). A \textbf{minimum Levenshtein distance of $\ge 5$} between the 183 training and 14 test peptides blocks peptide memorization, and the test split is enriched \textbf{1:2} with non-binding controls drawn from the same HLA. Its intrinsic limitation is that \textbf{negatives were never measured} --- ``absent from the literature'' is not ``does not bind''. And because the label is \textbf{binding/recognition}, every score obtained here (\texttt{0.674} included) is \textbf{not an activation score} (\S5.8).
 
-\textbf{\texttt{IMMREP25} 10K cohort --- smaller, but its label is the task.} The MIRA assay exposes each TCR$\beta$ clone to every peptide pool in the experiment simultaneously and calls a peptide positive only when the set of activated pools matches that peptide's unique occupancy pattern. A positive TCR is therefore a \textbf{tested negative against the other 19 peptides} --- the negatives are observations, not assumptions. Three cohort-specific biases are worth recording. (i) Because positivity requires a unique pool pattern, \textbf{cross-reactive TCRs are disqualified from being positives}, skewing the positive set toward mono-specific TCRs. (ii) ``No response'' means \textbf{below detection at that assay and concentration}, not absolute non-binding. (iii) \textbf{All 20 peptides are 9-mers}, which removes length as a confounder but also means this cohort cannot test length generalization at all --- a notable contrast with \S5.3, where peptide length emerged as a major confounder of docking quality.
+\textbf{\texttt{IMMREP25} 10K cohort --- smaller, but its negatives were measured.} The MIRA assay exposes each TCR$\beta$ clone to every peptide pool in the experiment simultaneously and calls a peptide positive only when the set of activated pools matches that peptide's unique occupancy pattern. A positive TCR is therefore a \textbf{tested negative against the other 19 peptides} --- the negatives are observations, not assumptions. Three cohort-specific biases are worth recording. (i) Because positivity requires a unique pool pattern, \textbf{cross-reactive TCRs are disqualified from being positives}, skewing the positive set toward mono-specific TCRs. (ii) ``No response'' means \textbf{below detection at that assay and concentration}, not absolute non-binding. (iii) \textbf{All 20 peptides are 9-mers}, which removes length as a confounder but also means this cohort cannot test length generalization at all --- a notable contrast with \S5.3, where peptide length emerged as a major confounder of docking quality.
 
 \textbf{The two cohorts are independent (audited).} They share \textbf{0 peptides}, \textbf{0 TCRs} ($\alpha\beta$ pairs) and \textbf{0 TCR--peptide pairs}; 28 cases share a \texttt{CDR3}$\beta$ sequence only. The minimum edit distance between the 20 \texttt{IMMREP25} peptides and the \texttt{VDJdb} training peptides is \textbf{4} (for \texttt{GEVLACYAL} and \texttt{ILMHATYFL}); all others are 5 or more. Reproduce with \texttt{python3 -I src/m38\_immrep25\_cohort\_audit.py}.
+
+\paragraph{What the data actually looks like.} The difference between the two cohorts is \textbf{already visible in their column lists.}
+
+\textbf{\texttt{IMMREP25} raw release (\texttt{immrep2025\_for\_release.tsv}) --- 19 columns, 10,000 rows.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.9cm} p{3.0cm} X}
+    \toprule
+    \textbf{Column} & \textbf{Example value} & \textbf{What it is} \\
+    \midrule
+    \texttt{tcra\_bioIdentity} & \texttt{CAVGAGNNAGNMLTF} \texttt{+TCRAV08-03} \texttt{+TCRAJ39-01} & Adaptive-format identifier: \texttt{CDR3 + V gene + J gene} joined into one key \\
+    \texttt{tcra\_cdr1/2/3} & \texttt{YGATPY} / \texttt{YFSGDTLV} / \texttt{CAVGAGNNAGNMLTF} & All three loop sequences. \textbf{Because CDR1 and CDR2 are given}, interface residues can be selected without separate annotation \\
+    \texttt{tcra\_v} / \texttt{tcra\_j} & \texttt{TCRAV08-03} / \texttt{TCRAJ39-01} & V and J gene calls \\
+    \texttt{tcra\_trimmed} & 104--119 aa sequence & \textbf{Variable domain only.} Provided by the organizers to be fed straight into a structure predictor \\
+    \texttt{tcrb\_*} (7 columns) & --- & The same seven fields for the $\beta$ chain \\
+    \texttt{peptide} & \texttt{MENWSALEL} & 9-mer antigen \\
+    \texttt{hla} & \texttt{B*40:01} & Presenting allele (only \texttt{A*02:01} or \texttt{B*40:01}) \\
+    \texttt{hla\_sequence} & 362--365 aa & Full-length HLA sequence \\
+    \texttt{hla\_trimmed} & \textbf{exactly 175 aa} & The $\alpha1$--$\alpha2$ groove only. \textbf{This is the origin of our ``175 aa HLA MSA'' Boltz-2 setting} \\
+    \texttt{label} & \texttt{1} / \texttt{0} & Whether activation was observed \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\texttt{IMMREP25} raw columns. Note \textbf{the absence of any column describing the negatives} --- negatives were measured rather than constructed, so there is nothing to describe.}
+  \label{tab:immrep_cols_en}
+\end{table}
+
+To see the structure directly, pull \textbf{the ten rows of a single TCR}. These are the actual rows for the first TCR (\texttt{CAVGAGNNAGNMLTF} / \texttt{CASSLALLEGLGDTEAFF}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{l l c | l l c}
+    \toprule
+    \texttt{peptide} & \texttt{hla} & \texttt{label} & \texttt{peptide} & \texttt{hla} & \texttt{label} \\
+    \midrule
+    \textbf{ILMHATYFL} & A*02:01 & \textbf{1} & FLDCKSYIL & A*02:01 & 0 \\
+    MTDYDYLEV & A*02:01 & 0 & YLFNADIWI & A*02:01 & 0 \\
+    SQFNWTIYL & A*02:01 & 0 & YMFYDGYDV & A*02:01 & 0 \\
+    TVYPYGTSL & A*02:01 & 0 & KLYPFLWFA & A*02:01 & 0 \\
+    HLDDYPYLM & A*02:01 & 0 & ILHTHVPEV & A*02:01 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The block structure of \texttt{IMMREP25} (real rows). One TCR is measured against all ten peptides of its HLA, giving \textbf{1 positive + 9 negatives}. Since the HLA is identical throughout, \textbf{easy \texttt{across-HLA} negatives cannot exist by construction.}}
+  \label{tab:immrep_block_en}
+\end{table}
+
+\textbf{\texttt{VDJdb} \texttt{cplx\_5k} cohort (\texttt{data/structures/cplx\_5k/index.csv}) --- 22 columns, 5,000 rows.} It has more columns precisely because \textbf{we built the negatives ourselves and have to record how.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.5cm} p{3.0cm} X}
+    \toprule
+    \textbf{Column} & \textbf{Example value} & \textbf{What it is} \\
+    \midrule
+    \texttt{complex\_id} & \texttt{C5\_00210} & Complex ID; the join key for folding outputs and feature tables \\
+    \texttt{clone\_id} & \texttt{CX6d4f1d53\dots} & Source TCR clone ID \\
+    \texttt{peptide} / \texttt{hla} & \texttt{GILGFVFTL} / \texttt{HLA-A*02:01} & Antigen and presenting allele \\
+    \texttt{pep\_cluster} & \texttt{GILGFVFTL} & \textbf{Peptide cluster.} Collapses near-variants (the seven \texttt{NLV*} forms, etc.) into one group --- \textbf{the ``8-cluster'' metric comes from this column} \\
+    \texttt{label} & \texttt{1} / \texttt{0} & Binding / recognition \\
+    \texttt{neg\_type} & \texttt{pos} / \texttt{within} / \texttt{across} & \textbf{The key column of this cohort} (explained below) \\
+    \texttt{split} / \texttt{cv\_fold} & \texttt{test} / \texttt{-1} & Train/test split and 5-fold CV index (\texttt{-1} for test) \\
+    \texttt{cdr3a} / \texttt{cdr3b} & \texttt{CALQGSQGNLIF} & CDR3 loop sequences \\
+    \texttt{va} / \texttt{vb} & \texttt{TRAV26-2*01} & V genes \\
+    \texttt{a\_seq} / \texttt{b\_seq} & Variable domain sequences & Folding input \\
+    \texttt{mhc\_seq} & \textbf{exactly 182 aa} & HLA sequence (a \textbf{different trimming rule} from \texttt{IMMREP25}'s 175 aa) \\
+    \texttt{a\_cdr3\_start/end}, \texttt{b\_cdr3\_start/end} & \texttt{98} / \texttt{110} & \textbf{CDR3 offsets within the sequence}, used to select only CDR3 atoms when extracting interface features \\
+    \texttt{n\_res} & 405--445 & Total residue count of the four-chain complex \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\texttt{VDJdb} \texttt{cplx\_5k} cohort columns.}
+  \label{tab:vdjdb_cols_en}
+\end{table}
+
+\textbf{\texttt{neg\_type} is what ``negatives are an assumption'' actually means.} The construction rule (\texttt{src/build\_dataset.py}) is this: start from a known positive pair and \textbf{keep the TCR while swapping the peptide}. If the substituted peptide is presented by \textbf{the same HLA} the row is \texttt{within}; if by \textbf{a different HLA}, \texttt{across} (collisions with known positives are discarded). So the TCR in a negative row is real and the peptide is real, but \textbf{nobody ever measured that this pair fails to bind.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\textwidth}{l l l c l X}
+    \toprule
+    \texttt{complex\_id} & \texttt{peptide} & \texttt{hla} & \texttt{label} & \texttt{neg\_type} & \textbf{Meaning} \\
+    \midrule
+    \texttt{C5\_00210} & GILGFVFTL & A*02:01 & 1 & \texttt{pos} & A real pair reported in the literature \\
+    \texttt{C5\_00275} & GILGFVFTL & A*02:01 & 0 & \texttt{within} & This TCR's true target is \textbf{another peptide on the same HLA} --- a hard negative \\
+    \texttt{C5\_00405} & GILGFVFTL & A*02:01 & 0 & \texttt{across} & This TCR's true target is \textbf{a peptide on a different HLA} --- an easy negative \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Three real rows of the \texttt{VDJdb} cohort. The 1,858 test rows break down as \texttt{pos} 609 / \texttt{within} 1,039 / \texttt{across} 210 --- the result of \textbf{enriching hard negatives 1:2}. \texttt{IMMREP25} contains no row corresponding to \texttt{across} at all.}
+  \label{tab:vdjdb_rows_en}
+\end{table}
 
 \begin{graybox}{Which Number Belongs To Which Dataset (Check Before Quoting)}
 \small
@@ -177,13 +322,36 @@ The numbers in this report come from \textbf{two datasets of different character
   \midrule
   \texttt{0.674} (8-cluster) & \texttt{VDJdb} & \textbf{Binding} discrimination. The test set informed several decisions, so this is \textbf{exploratory} \\
   \texttt{0.636} (\texttt{6-Far}) & \texttt{VDJdb} & Six non-$A^*02$ unseen targets. Also binding \\
-  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & Pilot score over \textbf{4 peptides} (1,000 rows). Those 4 were used to pick the MSA recipe and are \textbf{spent} \\
+  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & Macro AUROC over the \textbf{4}-peptide pilot (1,000 rows) --- \textbf{the first is single-engine \texttt{PT2}, the second is the 3-engine stack}. On the official metric (McClish) it is single \textbf{0.559} vs 3-engine \textbf{0.553}. Those 4 peptides were used to pick the MSA recipe and are \textbf{spent} \\
   14 sealed peptides & \texttt{IMMREP25} & \textbf{Unopened.} To be scored exactly once against pre-registered gates (\texttt{docs/08\_immrep25\_protocol.md}) \\
   \texttt{0.601} & \texttt{IMMREP25} & \textbf{External} baseline --- winner of the 2025 public round (18 private peptides) \\
 \end{tabularx}
 \end{graybox}
 
-\textbf{Correction to an earlier statement.} Table \ref{tab:comp_diff} describes \texttt{IMMREP25} as a \textbf{binding} task. On re-reading the organizers' documentation and the published paper, \textbf{its labels are T-cell activation}. \texttt{IMMREP25} is therefore not ``the easier Stage-1 problem'' but \textbf{a public benchmark that has already scored our exact question at smaller scale}. That is why the pre-registration document (\texttt{docs/08\_immrep25\_protocol.md}) moves the primary cohort to \texttt{IMMREP25}: it supplies an external baseline, its negatives are measured, and its label matches the task.
+\begin{graybox}{Terminology: Is \texttt{IMMREP25} ``Binding'' or ``Activation''? --- The Organizers Use Both}
+\small This genuinely causes confusion, because two official sources word it differently.
+\begin{itemize}
+  \item \textbf{Dataset documentation:} \textit{``The positive and negative labels $\dots$ correspond to TCR-pMHC combinations observed to result in \textbf{T cell activation} (positive labels) and to not result in T cell activation (negative labels).''}
+  \item \textbf{Submission instructions:} \textit{``$\dots$ complete with \textbf{binding probability} predictions in a `Prediction' column indicating a probability between 0 and 1 that the peptide and TCR in a given row \textbf{will bind}.''}
+\end{itemize}
+\textbf{These do not contradict each other --- they name the instrument and the finding.} MIRA reads an \textbf{activation response} across peptide pools in order to establish a TCR's \textbf{specificity}. Activation is \textbf{how it is read}; what the label establishes is \textbf{``is this TCR specific to this peptide?''}
+
+\textbf{A consequence is that positives and negatives do not mean mirrored things --- this asymmetry is the point.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{0.95\textwidth}{p{3.1cm} X}
+  \toprule
+  \textbf{1,000 positives} & \textbf{``bound AND fired''}. Since activation is the detector, a positive label is a pair that actually switched a T cell on \\
+  \textbf{9,000 negatives} & \textbf{``did not fire''} --- that is all. Whether the cause was (a) never binding in the first place or (b) binding without triggering is \textbf{not distinguished} \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{So this cohort cannot test Stage 2 of our task.} A \texttt{6BJ3}-type dissociation (high affinity, no activation) is case (b), yet in this data it is recorded as \textbf{the same label-0 as case (a)}. Moreover the 9,000 negatives are mostly unrelated TCR--peptide combinations, so in practice nearly all of them are (a). What a model must actually separate here is therefore \textbf{``is this pair specific (does it bind)?''}, and the description of \texttt{IMMREP25} as a \textbf{binding} task in Table \ref{tab:comp_diff_en} \textbf{stands}.
+
+\textbf{What remains genuinely better than \texttt{VDJdb}} is that the negatives are \textbf{measured rather than assumed}, and that \textbf{126 external submissions} are public. Those two things --- \textbf{not ``because the label is activation''} --- are why the pre-registration document (\texttt{docs/08\_immrep25\_protocol.md}) moves the primary cohort to \texttt{IMMREP25}. An earlier draft of this report stated that the labels ``are T-cell activation'' and ``match the task directly''; that claim is \textbf{withdrawn}.
+\end{graybox}
 
 \newpage
 
@@ -193,7 +361,7 @@ The numbers in this report come from \textbf{two datasets of different character
 \begin{takeawaybox}{Section 2 Key Takeaway (3 Lines)}
 \textbf{(1)} On a strict 5K VDJdb 3D benchmark, apparent success of sequence/scaffold models traces directly to \textbf{three hidden traps}: cross-HLA mixing, CDR3$\alpha$ length shortcuts, and pretrained peptide leakage.
 \textbf{(2)} Stripping scaffolds and combining \textbf{clean interface physics + 5-seed geometry + 5 MD-asymmetry descriptors (\texttt{M32b})} lifts unseen 8-cluster AUROC to \textbf{0.615} (\texttt{6-Far} \textbf{0.611}, retaining \textbf{0.609} / \textbf{0.610} after length residualization).
-\textbf{(3)} Our 100-pair 4-way audit proves that giving full MSA to \textbf{Boltz-2} worsens saturation (\textbf{0.451}, stack \textbf{0.512}), whereas \textbf{AF3 + GPU MMseqs2 (3m 08s)} recovers calibrated confidence; extending this to \textbf{Protenix-v2} in a 36-hour sprint lifted the \textbf{three-engine equal-weight rank mean to 8-cluster 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)} with \textbf{zero trained fusion parameters}.
+\textbf{(3)} In our 100-pair 4-way audit, giving full MSA to \textbf{Boltz-2} worsened saturation (\textbf{0.451}, stack \textbf{0.512}) while \textbf{AF3 + GPU MMseqs2 (3m 08s)} produced a more spread-out confidence distribution; extending this to \textbf{Protenix-v2} in a 36-hour sprint raised the \textbf{three-engine equal-weight rank mean to 8-cluster 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)} with \textbf{zero trained fusion parameters}. The same gain did \textbf{not} reproduce on the \texttt{IMMREP25} pilot (\S\ref{sec:threeengine_en}).
 \end{takeawaybox}
 
 \subsection{Benchmark Discipline \& Three Traps That Fool Structure Predictors}
@@ -297,8 +465,8 @@ Comparing our internal findings against the newly released \texttt{IMMREP25} res
   \item \textbf{\texttt{TCRdock} (Bradley, 2023) \& \texttt{TCRmodel2} (Yin et al., 2023):} Introduce canonical TCR–pMHC docking frames and specialized templates to eliminate gross AF placement errors and turn interface PAE directly into a discriminative scoring axis.
 \end{itemize}
 
-\subsection{Our Key Discovery: Boltz-2 Confidence Saturation vs. 5-Seed Geometry Rescue}
-When we ported all 206 \texttt{TAPAS} interface and confidence features onto our 5,000 \textbf{Boltz-2} structures under strict leakage-free validation (\texttt{M31b}), a stark predictor gap appeared:
+\subsection{What We Observed In Our Cohort: Boltz-2 Confidence Saturation and 5-Seed Geometry}
+When we ported all 206 \texttt{TAPAS} interface and confidence features onto our 5,000 \textbf{Boltz-2} structures under strict leakage-free validation (\texttt{M31b}), what emerged was that \textbf{confidence heads behave very differently between predictors}. What follows is measured on the \texttt{cplx\_5k} cohort and is not a statement we can make about Boltz-2 in general:
 
 \begin{figure}[H]
   \centering
@@ -309,7 +477,7 @@ When we ported all 206 \texttt{TAPAS} interface and confidence features onto our
 \begin{enumerate}
   \item \textbf{Boltz-2 Overpredicts Interface Confidence:} Even non-binding within-HLA decoys receive median \texttt{avgipae} $= 0.9913$, mean \texttt{pDockQ2\_pMHC} $= 0.8301$, and 10th–90th percentile \texttt{confident\_frac} $= 1.000$. Because the confidence head is saturated, best-seed \texttt{TAPAS\_Conf4} scores \textbf{0.499}.
   \item \textbf{Five-Seed Extremal Geometry Breaks the Tie:} Selecting worst-case geometry across five seeds—especially \texttt{min\_tcr\_over\_peptide\_angle\_proxy} and \texttt{min\_cdr3\_pep\_contacts\_5a}—recovers signal to 0.595 alone and reaches \textbf{0.613} (Raw $\text{AUC}_{0.1}$ \textbf{0.154}, up +17–19\% over \texttt{M30}/\texttt{M29b}) when fused into \texttt{M31}.
-  \item \textbf{Validated Cross-Engine Upside (100-Pair Pilot):} Crucially, \texttt{M31/M32b} achieves 0.615 \textit{without} usable confidence scores. Our new 100-pair 4-way experiment (Section \ref{sec:fourway_en}) directly proves that \textbf{AlphaFold 3 + GPU MMseqs2} restores calibrated binding confidence and immediately stacks cleanly with \texttt{Boltz-2 M32b} (\textbf{0.610}).
+  \item \textbf{First Check On Swapping Predictors (100-Pair Pilot):} Note that \texttt{M31/M32b} reaches 0.615 \textit{without} usable confidence scores. In the 100-pair 4-way experiment (Section \ref{sec:fourway_en}), \textbf{AlphaFold 3 + GPU MMseqs2} gave a more spread-out confidence distribution and mixing it with \texttt{Boltz-2 M32b} produced \textbf{0.610}. With $n = 100$ over four peptides, treat that figure as a direction rather than a measurement.
 \end{enumerate}
 
 \subsection{New Empirical Proof: 4-Way Cofolding and MSA Benchmark \& 6-Way PyMOL Comparison}
@@ -360,7 +528,7 @@ Four concrete engineering rules follow directly from this benchmark:
 
 \subsection{The 36-Hour Sprint: Locking In Three-Engine Consensus and Rejecting Supervised Fusion}
 \label{sec:threeengine_en}
-Immediately after the 100-pair pilot showed that mixing engines helps, we added \textbf{Protenix-v2 (464M)} as a third engine and scaled to the full \textbf{1,857} unseen test pairs and \textbf{3,139} training pairs (Figure \ref{fig:threeengine_en}). Two sentences summarize the result: \textbf{adding engines was more than ten times as efficient as adding features, and the less we trained their combination, the better it performed.}
+Immediately after the 100-pair pilot showed that mixing engines helps, we added \textbf{Protenix-v2 (464M)} as a third engine and scaled to the full \textbf{1,857} unseen test pairs and \textbf{3,139} training pairs (Figure \ref{fig:threeengine_en}). On the same test set, three weeks of feature work from \texttt{M30} to \texttt{M32b} was worth $+0.005$, whereas 18 hours spent adding two engines was worth $+0.047$. And \textbf{training the combination performed worse than simply averaging it.} Both observations are confined to this cohort, and as (3) below shows, they did not simply repeat elsewhere.
 
 \begin{figure}[H]
   \centering
@@ -369,7 +537,7 @@ Immediately after the 100-pair pilot showed that mixing engines helps, we added 
   \label{fig:threeengine_en}
 \end{figure}
 
-\textbf{(1) Each engine is strongest on a different axis.} Compared on the identical cohort, the winner changes with the metric (Table \ref{tab:threeengine_en}). Only \texttt{Boltz-2} holds up on fully unseen targets (\texttt{6-Far} 0.611); \texttt{AF3} has by far the lowest shortcut dependence (\texttt{shortcut\_gap} 0.009) and the best top-10\% enrichment (Raw $\text{AUC}_{0.1}$ 0.194); \texttt{Protenix-v2} is the cheapest and leads on 8-cluster alone (0.627). On the independent \texttt{IMMREP25} cohort, the \texttt{HLDD} epitope is captured only by \texttt{Boltz-2} (0.591 vs. 0.495--0.517), whereas \texttt{GILGFVFTL} is captured by \texttt{AF3} (0.893) and \texttt{PT2} (0.967). \textbf{They fail on different complexes, which is exactly why combining them works.}
+\textbf{(1) Each engine is strongest on a different axis.} Compared on the identical cohort, the winner changes with the metric (Table \ref{tab:threeengine_en}). Only \texttt{Boltz-2} holds up on fully unseen targets (\texttt{6-Far} 0.611); \texttt{AF3} has by far the lowest shortcut dependence (\texttt{shortcut\_gap} 0.009) and the best top-10\% enrichment (Raw $\text{AUC}_{0.1}$ 0.194); \texttt{Protenix-v2} is the cheapest and leads on 8-cluster alone (0.627). On the independent \texttt{IMMREP25} cohort, the \texttt{HLDD} epitope is captured only by \texttt{Boltz-2} (0.591 vs. 0.495--0.517), whereas \texttt{GILGFVFTL} is captured by \texttt{AF3} (0.893) and \texttt{PT2} (0.967). \textbf{They go wrong on different complexes}, which is our current reading of why combining them helps --- though as (3) below shows, not always.
 
 \begin{table}[H]
   \centering
@@ -397,21 +565,153 @@ Immediately after the 100-pair pilot showed that mixing engines helps, we added 
 Engine confidence scores live on \textbf{a different scale for every antigen}. Rank conversion erases that scale; supervised learning \textbf{memorizes the scale of the training peptides} (\texttt{pt2\_mean\_iptm} correlates with peptide length at $|r| = 0.255$). Consequently the \textbf{model ranked first by training CV produced the worst \texttt{6-Far} (0.577) on test}, and the same inversion recurred \textbf{three times} — \texttt{ESM-2} (CV 0.716 / test 0.595), \texttt{151d}, and \texttt{167d}. $\Rightarrow$ \textbf{Never select models on CV; select on pre-registered gates plus a peptide-cluster-disjoint holdout.}
 \end{strategybox}
 
-\textbf{(3) It replicated on an independent cohort.} The same conclusion held on a \textbf{1,000-pair} pilot over four \texttt{IMMREP25} epitopes ($2\times A^*02{:}01$ + $2\times B^*40{:}01$), unrelated to VDJdb. Cofolding with MSA (\texttt{AF3+MMseqs2} 0.573, \texttt{PT2+MMseqs2} 0.581) beat MSA-free \texttt{TAPAS} (0.533), and \textbf{top-10\% enrichment nearly tripled, from Raw $\text{AUC}_{0.1}$ 0.056 to 0.163}.
+\textbf{(3) On an independent cohort, only \emph{half} of it replicated.} We put both claims to a \textbf{1,000-pair} pilot over four \texttt{IMMREP25} epitopes ($2\times A^*02{:}01$ + $2\times B^*40{:}01$) that do not overlap VDJdb.
+
+\begin{center}
+\small
+\begin{tabularx}{0.97\textwidth}{p{5.9cm} c X}
+  \toprule
+  \textbf{Claim from \texttt{VDJdb}} & \textbf{Pilot} & \textbf{What was measured (McClish $\text{AUC}_{0.1}$)} \\
+  \midrule
+  Cofolding with MSA beats the MSA-free setting & \textbf{Replicated} & \texttt{AF3+MMseqs2} 0.573 · \texttt{PT2+MMseqs2} 0.581 vs. MSA-free \texttt{TAPAS} 0.533. Top-10\% enrichment (Raw $\text{AUC}_{0.1}$) 0.056 $\rightarrow$ 0.163. \\
+  Combining engines beats a single engine & \textbf{Did not} & \texttt{AF3} alone \textbf{0.559} · \texttt{PT2} alone \textbf{0.559} · two engines 0.556 · \textbf{three engines 0.553}. The $+0.047$ seen on VDJdb is $-0.006$ here. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The two cohorts differ in labels, HLA composition and peptide length distribution, so \textbf{neither can be declared right at this point}. Treat the multi-engine gain as \textbf{a hypothesis to be re-measured per cohort} rather than an established property, and test it in the competition through a pre-registered secondary gate (see the ``open'' items in \S\ref{sec:donotretry_en}).
 
 \begin{graybox}{Interpretation Limits (Required Team Context)}
 \small The 1,857-pair test set has already informed several experimental decisions, so these comparisons are \textbf{exploratory} rather than an untouched confirmatory validation. Bootstrap intervals resample only eight clusters and are not adjusted for multiple comparisons. The rank mean also uses \textbf{the distribution of the whole prediction batch}: if the competition requires per-sample submission, a fixed reference distribution or separate calibration is needed (\textbf{not yet implemented; top priority}). Reproduce with \texttt{bash src/run\_final\_3engine.sh} $\rightarrow$ \texttt{src/finalize\_3engine\_report.py}; input hashes and leakage audits live in \texttt{runs/final\_3engine/}.
 \end{graybox}
 
+\subsection{What We Will Not Retry --- 17 Rejections and Why}
+\label{sec:donotretry_en}
+
+Below are the things we \textbf{actually ran and set aside}. So that a colleague does not spend time running them again, each entry records \textbf{what we expected, what came out, why we judged it that way, and what conditions would make it worth another look}.
+
+\begin{graybox}{How To Read These Tables --- Important}
+\small What is written here is \textbf{``it did not work in our cohort, with our settings''}, not \textbf{``the method is wrong''}. Most verdicts rest on $n = 1{,}857$ (eight peptide clusters) or a $n = 100$ pilot, and that test set has already been spent on decisions --- it is \textbf{not a confirmatory holdout} (see the end of \S\ref{sec:threeengine_en}). ``We will not retry this'' is therefore \textbf{a priority call about where to spend limited time}, not a final verdict. The retry-condition column marks that boundary.
+\end{graybox}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.4cm} p{3.5cm} X}
+    \toprule
+    \textbf{A. Inputs \& representations (8)} & \textbf{Measured (unseen peptides)} & \textbf{Why / retry condition} \\
+    \midrule
+    Sequence-only fine-tuning: \texttt{NetTCR-2.2} · \texttt{ERGO-II} · \texttt{ESM-2}
+      & Seen CV 0.939--0.995 $\rightarrow$ 8-Cl \textbf{0.471--0.523}, 6-Far 0.464--0.517
+      & The apparent 0.633--0.756 from public weights came from test peptides already present in the pretraining corpus. Cut at edit distance $\ge 4$ and it is random. \textit{Retry when:} a new sequence model appears whose authors themselves controlled unseen-peptide separation. \\
+    Background scaffold, 156d (TCR constant domains · HLA frame)
+      & CV \textbf{0.700} $\rightarrow$ test \textbf{0.502}
+      & V genes (TRAV/TRBV) and experimental batches cluster per peptide, so the model memorizes ``which pairing was common in training''. The cause is the data-collection structure, leaving nothing to fix on the model side. \textit{Retry when:} never. \\
+    GNN + Atchley residue factors (\texttt{M25})
+      & \textbf{0.463}
+      & The moment residues carry amino-acid identity it reverts to sequence memorization. \textit{Retry when:} identity is withheld and the sample count grows well beyond 3,139 pairs. \\
+    Identity-free pure-physics GNN
+      & \textbf{0.464}
+      & The opposite failure: underfitting at 3,139 pairs. The two failures are opposite ends of one axis, with no midpoint at our current sample size. \textit{Retry when:} same as above. \\
+    Unbound-vs-bound pMHC delta (\texttt{M24})
+      & 8-Cl 0.611 $\rightarrow$ \textbf{0.597}
+      & Costs an extra folding run for the unbound pMHC and lowers the score. \textit{Retry when:} on activation labels it may behave differently (presentation-failure signal). \\
+    Orthogonal dynamics · NMA extension (\texttt{M32})
+      & CV 0.658 $\rightarrow$ 6-Far \textbf{0.536}
+      & The classic inversion: CV up, unseen targets down. (What survives in \texttt{M32b} is not NMA as a whole but only the 5 MD-asymmetry descriptors.) \\
+    Peptide \texttt{ESM-2} (\texttt{Full24})
+      & \texttt{shortcut\_gap} $\mathbf{-0.079}$
+      & The score rises but shortcut dependence rises with it --- fails gate 2 (length / V-gene control). \\
+    TCR-only \texttt{ESM\_TCR16} (TabPFN)
+      & 14p 0.664 / 6-Far \textbf{0.586}, CV 0.716 $\rightarrow$ test 0.595
+      & Good only across all 14 peptides, down on unseen targets. \textbf{Demoted rather than dropped} --- out of the production scorer, retained as a gate diagnostic. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Rejection list A --- feature and representation families. All figures are on the \texttt{VDJdb} \texttt{cplx\_5k} unseen-peptide test ($n = 1{,}857$).}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.4cm} p{3.5cm} X}
+    \toprule
+    \textbf{B. Folding \& MSA regimes (3)} & \textbf{Measured ($n = 100$ pilot)} & \textbf{Why / retry condition} \\
+    \midrule
+    \texttt{Boltz-2} + full \texttt{MMseqs2} MSA
+      & 4p \textbf{0.451}, stack 0.512; \texttt{pDockQ2} median 0.818/0.842 $\rightarrow$ \textbf{0.863/0.871}
+      & The deeper the MSA, the more confidence rises \textit{on the negatives too}, compressing the positive--negative margin further. \texttt{RLRAEAQVK} inverts to 0.140--0.353. \textbf{Keep Boltz-2 in HLA-only mode.} \textit{Retry when:} with $n = 100$ this could be revisited on another cohort, but at low priority. \\
+    \texttt{AF3} + \texttt{Jackhmmer} + templates
+      & 4p \textbf{0.508} (\texttt{\_residLen} 0.498), \textbf{7.5\% of positives undocked}, 196 chains in \textbf{2.5 h}
+      & 50$\times$ slower than MMseqs2 (3m 08s) and scoring lower. \textit{However} we \textbf{never separated} whether the undocking came from template selection or MSA depth. \textit{Retry when:} running a templates-off, Jackhmmer-MSA-only arm to isolate the cause. \\
+    \texttt{AF3} without MSA (\texttt{AF3$-$MSA})
+      & TCR fold collapses, $\Delta\text{CDR3} = 17.7\text{--}57.1$\,\AA{}, \texttt{pDockQ2} 0.005--0.010
+      & Without an MSA the chains themselves do not fold, well before complex placement. \textit{Retry when:} never (single-sequence mode is unsuited to this system). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Rejection list B --- folding engines and how the MSA is supplied. All compared on the same \texttt{vdjdb\_af3\_100} cohort (4 peptides, 40 Pos / 60 Within-HLA Neg).}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.4cm} p{3.5cm} X}
+    \toprule
+    \textbf{C. Score fusion \& post-processing (4)} & \textbf{Measured} & \textbf{Why / retry condition} \\
+    \midrule
+    Supervised multi-engine fusion \texttt{M33} (5 model families)
+      & best \textbf{0.656} vs. equal-weight \textbf{0.674}; paired bootstrap $-0.018$ \texttt{[-0.039, +0.007]}; AF3-only $-0.100 \sim -0.121$
+      & Engine confidence lives on a different scale per antigen; rank conversion erases the scale while supervision \textbf{memorizes the training peptides' scale} (\texttt{pt2\_mean\_iptm} length correlation $|r| = 0.255$). \S5.4 adds a second reason --- with engine correlations of 0.045--0.307 we had been \textbf{teaching a selector to choose when there is nothing to choose}. \textit{Retry when:} never (weight and selector learning is discontinued). \\
+    Non-linear heads alone (on top of \texttt{M31})
+      & gain \textbf{0}
+      & No improvement over linear + TopPush. Reads as the signal being \textbf{insufficient} rather than non-linear. \\
+    Cross-engine disagreement as an uncertainty signal
+      & alone AUROC \textbf{0.508--0.517}, stack non-monotone across disagreement quartiles
+      & All three normalizations (global, within-peptide, within-cluster) sit at random. \textbf{Do not confuse this with \texttt{enFoldX}-style \textit{within-seed} variance} --- what is rejected here is \textit{between-engine} variance. \textit{Retry when:} never (it cost nothing, so we have already seen all of it). \\
+    Per-cluster engine selector
+      & oracle with perfect foresight \textbf{0.654} < equal-weight stack \textbf{0.668}
+      & \textbf{Even knowing in advance} which engine will win does worse than the plain average. The benefit of consensus is \textbf{variance reduction}, not picking the good engine. \textit{Retry when:} never. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Rejection list C --- how to combine the three engines' scores. Sources: \texttt{results/M33\_final\_comparison.csv}, \texttt{src/m37\_blindspot\_audit.py}.}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.4cm} p{3.5cm} X}
+    \toprule
+    \textbf{D. Explanatory hypotheses (2)} & \textbf{Measured} & \textbf{Why / what remains} \\
+    \midrule
+    ``The \texttt{A*03/A*11} tray (allele) is itself the problem''
+      & allele contributes $R^2$ loss \textbf{0.0001} in the antigen-weighted OLS
+      & The length-fixed 9-mer $2\times2$ is the direct evidence --- an A3 antigen whose C-terminus is not K/R (\texttt{RIAAWMATY}, \texttt{ipTM} 0.498) assembles just like non-A3 (0.488). \textbf{What is established is only ``not the allele itself''}; ``because of the anchor'' is likewise unsettled, resting on a single antigen. \\
+    ``Predictors do well on complexes they have seen a lot of'' (STCRDab coverage)
+      & \texttt{GILGFVFTL} has 9 structures (joint first) · the other 7 test antigens have \textbf{none}
+      & Explains the single top score but not the \texttt{A3} gap --- \texttt{LTDEMIAQY} (0.828) and \texttt{RAKFKQLL} (0.794) have zero coverage and still score well. \textit{Partially rejected.} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Rejection list D --- explanations eliminated in the \S5 hypothesis contest.}
+\end{table}
+
+\begin{trapbox}{Left \textbf{Open} Rather Than Rejected --- Read Before Touching}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{The multi-engine consensus producing no gain on \texttt{IMMREP25}.} \texttt{VDJdb} $+0.047$ vs. pilot $-0.006$ (three engines 0.553 < single 0.559). The cohorts differ, so \textbf{neither side has been rejected}. Test it in the competition through a pre-registered secondary gate. \textit{Until that gate, do not start bolting on further engines.}
+  \item \textbf{Single-sample calibration of the rank mean.} A rank mean uses \textbf{the distribution of the whole batch}. Under per-sample submission it needs a fixed reference distribution or separate calibration, and that is \textbf{not implemented}. All of Stage 1 rests on this, so it is the top priority.
+  \item \textbf{Structural construct mismatch.} \texttt{cplx\_5k} uses a 182\,aa MHC, \texttt{IMMREP25} a 175\,aa one, and the TCR trimming differs too. The effect of applying \texttt{M32b}, trained at 182\,aa, directly to 175\,aa complexes has \textbf{never been measured}.
+  \item \textbf{The \texttt{inverse folding} family (\texttt{HERMES}/\texttt{ProteinMPNN}).} Our features are only of three kinds --- predictor confidence, interface geometry, classical physics --- and this fourth kind has \textbf{never been tried}. It reuses the 25,000 structures already folded, so no new folding is required. Given \S5.2, though, we do not expect it to close the \texttt{A3} blind spot. \\[2pt]
+  \end{enumerate}
+\textbf{And one line that runs through the whole list:} at least \textbf{5} of the 17 (sequence-only · scaffold 156d · \texttt{M32} orthogonal dynamics · \texttt{ESM\_TCR16} · \texttt{M33} fusion) share the same shape --- ``\textbf{training CV went up while the unseen test went down}''. \textbf{Do not use CV to select models.}
+\end{trapbox}
+
 \newpage
 
 % ==================== SECTION 3 ====================
-\section{Accepted Biophysics, In-House SMD Insights \& Competition Strategy}
+\section{Accepted Biophysics, In-House SMD Insights \& Competition Response Plan}
 
 \begin{takeawaybox}{Section 3 Key Takeaway (3 Lines)}
 \textbf{(1)} Four biophysical pillars are consensus in TCR immunology: \textbf{catch bonds}, \textbf{$\beta$-chain FG-loop/V–C allostery}, \textbf{pMHC mechano-regulation}, and \textbf{affinity–potency uncoupling}.
 \textbf{(2)} Our explicit-solvent 10 ns GROMACS SMD on \texttt{6BJ3} reveals \textbf{asymmetric unbinding}: \textbf{TCR$\alpha$ peels off first} while \textbf{CDR3$\beta$ (\texttt{ARG94/96} $\leftrightarrow$ \texttt{GLU5/6/8}) acts as the final hinge}, with 53\% of work absorbed outside the direct interface.
-\textbf{(3)} Our recommended \textbf{2-Stage Competition Playbook} couples a \textbf{three-engine cofolding consensus (Boltz-2 + AF3 + Protenix-v2, equal-weight rank mean)} in Stage 1 with 5-seed physics, NMA, and $\alpha$/$\beta$-asymmetry load proxies trained via within-HLA difference ranking in Stage 2, under mandatory pre-registered gates.
+\textbf{(3)} Our \textbf{draft 2-stage playbook} couples a \textbf{cofolding consensus (Boltz-2 + AF3 + Protenix-v2, equal-weight rank mean)} in Stage 1 with 5-seed physics, NMA and $\alpha$/$\beta$-asymmetry load proxies trained via within-HLA difference ranking in Stage 2. The proposal we would keep whatever model is used is the discipline around it --- within-HLA difference training, length-residual auditing and pre-registered gates. \textbf{Stage 2 itself remains an unvalidated design}, never tested against activation labels.
 \end{takeawaybox}
 
 \subsection{Four Biophysical Principles Accepted as Consensus}
@@ -457,18 +757,19 @@ Three lessons from our MD trajectories directly guide ML feature design:
   \item \textbf{Methodological Rigor on Multi-Replica Runs:} Unrestrained 20 ns equilibration tilted \texttt{6BJ8} sideways ($z_0$ dropped $11.03\rightarrow 8.06\text{ nm}$ vs. $10.47\text{ nm}$ in \texttt{6BJ3}), lowering its apparent lever arm ($436\text{ pN}$, $388\text{ kJ/mol}$). Even so, \texttt{6BJ8}'s polar interface remained intact ($10\rightarrow 11$ Pep-TCR, $18\rightarrow 23$ MHC-TCR) across all $10\text{ ns}$. Subsequent MD runs will enforce flat-bottom membrane orientation restraints and measure \textbf{constant-force ($50\text{ / }200\text{ pN}$) lifetime distributions across 3 replicates}.
 \end{enumerate}
 
-\subsection{Two-Stage Competition Strategy \& Team Execution Roadmap}
-Synthesizing our 5K benchmarks, \texttt{IMMREP25} lessons, and MD mechanobiology produces the two-stage pipeline shown in Figure \ref{fig:strat_en}.
+\subsection{Two-Stage Competition Response Plan (Draft) \& Team Execution Roadmap}
+Synthesizing our 5K benchmarks, \texttt{IMMREP25} lessons and MD mechanobiology, we record \textbf{the most plausible two-stage architecture as of now} (Figure \ref{fig:strat_en}). This is a \textbf{starting point, not a settled plan} --- Stage 2 (the activation head) has never been validated against activation labels, and even Stage 1's multi-engine consensus did not reproduce its gain on the \texttt{IMMREP25} pilot (\S\ref{sec:threeengine_en}). Once competition data opens, \textbf{each stage has to be re-tested separately.}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_en.png}
-  \caption{\textbf{Recommended Two-Stage Architecture for CASP-DREAM TAP.} Stage 1 restores calibrated structural binding confidence via AlphaFold 3 / Protenix2; Stage 2 overlays 5-seed extremal geometry, physics energies, NMA hinge stiffness, and MD-inspired $\alpha/\beta$ load-asymmetry descriptors trained under within-HLA difference ranking.}
+  \caption{\textbf{Two-Stage Architecture Drafted for CASP-DREAM TAP.} Stage 1 restores calibrated structural binding confidence via AlphaFold 3 / Protenix2; Stage 2 overlays 5-seed extremal geometry, physics energies, NMA hinge stiffness, and MD-inspired $\alpha/\beta$ load-asymmetry descriptors trained under within-HLA difference ranking.}
+  \label{fig:strat_en}
 \end{figure}
 
 \begin{strategybox}{Immediate Parallel Workstreams for Teammates}
 \begin{enumerate}
-  \item \textbf{[Completed · Former Priority 1] Full 1,857-Pair Scale-Up \& \texttt{Protenix-v2} Cross-Check:} Done (\S\ref{sec:threeengine_en}). \texttt{AF3 + MMseqs2} and \texttt{Protenix-v2 + MMseqs2} now cover all 1,857 unseen test and 3,139 training pairs, locking in the \textbf{three-engine equal-weight consensus at 0.674}, and the 1,000-pair \texttt{IMMREP25} benchmark confirmed the advantage over \texttt{TAPAS} (0.533 $\rightarrow$ 0.581; Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). The jointly supervised \texttt{M33} model was \textbf{rejected at its gate and is not being pursued further}.
+  \item \textbf{[Completed · Former Priority 1] Full 1,857-Pair Scale-Up \& \texttt{Protenix-v2} Cross-Check:} Done (\S\ref{sec:threeengine_en}). \texttt{AF3 + MMseqs2} and \texttt{Protenix-v2 + MMseqs2} now cover all 1,857 unseen test and 3,139 training pairs, giving a \textbf{three-engine equal-weight consensus of 0.674 on \texttt{VDJdb} binding} (\textbf{exploratory}, since this is not an untouched holdout). On the 1,000-pair \texttt{IMMREP25} pilot, \textbf{MSA-equipped cofolding beat the MSA-free \texttt{TAPAS} setting} (Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). \textbf{However, in that pilot the three-engine consensus did not beat a single engine} --- on the official metric (McClish $\text{AUC}_{0.1}$), \texttt{AF3} alone \textbf{0.559} · \texttt{PT2} alone \textbf{0.559} · two engines 0.556 · \textbf{three engines 0.553}. The multi-engine gain obtained on \texttt{VDJdb} ($+0.047$) \textbf{did not reproduce here}, and that is what the pre-registered secondary gate is for. The jointly supervised \texttt{M33} model was \textbf{rejected at its gate and is not being pursued further}.
   \item \textbf{[New Priority 1 · Evaluation Team] Sealed Confirmatory Holdout and Single-Sample Calibration:} The 1,857-pair set has been spent on earlier decisions and can no longer support a confirmatory claim. The moment competition data opens, \textbf{carve out a cluster-disjoint holdout, seal it, and open it once} at the end. In parallel, implement \textbf{single-sample calibration} of the rank mean (a fixed reference distribution); this is currently missing and is fatal under per-sample submission formats.
   \item \textbf{[Structure Team] Multi-Seed \texttt{M31} Extraction on AF3/Protenix2:} Compute 5-seed \texttt{min}/\texttt{mean}/\texttt{std} of crossing angle, confident $5\text{\AA}$ contacts, $\Delta\text{SASA}$, H-bonds/salt bridges, and ENM/NMA V–C stiffening—never relying on single-snapshot confidence alone.
   \item \textbf{[Biophysics / MD Team] Fast Catch-Bond Surrogates:} Implement static-ensemble proxies inspired by our \texttt{6BJ3} MD—specifically $\alpha$-peel vs. $\beta$-hinge contact torque and virtual $10\text{ pN}$ tensile perturbation stiffness—calibrated on multi-replica constant-force MD benchmarks.

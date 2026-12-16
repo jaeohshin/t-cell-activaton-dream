@@ -128,7 +128,7 @@
     \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
     \bottomrule
   \end{tabularx}
-  \caption{지난 \texttt{IMMREP25}와 \texttt{CASP-DREAM TAP} 과제의 구조적 차이. \textbf{단, 이 표의 ``결합(Binding)'' 기술은 정정되었습니다} --- \texttt{IMMREP25}의 라벨은 실제로 T세포 활성화입니다(\S\ref{sec:datasets_kr}).}
+  \caption{지난 \texttt{IMMREP25}와 \texttt{CASP-DREAM TAP} 과제의 구조적 차이. \textbf{``결합(Binding)'' 기술의 근거와 주최측 문서의 용어 혼용}은 \S\ref{sec:datasets_kr}에서 풀어 설명합니다.}
   \label{tab:comp_diff}
 \end{table}
 
@@ -154,7 +154,7 @@
     \toprule
     \textbf{비교 항목} & \textbf{\texttt{VDJdb} 5K 코호트 (\S2--\S5의 기반)} & \textbf{\texttt{IMMREP25} 10K 코호트 (현재 확장 중)} \\
     \midrule
-    \textbf{라벨이 재는 것} & \textbf{결합 / 인식} --- 문헌에 보고된 TCR--펩타이드 짝 & \textbf{T세포 활성화} --- 주최측 정의가 \textit{``observed to result in T cell activation''} \\
+    \textbf{라벨이 재는 것} & \textbf{결합 / 인식} --- 문헌에 보고된 TCR--펩타이드 짝 & \textbf{특이성} --- 읽어낸 수단은 MIRA의 \textit{활성화} 신호지만, 확립하는 것은 ``이 TCR이 이 펩타이드에 특이적인가''이고 대회가 제출받는 값도 \textbf{결합 확률}입니다(아래 용어 정리) \\
     \textbf{음성의 근거} & \textbf{가정} --- 기록이 없으므로 음성으로 간주 & \textbf{측정} --- MIRA 어세이에서 반응 없음이 관측됨 \\
     \textbf{음성의 난이도} & \texttt{within-HLA} + \texttt{across-HLA} 혼합 (테스트는 \texttt{within} 1:2 집중 배치) & \textbf{전부 \texttt{within-HLA}} (감사로 확인). 쉬운 음성이 아예 없음 \\
     \textbf{규모} & 577,795쌍 모집단에서 추출한 5,000 복합체 (유효 4,996) & 10,000행 = 양성 1,000 / 음성 9,000 \\
@@ -171,9 +171,106 @@
 
 \textbf{\texttt{VDJdb} 5K 코호트 --- 규모는 크지만 음성이 가정입니다.} \texttt{VDJdb} 2026-11-06 기준 577,795쌍에서 3D 모델링이 가능한 5,000 복합체를 계층 추출했습니다(유효 4,996 = 학습 3,139 / 테스트 1,857). 학습 183종과 테스트 14종 사이에 \textbf{최소 Levenshtein 편집거리 $\ge 5$}를 강제해 펩타이드 암기를 차단했고, 테스트에는 같은 HLA 안의 미결합 대조군을 \textbf{1:2}로 집중 배치했습니다. 이 코호트의 본질적 한계는 \textbf{음성이 측정값이 아니라는 점}입니다 --- ``문헌에 기록이 없다''가 ``결합하지 않는다''와 같지 않습니다. 또한 라벨이 \textbf{결합/인식}이므로, 여기서 얻은 모든 성적(\texttt{0.674} 포함)은 \textbf{활성화 성적이 아닙니다}(\S5.8).
 
-\textbf{\texttt{IMMREP25} 10K 코호트 --- 작지만 라벨이 과제와 직접 대응합니다.} MIRA 어세이는 TCR$\beta$ 클론을 실험 내 모든 펩타이드 풀에 동시에 걸고, 활성화된 풀 집합이 특정 펩타이드의 고유 점유 패턴과 일치할 때만 양성으로 보고합니다. 따라서 \textbf{양성 TCR 하나는 나머지 19종에 대한 ``시험된 음성''}입니다 --- 음성이 가정이 아니라 관측입니다. 다만 세 가지 고유 편향을 기록해 둡니다. (i) 양성 판정 규칙이 ``고유 풀 패턴''이므로 \textbf{교차반응 TCR은 양성 자격에서 탈락}해 단일특이적 TCR로 쏠립니다. (ii) ``반응 없음''은 \textbf{그 어세이·그 농도에서의 검출 한계 아래}라는 뜻이지 절대적 비결합이 아닙니다. (iii) \textbf{20종이 전부 9-mer}라 길이 교란이 제거된 대신 길이 일반화를 전혀 검정하지 못합니다(\S5.3에서 길이가 도킹 품질의 주요 교란으로 밝혀진 것과 대조됩니다).
+\textbf{\texttt{IMMREP25} 10K 코호트 --- 작지만 음성이 측정값입니다.} MIRA 어세이는 TCR$\beta$ 클론을 실험 내 모든 펩타이드 풀에 동시에 걸고, 활성화된 풀 집합이 특정 펩타이드의 고유 점유 패턴과 일치할 때만 양성으로 보고합니다. 따라서 \textbf{양성 TCR 하나는 나머지 19종에 대한 ``시험된 음성''}입니다 --- 음성이 가정이 아니라 관측입니다. 다만 세 가지 고유 편향을 기록해 둡니다. (i) 양성 판정 규칙이 ``고유 풀 패턴''이므로 \textbf{교차반응 TCR은 양성 자격에서 탈락}해 단일특이적 TCR로 쏠립니다. (ii) ``반응 없음''은 \textbf{그 어세이·그 농도에서의 검출 한계 아래}라는 뜻이지 절대적 비결합이 아닙니다. (iii) \textbf{20종이 전부 9-mer}라 길이 교란이 제거된 대신 길이 일반화를 전혀 검정하지 못합니다(\S5.3에서 길이가 도킹 품질의 주요 교란으로 밝혀진 것과 대조됩니다).
 
 \textbf{두 코호트는 독립입니다(감사 완료).} 공유 펩타이드 \textbf{0종}, 공유 TCR($\alpha\beta$) \textbf{0개}, 공유 TCR--펩타이드 쌍 \textbf{0개}이고, \texttt{CDR3}$\beta$ 서열만 겹치는 경우가 28건입니다. \texttt{IMMREP25} 20종과 \texttt{VDJdb} 학습 펩타이드 사이의 최소 편집거리는 \textbf{4}(\texttt{GEVLACYAL}, \texttt{ILMHATYFL} 2종)이며 나머지는 5 이상입니다. 재현: \texttt{python3 -I src/m38\_immrep25\_cohort\_audit.py}.
+
+\paragraph{실제 데이터는 어떻게 생겼는가.} 두 코호트의 차이는 \textbf{칼럼 목록에서 이미 드러납니다.}
+
+\textbf{\texttt{IMMREP25} 원본(\texttt{immrep2025\_for\_release.tsv}) --- 19개 칼럼, 10,000행.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{4.0cm} p{3.0cm} X}
+    \toprule
+    \textbf{칼럼} & \textbf{예시 값} & \textbf{무엇인가} \\
+    \midrule
+    \texttt{tcra\_bioIdentity} & \texttt{CAVGAGNNAGNMLTF} \texttt{+TCRAV08-03} \texttt{+TCRAJ39-01} & Adaptive 형식 식별자. \texttt{CDR3 + V유전자 + J유전자}를 하나로 붙인 키 \\
+    \texttt{tcra\_cdr1/2/3} & \texttt{YGATPY} / \texttt{YFSGDTLV} / \texttt{CAVGAGNNAGNMLTF} & 세 루프 서열. \textbf{CDR1·2까지 주어지므로} 별도 어노테이션 없이 계면 잔기를 집을 수 있음 \\
+    \texttt{tcra\_v} / \texttt{tcra\_j} & \texttt{TCRAV08-03} / \texttt{TCRAJ39-01} & V·J 유전자 호출 \\
+    \texttt{tcra\_trimmed} & 104--119 aa 서열 & \textbf{가변 도메인만 잘라낸 서열.} 주최측이 구조 예측에 바로 넣으라고 제공 \\
+    \texttt{tcrb\_*} (7개) & --- & $\beta$ 사슬에 대해 위와 동일한 7개 \\
+    \texttt{peptide} & \texttt{MENWSALEL} & 9-mer 항원 \\
+    \texttt{hla} & \texttt{B*40:01} & 제시 대립유전자 (\texttt{A*02:01} 또는 \texttt{B*40:01} 둘뿐) \\
+    \texttt{hla\_sequence} & 362--365 aa & HLA 전장 서열 \\
+    \texttt{hla\_trimmed} & \textbf{정확히 175 aa} & $\alpha1$--$\alpha2$ 결합 홈만 남긴 서열. \textbf{우리 Boltz-2 설정이 ``175 aa HLA MSA''인 근거가 이것} \\
+    \texttt{label} & \texttt{1} / \texttt{0} & 활성화 관측 여부 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\texttt{IMMREP25} 원본 칼럼. \textbf{음성을 설명하는 칼럼이 따로 없다는 점}에 주목하십시오 --- 음성이 만들어진 것이 아니라 측정된 것이므로 설명할 필요가 없습니다.}
+  \label{tab:immrep_cols_kr}
+\end{table}
+
+구조를 눈으로 보려면 \textbf{TCR 하나의 10행}을 그대로 꺼내면 됩니다. 실제 첫 번째 TCR(\texttt{CAVGAGNNAGNMLTF} / \texttt{CASSLALLEGLGDTEAFF})입니다.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{l l c | l l c}
+    \toprule
+    \texttt{peptide} & \texttt{hla} & \texttt{label} & \texttt{peptide} & \texttt{hla} & \texttt{label} \\
+    \midrule
+    \textbf{ILMHATYFL} & A*02:01 & \textbf{1} & FLDCKSYIL & A*02:01 & 0 \\
+    MTDYDYLEV & A*02:01 & 0 & YLFNADIWI & A*02:01 & 0 \\
+    SQFNWTIYL & A*02:01 & 0 & YMFYDGYDV & A*02:01 & 0 \\
+    TVYPYGTSL & A*02:01 & 0 & KLYPFLWFA & A*02:01 & 0 \\
+    HLDDYPYLM & A*02:01 & 0 & ILHTHVPEV & A*02:01 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\texttt{IMMREP25}의 블록 구조(실제 행). TCR 하나가 자기 HLA의 10종 전부에 대해 측정되어 \textbf{양성 1 + 음성 9}를 이룹니다. HLA가 전부 같으므로 \textbf{쉬운 \texttt{across-HLA} 음성이 원리적으로 존재하지 않습니다.}}
+  \label{tab:immrep_block_kr}
+\end{table}
+
+\textbf{\texttt{VDJdb} \texttt{cplx\_5k} 코호트(\texttt{data/structures/cplx\_5k/index.csv}) --- 22개 칼럼, 5,000행.} 칼럼이 많은 이유는 \textbf{음성을 우리가 만들었고, 그 과정을 기록해야 하기 때문}입니다.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.6cm} p{3.0cm} X}
+    \toprule
+    \textbf{칼럼} & \textbf{예시 값} & \textbf{무엇인가} \\
+    \midrule
+    \texttt{complex\_id} & \texttt{C5\_00210} & 복합체 ID. 폴딩 출력·피처 테이블의 조인 키 \\
+    \texttt{clone\_id} & \texttt{CX6d4f1d53\dots} & 원본 TCR 클론 ID \\
+    \texttt{peptide} / \texttt{hla} & \texttt{GILGFVFTL} / \texttt{HLA-A*02:01} & 항원과 제시 대립유전자 \\
+    \texttt{pep\_cluster} & \texttt{GILGFVFTL} & \textbf{펩타이드 클러스터.} 유사 변이체(\texttt{NLV*} 7종 등)를 한 묶음으로 접음 --- \textbf{``8-클러스터'' 지표가 이 칼럼에서 나옵니다} \\
+    \texttt{label} & \texttt{1} / \texttt{0} & 결합/인식 여부 \\
+    \texttt{neg\_type} & \texttt{pos} / \texttt{within} / \texttt{across} & \textbf{이 코호트의 핵심 칼럼} (아래 설명) \\
+    \texttt{split} / \texttt{cv\_fold} & \texttt{test} / \texttt{-1} & 학습·테스트 분할과 5-겹 CV 번호 (테스트는 \texttt{-1}) \\
+    \texttt{cdr3a} / \texttt{cdr3b} & \texttt{CALQGSQGNLIF} & CDR3 루프 서열 \\
+    \texttt{va} / \texttt{vb} & \texttt{TRAV26-2*01} & V 유전자 \\
+    \texttt{a\_seq} / \texttt{b\_seq} & 가변 도메인 서열 & 폴딩 입력 \\
+    \texttt{mhc\_seq} & \textbf{정확히 182 aa} & HLA 서열 (\texttt{IMMREP25}의 175 aa와 자르는 규칙이 다름) \\
+    \texttt{a\_cdr3\_start/end}, \texttt{b\_cdr3\_start/end} & \texttt{98} / \texttt{110} & \textbf{서열 안 CDR3의 위치.} 구조에서 CDR3 원자만 골라 계면 피처를 뽑을 때 씀 \\
+    \texttt{n\_res} & 405--445 & 4자 복합체의 전체 잔기 수 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\texttt{VDJdb} \texttt{cplx\_5k} 코호트 칼럼.}
+  \label{tab:vdjdb_cols_kr}
+\end{table}
+
+\textbf{\texttt{neg\_type}이 ``음성은 가정''의 정체입니다.} 생성 규칙(\texttt{src/build\_dataset.py})은 이렇습니다 --- 알려진 양성 쌍에서 출발해 \textbf{TCR은 그대로 두고 펩타이드만 바꿔 치웁니다.} 바꿔 넣은 펩타이드가 \textbf{같은 HLA}에 제시되는 것이면 \texttt{within}, \textbf{다른 HLA}면 \texttt{across}입니다(알려진 양성과 겹치면 버립니다). 따라서 음성 행의 TCR도 실재하고 펩타이드도 실재하지만, \textbf{그 짝이 결합하지 않는다는 것은 아무도 재지 않았습니다.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\textwidth}{l l l c l X}
+    \toprule
+    \texttt{complex\_id} & \texttt{peptide} & \texttt{hla} & \texttt{label} & \texttt{neg\_type} & \textbf{뜻} \\
+    \midrule
+    \texttt{C5\_00210} & GILGFVFTL & A*02:01 & 1 & \texttt{pos} & 문헌에 보고된 실제 짝 \\
+    \texttt{C5\_00275} & GILGFVFTL & A*02:01 & 0 & \texttt{within} & 이 TCR의 진짜 표적은 \textbf{같은 HLA의 다른 펩타이드} --- 어려운 음성 \\
+    \texttt{C5\_00405} & GILGFVFTL & A*02:01 & 0 & \texttt{across} & 이 TCR의 진짜 표적은 \textbf{다른 HLA의 펩타이드} --- 쉬운 음성 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\texttt{VDJdb} 코호트의 실제 세 행. 테스트 1,858행의 구성은 \texttt{pos} 609 / \texttt{within} 1,039 / \texttt{across} 210으로, \textbf{어려운 음성을 1:2로 집중 배치}한 결과입니다. \texttt{IMMREP25}에는 \texttt{across}에 해당하는 행이 아예 없습니다.}
+  \label{tab:vdjdb_rows_kr}
+\end{table}
 
 \begin{graybox}{어느 숫자가 어느 데이터셋인가 (읽을 때 반드시 확인)}
 \small
@@ -189,7 +286,18 @@
 \end{tabularx}
 \end{graybox}
 
-\textbf{서술 정정.} 표 \ref{tab:comp_diff}에서 \texttt{IMMREP25}를 ``결합(Binding) 과제''로 기술했으나, 주최측 문서와 공개 논문을 다시 읽은 결과 \textbf{라벨은 T세포 활성화}입니다. 따라서 \texttt{IMMREP25}는 ``1단계만 보는 쉬운 과제''가 아니라 \textbf{우리 과제와 같은 질문을 작은 규모로 이미 채점해 둔 공개 벤치마크}입니다. 이것이 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 \texttt{IMMREP25}로 옮긴 이유입니다 --- 외부 기준선이 있고, 음성이 측정값이며, 라벨이 과제와 일치합니다.
+\begin{graybox}{용어 정리: \texttt{IMMREP25}는 ``결합''인가 ``활성화''인가 --- 주최측 문서가 둘 다 씁니다}
+\small 이 질문은 실제로 혼동을 일으킵니다. 주최측 자료 두 곳의 표현이 다르기 때문입니다.
+\begin{itemize}
+  \item \textbf{데이터셋 설명 문서:} \textit{``The positive and negative labels $\dots$ correspond to TCR-pMHC combinations observed to result in \textbf{T cell activation} (positive labels) and to not result in T cell activation (negative labels).''}
+  \item \textbf{제출 안내:} \textit{``$\dots$ complete with \textbf{binding probability} predictions in a `Prediction' column indicating a probability between 0 and 1 that the peptide and TCR in a given row \textbf{will bind}.''}
+\end{itemize}
+\textbf{모순이 아니라 측정 수단과 측정 대상의 차이입니다.} MIRA는 펩타이드 풀에 대한 \textbf{활성화 반응}을 읽어 TCR의 \textbf{특이성}을 판정합니다. 즉 활성화는 \textbf{읽는 방법}이고, 라벨이 확립하는 것은 \textbf{``이 TCR이 이 펩타이드에 특이적인가''}입니다.
+
+\textbf{따라서 이 코호트는 우리 과제의 2단계를 검정하지 못합니다.} 음성 9,000개는 \textbf{``특이적이지 않은 짝''}이지 \textbf{``붙지만 신호를 켜지 않는 짝''}이 아닙니다. \texttt{6BJ3}형 분리(고친화도·비활성)는 이 데이터에서 음성으로 들어가 \textbf{안 붙는 짝과 구별되지 않습니다.} 그래서 표 \ref{tab:comp_diff}의 ``결합(Binding) 과제'' 기술은 \textbf{그대로 유효합니다.}
+
+\textbf{그럼에도 \texttt{VDJdb}보다 나은 점은 남습니다} --- 음성이 \textbf{가정이 아니라 측정}이라는 것(\S1.4 본문)과, \textbf{외부 기준선 126개}가 공개돼 있다는 것입니다. 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 옮긴 근거는 \textbf{이 두 가지이지 ``라벨이 활성화라서''가 아닙니다.}
+\end{graybox}
 
 \newpage
 

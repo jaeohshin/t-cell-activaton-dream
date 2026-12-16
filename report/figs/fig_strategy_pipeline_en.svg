@@ -1,50 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480">
-<rect width="1280" height="480" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="905" viewBox="0 0 1180 905">
+<rect width="1180" height="905" fill="#FFFFFF"/>
 <style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
-<text x="36" y="40" font-size="20.5" font-weight="700">Recommended Two-Stage Architecture for CASP-DREAM TAP</text>
-<text x="36" y="65" font-size="13" fill="#475569">Decouple Stage-1 binding probability from Stage-2 mechanical activation using calibrated AF3/Protenix2 cofolding + 5-seed interface physics</text>
-<rect x="36" y="98" width="260" height="320" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-<rect x="36" y="98" width="260" height="38" rx="8" fill="#1D4ED8"/>
-<text x="166.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Input: 4-Chain Complex</text>
-<text x="48" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• TCRα · TCRβ (V+C ectodomains)</text>
-<text x="48" y="201" font-size="11.6" font-weight="700" fill="#0F172A">• Peptide + HLA Class I + β2m</text>
-<text x="48" y="238" font-size="11.6" font-weight="700" fill="#0F172A">• Mandatory Hygiene Guards:</text>
-<text x="48" y="275" font-size="11.6" font-weight="400" fill="#0F172A">  - Drop scaffold / V-gene shortcuts</text>
-<text x="48" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - Audit via CDR3-length residual</text>
-<text x="48" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - Train/eval on Within-HLA pairs</text>
-<line x1="300" y1="258.0" x2="336" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
-<polygon points="336,258.0 327,252.0 327,264.0" fill="#0F172A"/>
-<rect x="340" y="98" width="280" height="320" rx="8" fill="#ECFDF5" stroke="#0D9488" stroke-width="1.6"/>
-<rect x="340" y="98" width="280" height="38" rx="8" fill="#0D9488"/>
-<text x="480.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 1: Cofolding + Binding Gate</text>
-<text x="352" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• 5-Seed Multi-Predictor Cofolding:</text>
-<text x="352" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - AlphaFold 3 (fast MMseqs2 MSA)</text>
-<text x="352" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - Boltz-2 (keep HLA-only 5-seed)</text>
-<text x="352" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• Calibrated Binding Features:</text>
-<text x="352" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - pDockQ2 (pMHC/TCR), avgipAE</text>
-<text x="352" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - Confident 5Å contacts (PAE≤10)</text>
-<line x1="624" y1="258.0" x2="660" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
-<polygon points="660,258.0 651,252.0 651,264.0" fill="#0F172A"/>
-<rect x="664" y="98" width="300" height="320" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
-<rect x="664" y="98" width="300" height="38" rx="8" fill="#D97706"/>
-<text x="814.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 2: Activation Physics (5-Seed)</text>
-<text x="676" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• 3D Interface Geometry &amp; Min-Pool:</text>
-<text x="676" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - min(TCR-over-peptide angle)</text>
-<text x="676" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - ΔSASA / H-bonds / salt bridges</text>
-<text x="676" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• Dynamics &amp; Allosteric Stiffening:</text>
-<text x="676" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - ENM/NMA V–C hinge stiffening</text>
-<text x="676" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - α-peel vs β-hinge load metrics</text>
-<line x1="968" y1="258.0" x2="1004" y2="258.0" stroke="#0F172A" stroke-width="2.4"/>
-<polygon points="1004,258.0 995,252.0 995,264.0" fill="#0F172A"/>
-<rect x="1008" y="98" width="236" height="320" rx="8" fill="#F5F3FF" stroke="#6C4BB0" stroke-width="1.6"/>
-<rect x="1008" y="98" width="236" height="38" rx="8" fill="#6C4BB0"/>
-<text x="1126.0" y="122" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Training &amp; Submission Head</text>
-<text x="1020" y="164" font-size="11.6" font-weight="700" fill="#0F172A">• Learning Objective:</text>
-<text x="1020" y="201" font-size="11.6" font-weight="400" fill="#0F172A">  - Within-HLA TopPush / Diff loss</text>
-<text x="1020" y="238" font-size="11.6" font-weight="400" fill="#0F172A">  - TabPFN + Regularized Linear</text>
-<text x="1020" y="275" font-size="11.6" font-weight="700" fill="#0F172A">• Leakage-Free Validation:</text>
-<text x="1020" y="312" font-size="11.6" font-weight="400" fill="#0F172A">  - Cluster- &amp; 6-Far split</text>
-<text x="1020" y="349" font-size="11.6" font-weight="400" fill="#0F172A">  - Track AUROC + McClish AUC₀.₁</text>
-<rect x="36" y="432" width="1208" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-<text x="640" y="453" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1E3A8A">Goal: Scale our Boltz-2 3D best (M32b: 8-Cl 0.615, 6-Far 0.611) + calibrated AF3+MMseqs2 stack (0.610 pilot) across VDJdb 1,858 &amp; IMMREP25</text>
+<text x="30" y="44" font-size="29" font-weight="700">Draft Two-Stage Architecture for CASP-DREAM TAP</text>
+<text x="30" y="76" font-size="18" fill="#475569">Decouple Stage-1 binding from Stage-2 activation using calibrated cofolding + 5-seed interface physics</text>
+<rect x="30" y="105" width="545" height="320" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="30" y="105" width="545" height="46" rx="10" fill="#1D4ED8"/>
+<text x="302.5" y="136" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">Input: 4-Chain Complex</text>
+<text x="48" y="190" font-size="20" font-weight="700" fill="#0F172A">• TCRα · TCRβ (V+C ectodomains)</text>
+<text x="48" y="232" font-size="20" font-weight="700" fill="#0F172A">• Peptide + HLA Class I + β2m</text>
+<text x="48" y="274" font-size="20" font-weight="700" fill="#0F172A">• Mandatory Hygiene Guards:</text>
+<text x="48" y="316" font-size="20" font-weight="400" fill="#0F172A">  - Drop scaffold / V-gene shortcuts</text>
+<text x="48" y="358" font-size="20" font-weight="400" fill="#0F172A">  - Audit via CDR3-length residual</text>
+<text x="48" y="400" font-size="20" font-weight="400" fill="#0F172A">  - Train/eval on Within-HLA pairs</text>
+<rect x="605" y="105" width="545" height="320" rx="10" fill="#ECFDF5" stroke="#0D9488" stroke-width="2"/>
+<rect x="605" y="105" width="545" height="46" rx="10" fill="#0D9488"/>
+<text x="877.5" y="136" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 1: Cofolding + Binding Gate</text>
+<text x="623" y="190" font-size="20" font-weight="700" fill="#0F172A">• 5-Seed Multi-Predictor Cofolding:</text>
+<text x="623" y="232" font-size="20" font-weight="400" fill="#0F172A">  - AlphaFold 3 (fast MMseqs2 MSA)</text>
+<text x="623" y="274" font-size="20" font-weight="400" fill="#0F172A">  - Boltz-2 (keep HLA-only 5-seed)</text>
+<text x="623" y="316" font-size="20" font-weight="700" fill="#0F172A">• Calibrated Binding Features:</text>
+<text x="623" y="358" font-size="20" font-weight="400" fill="#0F172A">  - pDockQ2 (pMHC/TCR), avgipAE</text>
+<text x="623" y="400" font-size="20" font-weight="400" fill="#0F172A">  - Confident 5Å contacts (PAE≤10)</text>
+<rect x="30" y="490" width="545" height="320" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="2"/>
+<rect x="30" y="490" width="545" height="46" rx="10" fill="#D97706"/>
+<text x="302.5" y="521" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 2: Activation Physics (5-Seed)</text>
+<text x="48" y="575" font-size="20" font-weight="700" fill="#0F172A">• 3D Interface Geometry &amp; Min-Pool:</text>
+<text x="48" y="617" font-size="20" font-weight="400" fill="#0F172A">  - min(TCR-over-peptide angle)</text>
+<text x="48" y="659" font-size="20" font-weight="400" fill="#0F172A">  - ΔSASA / H-bonds / salt bridges</text>
+<text x="48" y="701" font-size="20" font-weight="700" fill="#0F172A">• Dynamics &amp; Allosteric Stiffening:</text>
+<text x="48" y="743" font-size="20" font-weight="400" fill="#0F172A">  - ENM/NMA V–C hinge stiffening</text>
+<text x="48" y="785" font-size="20" font-weight="400" fill="#0F172A">  - α-peel vs β-hinge load metrics</text>
+<rect x="605" y="490" width="545" height="320" rx="10" fill="#F5F3FF" stroke="#6C4BB0" stroke-width="2"/>
+<rect x="605" y="490" width="545" height="46" rx="10" fill="#6C4BB0"/>
+<text x="877.5" y="521" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">Training &amp; Submission Head</text>
+<text x="623" y="575" font-size="20" font-weight="700" fill="#0F172A">• Learning Objective:</text>
+<text x="623" y="617" font-size="20" font-weight="400" fill="#0F172A">  - Within-HLA TopPush / Diff loss</text>
+<text x="623" y="659" font-size="20" font-weight="400" fill="#0F172A">  - TabPFN + Regularized Linear</text>
+<text x="623" y="701" font-size="20" font-weight="700" fill="#0F172A">• Leakage-Free Validation:</text>
+<text x="623" y="743" font-size="20" font-weight="400" fill="#0F172A">  - Cluster- &amp; 6-Far split</text>
+<text x="623" y="785" font-size="20" font-weight="400" fill="#0F172A">  - Track AUROC + McClish AUC₀.₁</text>
+<line x1="581" y1="265.0" x2="595" y2="265.0" stroke="#0F172A" stroke-width="3"/>
+<polygon points="599,265.0 587,257.0 587,273.0" fill="#0F172A"/>
+<line x1="581" y1="650.0" x2="595" y2="650.0" stroke="#0F172A" stroke-width="3"/>
+<polygon points="599,650.0 587,642.0 587,658.0" fill="#0F172A"/>
+<polyline points="877.5,431 877.5,457 302.5,457 302.5,476" fill="none" stroke="#0F172A" stroke-width="3"/>
+<polygon points="302.5,484 294.5,472 310.5,472" fill="#0F172A"/>
+<rect x="30" y="832" width="1120" height="58" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="590" y="855" font-size="19" text-anchor="middle" font-weight="700" fill="#DC2626">Status: the Stage-1 multi-engine gain splits across cohorts (VDJdb +0.047 / IMMREP25 −0.006).</text>
+<text x="590" y="879" font-size="19" text-anchor="middle" font-weight="700" fill="#DC2626">Stage 2 has never been scored against activation labels; single-sample calibration is not implemented.</text>
 </svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="316" viewBox="0 0 980 316">
+<rect width="980" height="316" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<text x="18" y="27" font-size="22" font-weight="700">What We Are Building — and How Far Each Stage Is Actually Supported</text>
+<rect x="18" y="46" width="218" height="206" rx="9" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+<rect x="18" y="46" width="218" height="34" rx="9" fill="#1D4ED8"/>
+<text x="127.0" y="69" font-size="16.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Input · Guards</text>
+<text x="127.0" y="102" font-size="16" text-anchor="middle" fill="#0F172A">Length / scaffold</text>
+<text x="127.0" y="123" font-size="16" text-anchor="middle" fill="#0F172A">leakage guards</text>
+<rect x="32" y="156" width="190" height="30" rx="15" fill="#15803D"/>
+<text x="127.0" y="177" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF">Measured</text>
+<text x="127.0" y="208" font-size="14.5" text-anchor="middle" fill="#475569">CDR3α length alone 0.622</text>
+<text x="127.0" y="228" font-size="14.5" text-anchor="middle" fill="#475569">scaffold-only CV 0.700</text>
+<polygon points="257,146 241,137 241,155" fill="#64748B"/>
+<rect x="260" y="46" width="218" height="206" rx="9" fill="#ECFDF5" stroke="#0D9488" stroke-width="1.8"/>
+<rect x="260" y="46" width="218" height="34" rx="9" fill="#0D9488"/>
+<text x="369.0" y="69" font-size="16.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 1 · 3-Engine</text>
+<text x="369.0" y="102" font-size="16" text-anchor="middle" fill="#0F172A">Equal-weight rank</text>
+<text x="369.0" y="123" font-size="16" text-anchor="middle" fill="#0F172A">mean of 3 engines</text>
+<rect x="274" y="156" width="190" height="30" rx="15" fill="#D97706"/>
+<text x="369.0" y="177" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF">Cohorts disagree</text>
+<text x="369.0" y="208" font-size="14.5" text-anchor="middle" fill="#475569">VDJdb +0.047</text>
+<text x="369.0" y="228" font-size="14.5" text-anchor="middle" fill="#475569">IMMREP25 −0.006</text>
+<polygon points="499,146 483,137 483,155" fill="#64748B"/>
+<rect x="502" y="46" width="218" height="206" rx="9" fill="#FFF7ED" stroke="#D97706" stroke-width="1.8"/>
+<rect x="502" y="46" width="218" height="34" rx="9" fill="#D97706"/>
+<text x="611.0" y="69" font-size="16.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Stage 2 · Activation</text>
+<text x="611.0" y="102" font-size="16" text-anchor="middle" fill="#0F172A">Interface physics +</text>
+<text x="611.0" y="123" font-size="16" text-anchor="middle" fill="#0F172A">Within-HLA diff</text>
+<rect x="516" y="156" width="190" height="30" rx="15" fill="#DC2626"/>
+<text x="611.0" y="177" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF">Unvalidated</text>
+<text x="611.0" y="208" font-size="14.5" text-anchor="middle" fill="#475569">never scored against</text>
+<text x="611.0" y="228" font-size="14.5" text-anchor="middle" fill="#475569">activation labels</text>
+<polygon points="741,146 725,137 725,155" fill="#64748B"/>
+<rect x="744" y="46" width="218" height="206" rx="9" fill="#F5F3FF" stroke="#6C4BB0" stroke-width="1.8"/>
+<rect x="744" y="46" width="218" height="34" rx="9" fill="#6C4BB0"/>
+<text x="853.0" y="69" font-size="16.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">Submission</text>
+<text x="853.0" y="102" font-size="16" text-anchor="middle" fill="#0F172A">Rank mean →</text>
+<text x="853.0" y="123" font-size="16" text-anchor="middle" fill="#0F172A">probability per row</text>
+<rect x="758" y="156" width="190" height="30" rx="15" fill="#DC2626"/>
+<text x="853.0" y="177" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF">Not implemented</text>
+<text x="853.0" y="208" font-size="14.5" text-anchor="middle" fill="#475569">single-sample</text>
+<text x="853.0" y="228" font-size="14.5" text-anchor="middle" fill="#475569">calibration missing</text>
+<text x="18" y="296" font-size="15" font-weight="700" fill="#0F172A">Evidence status:</text>
+<rect x="168" y="284" width="13" height="13" rx="3" fill="#15803D"/>
+<text x="187" y="296" font-size="15" fill="#475569">Supported (measured)</text>
+<rect x="375" y="284" width="13" height="13" rx="3" fill="#D97706"/>
+<text x="394" y="296" font-size="15" fill="#475569">Conflicting — unresolved</text>
+<rect x="615" y="284" width="13" height="13" rx="3" fill="#DC2626"/>
+<text x="634" y="296" font-size="15" fill="#475569">Unvalidated / not implemented</text>
+</svg>

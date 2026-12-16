@@ -41,6 +41,13 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \textbf{3일 동안 실제로 한 작업.}
 \texttt{VDJdb}에서 TCR–pMHC 쌍 \textbf{5,000개}를 추려, \texttt{Boltz-2}로 쌍마다 시드를 5개씩 돌려 약 \textbf{25,000개}의 3차원 구조를 만들었습니다. 거기서 배경을 전부 걷어내고 \textbf{맞닿은 계면만} 보는 값들(맞닿은 면적, 수소결합·염다리 개수, TCR이 펩타이드를 가로지르는 각도, 시드 5개가 서로 얼마나 흔들리는지)을 뽑아 학습시켰습니다. 이어서 같은 복합체를 \texttt{AlphaFold 3}와 \texttt{Protenix-v2}로도 접어, \textbf{서로 다른 세 엔진의 점수를 합치면 어떻게 되는지}까지 봤습니다.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_strategy_map_kr.png}
+  \caption{\textbf{지금 만들려는 것, 그리고 각 단계가 어디까지 근거를 갖고 있는가.} 네 칸은 실제로 만들려는 순서이고, 칸마다 붙은 색은 \emph{성능}이 아니라 \textbf{근거의 상태}입니다 --- 녹색은 우리 코호트에서 직접 재서 확인한 것, 주황은 코호트마다 결과가 엇갈려 아직 정할 수 없는 것, 빨강은 설계만 있고 검증 또는 구현이 아직 없는 것입니다. 한 문장으로 줄이면 \textbf{``왼쪽 절반에는 근거가 있고, 오른쪽 절반은 아직 비어 있다''}입니다. 각 칸의 상세 설계와 담당 과제는 \S\ref{sec:playbook_kr}(그림 \ref{fig:strat_kr})에 있습니다.}
+  \label{fig:stratmap_kr}
+\end{figure}
+
 \vspace{4pt}
 \textbf{\color{Navy}근거가 여러 겹이어서 비교적 믿는 것 2가지}
 
@@ -767,12 +774,14 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \end{enumerate}
 
 \subsection{CASP-DREAM TAP 실전 2단계 대응 전략(초안) 및 팀 실행 로드맵}
+\label{sec:playbook_kr}
 지금까지의 증거(우리 5K 실험 + IMMREP25 TAPAS/enFoldX + 생물물리·MD)를 종합해 \textbf{현 시점에서 가장 그럴듯한 2단계 아키텍처}를 적어 둡니다. 확정안이 아니라 \textbf{출발점}입니다 --- 특히 2단계(활성화 헤드)는 활성화 라벨로 한 번도 검증한 적이 없고, 1단계의 다엔진 합의조차 \texttt{IMMREP25} 파일럿에서는 이득이 재현되지 않았습니다(\S\ref{sec:threeengine_kr}). 대회 데이터가 열리면 이 그림의 각 단계를 \textbf{따로 재검정}해야 합니다.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_kr.png}
-  \caption{\textbf{CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인.}
+  \includegraphics[width=0.90\textwidth]{figs/fig_strategy_pipeline_kr.png}
+  \caption{\textbf{CASP-DREAM TAP 2단계 예측 전략 아키텍처(초안) --- 상세 설계.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인입니다. 맨 아래 붉은 띠가 \textbf{이 설계에서 아직 근거가 없는 부분}이며, 요약의 그림 \ref{fig:stratmap_kr}와 같은 내용입니다.}
+  \label{fig:strat_kr}
 \end{figure}
 
 \begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 우선 과제 5건}

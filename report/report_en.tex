@@ -37,6 +37,13 @@ The most common failure in this field comes not from a bad model but from \textb
 \textbf{What we actually did over three days.}
 We drew \textbf{5,000} TCR--pMHC pairs from \texttt{VDJdb} and folded each with \texttt{Boltz-2} under five random seeds, giving roughly \textbf{25,000} three-dimensional structures. From those we stripped the background away and extracted only \textbf{what happens at the contact interface}: buried area, hydrogen bonds and salt bridges, the angle at which the TCR crosses the peptide, and how far the five seeds disagree with one another. We then folded the same complexes with \texttt{AlphaFold 3} and \texttt{Protenix-v2} as well, to see what happens when \textbf{three different engines' scores are combined}.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_strategy_map_en.png}
+  \caption{\textbf{What we are building, and how far each stage is actually supported.} The four boxes are the order in which the pipeline is meant to run; the colour on each box reports \emph{not performance} but \textbf{the state of the evidence} --- green for what we measured directly in our own cohort, amber for what came out differently on different cohorts and therefore cannot be settled yet, red for what exists only as a design, with no validation or no implementation behind it. In one sentence: \textbf{the left half has evidence under it and the right half is still empty.} The detailed design of each box, and who owns it, is in \S\ref{sec:playbook_en} (Figure \ref{fig:strat_en}).}
+  \label{fig:stratmap_en}
+\end{figure}
+
 \vspace{4pt}
 \textbf{\color{Navy}Two things we believe relatively firmly, because the evidence is layered}
 
@@ -758,12 +765,13 @@ Three lessons from our MD trajectories directly guide ML feature design:
 \end{enumerate}
 
 \subsection{Two-Stage Competition Response Plan (Draft) \& Team Execution Roadmap}
+\label{sec:playbook_en}
 Synthesizing our 5K benchmarks, \texttt{IMMREP25} lessons and MD mechanobiology, we record \textbf{the most plausible two-stage architecture as of now} (Figure \ref{fig:strat_en}). This is a \textbf{starting point, not a settled plan} --- Stage 2 (the activation head) has never been validated against activation labels, and even Stage 1's multi-engine consensus did not reproduce its gain on the \texttt{IMMREP25} pilot (\S\ref{sec:threeengine_en}). Once competition data opens, \textbf{each stage has to be re-tested separately.}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{figs/fig_strategy_pipeline_en.png}
-  \caption{\textbf{Two-Stage Architecture Drafted for CASP-DREAM TAP.} Stage 1 restores calibrated structural binding confidence via AlphaFold 3 / Protenix2; Stage 2 overlays 5-seed extremal geometry, physics energies, NMA hinge stiffness, and MD-inspired $\alpha/\beta$ load-asymmetry descriptors trained under within-HLA difference ranking.}
+  \includegraphics[width=0.90\textwidth]{figs/fig_strategy_pipeline_en.png}
+  \caption{\textbf{Two-Stage Architecture Drafted for CASP-DREAM TAP --- detailed design.} Stage 1 restores calibrated structural binding confidence via AlphaFold 3 / Protenix2; Stage 2 overlays 5-seed extremal geometry, physics energies, NMA hinge stiffness, and MD-inspired $\alpha/\beta$ load-asymmetry descriptors trained under within-HLA difference ranking. The red band at the foot marks \textbf{what this design has no evidence for yet}; it is the same content as Figure \ref{fig:stratmap_en} in the summary.}
   \label{fig:strat_en}
 \end{figure}
 

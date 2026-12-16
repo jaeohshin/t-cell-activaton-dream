@@ -9,6 +9,7 @@ Outputs inside /data/work/dream/report/figs/:
   - fig_boltz_overconf_kr.png, fig_boltz_overconf_en.png
   - fig_smd_compare_kr.png, fig_smd_compare_en.png
   - fig_strategy_pipeline_kr.png, fig_strategy_pipeline_en.png
+  - fig_strategy_map_kr.png, fig_strategy_map_en.png
   - fig_3engine_kr.png, fig_3engine_en.png
 """
 import html
@@ -572,82 +573,160 @@ def make_fig_smd_compare(lang):
 
 
 def make_fig_strategy_pipeline(lang):
-    """Concrete 2-Stage Competition Playbook for CASP-DREAM TAP."""
+    """Two-Stage Competition Playbook, 2x2 layout for legibility."""
     is_kr = lang == "kr"
-    W, H = 1280, 480
+    W, H = 1180, 905
     svg = svg_header(W, H)
-    title = ("CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처" if is_kr
-             else "Recommended Two-Stage Architecture for CASP-DREAM TAP")
-    sub = ("결합 여부(1단계)와 활성화·전단 민감도(2단계)를 분리하고, 예측기 신뢰도 보정(AF3/Protenix2)과 5-시드 앙상블 기하를 결합"
+    title = ("CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처(초안)" if is_kr
+             else "Draft Two-Stage Architecture for CASP-DREAM TAP")
+    sub = ("결합 여부(1단계)와 활성화 민감도(2단계)를 분리하고, 예측기 신뢰도 보정과 5-시드 앙상블 기하를 결합"
            if is_kr else
-           "Decouple Stage-1 binding probability from Stage-2 mechanical activation using calibrated AF3/Protenix2 cofolding + 5-seed interface physics")
-    svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
-    svg.append(f'<text x="36" y="65" font-size="13" fill="{MUTED}">{esc(sub)}</text>')
+           "Decouple Stage-1 binding from Stage-2 activation using calibrated cofolding + 5-seed interface physics")
+    svg.append(f'<text x="30" y="44" font-size="29" font-weight="700">{esc(title)}</text>')
+    svg.append(f'<text x="30" y="76" font-size="18" fill="{MUTED}">{esc(sub)}</text>')
+
+    BW, BH = 545, 320
+    R1Y, R2Y = 105, 490
+    C1X, C2X = 30, 605
 
     boxes = [
-        (36, 98, 260, 320, "#EFF6FF", NAVY,
+        (C1X, R1Y, "#EFF6FF", NAVY,
          "입력: 4-체인 복합체" if is_kr else "Input: 4-Chain Complex",
          [
              "• TCRα · TCRβ (가변/불변 도메인)" if is_kr else "• TCRα · TCRβ (V+C ectodomains)",
              "• 펩타이드 + HLA Class I + β2m" if is_kr else "• Peptide + HLA Class I + β2m",
-             "• 필수 위생 검사 (Leakage 차단):" if is_kr else "• Mandatory Hygiene Guards:",
+             "• 필수 위생 검사 (누수 차단):" if is_kr else "• Mandatory Hygiene Guards:",
              "  - 스캐폴드/V-gene 단독 신호 배제" if is_kr else "  - Drop scaffold / V-gene shortcuts",
              "  - CDR3 길이 편향 잔차 검증" if is_kr else "  - Audit via CDR3-length residual",
              "  - Within-HLA 비교군 우선 평가" if is_kr else "  - Train/eval on Within-HLA pairs",
          ]),
-        (340, 98, 280, 320, "#ECFDF5", TEAL,
-         "1단계: 3D 공동접힘 + 결합 필터" if is_kr else "Stage 1: Cofolding + Binding Gate",
+        (C2X, R1Y, "#ECFDF5", TEAL,
+         "1단계: 공동접힘 + 결합 필터" if is_kr else "Stage 1: Cofolding + Binding Gate",
          [
              "• 5-시드 구조 생성기 비교/전환:" if is_kr else "• 5-Seed Multi-Predictor Cofolding:",
-             "  - AlphaFold 3 (MMseqs2 고속 MSA)" if is_kr else "  - AlphaFold 3 (fast MMseqs2 MSA)",
-             "  - Boltz-2 (HLA-only 5-시드 유지)" if is_kr else "  - Boltz-2 (keep HLA-only 5-seed)",
+             "  - AlphaFold 3 (MMseqs2 MSA)" if is_kr else "  - AlphaFold 3 (fast MMseqs2 MSA)",
+             "  - Boltz-2 (HLA-only 5-시드)" if is_kr else "  - Boltz-2 (keep HLA-only 5-seed)",
              "• TAPAS 핵심 결합 신호 (4d+11d):" if is_kr else "• Calibrated Binding Features:",
              "  - pDockQ2 (pMHC/TCR), avgipAE" if is_kr else "  - pDockQ2 (pMHC/TCR), avgipAE",
              "  - 고신뢰 접촉 비율 (pLDDT≥70)" if is_kr else "  - Confident 5Å contacts (PAE≤10)",
          ]),
-        (664, 98, 300, 320, "#FFF7ED", ORANGE,
-         "2단계: 기계적 활성화 특징 (5-시드)" if is_kr else "Stage 2: Activation Physics (5-Seed)",
+        (C1X, R2Y, "#FFF7ED", ORANGE,
+         "2단계: 기계적 활성화 특징" if is_kr else "Stage 2: Activation Physics (5-Seed)",
          [
              "• 3D 계면 기하 & 각도 불변량:" if is_kr else "• 3D Interface Geometry & Min-Pool:",
              "  - min(TCR–펩타이드 도킹 각도)" if is_kr else "  - min(TCR-over-peptide angle)",
-             "  - ΔSASA / 수소결합 / 염다리 / 전단 요동" if is_kr else "  - ΔSASA / H-bonds / salt bridges",
+             "  - ΔSASA · 수소결합 · 염다리" if is_kr else "  - ΔSASA / H-bonds / salt bridges",
              "• 동역학 & 알로스테리 반응:" if is_kr else "• Dynamics & Allosteric Stiffening:",
-             "  - NMA V–C 힌지 강성도 & 모드 변화" if is_kr else "  - ENM/NMA V–C hinge stiffening",
-             "  - MD 인사이트 기반 전단 비대칭(α vs β)" if is_kr else "  - α-peel vs β-hinge load metrics",
+             "  - NMA V–C 힌지 강성도 & 모드" if is_kr else "  - ENM/NMA V–C hinge stiffening",
+             "  - MD 기반 전단 비대칭 (α vs β)" if is_kr else "  - α-peel vs β-hinge load metrics",
          ]),
-        (1008, 98, 236, 320, "#F5F3FF", PURPLE,
+        (C2X, R2Y, "#F5F3FF", PURPLE,
          "학습·검증 & 앙상블 출력" if is_kr else "Training & Submission Head",
          [
              "• 목적함수:" if is_kr else "• Learning Objective:",
              "  - Within-HLA 순위 / 차분 손실" if is_kr else "  - Within-HLA TopPush / Diff loss",
              "  - TabPFN + 정규화 선형 블렌딩" if is_kr else "  - TabPFN + Regularized Linear",
              "• 누수 없는 교차검증:" if is_kr else "• Leakage-Free Validation:",
-             "  - 펩타이드 클러스터 & 비-A*02 분리" if is_kr else "  - Cluster- & 6-Far split",
+             "  - 펩타이드 클러스터 · 6-Far 분리" if is_kr else "  - Cluster- & 6-Far split",
              "  - Raw + McClish AUC₀.₁ 동시 추적" if is_kr else "  - Track AUROC + McClish AUC₀.₁",
          ]),
     ]
 
-    for i, (bx, by, bw, bh, bg, bc, btitle, lines) in enumerate(boxes):
-        svg.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="8" fill="{bg}" stroke="{bc}" stroke-width="1.6"/>')
-        svg.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="38" rx="8" fill="{bc}"/>')
-        svg.append(f'<text x="{bx+bw*0.5:.1f}" y="{by+24}" font-size="13.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">{esc(btitle)}</text>')
+    for (bx, by, bg, bc, btitle, lines) in boxes:
+        svg.append(f'<rect x="{bx}" y="{by}" width="{BW}" height="{BH}" rx="10" fill="{bg}" stroke="{bc}" stroke-width="2"/>')
+        svg.append(f'<rect x="{bx}" y="{by}" width="{BW}" height="46" rx="10" fill="{bc}"/>')
+        svg.append(f'<text x="{bx+BW*0.5:.1f}" y="{by+31}" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">{esc(btitle)}</text>')
         for j, ln in enumerate(lines):
             fw = "700" if ln.startswith("•") else "400"
-            svg.append(f'<text x="{bx+12}" y="{by+66+j*37}" font-size="11.6" font-weight="{fw}" fill="{TEXT}">{esc(ln)}</text>')
-        if i < len(boxes) - 1:
-            ax1 = bx + bw + 4
-            ax2 = boxes[i + 1][0] - 4
-            ay = by + bh * 0.5
-            svg.append(f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{TEXT}" stroke-width="2.4"/>')
-            svg.append(f'<polygon points="{ax2},{ay} {ax2-9},{ay-6} {ax2-9},{ay+6}" fill="{TEXT}"/>')
+            svg.append(f'<text x="{bx+18}" y="{by+85+j*42}" font-size="20" font-weight="{fw}" fill="{TEXT}">{esc(ln)}</text>')
 
-    foot = ("목표: Boltz-2 3D 최고선(M32b: 8-Cl 0.615, 6-Far 0.611)과 교정된 AF3+MMseqs2 결합(0.610 파일럿)을 1,858 테스트·IMMREP25로 확장"
+    # arrows: row1 left->right, wrap down, row2 left->right
+    for ay in (R1Y + BH * 0.5, R2Y + BH * 0.5):
+        svg.append(f'<line x1="{C1X+BW+6}" y1="{ay}" x2="{C2X-10}" y2="{ay}" stroke="{TEXT}" stroke-width="3"/>')
+        svg.append(f'<polygon points="{C2X-6},{ay} {C2X-18},{ay-8} {C2X-18},{ay+8}" fill="{TEXT}"/>')
+    ex, sx_ = C2X + BW * 0.5, C1X + BW * 0.5
+    svg.append(f'<polyline points="{ex},{R1Y+BH+6} {ex},{R1Y+BH+32} {sx_},{R1Y+BH+32} {sx_},{R2Y-14}" '
+               f'fill="none" stroke="{TEXT}" stroke-width="3"/>')
+    svg.append(f'<polygon points="{sx_},{R2Y-6} {sx_-8},{R2Y-18} {sx_+8},{R2Y-18}" fill="{TEXT}"/>')
+
+    foot = (["현 상태: 1단계 다엔진 합의는 코호트 간에 엇갈립니다 (VDJdb +0.047 / IMMREP25 \u22120.006).",
+             "2단계는 활성화 라벨로 한 번도 검증된 적이 없고, 단건 제출 보정은 아직 구현되지 않았습니다."]
             if is_kr else
-            "Goal: Scale our Boltz-2 3D best (M32b: 8-Cl 0.615, 6-Far 0.611) + calibrated AF3+MMseqs2 stack (0.610 pilot) across VDJdb 1,858 & IMMREP25")
-    svg.append(f'<rect x="36" y="432" width="1208" height="32" rx="6" fill="#F1F5F9" stroke="{BORDER}"/>')
-    svg.append(f'<text x="640" y="453" font-size="12.5" text-anchor="middle" font-weight="700" fill="{NAVY_DARK}">{esc(foot)}</text>')
+            ["Status: the Stage-1 multi-engine gain splits across cohorts (VDJdb +0.047 / IMMREP25 \u22120.006).",
+             "Stage 2 has never been scored against activation labels; single-sample calibration is not implemented."])
+    svg.append(f'<rect x="30" y="832" width="1120" height="58" rx="8" fill="#FEF2F2" stroke="{RED}" stroke-width="1.4"/>')
+    for k, ln in enumerate(foot):
+        svg.append(f'<text x="590" y="{855+k*24}" font-size="19" text-anchor="middle" font-weight="700" fill="{RED}">{esc(ln)}</text>')
     svg.append("</svg>")
     write_and_render(f"fig_strategy_pipeline_{lang}", svg)
+
+
+def make_fig_strategy_map(lang):
+    """Compact 4-stage map for the executive summary, tagged by evidence status."""
+    is_kr = lang == "kr"
+    W, H = 980, 316
+    svg = svg_header(W, H)
+    title = ("지금 만들려는 것 --- 그리고 각 단계가 어디까지 근거를 갖고 있는가".replace("---", "—") if is_kr
+             else "What We Are Building — and How Far Each Stage Is Actually Supported")
+    svg.append(f'<text x="18" y="27" font-size="22" font-weight="700">{esc(title)}</text>')
+
+    BY, BW, BH = 46, 218, 206
+    XS = [18, 260, 502, 744]
+    cells = [
+        (NAVY, "#EFF6FF",
+         "입력 · 위생검사" if is_kr else "Input · Guards",
+         ["길이·스캐폴드" if is_kr else "Length / scaffold", "누수 차단 절차" if is_kr else "leakage guards"],
+         GREEN, "직접 측정" if is_kr else "Measured",
+         ["CDR3α 길이만 0.622" if is_kr else "CDR3α length alone 0.622",
+          "스캐폴드 CV 0.700" if is_kr else "scaffold-only CV 0.700"]),
+        (TEAL, "#ECFDF5",
+         "1단계 · 3엔진 합의" if is_kr else "Stage 1 · 3-Engine",
+         ["엔진 3종 점수를" if is_kr else "Equal-weight rank", "등가중 순위 평균" if is_kr else "mean of 3 engines"],
+         ORANGE, "코호트 간 상충" if is_kr else "Cohorts disagree",
+         ["VDJdb +0.047" if is_kr else "VDJdb +0.047",
+          "IMMREP25 −0.006" if is_kr else "IMMREP25 −0.006"]),
+        (ORANGE, "#FFF7ED",
+         "2단계 · 활성화 헤드" if is_kr else "Stage 2 · Activation",
+         ["계면 기하·전단 +" if is_kr else "Interface physics +", "Within-HLA 차분" if is_kr else "Within-HLA diff"],
+         RED, "미검증" if is_kr else "Unvalidated",
+         ["활성화 라벨로" if is_kr else "never scored against", "채점한 적 0회" if is_kr else "activation labels"]),
+        (PURPLE, "#F5F3FF",
+         "제출 · 출력" if is_kr else "Submission",
+         ["순위 평균 →" if is_kr else "Rank mean →", "확률값 제출" if is_kr else "probability per row"],
+         RED, "미구현" if is_kr else "Not implemented",
+         ["단건(single-sample)" if is_kr else "single-sample", "보정이 아직 없음" if is_kr else "calibration missing"]),
+    ]
+
+    for i, (bc, bg, name, desc, sc, stat, note) in enumerate(cells):
+        bx = XS[i]
+        svg.append(f'<rect x="{bx}" y="{BY}" width="{BW}" height="{BH}" rx="9" fill="{bg}" stroke="{bc}" stroke-width="1.8"/>')
+        svg.append(f'<rect x="{bx}" y="{BY}" width="{BW}" height="34" rx="9" fill="{bc}"/>')
+        svg.append(f'<text x="{bx+BW*0.5:.1f}" y="{BY+23}" font-size="16.5" text-anchor="middle" font-weight="700" fill="#FFFFFF">{esc(name)}</text>')
+        for j, ln in enumerate(desc):
+            svg.append(f'<text x="{bx+BW*0.5:.1f}" y="{BY+56+j*21}" font-size="16" text-anchor="middle" fill="{TEXT}">{esc(ln)}</text>')
+        svg.append(f'<rect x="{bx+14}" y="{BY+110}" width="{BW-28}" height="30" rx="15" fill="{sc}"/>')
+        svg.append(f'<text x="{bx+BW*0.5:.1f}" y="{BY+131}" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF">{esc(stat)}</text>')
+        for j, ln in enumerate(note):
+            svg.append(f'<text x="{bx+BW*0.5:.1f}" y="{BY+162+j*20}" font-size="14.5" text-anchor="middle" fill="{MUTED}">{esc(ln)}</text>')
+        if i < 3:
+            ay = BY + 100
+            svg.append(f'<polygon points="{bx+BW+21},{ay} {bx+BW+5},{ay-9} {bx+BW+5},{ay+9}" fill="{SLATE}"/>')
+
+    leg = ([("근거 있음 (직접 측정)", GREEN),
+            ("상충 \u2014 미해결", ORANGE),
+            ("미검증 \u00b7 미구현 (설계만)", RED)] if is_kr else
+           [("Supported (measured)", GREEN),
+            ("Conflicting \u2014 unresolved", ORANGE),
+            ("Unvalidated / not implemented", RED)])
+    lbl = "근거 상태:" if is_kr else "Evidence status:"
+    svg.append(f'<text x="18" y="{H-20}" font-size="15" font-weight="700" fill="{TEXT}">{esc(lbl)}</text>')
+    lx = 18 + int(len(lbl) * (14.5 if is_kr else 8.4)) + 16
+    for txt, col in leg:
+        svg.append(f'<rect x="{lx}" y="{H-32}" width="13" height="13" rx="3" fill="{col}"/>')
+        svg.append(f'<text x="{lx+19}" y="{H-20}" font-size="15" fill="{MUTED}">{esc(txt)}</text>')
+        lx += 19 + int(len(txt) * (14.2 if is_kr else 8.3)) + 22
+    svg.append("</svg>")
+    write_and_render(f"fig_strategy_map_{lang}", svg)
 
 
 def make_fig_engine_4way(lang):
@@ -879,4 +958,5 @@ if __name__ == "__main__":
         make_fig_3engine(lang)
         make_fig_smd_compare(lang)
         make_fig_strategy_pipeline(lang)
+        make_fig_strategy_map(lang)
     print("All report figures generated cleanly.")

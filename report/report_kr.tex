@@ -30,8 +30,8 @@
   \item \textbf{무엇이 다른가:} 지난 대회(\texttt{IMMREP25})가 ``TCR과 pMHC가 \textit{붙는가(Binding)}''만 예측했다면, \texttt{CASP-DREAM TAP}은 ``붙은 뒤 \textit{T세포를 켜는가(Activation)}''까지 예측하는 2단계 문제입니다. 결합해도 신호를 못 켜는 복합체(예: 6BJ3 등)가 많아 구조만 예쁘게 접히는 것으로는 부족합니다.
   \item \textbf{왜 기존 모델은 망가지는가:} 서열 기반 SOTA(NetTCR-2.2, ERGO-II, ESM-2)는 학습 펩타이드는 0.94–0.99로 외우지만 \textbf{처음 보는 펩타이드(Unseen)에서는 0.47–0.52(무작위 수준)}로 붕괴합니다. 3D 특징이라도 단백질 배경 스캐폴드나 CDR3 길이 편향을 통제하지 않으면 가짜 점수만 오릅니다.
   \item \textbf{무엇이 실제로 작동하는가:} 배경을 제거하고 \textbf{계면(Interface) 물리·접촉 기하 + 5-시드(5-seed) 앙상블 동역학 + MD 비대칭 5종(\texttt{M32b})}을 결합하자 미지 펩타이드 8-클러스터 Macro AUROC가 \textbf{0.615}(비-$A^*02$ 원거리 표적 \texttt{6-Far} \textbf{0.611})까지 올랐습니다. 다만 여기서 \textbf{단일 엔진 노선은 포화}됐습니다 — \texttt{M30}$\rightarrow$\texttt{M32b} 3주간의 피처 추가가 \textbf{+0.005}에 그쳤습니다.
-  \item \textbf{실제 돌파구는 ``엔진 직교성''이었다:} 같은 복합체를 \textbf{서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AF3 · Protenix-v2)}으로 각각 접고, 세 점수를 \textbf{학습 파라미터 0개의 등가중 순위 평균}으로 합치자 \textbf{8-클러스터 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243(McClish 0.602)}에 도달했습니다. 단일 엔진 최고가 0.627인데 셋을 합치면 0.674입니다 — \textbf{엔진마다 실패하는 복합체가 다르기} 때문입니다. 엔진 2개를 추가한 18시간이 피처 3주보다 \textbf{10배 이상} 효율적이었습니다.
-  \item \textbf{무엇을 버렸는가 (게이트 기각 5건):} \textbf{Boltz-2 + 전체 MSA}(\texttt{pDockQ2} 과포화 0.863/0.871), \textbf{AF3 + Jackhmmer/템플릿}(2.5시간, 양성 7.5\% 미도킹), \textbf{ESM-2 TCR16}(CV 0.716이지만 테스트 0.595, \texttt{shortcut\_gap} 음수), \textbf{비선형 헤드 단독}(이득 0), 그리고 \textbf{지도학습 다엔진 융합}(3,139쌍 학습, 최고 0.656으로 단순 평균 미달)입니다. 특히 마지막 항목은 \textbf{``학습 CV 1위 모델이 테스트 최하위''}라는 역전이 세 번 반복된 결과이며, 대회 전략의 핵심 교훈입니다.
+  \item \textbf{현재까지 가장 크게 오른 지점은 ``엔진 직교성''입니다:} 같은 복합체를 \textbf{서로 다른 공동폴딩(co-folding) 엔진 3종(Boltz-2 · AF3 · Protenix-v2)}으로 각각 접고, 세 점수를 \textbf{학습 파라미터 0개의 등가중 순위 평균}으로 합치자 \textbf{8-클러스터 0.674, \texttt{6-Far} 0.636, Within-HLA 0.642, Raw $\text{AUC}_{0.1}$ 0.243(McClish 0.602)}에 도달했습니다. 단일 엔진 최고가 0.627, 셋을 합치면 0.674입니다. 엔진 간 점수 상관이 0.045--0.307로 낮다는 것이 함께 관찰되었으므로 \textbf{엔진마다 어긋나는 복합체가 다르다}는 해석이 자연스럽지만, 이 테스트셋은 이미 여러 결정에 쓰인 \textbf{탐색적} 코호트입니다. \textbf{그리고 이 이득은 \texttt{IMMREP25} 파일럿에서 재현되지 않았습니다}(\S\ref{sec:threeengine_kr}의 (3)) --- 아직 ``엔진을 늘리면 오른다''를 일반 규칙으로 삼을 근거는 없습니다.
+  \item \textbf{무엇을 버렸는가 (게이트 기각 5건):} \textbf{Boltz-2 + 전체 MSA}(\texttt{pDockQ2} 과포화 0.863/0.871), \textbf{AF3 + Jackhmmer/템플릿}(2.5시간, 양성 7.5\% 미도킹), \textbf{ESM-2 TCR16}(CV 0.716이지만 테스트 0.595, \texttt{shortcut\_gap} 음수), \textbf{비선형 헤드 단독}(이득 0), 그리고 \textbf{지도학습 다엔진 융합}(3,139쌍 학습, 최고 0.656으로 단순 평균 미달)입니다. 마지막 항목에서는 \textbf{``학습 CV 1위 모델이 테스트 최하위''}라는 역전이 세 번 반복됐습니다. \textbf{같은 것을 다시 돌리지 않도록, 기각한 17건 전부와 그 이유·재시도 조건을 \S\ref{sec:donotretry_kr}에 표로 모았습니다 --- 새 실험을 짜기 전에 먼저 보십시오.}
 \end{enumerate}
 \vspace{2pt}
 \textbf{\color{RuleLight}범위 주의:} 위 \textbf{모든 수치는 VDJdb 기반 결합·특이성 판별 성적}이며 활성화 예측 성적이 아닙니다. 활성화 라벨(\texttt{BATCAVE}, 22,000쌍)에 대한 평가는 아직 수행하지 않았습니다. 또한 ``구조로 활성화를 예측한다''와 ``엔진 간 합의를 신호로 쓴다''는 둘 다 선행연구가 있습니다 — 정확한 경계선은 §4.D를 보십시오. \textbf{그리고 이 \texttt{0.674}는 클러스터별로 0.898에서 0.460까지 갈라지며, 하위 구간에서는 피처 16개 전부가 무력해집니다 — 반드시 §5를 함께 읽으십시오.}
@@ -319,7 +319,7 @@
 \begin{takeawaybox}{2장 핵심 요약 (3줄 정리)}
 \textbf{(1)} VDJdb 5K 정밀 벤치마크 검증 결과, 서열 모델과 스캐폴드 의존 모델이 높게 나오던 착시는 \textbf{Cross-HLA 혼입, CDR3 길이 편향, 사전학습 누수}라는 3대 함정 때문이었습니다.
 \textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 + 5-시드 TAPAS 기하 + MD 비대칭 5종(\texttt{M32b})}을 결합하자, 미지 펩타이드 8-클러스터 AUROC \textbf{0.615} (6-Far \textbf{0.611}, 길이 잔차 통제 후에도 8-Cl \textbf{0.609} · 6-Far \textbf{0.610})을 달성했습니다.
-\textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면 \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원했고, 이를 \textbf{Protenix-v2}까지 확장한 36시간 스프린트에서 \textbf{3-엔진 등가중 순위 평균이 8-클러스터 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)}로 도약했습니다 — \textbf{학습 파라미터 0개}로.
+\textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면 \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원했고, 이를 \textbf{Protenix-v2}까지 확장한 36시간 스프린트에서 \textbf{3-엔진 등가중 순위 평균이 8-클러스터 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)}까지 올랐습니다 --- \textbf{학습 파라미터 0개}로. 다만 같은 이득이 \texttt{IMMREP25} 파일럿에서는 재현되지 않았습니다(\S\ref{sec:threeengine_kr}).
 \end{takeawaybox}
 
 \subsection{검증 벤치마크 설계와 ``모델이 속기 쉬운 3대 함정''}
@@ -426,19 +426,19 @@
   \item \textbf{\texttt{TCRdock} (Bradley, 2023) \& \texttt{TCRmodel2} (Yin et al., 2023):} 두 모델 모두 일반 범용 단백질 도킹과 달리 \textbf{TCR–pMHC 고유의 표준화된 도킹 좌표계와 특화 템플릿}을 사용해 AlphaFold 계열의 계면 배치 오차를 줄이고, 인터페이스의 PAE 자체를 결합 확률 스코어로 활용하는 선구적 패러다임을 열었습니다.
 \end{itemize}
 
-\subsection{우리 팀만의 결정적 발견: Boltz-2 신뢰도 과포화 vs 5-시드 기하의 구원}
-그렇다면 우리도 \texttt{TAPAS}처럼 AF3 신뢰도 4개(\texttt{pDockQ2}, \texttt{avgipae})를 쓰면 바로 0.62를 넘을까요? 우리가 보유한 5,000개 \textbf{Boltz-2} 구조에서 TAPAS 206개 계면 피처를 정확히 재구현해 누수 없이 검증(M31b)한 결과, \textbf{구조 예측기 자체의 치명적 성격 차이}를 발견했습니다.
+\subsection{우리 코호트에서 관찰한 것: Boltz-2 신뢰도 과포화와 5-시드 기하}
+그렇다면 우리도 \texttt{TAPAS}처럼 AF3 신뢰도 4개(\texttt{pDockQ2}, \texttt{avgipae})를 쓰면 바로 0.62를 넘을까요? 우리가 보유한 5,000개 \textbf{Boltz-2} 구조에서 TAPAS 206개 계면 피처를 정확히 재구현해 누수 없이 검증(M31b)한 결과, \textbf{구조 예측기마다 신뢰도 성격이 다르다}는 점이 드러났습니다. 아래는 \texttt{cplx\_5k} 코호트에서의 실측이며, Boltz-2 일반의 성질로 단정할 수 있는 범위는 아닙니다.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{figs/fig_boltz_overconf_kr.png}
-  \caption{\textbf{왼쪽: Boltz-2의 신뢰도 포화 실측($n=5,000$).} 양성(초록)과 동일 HLA 내 음성(회색) 모두 \texttt{avgipae} 중앙값 0.992 vs 0.991, \texttt{pDockQ2\_pMHC} 평균 0.8315 vs 0.8301로 천장에 붙어 구별이 안 된다. \textbf{오른쪽: 5-시드 앙상블 기하의 구원.} 단일 최상위 시드의 \texttt{TAPAS Conf4}(0.499)와 \texttt{Geom11}(0.460)은 무너졌지만, 5개 시드에 걸친 \texttt{min(도킹 각도)}·\texttt{min(5\AA{} 접촉)}과 계면 물리를 합친 \textbf{M31}은 8-Cl \textbf{0.613}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}까지 도약했다.}
+  \caption{\textbf{왼쪽: Boltz-2의 신뢰도 포화 실측($n=5,000$).} 양성(초록)과 동일 HLA 내 음성(회색) 모두 \texttt{avgipae} 중앙값 0.992 vs 0.991, \texttt{pDockQ2\_pMHC} 평균 0.8315 vs 0.8301로 천장에 붙어 구별이 안 된다. \textbf{오른쪽: 5-시드 앙상블 기하의 구원.} 단일 최상위 시드의 \texttt{TAPAS Conf4}(0.499)와 \texttt{Geom11}(0.460)은 무너졌지만, 5개 시드에 걸친 \texttt{min(도킹 각도)}·\texttt{min(5\AA{} 접촉)}과 계면 물리를 합친 \textbf{M31}은 8-Cl \textbf{0.613}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}로 올랐다.}
 \end{figure}
 
 \begin{enumerate}
   \item \textbf{Boltz-2는 결합하지 않는 쌍도 ``너무 자신 있게'' 붙여 놓습니다.} 그림 왼쪽 실측치처럼 Boltz-2는 동일 HLA 음성 쌍에도 \texttt{avgipae\_pmhc} 중앙값 0.9913, \texttt{pDockQ2\_pmhc} 평균 0.8301, 고신뢰 잔기 비율(\texttt{pLDDT}$\ge 70$ \& \texttt{PAE}$\le 10$) 10분위–90분위 \textbf{전부 1.000}을 부여합니다. 신뢰도가 천장에 눌려 있으니 단일 시드 \texttt{TAPAS\_Conf4}의 테스트 AUROC가 \textbf{0.499}로 나오고, \texttt{TAPAS\_Geom11}도 \textbf{0.460}으로 떨어졌습니다.
   \item \textbf{5개 시드 앙상블(\texttt{min} / \texttt{mean} / \texttt{std})은 Boltz-2의 과신을 뚫고 기하 신호를 살려냅니다.} 5개 시드 중 가장 나쁜 경우(\texttt{min\_tcr\_over\_peptide\_angle\_proxy}, \texttt{min\_cdr3\_all\_pep\_residue\_contacts\_5a})를 뽑자 5-시드 TAPAS만으로도 \textbf{0.595}까지 회복되었고, 물리·전단 특징(M29b)과 합친 \textbf{M31}은 Raw $\text{AUC}_{0.1}$을 M30(0.132)이나 M29b(0.129) 대비 약 +17–19\% 끌어올린 \textbf{0.154} (6-Far 0.140)를 기록했습니다!
-  \item \textbf{예측기 업그레이드 실증 완료(100쌍 파일럿):} 역으로 생각하면, \texttt{M31/M32b}는 신뢰도 점수가 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.615}를 낸 상태입니다. 이어서 수행한 100쌍 4종 교차 실험(아래 \ref{sec:fourway_kr}절)에서 \textbf{AlphaFold 3 + MMseqs2}가 실제로 보정된 신뢰도를 되살리며 Boltz-2와 즉시 시너지(\textbf{0.610})를 냄을 확인했습니다.
+  \item \textbf{예측기 교체의 1차 확인(100쌍 파일럿):} 역으로 생각하면, \texttt{M31/M32b}는 신뢰도 점수가 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.615}를 낸 상태입니다. 이어서 수행한 100쌍 4종 교차 실험(아래 \ref{sec:fourway_kr}절)에서 \textbf{AlphaFold 3 + MMseqs2}가 더 넓게 퍼진 신뢰도 분포를 주었고 Boltz-2와 섞었을 때 \textbf{0.610}이 나왔습니다. 다만 $n = 100$ · 펩타이드 4종이므로 이 수치 자체는 방향 확인용입니다.
 \end{enumerate}
 
 \subsection{후속 실증: Co-folding 예측기 · MSA 4종 교차 비교 및 6-Way 3D 시각 해부}
@@ -474,7 +474,7 @@
 
 이 실험에서 실전 파이프라인을 확정 짓는 \textbf{4가지 구체적 공학 규칙}이 도출되었습니다.
 \begin{enumerate}
-  \item \textbf{GPU \texttt{MMseqs2}(3분 08초)가 \texttt{Jackhmmer}(2.5시간)를 완전히 대체합니다:} 196개 고유 체인 MSA 생성 속도가 약 50배 빠를 뿐만 아니라, Jackhmmer+템플릿 조합은 양성 쌍의 7.5\%가 아예 도킹에 실패해 성적이 0.508–0.530으로 떨어졌습니다. \texttt{AF3 + MMseqs2}(노템플릿)는 양성 100\%를 도킹시키면서도 비결합자 중 6.7\%를 자연스럽게 분리해 내며, 특히 역부호 TCR–pMHC 염다리 개수(4.5\,\AA{} 기준 최대치) 단일 지표만으로 4p AUROC \textbf{0.685}를 보였습니다.
+  \item \textbf{이 코호트에서는 GPU \texttt{MMseqs2}(3분 08초)로 \texttt{Jackhmmer}(2.5시간)를 대체해 손해가 없었습니다:} 196개 고유 체인 MSA 생성 속도가 약 50배 빠르면서, Jackhmmer+템플릿 쪽은 양성 쌍의 7.5\%가 아예 도킹에 실패해 성적이 0.508–0.530으로 더 낮았습니다. (미도킹의 원인이 템플릿 선택인지 MSA 깊이인지는 가려내지 않았으므로, ``Jackhmmer가 나쁘다''가 아니라 ``이 설정 조합이 나빴다''로 읽어 주십시오.) \texttt{AF3 + MMseqs2}(노템플릿)는 양성 100\%를 도킹시키면서도 비결합자 중 6.7\%를 자연스럽게 분리해 내며, 특히 역부호 TCR–pMHC 염다리 개수(4.5\,\AA{} 기준 최대치) 단일 지표만으로 4p AUROC \textbf{0.685}를 보였습니다.
   \item \textbf{\texttt{Boltz-2}에는 절대 전체 MSA를 넣지 않습니다:} 전체 MMseqs2 MSA를 주면 Boltz-2의 \texttt{pDockQ2} 중앙값이 0.818/0.842 $\rightarrow$ \textbf{0.863/0.871}로 오히려 더 눌리고, \texttt{RLRAEAQVK} 펩타이드가 0.140–0.353으로 역전되어 스태킹을 0.512로 깎아 먹습니다. \textbf{Boltz-2는 HLA-only 모드로 고정}해야 합니다.
   \item \textbf{왜 두 엔진을 합쳐야 하는가 — 6-Way 3D 구조 시각화:} 그림 \ref{fig:sixway_kr}은 \texttt{GILGFVFTL (HLA-$A^*02:01$)}의 실제 결합 쌍(\texttt{C5\_00263})과 동일 HLA 내 비결합 쌍(\texttt{C5\_00356}, \texttt{C5\_00380})을 \texttt{Boltz-2}, \texttt{AF3+MSA}, \texttt{AF3-MSA} 세 조건으로 직접 겹쳐 그린 결과입니다. MSA 없는 \texttt{AF3-MSA}는 TCR 사슬 접힘 자체가 붕괴($\Delta\text{CDR3}=17.7\text{–}57.1\text{\AA}$)하고, \texttt{Boltz-2}는 비결합 \texttt{C5\_00380}마저 \texttt{pDockQ2 0.952}로 과신 도킹시키는 반면, \texttt{AF3+MSA}는 미도킹 디코이(\texttt{C5\_00356}, 0.006)와 도킹 디코이(\texttt{C5\_00380}, 0.133) 모두에서 신뢰도를 낮춰 두 엔진의 \textbf{서로 다른 강점}이 스태킹(\textbf{0.610})으로 직결됨을 보여줍니다.
 \end{enumerate}
@@ -489,7 +489,7 @@
 
 \subsection{36시간 스프린트: 3-엔진 합의(\texttt{VDJdb} 결합 기준)와 지도학습 융합의 기각}
 \label{sec:threeengine_kr}
-100쌍 파일럿이 ``엔진을 섞으면 오른다''를 보여준 직후, \textbf{Protenix-v2(464M)}를 세 번째 엔진으로 투입하고 전체 미지 테스트 \textbf{1,857쌍}과 학습 \textbf{3,139쌍}으로 확장했습니다(그림 \ref{fig:threeengine_kr}). 결론은 두 문장입니다 — \textbf{엔진을 더하는 것이 피처를 더하는 것보다 10배 이상 효율적이었고, 그 결합은 학습시키지 않을수록 좋았습니다.}
+100쌍 파일럿이 ``엔진을 섞으면 오른다''를 보여준 직후, \textbf{Protenix-v2(464M)}를 세 번째 엔진으로 투입하고 전체 미지 테스트 \textbf{1,857쌍}과 학습 \textbf{3,139쌍}으로 확장했습니다(그림 \ref{fig:threeengine_kr}). 같은 테스트셋 위에서 \texttt{M30}$\rightarrow$\texttt{M32b} 3주간의 피처 추가가 $+0.005$였던 데 비해, 엔진 2종을 더한 18시간은 $+0.047$이었습니다. 그리고 세 점수를 \textbf{학습시켜 합치는 쪽이 단순 평균보다 나빴습니다.} 두 관찰 모두 이 코호트에 한정된 것이며, 아래 (3)에서 보듯 다른 코호트에서 그대로 반복되지는 않았습니다.
 
 \begin{figure}[H]
   \centering
@@ -498,7 +498,7 @@
   \label{fig:threeengine_kr}
 \end{figure}
 
-\textbf{(1) 엔진별 강점이 서로 다른 축에 있습니다.} 세 엔진을 동일 코호트에서 비교하면 1등이 지표마다 바뀝니다(표 \ref{tab:threeengine_kr}). \texttt{Boltz-2}만 완전 미지 표적(\texttt{6-Far} 0.611)을 지키고, \texttt{AF3}는 지름길 의존도가 가장 낮으며(\texttt{shortcut\_gap} 0.009) 상위 10\% 농축이 최고이고(Raw $\text{AUC}_{0.1}$ 0.194), \texttt{Protenix-v2}는 가장 싸면서 8-클러스터 단독 1위(0.627)입니다. 실제로 \texttt{IMMREP25} 독립 코호트의 \texttt{HLDD} 항원은 \texttt{Boltz-2}만 맞히고(0.591, AF3/PT2는 0.495--0.517), \texttt{GILGFVFTL}은 \texttt{AF3} 0.893 · \texttt{PT2} 0.967입니다. \textbf{서로 다른 복합체에서 실패하기 때문에} 합치면 오릅니다.
+\textbf{(1) 엔진별 강점이 서로 다른 축에 있습니다.} 세 엔진을 동일 코호트에서 비교하면 1등이 지표마다 바뀝니다(표 \ref{tab:threeengine_kr}). \texttt{Boltz-2}만 완전 미지 표적(\texttt{6-Far} 0.611)을 지키고, \texttt{AF3}는 지름길 의존도가 가장 낮으며(\texttt{shortcut\_gap} 0.009) 상위 10\% 농축이 최고이고(Raw $\text{AUC}_{0.1}$ 0.194), \texttt{Protenix-v2}는 가장 싸면서 8-클러스터 단독 1위(0.627)입니다. 실제로 \texttt{IMMREP25} 독립 코호트의 \texttt{HLDD} 항원은 \texttt{Boltz-2}만 맞히고(0.591, AF3/PT2는 0.495--0.517), \texttt{GILGFVFTL}은 \texttt{AF3} 0.893 · \texttt{PT2} 0.967입니다. \textbf{서로 다른 복합체에서 어긋나기 때문에} 합치면 오른다는 것이 현재의 해석입니다 --- 다만 아래 (3)처럼 항상 그렇지는 않습니다.
 
 \begin{table}[H]
   \centering
@@ -508,7 +508,7 @@
     \toprule
     \textbf{엔진 / 결합 (동일 1,857쌍)} & \textbf{8-Cl} & \textbf{6-Far} & \textbf{Raw $\text{AUC}_{0.1}$} & \textbf{\texttt{gap}} & \textbf{성격} \\
     \midrule
-    \texttt{Boltz-2 (HLA-only)} · \texttt{M32b} 131d & 0.615 & \textbf{0.611} & 0.149 & 0.034 & 완전 미지 표적에 유일하게 강함 (\textbf{지도학습 유효}) \\
+    \texttt{Boltz-2 (HLA-only)} · \texttt{M32b} 131d & 0.615 & \textbf{0.611} & 0.149 & 0.034 & 세 엔진 중 \texttt{6-Far}가 가장 높음 (\textbf{지도학습이 듣는 유일한 엔진}) \\
     \texttt{AF3 + MMseqs2} · Zero-Shot & 0.622 & 0.573 & \textbf{0.194} & \textbf{0.009} & 가장 교정된 신뢰도 · 조기 농축 최고 \\
     \texttt{Protenix-v2 + MMseqs2} · Zero-Shot & \textbf{0.627} & 0.581 & 0.186 & 0.040 & 최저 비용(100쌍 23분) · 교차각 기하 신호 \\
     \midrule
@@ -526,21 +526,153 @@
 엔진이 내놓는 신뢰도 점수는 \textbf{항원마다 기준(스케일)이 다릅니다.} 순위 변환은 그 기준 차이를 지우지만, 지도학습은 \textbf{학습 펩타이드의 기준을 외워버립니다}(\texttt{pt2\_mean\_iptm}의 펩타이드 길이 상관 $|r| = 0.255$). 그 결과 \textbf{학습 CV 1위 모델이 테스트에서 가장 나쁜 \texttt{6-Far}(0.577)}를 기록했고, 같은 역전이 \texttt{ESM-2}(CV 0.716 / 테스트 0.595) · \texttt{151d} · \texttt{167d}에서 \textbf{세 번} 반복됐습니다. $\Rightarrow$ \textbf{모델 선택을 CV로 하지 말고, 사전 등록된 게이트 + 펩타이드 클러스터 분리 홀드아웃으로 하십시오.}
 \end{strategybox}
 
-\textbf{(3) 독립 코호트에서 재현되었습니다.} VDJdb와 무관한 \texttt{IMMREP25} 4에피토프(2$\times A^*02{:}01$ + 2$\times B^*40{:}01$) \textbf{1,000쌍} 파일럿에서도 같은 결론이 나왔습니다. MSA를 붙인 co-folding(\texttt{AF3+MMseqs2} 0.573, \texttt{PT2+MMseqs2} 0.581)이 MSA 없는 \texttt{TAPAS}(0.533)를 앞섰고, \textbf{상위 10\% 농축(Raw $\text{AUC}_{0.1}$)이 0.056 $\rightarrow$ 0.163으로 거의 3배}가 되었습니다.
+\textbf{(3) 독립 코호트에서는 \emph{절반만} 재현되었습니다.} VDJdb와 겹치지 않는 \texttt{IMMREP25} 4에피토프(2$\times A^*02{:}01$ + 2$\times B^*40{:}01$) \textbf{1,000쌍} 파일럿으로 같은 두 주장을 걸어 봤습니다.
+
+\begin{center}
+\small
+\begin{tabularx}{0.97\textwidth}{p{5.6cm} c X}
+  \toprule
+  \textbf{VDJdb에서의 주장} & \textbf{파일럿} & \textbf{실제 관측 (McClish $\text{AUC}_{0.1}$)} \\
+  \midrule
+  MSA를 붙인 co-folding이 MSA 없는 설정보다 낫다 & \textbf{재현} & \texttt{AF3+MMseqs2} 0.573 · \texttt{PT2+MMseqs2} 0.581 vs MSA-free \texttt{TAPAS} 0.533. 상위 10\% 농축(Raw $\text{AUC}_{0.1}$)은 0.056 $\rightarrow$ 0.163. \\
+  엔진을 합치면 단일 엔진보다 낫다 & \textbf{미재현} & \texttt{AF3} 단독 \textbf{0.559} · \texttt{PT2} 단독 \textbf{0.559} · 2엔진 0.556 · \textbf{3엔진 0.553}. VDJdb의 $+0.047$이 여기서는 $-0.006$입니다. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent 두 코호트는 라벨·HLA 구성·펩타이드 길이 분포가 모두 다르므로 \textbf{어느 쪽이 맞다고 지금 정할 수 없습니다}. 다엔진 이득은 \textbf{확정된 성질이 아니라 코호트마다 다시 재야 하는 가설}로 취급하고, 대회에서는 사전 등록된 부 게이트로 검정하십시오(\S\ref{sec:donotretry_kr}의 ``미해결'' 항목).
 
 \begin{graybox}{해석의 한계 (팀 내 공유 필수)}
 \small 위 1,857쌍 테스트셋은 이미 여러 실험 결정에 사용되었으므로 이 비교는 \textbf{탐색적(exploratory)}이며, 손대지 않은 확증용 홀드아웃이 아닙니다. 부트스트랩 구간은 8개 클러스터만 재표집하며 다중비교 보정을 하지 않았습니다. 또한 순위 평균은 \textbf{예측 배치 전체의 분포}를 사용하므로, 대회에서 한 건씩 제출하는 형식이라면 참조 분포 고정 또는 별도 보정이 필요합니다(\textbf{현재 미구현 · 최우선 과제}). 재현: \texttt{bash src/run\_final\_3engine.sh} $\rightarrow$ \texttt{src/finalize\_3engine\_report.py}, 입력 sha256·누수 감사는 \texttt{runs/final\_3engine/}.
 \end{graybox}
 
+\subsection{다시 시도하지 않기로 한 것 --- 기각 17건과 그 이유}
+\label{sec:donotretry_kr}
+
+아래는 \textbf{실제로 돌려 보고 접은} 항목들입니다. 동료가 같은 것을 다시 돌리는 데 시간을 쓰지 않도록, 각 항목마다 \textbf{무엇을 기대했고 / 무엇이 나왔고 / 왜 그렇게 판단했고 / 어떤 조건이면 다시 볼 만한지}를 적었습니다.
+
+\begin{graybox}{이 표를 읽는 법 --- 중요}
+\small 여기 적힌 것은 \textbf{``우리 코호트에서, 우리 설정으로 안 됐다''}이지 \textbf{``그 방법이 틀렸다''}가 아닙니다. 대부분의 판정 근거는 $n = 1{,}857$(8개 펩타이드 클러스터) 또는 $n = 100$ 파일럿이고, 이 테스트셋은 이미 여러 결정에 소모되어 \textbf{확증용 홀드아웃이 아닙니다}(\S\ref{sec:threeengine_kr} 말미 참조). 따라서 ``다시 시도하지 않는다''는 \textbf{한정된 시간을 어디에 쓸지에 대한 우선순위 판단}이지 최종 판결이 아닙니다. 재시도 조건 칸이 그 경계입니다.
+\end{graybox}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.5cm} p{3.6cm} X}
+    \toprule
+    \textbf{A. 입력·표현 (8건)} & \textbf{관측 (미지 펩타이드)} & \textbf{판단 근거 / 재시도 조건} \\
+    \midrule
+    순수 서열 미세조정 \texttt{NetTCR-2.2} · \texttt{ERGO-II} · \texttt{ESM-2}
+      & Seen CV 0.939--0.995 $\rightarrow$ 8-Cl \textbf{0.471--0.523}, 6-Far 0.464--0.517
+      & 공개 가중치 평가가 0.633--0.756로 보이던 것은 테스트 펩타이드가 사전학습 코퍼스에 들어 있던 탓. 편집거리 $\ge 4$로 자르면 무작위. \textit{재시도 조건:} 미지 펩타이드 분리를 저자가 직접 통제한 새 서열 모델이 나올 때. \\
+    배경 스캐폴드 156d (TCR 불변 도메인 · HLA 뼈대)
+      & CV \textbf{0.700} $\rightarrow$ 테스트 \textbf{0.502}
+      & 펩타이드별로 V-gene(TRAV/TRBV)과 실험 배치가 몰려 있어 ``어느 짝이 학습셋에 많았나''를 외움. 원인이 데이터 수집 구조라 모델 쪽에서 고칠 여지가 없음. \textit{재시도 조건:} 없음. \\
+    GNN + Atchley 잔기 인자 (\texttt{M25})
+      & \textbf{0.463}
+      & 잔기에 아미노산 정체성을 주는 순간 다시 서열 암기로 돌아감. \textit{재시도 조건:} 정체성을 뺀 채로 샘플이 3,139쌍보다 훨씬 커질 때. \\
+    아미노산 정체성 제거 순수 물리 GNN
+      & \textbf{0.464}
+      & 위와 반대로 3,139쌍 규모에서 과소적합. 두 실패가 같은 축의 양끝이라 현재 샘플 수로는 중간 지점이 없음. \textit{재시도 조건:} 동일. \\
+    결합 전후 pMHC 단독 델타 (\texttt{M24})
+      & 8-Cl 0.611 $\rightarrow$ \textbf{0.597}
+      & unbound pMHC를 따로 접는 추가 폴딩 비용을 들이고 성적이 내려감. \textit{재시도 조건:} 활성화 라벨에서는 다를 수 있음(제시 실패 신호). \\
+    직교동역학 · NMA 확장 (\texttt{M32})
+      & CV 0.658 $\rightarrow$ 6-Far \textbf{0.536}
+      & CV만 오르고 미지 표적이 내려간 전형적 역전. (\texttt{M32b}에 남긴 것은 NMA 전체가 아니라 MD 비대칭 5종뿐입니다.) \\
+    펩타이드 \texttt{ESM-2} (\texttt{Full24})
+      & \texttt{shortcut\_gap} $\mathbf{-0.079}$
+      & 점수는 올라도 지름길 의존이 늘어남 --- 게이트 2번(길이·V-gene 통제) 불통과. \\
+    TCR 전용 \texttt{ESM\_TCR16} (TabPFN)
+      & 14p 0.664 / 6-Far \textbf{0.586}, CV 0.716 $\rightarrow$ 테스트 0.595
+      & 전체 14개 펩타이드에서만 좋고 미지 표적에서 내려감. \textbf{폐기가 아니라 강등} --- 주력에서 빼고 게이트 보조 지표로만 둡니다. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{기각 목록 A --- 피처·표현 계열. 모든 수치는 \texttt{VDJdb} \texttt{cplx\_5k} 미지 펩타이드 테스트($n = 1{,}857$) 기준입니다.}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.5cm} p{3.6cm} X}
+    \toprule
+    \textbf{B. 폴딩·MSA 레짐 (3건)} & \textbf{관측 ($n = 100$ 파일럿)} & \textbf{판단 근거 / 재시도 조건} \\
+    \midrule
+    \texttt{Boltz-2} + 전체 \texttt{MMseqs2} MSA
+      & 4p \textbf{0.451}, 스택 0.512; \texttt{pDockQ2} 중앙값 0.818/0.842 $\rightarrow$ \textbf{0.863/0.871}
+      & MSA를 깊게 줄수록 \textit{음성 쌍에도} 신뢰도가 더 올라 양·음 구분이 더 눌림. \texttt{RLRAEAQVK}는 0.140--0.353으로 역전. \textbf{Boltz-2는 HLA-only로 고정}. \textit{재시도 조건:} $n = 100$이므로 다른 코호트에서 다시 볼 수는 있으나 우선순위 낮음. \\
+    \texttt{AF3} + \texttt{Jackhmmer} + 템플릿
+      & 4p \textbf{0.508} (\texttt{\_residLen} 0.498), 양성 \textbf{7.5\% 미도킹}, 196체인 \textbf{2.5시간}
+      & MMseqs2(3분 08초)보다 50배 느리면서 성적도 낮음. \textit{다만} 미도킹의 원인이 템플릿 선택인지 MSA 깊이인지 \textbf{가려내지 않았습니다}. \textit{재시도 조건:} 템플릿만 끄고 Jackhmmer MSA만 쓰는 조건을 따로 돌려 원인을 분리할 때. \\
+    \texttt{AF3} MSA 없이 (\texttt{AF3$-$MSA})
+      & TCR 접힘 붕괴 $\Delta\text{CDR3} = 17.7\text{--}57.1$\,\AA{}, \texttt{pDockQ2} 0.005--0.010
+      & MSA 없이는 복합체 배치 이전에 사슬 자체가 접히지 않음. \textit{재시도 조건:} 없음(단일서열 모드는 이 계에 부적합). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{기각 목록 B --- 폴딩 엔진과 MSA 공급 방식. 모두 \texttt{vdjdb\_af3\_100}(4종 펩타이드 · 40 Pos / 60 Within-HLA Neg) 동일 코호트 비교입니다.}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.5cm} p{3.6cm} X}
+    \toprule
+    \textbf{C. 점수 결합·후처리 (4건)} & \textbf{관측} & \textbf{판단 근거 / 재시도 조건} \\
+    \midrule
+    지도학습 다엔진 융합 \texttt{M33} (5개 모델 패밀리)
+      & 최고 \textbf{0.656} vs 등가중 \textbf{0.674}; 짝지은 부트스트랩 $-0.018$ \texttt{[-0.039, +0.007]}; \texttt{AF3} 전용은 $-0.100 \sim -0.121$
+      & 엔진 신뢰도는 항원마다 스케일이 달라서, 순위 변환은 그 차이를 지우지만 지도학습은 \textbf{학습 펩타이드의 스케일을 외웁니다}(\texttt{pt2\_mean\_iptm}의 길이 상관 $|r| = 0.255$). \S5.4가 이유를 하나 더 보탭니다 --- 엔진 간 상관이 0.045--0.307로 낮아 \textbf{고를 것이 없는데 고르는 법을 학습}시킨 셈. \textit{재시도 조건:} 없음(가중치·선택기 학습은 중단). \\
+    비선형 헤드 단독 (\texttt{M31} 위)
+      & 이득 \textbf{0}
+      & 선형 + TopPush 대비 개선 없음. 신호가 비선형이 아니라 \textbf{부족}한 쪽이라는 해석. \\
+    엔진 간 불일치를 불확실성 신호로
+      & 단독 AUROC \textbf{0.508--0.517}, 불일치 사분위별 stack이 비단조
+      & 세 정규화(전역·펩타이드 내부·클러스터 내부) 모두 무작위 수준. \textbf{\texttt{enFoldX}류의 \textit{시드 내} 분산과 혼동 금지} --- 기각된 것은 \textit{엔진 간} 분산입니다. \textit{재시도 조건:} 없음(추가 비용 0이었으므로 이미 다 봤습니다). \\
+    클러스터별 엔진 선택기
+      & 정답을 아는 oracle \textbf{0.654} < 등가중 stack \textbf{0.668}
+      & 어느 엔진이 이길지 \textbf{미리 알아도} 단순 평균보다 못합니다. 합의의 이득은 ``좋은 엔진 고르기''가 아니라 \textbf{분산 감소}이기 때문. \textit{재시도 조건:} 없음. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{기각 목록 C --- 세 엔진의 점수를 어떻게 합칠 것인가. 출처: \texttt{results/M33\_final\_comparison.csv}, \texttt{src/m37\_blindspot\_audit.py}.}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{p{3.5cm} p{3.6cm} X}
+    \toprule
+    \textbf{D. 설명 가설 (2건)} & \textbf{관측} & \textbf{판단 근거 / 남은 여지} \\
+    \midrule
+    ``\texttt{A*03/A*11} 쟁반(대립유전자) 자체가 문제다''
+      & 항원 수준 가중 OLS에서 대립유전자의 $R^2$ 손실 \textbf{0.0001}
+      & 길이를 9-mer로 고정한 2$\times$2가 직접 증거 --- A3라도 C말단이 K/R만 아니면(\texttt{RIAAWMATY} \texttt{ipTM} 0.498) 비-A3(0.488)와 똑같이 조립됩니다. \textbf{확정된 것은 ``대립유전자 자체는 아니다''까지}이고, 대신 ``앵커 때문''도 아직 미확정입니다(해당 항원이 1종뿐). \\
+    ``구조 예측기가 많이 본 복합체에서 잘한다''(STCRDab 보유량)
+      & \texttt{GILGFVFTL} 보유 9개(공동 1위) · 나머지 테스트 항원 7개는 \textbf{전부 0개}
+      & 최고점 하나는 설명하지만 \texttt{A3} 격차는 설명 못 함 --- \texttt{LTDEMIAQY}(0.828)와 \texttt{RAKFKQLL}(0.794)은 보유 0개인데도 잘 맞힙니다. \textit{부분 기각.} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{기각 목록 D --- \S5의 가설 경쟁에서 떨어진 설명들.}
+\end{table}
+
+\begin{trapbox}{기각이 아니라 \textbf{미해결}로 남긴 것 --- 건드리기 전에 읽으십시오}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{다엔진 합의가 \texttt{IMMREP25}에서 이득을 내지 못한 건.} \texttt{VDJdb} $+0.047$ vs 파일럿 $-0.006$(3엔진 0.553 < 단독 0.559). 코호트가 다르므로 \textbf{어느 쪽도 기각하지 않았습니다}. 대회에서 사전 등록 부 게이트로 검정할 것. \textit{단, 추가 엔진을 더 붙이는 작업은 이 게이트 전에는 시작하지 마십시오.}
+  \item \textbf{순위 평균의 단건 제출 보정.} 순위 평균은 \textbf{배치 전체의 분포}를 씁니다. 한 건씩 제출하는 형식이면 참조 분포를 고정하거나 별도 보정이 필요하며 \textbf{현재 미구현}입니다. 이것이 1단계 전체의 전제라 최우선 과제입니다.
+  \item \textbf{구조 construct 불일치.} \texttt{cplx\_5k}는 MHC 182\,aa, \texttt{IMMREP25}는 175\,aa이며 TCR 절단 범위도 다릅니다. 182\,aa로 학습한 \texttt{M32b}를 175\,aa 복합체에 그대로 적용했을 때의 영향은 \textbf{측정한 적이 없습니다}.
+  \item \textbf{\texttt{inverse folding} 계열(\texttt{HERMES}/\texttt{ProteinMPNN}).} 현재 피처는 예측기 신뢰도·계면 기하·고전 물리 세 종류뿐이고 이 네 번째 종류는 \textbf{한 번도 시도하지 않았습니다}. 이미 접어 둔 25,000개 구조를 재사용하므로 추가 폴딩이 없습니다. 다만 \S5.2에 비추어 \texttt{A3} 맹점을 메우지는 못할 것으로 예상합니다. \\[2pt]
+\end{enumerate}
+\textbf{그리고 기각 목록 전체를 관통하는 한 줄:} 위 17건 중 적어도 \textbf{5건}(순수 서열 · 스캐폴드 156d · \texttt{M32} 직교동역학 · \texttt{ESM\_TCR16} · \texttt{M33} 융합)이 ``\textbf{학습 CV는 올랐는데 미지 테스트는 내려갔다}''는 같은 모양입니다. \textbf{CV를 모델 선택 기준으로 쓰지 마십시오.}
+\end{trapbox}
+
 \newpage
 
 % ==================== SECTION 3 ====================
-\section{분야의 정설, MD 첫 검증 결과, 그리고 실전 우승 전략}
+\section{분야의 정설, MD 첫 검증 결과, 그리고 실전 대응 전략}
 
 \begin{takeawaybox}{3장 핵심 요약 (3줄 정리)}
 \textbf{(1)} 생물물리학의 확립된 정설은 \textbf{``pN 힘 하에서의 Catch bond + pMHC/TCR V–C 도메인 알로스테리''}가 결합 친화도와 별개로 활성화를 결정한다는 점입니다.
 \textbf{(2)} 우리 팀이 GROMACS로 직접 돌린 \texttt{6BJ3} 10 ns 정속 당김(SMD)에서 \textbf{TCR$\alpha$가 먼저 벗겨지고 CDR3$\beta$가 마지막 경첩으로 버티며}, 전체 변형의 \textbf{39\%(+1.75 nm)만 계면 분리}에 쓰이고 나머지는 도메인 연신과 들림에 쓰인다는 ML 피처 힌트를 얻었습니다.
-\textbf{(3)} 실전 대회에서는 \textbf{1단계(3-엔진 공동폴딩 합의: Boltz-2 + AF3 + Protenix-v2 등가중 순위 평균)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}를 결합하고, 모든 모델에 \textbf{Within-HLA 차분 학습 + 길이 잔차 감사 + 사전 등록 게이트}를 의무화해야 합니다.
+\textbf{(3)} 현재 세워 둔 실전 초안은 \textbf{1단계(공동폴딩 합의: Boltz-2 + AF3 + Protenix-v2 등가중 순위 평균)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}이며, \textbf{Within-HLA 차분 학습 + 길이 잔차 감사 + 사전 등록 게이트}는 어떤 모델을 쓰든 유지하자는 제안입니다. 2단계는 아직 활성화 라벨로 검증되지 않은 \textbf{미검증 설계}입니다.
 \end{takeawaybox}
 
 \subsection{면역 생물물리학계가 사실(Consensus)로 받아들이는 4가지 핵심 원리}
@@ -586,8 +718,8 @@
   \item \textbf{방법론적 정직성과 후속 계획:} \texttt{6BJ8} 1차 실행에서는 20 ns 무구속 평형화 도중 복합체가 옆으로 누워 초기 $Z$ 거리가 $11.03\text{ nm} \rightarrow 8.06\text{ nm}$로 줄어들면서 당김 지렛대 각도가 달라졌습니다. 따라서 단 1회 실행만으로 ``6BJ3보다 피크 힘이 작다''고 단정해서는 안 되며, 그럼에도 \texttt{6BJ8}에서 극성 접촉(Pep-TCR $10 \rightarrow 11$, MHC-TCR $18 \rightarrow 23$)이 10 ns 끝까지 끊어지지 않고 유지된 점은 Catch-bond의 다접촉 버팀과 부합합니다. 후속 MD에서는 평형화 각도 구속과 \textbf{정힘(50/200 pN) 3반복 수명 분포}를 측정해 정량 비교할 예정입니다.
 \end{enumerate}
 
-\subsection{CASP-DREAM TAP 실전 2단계 우승 전략 및 팀 실행 로드맵}
-지금까지의 모든 증거(우리 5K 실험 + IMMREP25 TAPAS/enFoldX + 생물물리·MD)를 종합하면, 구조 예측 경험이 있는 우리 팀이 가장 빠르고 확실하게 경쟁력을 확보할 \textbf{2단계 실전 아키텍처}가 나옵니다.
+\subsection{CASP-DREAM TAP 실전 2단계 대응 전략(초안) 및 팀 실행 로드맵}
+지금까지의 증거(우리 5K 실험 + IMMREP25 TAPAS/enFoldX + 생물물리·MD)를 종합해 \textbf{현 시점에서 가장 그럴듯한 2단계 아키텍처}를 적어 둡니다. 확정안이 아니라 \textbf{출발점}입니다 --- 특히 2단계(활성화 헤드)는 활성화 라벨로 한 번도 검증한 적이 없고, 1단계의 다엔진 합의조차 \texttt{IMMREP25} 파일럿에서는 이득이 재현되지 않았습니다(\S\ref{sec:threeengine_kr}). 대회 데이터가 열리면 이 그림의 각 단계를 \textbf{따로 재검정}해야 합니다.
 
 \begin{figure}[H]
   \centering
@@ -595,7 +727,7 @@
   \caption{\textbf{CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인.}
 \end{figure}
 
-\begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 4대 우선 과제}
+\begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 우선 과제 5건}
 \begin{enumerate}
   \item \textbf{[완료 · 1순위였던 과제] 1,857쌍 전체 확장 \& \texttt{Protenix-v2} 교차 검증:} 완료되었습니다(\S\ref{sec:threeengine_kr}). \texttt{AF3 + MMseqs2} 및 \texttt{Protenix-v2 + MMseqs2}를 미지 테스트 1,857쌍과 학습 3,139쌍 전체에 적용해 \textbf{\texttt{VDJdb} 결합 기준 3-엔진 등가중 합의 0.674}를 얻었고(확증용 홀드아웃이 아니므로 \textbf{탐색적}), \texttt{IMMREP25} 1,000쌍 파일럿에서는 \textbf{MSA를 붙인 co-folding이 MSA-free \texttt{TAPAS} 설정을 앞섰습니다}(Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). \textbf{다만 이 파일럿에서 3엔진 합의는 단일 엔진을 이기지 못했습니다} --- 공식 지표(McClish $\text{AUC}_{0.1}$)로 \texttt{AF3} 단독 \textbf{0.559} · \texttt{PT2} 단독 \textbf{0.559} · 2엔진 0.556 · \textbf{3엔진 0.553}입니다. \texttt{VDJdb}에서 얻은 다엔진 이득($+0.047$)이 \textbf{활성화 코호트에서는 재현되지 않았고}, 이것이 사전등록 부 게이트의 검정 대상입니다. 공동 지도학습 모델(\texttt{M33})은 게이트에서 기각되었으므로 \textbf{더 이상 추진하지 않습니다.}
   \item \textbf{[신규 1순위 · 평가 담당] 손대지 않은 확증용 홀드아웃 확보와 단건 제출 보정:} 현재 1,857쌍은 이미 여러 결정에 소모되어 확증 주장에 쓸 수 없습니다. 대회 데이터가 열리는 즉시 \textbf{클러스터 분리 홀드아웃을 떼어 봉인}하고 종료 시 1회만 개봉하십시오. 동시에 순위 평균의 \textbf{단건(single-sample) 제출 보정}(참조 분포 고정)을 구현해야 합니다 — 현재 미구현 상태이며 제출 형식에 따라 치명적입니다.
@@ -748,7 +880,7 @@ A*03:01 / A*11:01 네 묶음(이하 \texttt{A3})만 모으면 \textbf{0.549}(\te
 \end{tabular}
 \end{center}
 
-\textbf{16개 전부가 0.5 부근으로 수렴하며, 0.5 미만으로 역전된 것은 없습니다}(최저 0.474). 이 구분이 결정적입니다 --- 신호가 \textbf{역전}됐다면 부호·보정 문제이므로 고칠 수 있지만, \textbf{소멸}했다면 그 구간의 숫자 자체가 잡음이므로 스코어러 쪽에서 고칠 것이 없습니다.
+\textbf{16개 전부가 0.5 부근으로 수렴하며, 0.5 미만으로 역전된 것은 없습니다}(최저 0.474). 이 구분이 중요합니다 --- 신호가 \textbf{역전}됐다면 부호·보정 문제이므로 고칠 수 있지만, \textbf{소멸}했다면 그 구간의 숫자 자체가 잡음이므로 스코어러 쪽에서 고칠 것이 없습니다.
 
 그리고 입력 구조의 품질이 실제로 나쁩니다 --- \texttt{ipTM} 중앙값 \textbf{0.564 $\rightarrow$ 0.376}, 계면 \texttt{PAE} \textbf{3.75 $\rightarrow$ 6.78}(거의 2배), 펩타이드 \texttt{pLDDT} 87.1 $\rightarrow$ 81.3. 8개 클러스터에서 도킹 품질과 최종 성적의 순위상관은 \texttt{ipTM} \textbf{+0.762}, \texttt{PAE} \textbf{−0.762}입니다.
 
@@ -822,7 +954,7 @@ STCRDab class-I TCR 복합체 221개에서 항원 사슬 서열을 복원해 세
 
 \textbf{(1) 결합은 필요조건이되 충분조건이 아닙니다.} 868Z11에서 Spearman(결합, 활성) $= 0.694$. 결합 하위 50\% 중 활성이 WT의 50\% 이상인 변이는 \textbf{81개 중 0개}(결합은 반드시 필요), 결합 상위 50\% 중 활성이 WT의 10\% 이하인 변이는 \textbf{82개 중 29개}(35\%)입니다.
 
-\textbf{(2) 그 29개는 거의 전부 MHC 앵커 변이였습니다.} 강한 결합군 안에서 앵커(P2/P9) 변이 23개 사망 / 8개 생존, 비앵커 6개 사망 / 44개 생존 --- \textbf{오즈비 21.1, $p = 2.4 \times 10^{-8}$}(Fisher exact). 앵커 자리는 홈 \textit{안쪽}을 향하므로 TCR 결합은 가장 잘 보존됩니다(P2 \texttt{ipTM} 등가 결합 7.67, P9 8.06으로 전체 최고). 그 결과:
+\textbf{(2) 그 29개는 대부분 MHC 앵커 변이였습니다.} 강한 결합군 안에서 앵커(P2/P9) 변이 23개 사망 / 8개 생존, 비앵커 6개 사망 / 44개 생존 --- \textbf{오즈비 21.1, $p = 2.4 \times 10^{-8}$}(Fisher exact). 앵커 자리는 홈 \textit{안쪽}을 향하므로 TCR 결합은 가장 잘 보존됩니다(P2 \texttt{ipTM} 등가 결합 7.67, P9 8.06으로 전체 최고). 그 결과:
 
 \begin{center}
 \small

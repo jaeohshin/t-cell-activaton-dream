@@ -1,0 +1,31 @@
+{
+  "n_probe_rows": 100,
+  "pass_threshold_failed_fraction": 0.05,
+  "engines": {
+    "boltz": {
+      "found": true,
+      "dir": "/data/work/dream/data/immrep25/probe100/out/boltz_results_yaml/predictions",
+      "complete": 100,
+      "missing_confidence": 0,
+      "missing_pae": 0,
+      "examples_missing": [],
+      "failed_fraction": 0.0,
+      "verdict": "PASS"
+    },
+    "af3": {
+      "complete": 100,
+      "missing": 0,
+      "examples_missing": [],
+      "failed_fraction": 0.0,
+      "verdict": "PASS"
+    },
+    "pt2": {
+      "complete": 100,
+      "missing": 0,
+      "examples_missing": [],
+      "failed_fraction": 0.0,
+      "verdict": "PASS"
+    }
+  },
+  "overall": "STAGE2_PASS"
+}

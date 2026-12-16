@@ -122,7 +122,7 @@ Table \ref{tab:comp_diff_en} clarifies how the recent Kaggle \texttt{IMMREP25} c
     \textbf{Primary Bottleneck} & Severe sequence overfitting on unseen peptides (most methods near 0.50) & Solving \textit{both} weak Stage-1 binding and Stage-2 force-coupled allostery \\
     \bottomrule
   \end{tabularx}
-  \caption{Structural comparison between \texttt{IMMREP25} (binding) and \texttt{CASP-DREAM TAP} (activation).}
+  \caption{Structural comparison between \texttt{IMMREP25} and \texttt{CASP-DREAM TAP}. \textbf{Note: this table's ``binding'' characterization has since been corrected} --- the \texttt{IMMREP25} labels are T-cell activation (\S\ref{sec:datasets_en}).}
   \label{tab:comp_diff_en}
 \end{table}
 
@@ -135,6 +135,55 @@ Literature and codebases report partial ROC area at $\text{FPR} \le 0.1$ on two 
 \end{graybox}
 
 Arithmetically, because Stage-1 binding itself remains hard (around 0.62–0.71 AUROC on unseen peptides), a practical predictor for \texttt{CASP-DREAM TAP} cannot bypass Stage 1: it needs a \textbf{two-stage architecture} that scores both calibrated docking confidence and downstream mechanical resilience.
+
+\subsection{The Two Datasets Behind Every Number: \texttt{VDJdb} (Binding) and \texttt{IMMREP25} (Activation)}
+\label{sec:datasets_en}
+The numbers in this report come from \textbf{two datasets of different character}. Reading them as one reverses the conclusion, so we separate them up front. An external review did in fact read \textbf{``\texttt{0.674} on eight unseen-peptide clusters of \texttt{IMMREP25}''}, whereas \texttt{0.674} is a \textbf{\texttt{VDJdb} binding-discrimination score} and the eight clusters are a structure of the \texttt{VDJdb} test split. \texttt{IMMREP25} has no eight-cluster structure at all.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{p{3.0cm} X X}
+    \toprule
+    \textbf{Dimension} & \textbf{\texttt{VDJdb} 5K cohort (basis of \S2--\S5)} & \textbf{\texttt{IMMREP25} 10K cohort (being scaled now)} \\
+    \midrule
+    \textbf{What the label measures} & \textbf{Binding / recognition} --- TCR--peptide pairs reported in the literature & \textbf{T-cell activation} --- organizers define labels as \textit{``observed to result in T cell activation''} \\
+    \textbf{Basis of negatives} & \textbf{Assumption} --- absence of a record is treated as a negative & \textbf{Measurement} --- the MIRA assay observed no response \\
+    \textbf{Difficulty of negatives} & Mixed \texttt{within-HLA} + \texttt{across-HLA} (test enriched 1:2 for \texttt{within}) & \textbf{Entirely \texttt{within-HLA}} (audited). No easy negatives exist \\
+    \textbf{Size} & 5,000 complexes drawn from a 577,795-pair population (4,996 valid) & 10,000 rows = 1,000 positive / 9,000 negative \\
+    \textbf{Peptides} & 183 train / 14 test (8 clusters), varied lengths & \textbf{20 peptides, all 9-mers}, 500 rows and 50 positives each \\
+    \textbf{HLA} & 21 alleles (test skews to $A^*02$ $\rightarrow$ tracked separately as \texttt{6-Far}) & 10 $A^*02{:}01$ + 10 $B^*40{:}01$ \\
+    \textbf{TCR structure} & A different TCR per pair & \textbf{1,000 unique TCRs}, each measured against all 10 peptides of its HLA (1 positive + 9 negatives) \\
+    \textbf{External baseline} & None (benchmark of our own construction) & \textbf{Yes} --- 126 public submissions from the 2025 Kaggle round, best \texttt{0.601} \\
+    \textbf{Current status} & Folded and analyzed; \textbf{spent} on decisions & 16 sealed peptides / 8,000 rows \textbf{currently folding}, unopened \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Structural differences between the two datasets. The first two rows matter most: \textbf{\texttt{VDJdb} measures ``does it bind?'', \texttt{IMMREP25} measures ``does it fire?''}}
+  \label{tab:datasets_en}
+\end{table}
+
+\textbf{\texttt{VDJdb} 5K cohort --- large, but its negatives are an assumption.} From 577,795 pairs (\texttt{VDJdb}, 2026-11-06) we stratified 5,000 complexes amenable to 3D modeling (4,996 valid = 3,139 train / 1,857 test). A \textbf{minimum Levenshtein distance of $\ge 5$} between the 183 training and 14 test peptides blocks peptide memorization, and the test split is enriched \textbf{1:2} with non-binding controls drawn from the same HLA. Its intrinsic limitation is that \textbf{negatives were never measured} --- ``absent from the literature'' is not ``does not bind''. And because the label is \textbf{binding/recognition}, every score obtained here (\texttt{0.674} included) is \textbf{not an activation score} (\S5.8).
+
+\textbf{\texttt{IMMREP25} 10K cohort --- smaller, but its label is the task.} The MIRA assay exposes each TCR$\beta$ clone to every peptide pool in the experiment simultaneously and calls a peptide positive only when the set of activated pools matches that peptide's unique occupancy pattern. A positive TCR is therefore a \textbf{tested negative against the other 19 peptides} --- the negatives are observations, not assumptions. Three cohort-specific biases are worth recording. (i) Because positivity requires a unique pool pattern, \textbf{cross-reactive TCRs are disqualified from being positives}, skewing the positive set toward mono-specific TCRs. (ii) ``No response'' means \textbf{below detection at that assay and concentration}, not absolute non-binding. (iii) \textbf{All 20 peptides are 9-mers}, which removes length as a confounder but also means this cohort cannot test length generalization at all --- a notable contrast with \S5.3, where peptide length emerged as a major confounder of docking quality.
+
+\textbf{The two cohorts are independent (audited).} They share \textbf{0 peptides}, \textbf{0 TCRs} ($\alpha\beta$ pairs) and \textbf{0 TCR--peptide pairs}; 28 cases share a \texttt{CDR3}$\beta$ sequence only. The minimum edit distance between the 20 \texttt{IMMREP25} peptides and the \texttt{VDJdb} training peptides is \textbf{4} (for \texttt{GEVLACYAL} and \texttt{ILMHATYFL}); all others are 5 or more. Reproduce with \texttt{python3 -I src/m38\_immrep25\_cohort\_audit.py}.
+
+\begin{graybox}{Which Number Belongs To Which Dataset (Check Before Quoting)}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{p{2.7cm} p{2.1cm} X}
+  \textbf{Number} & \textbf{Dataset} & \textbf{Status} \\
+  \midrule
+  \texttt{0.674} (8-cluster) & \texttt{VDJdb} & \textbf{Binding} discrimination. The test set informed several decisions, so this is \textbf{exploratory} \\
+  \texttt{0.636} (\texttt{6-Far}) & \texttt{VDJdb} & Six non-$A^*02$ unseen targets. Also binding \\
+  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & Pilot score over \textbf{4 peptides} (1,000 rows). Those 4 were used to pick the MSA recipe and are \textbf{spent} \\
+  14 sealed peptides & \texttt{IMMREP25} & \textbf{Unopened.} To be scored exactly once against pre-registered gates (\texttt{docs/08\_immrep25\_protocol.md}) \\
+  \texttt{0.601} & \texttt{IMMREP25} & \textbf{External} baseline --- winner of the 2025 public round (18 private peptides) \\
+\end{tabularx}
+\end{graybox}
+
+\textbf{Correction to an earlier statement.} Table \ref{tab:comp_diff} describes \texttt{IMMREP25} as a \textbf{binding} task. On re-reading the organizers' documentation and the published paper, \textbf{its labels are T-cell activation}. \texttt{IMMREP25} is therefore not ``the easier Stage-1 problem'' but \textbf{a public benchmark that has already scored our exact question at smaller scale}. That is why the pre-registration document (\texttt{docs/08\_immrep25\_protocol.md}) moves the primary cohort to \texttt{IMMREP25}: it supplies an external baseline, its negatives are measured, and its label matches the task.
 
 \newpage
 

@@ -128,7 +128,7 @@
     \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
     \bottomrule
   \end{tabularx}
-  \caption{지난 \texttt{IMMREP25}와 \texttt{CASP-DREAM TAP} 과제의 구조적 차이.}
+  \caption{지난 \texttt{IMMREP25}와 \texttt{CASP-DREAM TAP} 과제의 구조적 차이. \textbf{단, 이 표의 ``결합(Binding)'' 기술은 정정되었습니다} --- \texttt{IMMREP25}의 라벨은 실제로 T세포 활성화입니다(\S\ref{sec:datasets_kr}).}
   \label{tab:comp_diff}
 \end{table}
 
@@ -141,6 +141,55 @@
 \end{graybox}
 
 또 한 가지 산술적 통찰이 중요합니다. 2단계 문제에서는 ``1단계 결합 판별''만으로도 이미 60점대 초중반의 난이도를 형성하므로, 1단계 정확도($\text{IMMREP25}$ 최고 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$)를 끌어올리지 않고 2단계만 다듬어서는 전체 점수의 천장에 막힙니다. 즉 \textbf{1단계(안정적 결합 여부)와 2단계(힘 하에서의 구조 안정화 및 각도·접촉 유지)를 모두 잡는 이중 파이프라인}이 대회 성적을 결정합니다.
+
+\subsection{이 보고서가 쓰는 두 데이터셋: \texttt{VDJdb}(결합)와 \texttt{IMMREP25}(활성화)}
+\label{sec:datasets_kr}
+이 보고서의 숫자는 \textbf{성격이 다른 두 데이터셋}에서 나옵니다. 둘을 섞어 읽으면 결론이 뒤집히므로 먼저 구분해 둡니다. 실제로 외부 검토에서 \textbf{``\texttt{IMMREP25} 미지 펩타이드 8개 클러스터에서 \texttt{0.674}''}로 읽힌 사례가 있었는데, \texttt{0.674}는 \textbf{\texttt{VDJdb}의 결합 판별 성적}이고 8-클러스터 역시 \texttt{VDJdb} 테스트의 구조입니다. \texttt{IMMREP25}에는 8-클러스터가 존재하지 않습니다.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{p{3.1cm} X X}
+    \toprule
+    \textbf{비교 항목} & \textbf{\texttt{VDJdb} 5K 코호트 (\S2--\S5의 기반)} & \textbf{\texttt{IMMREP25} 10K 코호트 (현재 확장 중)} \\
+    \midrule
+    \textbf{라벨이 재는 것} & \textbf{결합 / 인식} --- 문헌에 보고된 TCR--펩타이드 짝 & \textbf{T세포 활성화} --- 주최측 정의가 \textit{``observed to result in T cell activation''} \\
+    \textbf{음성의 근거} & \textbf{가정} --- 기록이 없으므로 음성으로 간주 & \textbf{측정} --- MIRA 어세이에서 반응 없음이 관측됨 \\
+    \textbf{음성의 난이도} & \texttt{within-HLA} + \texttt{across-HLA} 혼합 (테스트는 \texttt{within} 1:2 집중 배치) & \textbf{전부 \texttt{within-HLA}} (감사로 확인). 쉬운 음성이 아예 없음 \\
+    \textbf{규모} & 577,795쌍 모집단에서 추출한 5,000 복합체 (유효 4,996) & 10,000행 = 양성 1,000 / 음성 9,000 \\
+    \textbf{펩타이드} & 학습 183종 / 테스트 14종 (8 클러스터), 길이 다양 & \textbf{20종 전부 9-mer}, 각 500행 · 양성 50 \\
+    \textbf{HLA} & 21종 (테스트는 $A^*02$ 쏠림 $\rightarrow$ \texttt{6-Far}로 분리 추적) & $A^*02{:}01$ 10종 + $B^*40{:}01$ 10종 \\
+    \textbf{TCR 구성} & 쌍마다 다른 TCR & 고유 TCR \textbf{1,000개}, 각자 자기 HLA의 10종 전부에 대해 측정 (양성 1 + 음성 9) \\
+    \textbf{외부 기준선} & 없음 (우리가 만든 벤치마크) & \textbf{있음} --- 2025년 Kaggle 대회 126개 제출물 공개, 1위 \texttt{0.601} \\
+    \textbf{현재 상태} & 폴딩·분석 완료, 결정에 \textbf{소모됨} & 봉인 16종 8,000행 \textbf{폴딩 진행 중}, 미개봉 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{두 데이터셋의 구조적 차이. 가장 중요한 줄은 첫 두 줄입니다 --- \textbf{\texttt{VDJdb}는 ``붙는가''를, \texttt{IMMREP25}는 ``켜지는가''를 잽니다.}}
+  \label{tab:datasets_kr}
+\end{table}
+
+\textbf{\texttt{VDJdb} 5K 코호트 --- 규모는 크지만 음성이 가정입니다.} \texttt{VDJdb} 2026-11-06 기준 577,795쌍에서 3D 모델링이 가능한 5,000 복합체를 계층 추출했습니다(유효 4,996 = 학습 3,139 / 테스트 1,857). 학습 183종과 테스트 14종 사이에 \textbf{최소 Levenshtein 편집거리 $\ge 5$}를 강제해 펩타이드 암기를 차단했고, 테스트에는 같은 HLA 안의 미결합 대조군을 \textbf{1:2}로 집중 배치했습니다. 이 코호트의 본질적 한계는 \textbf{음성이 측정값이 아니라는 점}입니다 --- ``문헌에 기록이 없다''가 ``결합하지 않는다''와 같지 않습니다. 또한 라벨이 \textbf{결합/인식}이므로, 여기서 얻은 모든 성적(\texttt{0.674} 포함)은 \textbf{활성화 성적이 아닙니다}(\S5.8).
+
+\textbf{\texttt{IMMREP25} 10K 코호트 --- 작지만 라벨이 과제와 직접 대응합니다.} MIRA 어세이는 TCR$\beta$ 클론을 실험 내 모든 펩타이드 풀에 동시에 걸고, 활성화된 풀 집합이 특정 펩타이드의 고유 점유 패턴과 일치할 때만 양성으로 보고합니다. 따라서 \textbf{양성 TCR 하나는 나머지 19종에 대한 ``시험된 음성''}입니다 --- 음성이 가정이 아니라 관측입니다. 다만 세 가지 고유 편향을 기록해 둡니다. (i) 양성 판정 규칙이 ``고유 풀 패턴''이므로 \textbf{교차반응 TCR은 양성 자격에서 탈락}해 단일특이적 TCR로 쏠립니다. (ii) ``반응 없음''은 \textbf{그 어세이·그 농도에서의 검출 한계 아래}라는 뜻이지 절대적 비결합이 아닙니다. (iii) \textbf{20종이 전부 9-mer}라 길이 교란이 제거된 대신 길이 일반화를 전혀 검정하지 못합니다(\S5.3에서 길이가 도킹 품질의 주요 교란으로 밝혀진 것과 대조됩니다).
+
+\textbf{두 코호트는 독립입니다(감사 완료).} 공유 펩타이드 \textbf{0종}, 공유 TCR($\alpha\beta$) \textbf{0개}, 공유 TCR--펩타이드 쌍 \textbf{0개}이고, \texttt{CDR3}$\beta$ 서열만 겹치는 경우가 28건입니다. \texttt{IMMREP25} 20종과 \texttt{VDJdb} 학습 펩타이드 사이의 최소 편집거리는 \textbf{4}(\texttt{GEVLACYAL}, \texttt{ILMHATYFL} 2종)이며 나머지는 5 이상입니다. 재현: \texttt{python3 -I src/m38\_immrep25\_cohort\_audit.py}.
+
+\begin{graybox}{어느 숫자가 어느 데이터셋인가 (읽을 때 반드시 확인)}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{p{3.1cm} p{2.1cm} X}
+  \textbf{숫자} & \textbf{데이터셋} & \textbf{지위} \\
+  \midrule
+  \texttt{0.674} (8-클러스터) & \texttt{VDJdb} & \textbf{결합} 판별. 테스트셋이 여러 결정에 소모되어 \textbf{탐색적(exploratory)} \\
+  \texttt{0.636} (\texttt{6-Far}) & \texttt{VDJdb} & 비-$A^*02$ 미지 표적 6종. 역시 결합 \\
+  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & 파일럿 \textbf{4종}(1,000행) 성적. 이 4종은 MSA 레시피 결정에 쓰여 \textbf{소모됨} \\
+  봉인 14종 & \texttt{IMMREP25} & \textbf{미개봉.} 사전등록 게이트(\texttt{docs/08\_immrep25\_protocol.md})로 단 한 번만 채점 예정 \\
+  \texttt{0.601} & \texttt{IMMREP25} & \textbf{외부} 기준선 --- 2025년 공개 대회 1위 (private 18종) \\
+\end{tabularx}
+\end{graybox}
+
+\textbf{서술 정정.} 표 \ref{tab:comp_diff}에서 \texttt{IMMREP25}를 ``결합(Binding) 과제''로 기술했으나, 주최측 문서와 공개 논문을 다시 읽은 결과 \textbf{라벨은 T세포 활성화}입니다. 따라서 \texttt{IMMREP25}는 ``1단계만 보는 쉬운 과제''가 아니라 \textbf{우리 과제와 같은 질문을 작은 규모로 이미 채점해 둔 공개 벤치마크}입니다. 이것이 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 \texttt{IMMREP25}로 옮긴 이유입니다 --- 외부 기준선이 있고, 음성이 측정값이며, 라벨이 과제와 일치합니다.
 
 \newpage
 

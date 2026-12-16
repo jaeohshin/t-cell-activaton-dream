@@ -1,0 +1,172 @@
+{
+  "composition": {
+    "rows": 10000,
+    "positives": 1000,
+    "negatives": 9000,
+    "n_peptides": 20,
+    "n_unique_tcr": 1000,
+    "peptide_lengths": [
+      9
+    ],
+    "hla": {
+      "A*02:01": 10,
+      "B*40:01": 10
+    },
+    "rows_per_peptide": [
+      500
+    ],
+    "positives_per_peptide": [
+      50
+    ],
+    "all_negatives_within_hla": true
+  },
+  "pilot_coverage": {
+    "pilot_rows": 1000,
+    "pilot_is_subset_of_full": true,
+    "pilot_unique_tcr": 744,
+    "consumed_peptides": [
+      "FEAQPGALL",
+      "FLDCKSYIL",
+      "GENALTYAL",
+      "HLDDYPYLM"
+    ],
+    "sealed_peptides": [
+      "GEVLACYAL",
+      "ILHTHVPEV",
+      "ILMHATYFL",
+      "KLYPFLWFA",
+      "MEMPDYLLL",
+      "MENWSALEL",
+      "MTDYDYLEV",
+      "REDDYSVWL",
+      "SEESAFYVL",
+      "SQFNWTIYL",
+      "TVYPYGTSL",
+      "YEDGVIFYL",
+      "YENGSTPVL",
+      "YESYIPGAL",
+      "YLFNADIWI",
+      "YMFYDGYDV"
+    ],
+    "rows_unfolded_total": 9000,
+    "rows_sealed_16": 8000,
+    "rows_consumed_4_remaining": 1000,
+    "pilot_feature_rows": {
+      "af3_mmseqs": 1000,
+      "pt2_mmseqs": 1000,
+      "af3_msafree": 1000
+    }
+  },
+  "vdjdb_overlap": {
+    "shared_peptides_with_train": [],
+    "shared_peptides_with_test": [],
+    "shared_tcr_alpha_beta": 0,
+    "shared_cdr3b_only": 28,
+    "shared_tcr_peptide_pairs": 0,
+    "min_edit_distance_overall": 4,
+    "peptides_at_edit_distance_4": [
+      "GEVLACYAL",
+      "ILMHATYFL"
+    ],
+    "per_peptide": {
+      "FEAQPGALL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "FLQPRTFLL"
+      },
+      "FLDCKSYIL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "FLRGRAYGL"
+      },
+      "GENALTYAL": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "ALWALPHAA"
+      },
+      "GEVLACYAL": {
+        "min_edit_to_vdjdb_train": 4,
+        "nearest": "CRVLCCYVL"
+      },
+      "HLDDYPYLM": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "FTSDYYQLY"
+      },
+      "ILHTHVPEV": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "ILKEPVHGV"
+      },
+      "ILMHATYFL": {
+        "min_edit_to_vdjdb_train": 4,
+        "nearest": "LLYDANYFL"
+      },
+      "KLYPFLWFA": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "ALYGFVPVL"
+      },
+      "MEMPDYLLL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "MLQPRTFLL"
+      },
+      "MENWSALEL": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "FLYALALLL"
+      },
+      "MTDYDYLEV": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "TLDYKPLSV"
+      },
+      "REDDYSVWL": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "LLSLFSLWL"
+      },
+      "SEESAFYVL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "SPRWYFYYL"
+      },
+      "SQFNWTIYL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "SLFNTVATL"
+      },
+      "TVYPYGTSL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "MEVTPSGTWL"
+      },
+      "YEDGVIFYL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "VVTGVLVYL"
+      },
+      "YENGSTPVL": {
+        "min_edit_to_vdjdb_train": 5,
+        "nearest": "ALYGFVPVL"
+      },
+      "YESYIPGAL": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "YNLRRGIAL"
+      },
+      "YLFNADIWI": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "LLFNILGGWV"
+      },
+      "YMFYDGYDV": {
+        "min_edit_to_vdjdb_train": 6,
+        "nearest": "LLFGYPVYV"
+      }
+    }
+  },
+  "msa_remaining": {
+    "unique_chains_full": 2006,
+    "unique_chains_pilot": 1485,
+    "new_chains_needed": 521,
+    "new_tcra": 252,
+    "new_tcrb": 253,
+    "new_peptides": 16,
+    "new_hla": 0
+  },
+  "vdjdb_crossreactivity_floor": {
+    "unique_tcr_positive": 139025,
+    "tcr_with_2plus_peptides": 5545,
+    "fraction": 0.0399,
+    "max_peptides_per_tcr": 36,
+    "crossreactive_target_pairs_same_hla": 8565,
+    "crossreactive_target_pairs_diff_hla": 13037,
+    "note": "floor only: VDJdb records tested pairs, not untested non-binders"
+  }
+}

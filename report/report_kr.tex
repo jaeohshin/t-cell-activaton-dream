@@ -124,7 +124,7 @@
     \textbf{핵심 질문} & 이 TCR과 펩타이드–HLA가 \textbf{물리적으로 결합(Binding)}하는가? & 결합을 넘어 실제 \textbf{T세포 활성화(Activation)}가 일어나는가? \\
     \textbf{데이터 특성} & MIRA + pairSEQ 기반 10,000쌍 (20종 미지 펩타이드 $\times$ 500쌍, 주로 HLA-$A^*02:01$, $B^*40:01$) & 다양한 HLA 및 TCR–pMHC 쌍; 비활성 결합체(Non-activating binders)가 음성군에 섞일 수 있음 \\
     \textbf{문제의 단계} & \textbf{1단계 단일 관문:} 도킹 가능 여부 / 친화도 중심 & \textbf{2단계 복합 관문:} (1) 결합 성공 여부 $\times$ (2) 결합 후 기계적 신호 전달 여부 \\
-    \textbf{기존 최고 성적} & 126개 팀 제출 중 최고 \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$, TAPAS) & 미지 항원 대규모 표준 벤치마크는 아직 없음. 활성화 라벨의 최대 공개 자원은 \texttt{BATCAVE}(22,000쌍, 기준 항원 파생 변이 한정; Banerjee et al., \textit{Cell Syst} 2025). 우리 5K VDJdb 코호트 수치(Macro AUROC $= 0.613$)는 \textbf{결합 판별 기준선이며 활성화 성적이 아님} \\
+    \textbf{기존 최고 성적} & \textbf{공개 리더보드 1위 McClish $\text{AUC}_{0.1} = 0.601$} (Bradley, \texttt{TCRdock}/AF3-TD; private 18종 기준, 126개 제출물). \textbf{별개로} \texttt{TAPAS} 논문(Kim et al., 2026)은 전체 10,000행에서 AUROC 0.706 / McClish 0.602를 보고하는데, \textbf{평가 범위와 후처리가 달라 리더보드 숫자와 직접 비교할 수 없습니다} & 미지 항원 대규모 표준 벤치마크는 아직 없음. 활성화 라벨의 최대 공개 자원은 \texttt{BATCAVE}(22,000쌍, 기준 항원 파생 변이 한정; Banerjee et al., \textit{Cell Syst} 2025). 우리 5K VDJdb 코호트 수치(Macro AUROC $= 0.613$)는 \textbf{결합 판별 기준선이며 활성화 성적이 아님} \\
     \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
     \bottomrule
   \end{tabularx}
@@ -280,7 +280,7 @@
   \midrule
   \texttt{0.674} (8-클러스터) & \texttt{VDJdb} & \textbf{결합} 판별. 테스트셋이 여러 결정에 소모되어 \textbf{탐색적(exploratory)} \\
   \texttt{0.636} (\texttt{6-Far}) & \texttt{VDJdb} & 비-$A^*02$ 미지 표적 6종. 역시 결합 \\
-  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & 파일럿 \textbf{4종}(1,000행) 성적. 이 4종은 MSA 레시피 결정에 쓰여 \textbf{소모됨} \\
+  \texttt{0.581} / \texttt{0.579} & \texttt{IMMREP25} & 파일럿 \textbf{4종}(1,000행) Macro AUROC --- \textbf{앞이 단일 \texttt{PT2}, 뒤가 3엔진}입니다. 공식 지표(McClish)로는 단일 \textbf{0.559} vs 3엔진 \textbf{0.553}. 이 4종은 MSA 레시피 결정에 쓰여 \textbf{소모됨} \\
   봉인 14종 & \texttt{IMMREP25} & \textbf{미개봉.} 사전등록 게이트(\texttt{docs/08\_immrep25\_protocol.md})로 단 한 번만 채점 예정 \\
   \texttt{0.601} & \texttt{IMMREP25} & \textbf{외부} 기준선 --- 2025년 공개 대회 1위 (private 18종) \\
 \end{tabularx}
@@ -294,7 +294,19 @@
 \end{itemize}
 \textbf{모순이 아니라 측정 수단과 측정 대상의 차이입니다.} MIRA는 펩타이드 풀에 대한 \textbf{활성화 반응}을 읽어 TCR의 \textbf{특이성}을 판정합니다. 즉 활성화는 \textbf{읽는 방법}이고, 라벨이 확립하는 것은 \textbf{``이 TCR이 이 펩타이드에 특이적인가''}입니다.
 
-\textbf{따라서 이 코호트는 우리 과제의 2단계를 검정하지 못합니다.} 음성 9,000개는 \textbf{``특이적이지 않은 짝''}이지 \textbf{``붙지만 신호를 켜지 않는 짝''}이 아닙니다. \texttt{6BJ3}형 분리(고친화도·비활성)는 이 데이터에서 음성으로 들어가 \textbf{안 붙는 짝과 구별되지 않습니다.} 그래서 표 \ref{tab:comp_diff}의 ``결합(Binding) 과제'' 기술은 \textbf{그대로 유효합니다.}
+\textbf{그 결과 양성과 음성의 뜻이 서로 다릅니다 --- 이 비대칭이 핵심입니다.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{0.95\textwidth}{p{2.9cm} X}
+  \toprule
+  \textbf{양성 1,000개} & \textbf{``붙었고 + 켜졌다''}. 활성화가 검출 수단이므로, 양성 라벨은 실제로 T세포를 켠 짝입니다 \\
+  \textbf{음성 9,000개} & \textbf{``안 켜졌다''} --- 그것뿐입니다. 원인이 (a) 애초에 안 붙어서인지, (b) 붙었는데 신호를 못 켜서인지 \textbf{구분되지 않습니다} \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{따라서 이 코호트는 우리 과제의 2단계를 검정하지 못합니다.} \texttt{6BJ3}형 분리(고친화도·비활성)는 위 (b)에 해당하는데, 이 데이터에서는 (a)와 \textbf{똑같은 음성 0으로 들어갑니다.} 게다가 음성 9,000개는 대부분 서로 무관한 TCR--펩타이드 조합이라 실질적으로 거의 전부 (a)입니다. 그래서 모델이 실제로 가려내야 하는 것은 \textbf{``이 짝이 특이적인가(붙는가)''}이고, 표 \ref{tab:comp_diff}의 ``결합(Binding) 과제'' 기술은 \textbf{그대로 유효합니다.}
 
 \textbf{그럼에도 \texttt{VDJdb}보다 나은 점은 남습니다} --- 음성이 \textbf{가정이 아니라 측정}이라는 것(\S1.4 본문)과, \textbf{외부 기준선 126개}가 공개돼 있다는 것입니다. 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 옮긴 근거는 \textbf{이 두 가지이지 ``라벨이 활성화라서''가 아닙니다.}
 \end{graybox}
@@ -453,7 +465,7 @@
     \texttt{AF3 (Jackhmmer + Templates, 2.5h)} & 0.508 & 0.498 & 0.531 & 92.5\% / 88.3\% & 양성 7.5\% 미도킹 (\textbf{폐기}) \\
     \texttt{AF3 (MMseqs2 uniref50\_gpu, 3m 08s)} & 0.557 & 0.536 & 0.553 & 100\% / 93.3\% & \texttt{GILG} 0.893 (\textbf{채택}) \\
     \midrule
-    \textbf{STACK: 50\% \texttt{Boltz2\_M32b} + 50\% \texttt{AF3\_MMseqs2}} & \textbf{0.610} & \textbf{0.613} & \textbf{0.553} & — & \textbf{상보적 시너지 입증 (Best)} \\
+    \textbf{STACK: 50\% \texttt{Boltz2\_M32b} + 50\% \texttt{AF3\_MMseqs2}} & \textbf{0.610} & \textbf{0.613} & \textbf{0.553} & — & \textbf{상보적 시너지 (Best, $n{=}100$)} \\
     \bottomrule
   \end{tabularx}
   \caption{100쌍(\texttt{vdjdb\_af3\_100}) 4종 예측기·MSA 교차 검증 요약. (\texttt{Blend50} 결합 시 McClish $\text{AUC}_{0.1}$ \textbf{0.570}, \texttt{\_residLen} McClish \textbf{0.583}.)}
@@ -475,7 +487,7 @@
   \label{fig:sixway_kr}
 \end{figure}
 
-\subsection{36시간 스프린트: 3-엔진 합의 확정과 지도학습 융합의 기각}
+\subsection{36시간 스프린트: 3-엔진 합의(\texttt{VDJdb} 결합 기준)와 지도학습 융합의 기각}
 \label{sec:threeengine_kr}
 100쌍 파일럿이 ``엔진을 섞으면 오른다''를 보여준 직후, \textbf{Protenix-v2(464M)}를 세 번째 엔진으로 투입하고 전체 미지 테스트 \textbf{1,857쌍}과 학습 \textbf{3,139쌍}으로 확장했습니다(그림 \ref{fig:threeengine_kr}). 결론은 두 문장입니다 — \textbf{엔진을 더하는 것이 피처를 더하는 것보다 10배 이상 효율적이었고, 그 결합은 학습시키지 않을수록 좋았습니다.}
 
@@ -501,7 +513,7 @@
     \texttt{Protenix-v2 + MMseqs2} · Zero-Shot & \textbf{0.627} & 0.581 & 0.186 & 0.040 & 최저 비용(100쌍 23분) · 교차각 기하 신호 \\
     \midrule
     \texttt{M33} 지도학습 융합 최고 (3,139쌍) & 0.656 & 0.623 & 0.225 & 0.046 & 단순 평균 미달 (\textbf{기각}) \\
-    \textbf{3-Way 등가중 순위 평균 (파라미터 0개)} & \textbf{0.674} & \textbf{0.636} & \textbf{0.243} & 0.049 & \textbf{최종 주력 스코어러} \\
+    \textbf{3-Way 등가중 순위 평균 (파라미터 0개)} & \textbf{0.674} & \textbf{0.636} & \textbf{0.243} & 0.049 & \textbf{\texttt{VDJdb} 결합 기준 주력} \\
     \bottomrule
   \end{tabularx}
   \caption{3-엔진 비교 및 합의 결과(\texttt{results/M33\_final\_comparison.csv}). 결합 시 McClish $\text{AUC}_{0.1}$ \textbf{0.602}, Within-HLA \textbf{0.642}. \texttt{gap}은 \texttt{shortcut\_gap}(낮을수록 지름길 의존이 적음).}
@@ -585,7 +597,7 @@
 
 \begin{strategybox}{팀원들이 바로 분담해 실행할 수 있는 4대 우선 과제}
 \begin{enumerate}
-  \item \textbf{[완료 · 1순위였던 과제] 1,857쌍 전체 확장 \& \texttt{Protenix-v2} 교차 검증:} 완료되었습니다(\S\ref{sec:threeengine_kr}). \texttt{AF3 + MMseqs2} 및 \texttt{Protenix-v2 + MMseqs2}를 미지 테스트 1,857쌍과 학습 3,139쌍 전체에 적용해 \textbf{3-엔진 등가중 합의 0.674}를 확정했고, \texttt{IMMREP25} 1,000쌍 독립 벤치마크에서 \texttt{TAPAS} 대비 우위(0.533 $\rightarrow$ 0.581, Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163)를 검증했습니다. 공동 지도학습 모델(\texttt{M33})은 게이트에서 기각되었으므로 \textbf{더 이상 추진하지 않습니다.}
+  \item \textbf{[완료 · 1순위였던 과제] 1,857쌍 전체 확장 \& \texttt{Protenix-v2} 교차 검증:} 완료되었습니다(\S\ref{sec:threeengine_kr}). \texttt{AF3 + MMseqs2} 및 \texttt{Protenix-v2 + MMseqs2}를 미지 테스트 1,857쌍과 학습 3,139쌍 전체에 적용해 \textbf{\texttt{VDJdb} 결합 기준 3-엔진 등가중 합의 0.674}를 얻었고(확증용 홀드아웃이 아니므로 \textbf{탐색적}), \texttt{IMMREP25} 1,000쌍 파일럿에서는 \textbf{MSA를 붙인 co-folding이 MSA-free \texttt{TAPAS} 설정을 앞섰습니다}(Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). \textbf{다만 이 파일럿에서 3엔진 합의는 단일 엔진을 이기지 못했습니다} --- 공식 지표(McClish $\text{AUC}_{0.1}$)로 \texttt{AF3} 단독 \textbf{0.559} · \texttt{PT2} 단독 \textbf{0.559} · 2엔진 0.556 · \textbf{3엔진 0.553}입니다. \texttt{VDJdb}에서 얻은 다엔진 이득($+0.047$)이 \textbf{활성화 코호트에서는 재현되지 않았고}, 이것이 사전등록 부 게이트의 검정 대상입니다. 공동 지도학습 모델(\texttt{M33})은 게이트에서 기각되었으므로 \textbf{더 이상 추진하지 않습니다.}
   \item \textbf{[신규 1순위 · 평가 담당] 손대지 않은 확증용 홀드아웃 확보와 단건 제출 보정:} 현재 1,857쌍은 이미 여러 결정에 소모되어 확증 주장에 쓸 수 없습니다. 대회 데이터가 열리는 즉시 \textbf{클러스터 분리 홀드아웃을 떼어 봉인}하고 종료 시 1회만 개봉하십시오. 동시에 순위 평균의 \textbf{단건(single-sample) 제출 보정}(참조 분포 고정)을 구현해야 합니다 — 현재 미구현 상태이며 제출 형식에 따라 치명적입니다.
   \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-시드 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 시드에만 뽑지 말고, 5개 시드의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
   \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-시드 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.

@@ -41,6 +41,19 @@
 로컬이 예약분을 다 끝내면 `queue/boltz_cluster/`에서 더 가져올 수 있지만,
 **반드시 GPFS 쪽에 먼저 claim을 만들고 나서** 옮겨야 합니다.
 
+### 예약 claim은 `--requeue-stale`로 풀리지 않습니다
+
+예약 20청크는 GPFS 쪽에서 영원히 `done`을 받지 못하므로 그냥 두면 "in flight"로
+남아 나이가 계속 늘어납니다. 그 상태에서 `--requeue-stale`을 돌리면 예약이 풀려
+**클러스터 워커가 로컬 4090과 같은 청크를 중복으로 접습니다.** 그래서
+`m44_stage3_status.py`가 `start` 파일에 `reserved`가 들어 있는 claim을
+별도 범주로 취급합니다:
+
+- 상태 출력에서 in flight가 아니라 `[20 reserved elsewhere]`로 표시
+- `--requeue-failed` / `--requeue-stale` 모두 건너뜀
+- 정말 풀어야 할 때만 `--release-reserved`를 **명시적으로** 추가
+  (로컬 워커가 확실히 멈춘 것을 확인한 뒤에만)
+
 ---
 
 ## 9.3 진행 상황 보기
@@ -59,11 +72,16 @@ tail -f runs/boltz_stage3_local.log               # 로컬 진행률 막대
 
 ## 9.4 측정된 처리량 (복합체당, 정상 상태)
 
-| 엔진 | H100 NVL | A100 | A40 | A10 | RTX 4090 (로컬) |
+| 엔진 | H100 NVL | A100 80GB | A40 | A10 | RTX 4090 (로컬) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| AF3 | **15.9초** | — | 45.5초 | 55.6초 | — |
-| Protenix-v2 | 22.3초 | 24.3초 | — | — | — |
+| AF3 (전용 측정) | **15.9초** | — | 45.5초 | 55.6초 | — |
+| AF3 (3단계 실운영) | 19.8초 | 26.7초 | — | — | — |
+| Protenix-v2 | 22.3초 | 22.5초 | — | — | — |
 | Boltz-2 | — | — | **50초** | — | **21.5초** |
+
+실운영 수치가 전용 측정보다 높은 것은 워커당 JAX 컴파일 1회가 초반 청크에
+분산돼 있기 때문입니다(`jc/$ID`가 워커별이라 청크마다가 아닌 워커당 1회).
+청크가 쌓일수록 15.9초 쪽으로 수렴합니다. AF3의 H100 : A100 비는 **1.35배**입니다.
 
 Boltz-2는 A40에서 로컬 4090보다 **2.5배 느립니다**. diffusion이 시간의 80%를
 차지하는데(AF3·Protenix는 40%) diffusion은 연산 바운드라, 클럭이 높은 4090이
@@ -89,7 +107,7 @@ Boltz 클러스터분 ~82 GPU-h). 균형은 폴백이 잡습니다:
 | 증상 | 확인 | 대처 |
 | :--- | :--- | :--- |
 | 청크가 `failed`로 표시됨 | `--remote` 출력의 `FAILED` 줄, `$S/logs/w_*.err` | 원인 확인 후 `m44_stage3_status.py --root $S --requeue-failed`. **자동 재시도는 일부러 넣지 않았습니다** — 진짜 고장난 청크를 무한 반복하지 않기 위해서입니다. |
-| 워커가 죽어 청크가 claim된 채 멈춤 (노드 drain, 시간제한) | `oldest in flight` 나이가 비정상 | `m44_stage3_status.py --root $S --requeue-stale 120` |
+| 워커가 죽어 청크가 claim된 채 멈춤 (노드 drain, 시간제한) | `oldest in flight` 나이가 비정상 | `m44_stage3_status.py --root $S --requeue-stale 120`. 예약 claim(§9.2)은 자동으로 건너뜁니다 |
 | 작업이 2일 시간제한에 걸림 | `sacct -j 497766,497767,497773` | 큐는 보존되므로 **같은 명령으로 재제출만 하면** 남은 청크부터 이어서 진행 |
 | 로컬 4090 워커 중단 | `pgrep -f run_local_boltz_stage3` | `nohup bash src/run_local_boltz_stage3.sh > runs/boltz_stage3_local.log 2>&1 &` 재실행. 끝난 청크는 claim에 `done`이 있어 건너뜁니다 |
 | GPFS 용량 | `df -h /gpfs` (현재 173T 여유) | 출력 예상 총량 약 159GB이므로 문제 없음 |

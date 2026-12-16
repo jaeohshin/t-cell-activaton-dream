@@ -37,10 +37,16 @@ def scan(root, engines):
             continue
         total = len([c for c in os.listdir(q) if c.startswith("chunk_")])
         claimed = sorted(os.listdir(cl)) if os.path.isdir(cl) else []
-        done, failed, inflight, times = [], [], [], []
+        done, failed, inflight, times, reserved = [], [], [], [], []
         for c in claimed:
             d = f"{cl}/{c}"
-            if os.path.exists(f"{d}/done"):
+            if is_reserved(d):
+                # Held for a worker on another filesystem (see docs/09 section 9.2).
+                # It never gets a done here, so it must not count as in flight and
+                # must never be requeued as stale: that would hand the same chunk
+                # to a cluster worker while the local box is still folding it.
+                reserved.append(c)
+            elif os.path.exists(f"{d}/done"):
                 done.append(c)
                 try:
                     p = open(f"{d}/done").read().split()
@@ -60,6 +66,7 @@ def scan(root, engines):
             "chunks_done": len(done),
             "chunks_failed": len(failed),
             "chunks_inflight": len(inflight),
+            "chunks_reserved": len(reserved),
             "chunks_pending": total - len(claimed),
             "rows_done": len(done) * ROWS[e],
             "rows_total": total * ROWS[e],
@@ -74,7 +81,18 @@ def scan(root, engines):
     return out
 
 
-def requeue(root, engines, failed=False, stale_min=0):
+RESERVED_MARK = "reserved"
+
+
+def is_reserved(claim_dir):
+    """True if this claim is held for a worker we cannot see from here."""
+    try:
+        return RESERVED_MARK in open(f"{claim_dir}/start").read()
+    except OSError:
+        return False
+
+
+def requeue(root, engines, failed=False, stale_min=0, release_reserved=False):
     import shutil
     n = 0
     for e in engines:
@@ -84,6 +102,8 @@ def requeue(root, engines, failed=False, stale_min=0):
         for c in sorted(os.listdir(cl)):
             d = f"{cl}/{c}"
             if os.path.exists(f"{d}/done"):
+                continue
+            if is_reserved(d) and not release_reserved:
                 continue
             is_failed = os.path.exists(f"{d}/failed")
             age_min = (time.time() - os.path.getmtime(d)) / 60
@@ -115,6 +135,9 @@ def main():
     ap.add_argument("--engines", default="")
     ap.add_argument("--requeue-failed", action="store_true")
     ap.add_argument("--requeue-stale", type=int, default=0)
+    ap.add_argument("--release-reserved", action="store_true",
+                    help="also release claims reserved for another filesystem's worker; "
+                         "only after confirming that worker has stopped")
     ap.add_argument("--workers", type=int, default=8, help="cluster GPUs, for the ETA")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
@@ -145,7 +168,7 @@ def main():
         root = a.root or LOCAL
         eng = a.engines.split(",") if a.engines else ["af3", "pt2", "boltz"]
         if a.requeue_failed or a.requeue_stale:
-            requeue(root, eng, a.requeue_failed, a.requeue_stale)
+            requeue(root, eng, a.requeue_failed, a.requeue_stale, a.release_reserved)
             return
         rep = scan(root, eng)
 
@@ -155,9 +178,11 @@ def main():
 
     for e, r in rep.items():
         print(f"=== {e} ===")
+        res = r.get("chunks_reserved", 0)
         print(f"  chunks  : {r['chunks_done']} done / {r['chunks_failed']} failed / "
               f"{r['chunks_inflight']} in flight / {r['chunks_pending']} pending "
-              f"of {r['chunks_total']}")
+              f"of {r['chunks_total']}"
+              + (f"   [{res} reserved elsewhere]" if res else ""))
         print(f"  rows    : {r['rows_done']} / {r['rows_total']}"
               f"  ({100 * r['rows_done'] / max(r['rows_total'], 1):.1f}%)")
         for g, v in r["sec_per_chunk_by_gpu"].items():

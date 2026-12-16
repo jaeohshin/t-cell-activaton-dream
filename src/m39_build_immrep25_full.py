@@ -44,6 +44,20 @@ def main():
     pilot_keys = set(key(pi))
     consumed_peptides = sorted(pi.peptide.unique())
 
+    # Deterministic ids: sorted by the released row content, not file order.
+    im = im.sort_values(["hla", "peptide", "tcra_cdr3", "tcrb_cdr3"]).reset_index(drop=True)
+    im["pair_id"] = [f"IMF_{i:05d}" for i in range(len(im))]
+
+    # Chains the pilot already has an MSA for; the rest are new this round.
+    pilot_chains = (
+        set(pi.tcra_trimmed) | set(pi.tcrb_trimmed) | set(pi.peptide) | set(pi.hla_trimmed)
+    )
+    im["has_new_chain"] = ~(
+        im.tcra_trimmed.isin(pilot_chains)
+        & im.tcrb_trimmed.isin(pilot_chains)
+        & im.peptide.isin(pilot_chains)
+    )
+
     im["peptide_group"] = [
         "consumed" if p in consumed_peptides else "sealed" for p in im.peptide
     ]

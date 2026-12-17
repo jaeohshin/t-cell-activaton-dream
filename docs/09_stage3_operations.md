@@ -127,9 +127,29 @@ Boltz 클러스터분 ~82 GPU-h). 균형은 폴백이 잡습니다:
 1. 완료 확인: 세 엔진 모두 `chunks_pending = 0`, `chunks_failed = 0`.
 2. **4단계 — 특징 추출은 syntax에서 실행.** 출력 약 159GB를 로컬로 끌어오는 것은
    비효율이므로, 추출 스크립트를 GPFS에서 돌리고 피처 테이블만 가져옵니다.
-3. 4단계에서 **샘플 집계 방식을 바꿀 것**: 지금까지
-   `src/m11b_struct_features.py:206`이 `confidence_<tag>_model_0.json`,
-   즉 **상위 1개 샘플만** 썼습니다. 프로브에서 측정한 샘플 간 변동(ipTM):
+3. **샘플 집계는 이미 5개를 쓰고 있습니다 — 바꿀 것이 없습니다(2026-12-17 정정).**
+   초판에 "`src/m11b_struct_features.py:206`이 상위 1개 샘플만 쓰므로 4단계에서
+   바꿔야 한다"고 적었는데, **`m11b`는 IMMREP25 파이프라인에 들어 있지 않습니다.**
+   VDJdb 시절 스크립트이고, 이 코호트의 Boltz-2 경로는
+   `src/extract_boltz_im1k_features.py`가 `m22` · `m17b` · `m27` · `m28` · `m31`을
+   호출하는 구성입니다. 확인한 바:
+
+   | 근거 | 결과 |
+   | :--- | :--- |
+   | `m31_tapas_interface_features.py:299` | `for m in range(5)` — 5샘플 전부 |
+   | `m22_extra_3d_features.py:321`, `m17b_nma_features.py:213` | `_model_*.pdb` glob — 5샘플 전부 |
+   | `immrep25/results/immrep25_boltz_tapas_1k.csv` | `tapas_mean_*` · `tapas_std_*` · `tapas_min_*` · `tapas_max_*` 존재 |
+   | `immrep25/results/immrep25_boltz_extra_3d_1k.csv` | `mean_` 48열 · `std_` 48열 |
+   | 파일럿 AF3 추출기 | `af3_best_*` / `af3_mean_*` / `af3_std_*` / `af3_min_*` / `af3_max_*` |
+
+   **따라서 "단일 샘플 → 5샘플 평균으로 Boltz-2 +0.082" 주장은 철회합니다.**
+   그 이득은 파일럿에서 이미 취해져 있었고, 파일럿의 `0.581`은 5샘플 피처로 얻은
+   숫자입니다. 4단계는 **파일럿과 동일한 레시피를 8배 규모로 재실행**하는 것이며
+   집계 변경은 없습니다.
+
+   아래 표는 여전히 유효합니다 — 우리가 **이미 N=5에 있다**는 사실을 확인해 주고,
+   샘플을 10개로 늘릴 이유가 없다는 §8.11의 근거로 남습니다. 프로브에서 측정한
+   샘플 간 변동(ipTM):
 
    | 엔진 | 샘플 간 sd | 복합체 간 sd | 비율 | 신호 보존율 N=1 / N=5 |
    | :--- | ---: | ---: | ---: | :--- |

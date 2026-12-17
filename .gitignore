@@ -37,3 +37,12 @@ immrep25/results/*_features.csv
 
 # PyMOL 세션 (하위 디렉토리까지)
 results/pymol/**/*.pse
+
+# LaTeX 빌드 부산물 (tectonic). .tex 와 .pdf 는 추적함
+report/*.log
+report/*.aux
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

@@ -1,0 +1,13 @@
+{
+  "rows": 7900,
+  "peptides": 16,
+  "checkpoint": "/data/work/dream/data/processed/nettcr_official/checkpoint/ours_pan.keras",
+  "score_min": 0.004039333667606115,
+  "score_max": 0.4507719874382019,
+  "score_mean": 0.14608818292617798,
+  "score_std": 0.07661741226911545,
+  "n_nan": 0,
+  "within_peptide_std_median": 0.021785883232951164,
+  "across_peptide_mean_std": 0.073102667927742,
+  "note": "predictions only; no label read, no AUROC computed (stage 6 scores this)"
+}

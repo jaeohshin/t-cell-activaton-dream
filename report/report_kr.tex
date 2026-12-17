@@ -168,6 +168,8 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \subsection{지난 대회(\texttt{IMMREP25}) vs 이번 대회(\texttt{CASP-DREAM TAP})의 결정적 차이}
 동료 분들이 혼동하기 쉬운 부분이 두 대회의 평가 대상과 난이도 구조입니다. 최근 공개된 \texttt{IMMREP25} 프리프린트(Richardson et al., 2026)와 Adaptive Biotechnologies 데이터셋(Noakes et al., 2025)을 기준으로 정확히 대조하면 표 \ref{tab:comp_diff}와 같습니다.
 
+\textbf{대조에 앞서 중요한 공통점을 하나 적어 둡니다 --- 두 대회의 데이터 공급처가 같습니다.} CASP 공지(2026-11-25)는 \textit{``The test data are provided by \textbf{Adaptive Biotechnologies}''}라고 밝히는데, 이는 \texttt{IMMREP25}를 만든 바로 그 회사입니다(\texttt{MIRA}, \texttt{pairSEQ}). 이는 양면입니다. \textbf{유리한 쪽:} \texttt{IMMREP25}에서 얻은 결과가 \texttt{TAP}으로 이전될 가능성이 그만큼 높습니다. \textbf{불리한 쪽:} \texttt{TAP}도 같은 라벨 한계를 물려받을 수 있습니다 --- 단일특이성 쏠림, $\alpha/\beta$ 짝의 통계적 추론, 역치 의존적 음성(아래 \S\ref{sec:datasets_kr}). 다만 \texttt{TAP}이 실제로 어떤 어세이를 쓰는지는 \textbf{공개 페이지에서 확인되지 않았습니다} --- 상세 사양이 담긴 Synapse 위키(\texttt{syn77965030})가 JavaScript로만 렌더링되어 접근하지 못했습니다.
+
 \begin{table}[H]
   \centering
   \small
@@ -176,8 +178,8 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
     \toprule
     \textbf{비교 항목} & \textbf{지난 대회: IMMREP25 (Kaggle)} & \textbf{이번 목표: CASP-DREAM TAP} \\
     \midrule
-    \textbf{핵심 질문} & 이 TCR과 펩타이드–HLA가 \textbf{물리적으로 결합(Binding)}하는가? & 결합을 넘어 실제 \textbf{T세포 활성화(Activation)}가 일어나는가? \\
-    \textbf{데이터 특성} & MIRA + pairSEQ 기반 10,000쌍 (20종 미지 펩타이드 $\times$ 500쌍, 주로 HLA-$A^*02:01$, $B^*40:01$) & 다양한 HLA 및 TCR–pMHC 쌍; 비활성 결합체(Non-activating binders)가 음성군에 섞일 수 있음 \\
+    \textbf{핵심 질문} & 이 TCR이 이 펩타이드–HLA를 \textbf{알아보는가} --- 실질적으로 \textbf{결합(Binding)} 판별 (\S\ref{sec:datasets_kr}; 라벨은 물리적 결합을 측정한 적이 없습니다) & 결합을 넘어 실제 \textbf{T세포 활성화(Activation)}가 일어나는가? 주최측 공지 원문이 \textit{``binds \textbf{productively}''}로, \textbf{비생산적 결합}(붙었으나 신호 없음)을 명시적으로 배제합니다 \\
+    \textbf{데이터 특성} & MIRA + pairSEQ 기반 10,000쌍 (20종 미지 펩타이드 $\times$ 500쌍, 주로 HLA-$A^*02:01$, $B^*40:01$) & \textbf{테스트 데이터 공급처가 Adaptive Biotechnologies로 \texttt{IMMREP25}와 동일}(CASP 공지, 2026-11-25). 다양한 HLA 및 TCR–pMHC 쌍; 비활성 결합체(Non-activating binders)가 음성군에 섞일 수 있음 \\
     \textbf{문제의 단계} & \textbf{1단계 단일 관문:} 도킹 가능 여부 / 친화도 중심 & \textbf{2단계 복합 관문:} (1) 결합 성공 여부 $\times$ (2) 결합 후 기계적 신호 전달 여부 \\
     \textbf{기존 최고 성적} & \textbf{공개 리더보드 1위 McClish $\text{AUC}_{0.1} = 0.601$} (Bradley, \texttt{TCRdock}/AF3-TD; private 18종 기준, 126개 제출물). \textbf{별개로} \texttt{TAPAS} 논문(Kim et al., 2026)은 전체 10,000행에서 AUROC 0.706 / McClish 0.602를 보고하는데, \textbf{평가 범위와 후처리가 달라 리더보드 숫자와 직접 비교할 수 없습니다} & 미지 항원 대규모 표준 벤치마크는 아직 없음. 활성화 라벨의 최대 공개 자원은 \texttt{BATCAVE}(22,000쌍, 기준 항원 파생 변이 한정; Banerjee et al., \textit{Cell Syst} 2025). 우리 5K VDJdb 코호트 수치(Macro AUROC $= 0.613$)는 \textbf{결합 판별 기준선이며 활성화 성적이 아님} \\
     \textbf{핵심 병목} & 미지 펩타이드에서의 극단적인 서열 과적합(대부분 팀 0.50 부근) & 1단계 결합(여전히 어려움) + 2단계 활성화의 기계적/동역학적 분리 \\
@@ -361,7 +363,17 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \end{tabularx}
 \end{center}
 
-\textbf{따라서 이 코호트는 우리 과제의 2단계를 검정하지 못합니다.} \texttt{6BJ3}형 분리(고친화도·비활성)는 위 (b)에 해당하는데, 이 데이터에서는 (a)와 \textbf{똑같은 음성 0으로 들어갑니다.} 게다가 음성 9,000개는 대부분 서로 무관한 TCR--펩타이드 조합이라 실질적으로 거의 전부 (a)입니다. 그래서 모델이 실제로 가려내야 하는 것은 \textbf{``이 짝이 특이적인가(붙는가)''}이고, 표 \ref{tab:comp_diff}의 ``결합(Binding) 과제'' 기술은 \textbf{그대로 유효합니다.}
+\textbf{따라서 이 코호트는 우리 과제의 2단계를 검정하지 못합니다.} \texttt{6BJ3}형 분리(고친화도·비활성)는 위 (b)에 해당하는데, 이 데이터에서는 (a)와 \textbf{똑같은 음성 0으로 들어갑니다.}
+
+\textbf{(b)가 음성 중 몇 \%인지는 이 데이터로 측정할 수 없습니다.} 결합 라벨이 없고, \texttt{VDJdb}와의 중첩이 0이라 교차 검정도 막혀 있습니다. 그러므로 ``대부분 (a)일 것''은 \textbf{가정이며 측정값이 아닙니다.} 원리적으로 유일한 해결책은 음성 일부를 직접 SPR로 재는 것입니다.
+
+\textbf{다만 크기를 몰라도 영향의 상한은 계산됩니다.} 음성 중 결합자 비율을 $f$라 하면, 완벽한 결합 예측기조차 (b)를 양성과 구별할 수 없으므로 그 천장은
+\[ \text{AUROC}_{\max} = (1-f)\cdot 1.0 + f \cdot 0.5 = 1 - f/2 \]
+입니다. 관측된 최고치 0.706에 천장이 닿으려면 $f \approx 0.59$, 즉 \textbf{음성의 59\%가 결합자}여야 하는데, 이는 ``모든 TCR이 자기 HLA의 10종 중 약 6종에 붙는다''는 뜻이라 코호트 설계와 모순입니다. 그럴듯한 $f$(수 \%)에서 천장은 0.95 이상인데 실측은 0.706이므로, \textbf{$f$를 모르더라도 (b) 오염이 현재 성적의 병목일 수는 없습니다.} (대회 지표인 McClish $\text{AUC}_{0.1}$은 부분 면적이라 산술이 다릅니다. 방향은 같지만 위 숫자를 그대로 옮기면 안 됩니다.)
+
+따라서 모델이 실제로 가려내야 하는 것은 \textbf{``이 짝이 특이적인가(붙는가)''}이고, 표 \ref{tab:comp_diff}의 ``결합(Binding) 과제'' 기술은 \textbf{유효합니다} --- 단 근거는 ``(b)가 거의 없어서''가 아니라 \textbf{``(b)가 얼마든 병목이 아니어서''}입니다.
+
+\textbf{라벨에 설계 흔적이 하나 더 있습니다 --- ``TCR당 양성이 정확히 1개''.} 사전등록 감사(\texttt{M38})의 수치를 이으면 증명됩니다: 고유 TCR \textbf{1,000개} $\times$ 자기 HLA의 펩타이드 10종 $=$ 10,000행, 양성 \textbf{1,000개}, 그리고 음성이 \textbf{전부} \texttt{within-HLA}이므로 정의상 모든 TCR이 양성을 1개 이상 가집니다 --- 합이 1,000이니 \textbf{정확히 1개씩}입니다. 이는 생물학이 아니라 \texttt{MIRA}의 양성 판정 규칙(``고유한 풀 점유 패턴과 일치'')의 부산물입니다. 둘 이상의 펩타이드에 반응한 \textbf{교차반응 TCR은 패턴이 고유하지 않아 양성 자격을 잃기} 때문입니다. 공개 결과는 이 구조가 실제로 악용되었음을 보여줍니다 --- \textbf{TCR 클러스터링 점수 전파}가 public 2종에서는 크게 올랐으나 private 18종에서는 이득이 사라졌고, 논문은 이를 데이터셋 구조를 역이용한 것으로 진단했습니다. \textbf{우리도 펩타이드 내부 정규화를 써 왔으므로 직접 해당됩니다}(\texttt{docs/08} \S8.9: 봉인 14종에서는 배치 전체 순위만 사용하고 TCR 클러스터 전파를 넣지 않습니다).
 
 \textbf{그럼에도 \texttt{VDJdb}보다 나은 점은 남습니다} --- 음성이 \textbf{가정이 아니라 측정}이라는 것(\S1.4 본문)과, \textbf{외부 기준선 126개}가 공개돼 있다는 것입니다. 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 옮긴 근거는 \textbf{이 두 가지이지 ``라벨이 활성화라서''가 아닙니다.}
 \end{graybox}

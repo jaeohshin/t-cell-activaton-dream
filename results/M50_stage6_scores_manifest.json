@@ -1,0 +1,56 @@
+{
+  "rows": 7900,
+  "sha256": "d4352c0f3a955ca492033866ca5dfc6510455e305b668bb4004a88b6765c7e01",
+  "recipe": "docs/08 8.5",
+  "boltz_features": 131,
+  "vdjdb_train_rows": 3139,
+  "secondary_arms": [
+    "s_fuse_af3_pt2",
+    "s_len_control"
+  ],
+  "note": "scores frozen before unsealing; no IMMREP25 label read",
+  "score_stats": {
+    "s_boltz_m32b": {
+      "min": 0.20179984958408093,
+      "max": 0.7145741966231107,
+      "mean": 0.39765429553424214,
+      "nan": 0
+    },
+    "s_af3_zs": {
+      "min": 0.014476015694215923,
+      "max": 0.9959340589798761,
+      "mean": 0.5,
+      "nan": 0
+    },
+    "s_pt2_zs": {
+      "min": 0.005996076446019492,
+      "max": 0.9969940513859006,
+      "mean": 0.5,
+      "nan": 0
+    },
+    "s_fuse3": {
+      "min": 0.011264396911783318,
+      "max": 0.9908872294646248,
+      "mean": 0.5,
+      "nan": 0
+    },
+    "s_fuse_af3_pt2": {
+      "min": 0.0033540058220478423,
+      "max": 0.9996203012276927,
+      "mean": 0.5,
+      "nan": 0
+    },
+    "s_len_control": {
+      "min": 0.005125933426148589,
+      "max": 0.999430451841539,
+      "mean": 0.5,
+      "nan": 0
+    },
+    "nettcr_score": {
+      "min": 0.0040393337,
+      "max": 0.450772,
+      "mean": 0.14608818168407595,
+      "nan": 0
+    }
+  }
+}

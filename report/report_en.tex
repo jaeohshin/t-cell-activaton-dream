@@ -163,6 +163,8 @@ Consequently, a complex can exhibit crisp docking geometry and high affinity in 
 \subsection{\texttt{IMMREP25} vs. \texttt{CASP-DREAM TAP}: Two Distinct Questions}
 Table \ref{tab:comp_diff_en} clarifies how the recent Kaggle \texttt{IMMREP25} competition (Richardson et al., bioRxiv 2026; Noakes et al., 2025) compares to the \texttt{CASP-DREAM TAP} activation problem.
 
+\textbf{One commonality is worth stating before the contrast: both competitions get their data from the same supplier.} The CASP announcement (2026-11-25) states that \textit{``The test data are provided by \textbf{Adaptive Biotechnologies}''} --- the company behind \texttt{IMMREP25} (\texttt{MIRA}, \texttt{pairSEQ}). That cuts both ways. \textbf{In our favour:} results obtained on \texttt{IMMREP25} are correspondingly more likely to transfer to \texttt{TAP}. \textbf{Against us:} \texttt{TAP} may inherit the same label limitations --- a bias toward mono-specific TCRs, statistically inferred $\alpha/\beta$ pairing, and threshold-dependent negatives (\S\ref{sec:datasets_en}). Which assay \texttt{TAP} actually uses is \textbf{not established from public pages}: the Synapse wiki holding the specification (\texttt{syn77965030}) renders only via JavaScript and could not be read.
+
 \begin{table}[H]
   \centering
   \small
@@ -171,13 +173,13 @@ Table \ref{tab:comp_diff_en} clarifies how the recent Kaggle \texttt{IMMREP25} c
     \toprule
     \textbf{Dimension} & \textbf{Prior Competition: IMMREP25} & \textbf{Current Target: CASP-DREAM TAP} \\
     \midrule
-    \textbf{Core Prediction Target} & Does the TCR \textbf{physically bind} the peptide–HLA complex? (1-stage filter) & Does the encounter induce functional \textbf{T-cell activation}? (2-stage filter: bind $\times$ trigger) \\
-    \textbf{Benchmark Structure} & 10,000 MIRA + pairSEQ pairs (20 unseen peptides $\times$ 500; primarily HLA-$A^*02:01$, $B^*40:01$) & Diverse HLAs and TCR–pMHC pairs; non-activating binders can populate the negative class \\
-    \textbf{Recorded Ceiling} & Best of 126 submissions reached \textbf{McClish $\text{AUC}_{0.1} = 0.60$} (AUROC $\approx 0.706$ via TAPAS) & No large-scale unseen-antigen standard yet. The largest public activation resource is \texttt{BATCAVE} (22,000 pairs, index-antigen variants only; Banerjee et al., \textit{Cell Syst} 2025). Our 5K VDJdb figure (Macro AUROC $0.613$) is a \textbf{binding baseline, not an activation score} \\
+    \textbf{Core Prediction Target} & Does the TCR \textbf{recognize} the peptide–HLA complex? In practice a \textbf{binding} discrimination (\S\ref{sec:datasets_en}; the labels never measured physical binding) & Does the encounter induce functional \textbf{T-cell activation}? The organizers' announcement reads \textit{``binds \textbf{productively}''}, explicitly excluding \textbf{non-productive binding} --- bound but no signal \\
+    \textbf{Benchmark Structure} & 10,000 MIRA + pairSEQ pairs (20 unseen peptides $\times$ 500; primarily HLA-$A^*02:01$, $B^*40:01$) & \textbf{Test data supplied by Adaptive Biotechnologies --- the same source as \texttt{IMMREP25}} (CASP announcement, 2026-11-25). Diverse HLAs and TCR–pMHC pairs; non-activating binders can populate the negative class \\
+    \textbf{Recorded Ceiling} & Best of 126 submissions reached \textbf{McClish $\text{AUC}_{0.1} = 0.601$} (Bradley, \texttt{TCRdock}/AF3-TD; private 18 peptides). \textbf{Separately}, the \texttt{TAPAS} paper (Kim et al., 2026) reports AUROC 0.706 / McClish 0.602 across all 10,000 rows --- \textbf{a different evaluation scope and post-processing, so it is not directly comparable to the leaderboard figure} & No large-scale unseen-antigen standard yet. The largest public activation resource is \texttt{BATCAVE} (22,000 pairs, index-antigen variants only; Banerjee et al., \textit{Cell Syst} 2025). Our 5K VDJdb figure (Macro AUROC $0.613$) is a \textbf{binding baseline, not an activation score} \\
     \textbf{Primary Bottleneck} & Severe sequence overfitting on unseen peptides (most methods near 0.50) & Solving \textit{both} weak Stage-1 binding and Stage-2 force-coupled allostery \\
     \bottomrule
   \end{tabularx}
-  \caption{Structural comparison between \texttt{IMMREP25} and \texttt{CASP-DREAM TAP}. \textbf{Note: this table's ``binding'' characterization has since been corrected} --- the \texttt{IMMREP25} labels are T-cell activation (\S\ref{sec:datasets_en}).}
+  \caption{Structural comparison between \texttt{IMMREP25} and \texttt{CASP-DREAM TAP}. \textbf{The basis for calling \texttt{IMMREP25} a ``binding'' task, and the organizers' mixed terminology, are unpacked in \S\ref{sec:datasets_en}.} The \texttt{IMMREP25} labels are read out via T-cell activation but establish \emph{specificity}; the earlier note here, which claimed the labels simply \emph{are} activation, overstated that and is withdrawn.}
   \label{tab:comp_diff_en}
 \end{table}
 
@@ -355,7 +357,17 @@ To see the structure directly, pull \textbf{the ten rows of a single TCR}. These
 \end{tabularx}
 \end{center}
 
-\textbf{So this cohort cannot test Stage 2 of our task.} A \texttt{6BJ3}-type dissociation (high affinity, no activation) is case (b), yet in this data it is recorded as \textbf{the same label-0 as case (a)}. Moreover the 9,000 negatives are mostly unrelated TCR--peptide combinations, so in practice nearly all of them are (a). What a model must actually separate here is therefore \textbf{``is this pair specific (does it bind)?''}, and the description of \texttt{IMMREP25} as a \textbf{binding} task in Table \ref{tab:comp_diff_en} \textbf{stands}.
+\textbf{So this cohort cannot test Stage 2 of our task.} A \texttt{6BJ3}-type dissociation (high affinity, no activation) is case (b), yet in this data it is recorded as \textbf{the same label-0 as case (a)}.
+
+\textbf{What fraction of the negatives is (b) cannot be measured from this data.} There is no binding label, and the overlap with \texttt{VDJdb} is zero, so no cross-check is available either. ``Mostly (a)'' is therefore \textbf{an assumption, not a measurement}; the only decisive remedy would be to measure a sample of the negatives directly by SPR.
+
+\textbf{The size is unknown, but the bound on its effect is computable.} Let $f$ be the fraction of negatives that bind. Even a perfect binding predictor cannot separate (b) from the positives, so its ceiling is
+\[ \text{AUROC}_{\max} = (1-f)\cdot 1.0 + f \cdot 0.5 = 1 - f/2. \]
+For that ceiling to sit at the observed 0.706 would require $f \approx 0.59$ --- \textbf{59\% of negatives being binders}, i.e. every TCR binding roughly 6 of its HLA's 10 peptides, which contradicts how the cohort was built. At any plausible $f$ (a few percent) the ceiling is above 0.95 while the measurement is 0.706. \textbf{So whatever $f$ is, (b) contamination cannot be the bottleneck on current scores.} (The competition metric, McClish $\text{AUC}_{0.1}$, is a partial area and the arithmetic differs; the direction carries over, the numbers do not.)
+
+What a model must actually separate here is therefore \textbf{``is this pair specific (does it bind)?''}, and the description of \texttt{IMMREP25} as a \textbf{binding} task in Table \ref{tab:comp_diff_en} \textbf{stands} --- but on the ground that \textbf{(b) is not the bottleneck at any size}, not on the claim that (b) is rare.
+
+\textbf{The labels carry one more design artefact: every TCR has exactly one positive.} Chaining the pre-registration audit (\texttt{M38}) proves it: \textbf{1,000} unique TCRs $\times$ the 10 peptides of their HLA $=$ 10,000 rows, with \textbf{1,000} positives; and since \textbf{every} negative is \texttt{within-HLA}, by definition every TCR holds at least one positive --- summing to 1,000, that is \textbf{exactly one each}. This is not biology but a by-product of the \texttt{MIRA} calling rule (``matches a unique pool-occupancy pattern''): a cross-reactive TCR responding to two or more peptides has no unique pattern and \textbf{loses positive status}. The published results show the structure was in fact exploited --- \textbf{propagating scores across TCR clusters} lifted the 2 public peptides substantially but gained nothing on the 18 private ones, which the paper attributes to gaming that dataset structure. \textbf{It applies to us directly}, since we have used within-peptide normalisation (\texttt{docs/08} \S8.9: on the 14 sealed peptides we rank across the whole batch and add no TCR-cluster propagation).
 
 \textbf{What remains genuinely better than \texttt{VDJdb}} is that the negatives are \textbf{measured rather than assumed}, and that \textbf{126 external submissions} are public. Those two things --- \textbf{not ``because the label is activation''} --- are why the pre-registration document (\texttt{docs/08\_immrep25\_protocol.md}) moves the primary cohort to \texttt{IMMREP25}. An earlier draft of this report stated that the labels ``are T-cell activation'' and ``match the task directly''; that claim is \textbf{withdrawn}.
 \end{graybox}

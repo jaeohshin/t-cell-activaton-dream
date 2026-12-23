@@ -39,7 +39,7 @@
 <text x="987.7" y="294.5" font-size="16" text-anchor="end" fill="#475569">접을 수 있는 복합체 156,916</text>
 <circle cx="716.5" cy="351.3" r="13.4" fill="#2F6FB5" fill-opacity="0.85" stroke="#2F6FB5" stroke-width="2.6"/>
 <text x="748.0" y="347.3" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">우리 VDJdb 5K</text>
-<text x="748.0" y="369.3" font-size="16" text-anchor="start" fill="#475569">4,997 · 3엔진 × 5시드 완료</text>
+<text x="748.0" y="369.3" font-size="16" text-anchor="start" fill="#475569">4,997 · 3엔진 × 5샘플 완료</text>
 <circle cx="612.0" cy="450.5" r="16.1" fill="#0D9488" fill-opacity="0.85" stroke="#0D9488" stroke-width="2.6"/>
 <text x="646.1" y="446.5" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">IMMREP25</text>
 <text x="646.1" y="468.5" font-size="16" text-anchor="start" fill="#475569">10,000 중 7,900 접음</text>

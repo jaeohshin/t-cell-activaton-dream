@@ -172,7 +172,7 @@ def make_fig_progression(lang):
         ("+물리·전단 114d (M29b)" if is_kr else "+Physics & Shear 114d (M29b)", "good", 0.593, 0.611, 0.597, 0.607),
         ("Within-HLA 차분 103d (M30)" if is_kr else "Within-HLA Diff 103d (M30)", "good", 0.594, 0.610, 0.605, 0.599),
         ("+NMA·직교동역학 138d (M32 과적합)" if is_kr else "+NMA/OrthDyn 138d (M32 overfit)", "trap", 0.658, 0.562, 0.536, 0.565),
-        ("+TAPAS 5-시드 126d (M31)" if is_kr else "+TAPAS 5-Seed 126d (M31)", "good", 0.592, 0.613, 0.607, 0.607),
+        ("+TAPAS 5-샘플 126d (M31)" if is_kr else "+TAPAS 5-Seed 126d (M31)", "good", 0.592, 0.613, 0.607, 0.607),
         ("+MD5 비대칭 131d (M32b 최고 ★)" if is_kr else "+MD5 Asymmetry 131d (M32b ★)", "best", 0.595, 0.615, 0.611, 0.609),
     ]
 
@@ -192,7 +192,7 @@ def make_fig_progression(lang):
     svg = svg_header(W, H)
     title = ("미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, n = 1,857)" if is_kr
              else "Unseen-Peptide Generalization Trajectory (VDJdb 5K Test, n = 1,857)")
-    sub = ("기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 + 5-시드 TAPAS + MD 비대칭이 0.615 달성"
+    sub = ("기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 + 5-샘플 TAPAS + MD 비대칭이 0.615 달성"
            if is_kr else
            "Sequence & scaffold models memorize Seen CV (0.70–0.99) then collapse on unseen peptides; interface physics + MD5 asymmetry reach 0.615")
     svg.append(f'<text x="36" y="40" font-size="21" font-weight="700">{esc(title)}</text>')
@@ -362,9 +362,9 @@ def make_fig_boltz_overconf(lang):
 
     W, H = 1280, 560
     svg = svg_header(W, H)
-    title = ("왜 단일 Boltz-2 신뢰도는 실패하고, 5-시드 앙상블 기하는 작동하는가" if is_kr
+    title = ("왜 단일 Boltz-2 신뢰도는 실패하고, 5-샘플 앙상블 기하는 작동하는가" if is_kr
              else "Why Single-Best Boltz-2 Confidence Saturates — and How 5-Seed Geometry Rescues It")
-    sub = ("동일 VDJdb 5K 코호트 실측 · Boltz-2는 동일 HLA 내 양성/음성 모두 0.83~0.99로 과신하지만, 5개 시드 최소 각도·접촉·물리 요동은 차이를 분리"
+    sub = ("동일 VDJdb 5K 코호트 실측 · Boltz-2는 동일 HLA 내 양성/음성 모두 0.83~0.99로 과신하지만, 5개 샘플 최소 각도·접촉·물리 요동은 차이를 분리"
            if is_kr else
            "Measured on 5K VDJdb cohort · Boltz-2 assigns 0.83–0.99 confidence to both Pos & Within-HLA Neg; 5-seed ensemble geometry/physics recovers signal")
     svg.append(f'<text x="36" y="40" font-size="20.5" font-weight="700">{esc(title)}</text>')
@@ -404,13 +404,13 @@ def make_fig_boltz_overconf(lang):
 
     # Right panel: Model performance comparison (Boltz-2 Conf4 vs Geom11 vs 5-Seed + M31)
     svg.append(f'<rect x="642" y="88" width="602" height="440" rx="8" fill="#F8FAFC" stroke="{BORDER}"/>')
-    rtitle = "② 해결책: 5-시드 앙상블 기하 + 계면 물리 (5K 테스트)" if is_kr else "2. Rescue: 5-Seed Ensemble Geometry + Physics (5K Test)"
+    rtitle = "② 해결책: 5-샘플 앙상블 기하 + 계면 물리 (5K 테스트)" if is_kr else "2. Rescue: 5-Seed Ensemble Geometry + Physics (5K Test)"
     svg.append(f'<text x="664" y="118" font-size="15.5" font-weight="700" fill="{NAVY_DARK}">{esc(rtitle)}</text>')
 
     r_rows = [
-        ("TAPAS 신뢰도 4d만 (단일 시드)" if is_kr else "TAPAS Conf4 Only (Best Seed)", 0.499, 0.044, RED),
-        ("TAPAS 기하 11d만 (단일 시드)" if is_kr else "TAPAS Geom11 Only (Best Seed)", 0.460, 0.053, RED),
-        ("TAPAS 5-시드 전체 (164d)" if is_kr else "TAPAS 5-Seed Ensemble (164d)", 0.595, 0.121, TEAL),
+        ("TAPAS 신뢰도 4d만 (단일 샘플)" if is_kr else "TAPAS Conf4 Only (Best Seed)", 0.499, 0.044, RED),
+        ("TAPAS 기하 11d만 (단일 샘플)" if is_kr else "TAPAS Geom11 Only (Best Seed)", 0.460, 0.053, RED),
+        ("TAPAS 5-샘플 전체 (164d)" if is_kr else "TAPAS 5-Seed Ensemble (164d)", 0.595, 0.121, TEAL),
         ("물리·전단 114d (M29b)" if is_kr else "Physics & Shear 114d (M29b)", 0.611, 0.129, NAVY),
         ("M31 결합 모델 ★ (126d)" if is_kr else "Combined M31 ★ (126d)", 0.613, 0.154, NAVY_DARK),
     ]
@@ -586,7 +586,7 @@ def make_fig_strategy_pipeline(lang):
     svg = svg_header(W, H)
     title = ("CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처(초안)" if is_kr
              else "Draft Two-Stage Architecture for CASP-DREAM TAP")
-    sub = ("결합 여부(1단계)와 활성화 민감도(2단계)를 분리하고, 예측기 신뢰도 보정과 5-시드 앙상블 기하를 결합"
+    sub = ("결합 여부(1단계)와 활성화 민감도(2단계)를 분리하고, 예측기 신뢰도 보정과 5-샘플 앙상블 기하를 결합"
            if is_kr else
            "Decouple Stage-1 binding from Stage-2 activation using calibrated cofolding + 5-seed interface physics")
     svg.append(f'<text x="30" y="44" font-size="29" font-weight="700">{esc(title)}</text>')
@@ -610,9 +610,9 @@ def make_fig_strategy_pipeline(lang):
         (C2X, R1Y, "#ECFDF5", TEAL,
          "1단계: 공동접힘 + 결합 필터" if is_kr else "Stage 1: Cofolding + Binding Gate",
          [
-             "• 5-시드 구조 생성기 비교/전환:" if is_kr else "• 5-Seed Multi-Predictor Cofolding:",
+             "• 5-샘플 구조 생성기 비교/전환:" if is_kr else "• 5-Seed Multi-Predictor Cofolding:",
              "  - AlphaFold 3 (MMseqs2 MSA)" if is_kr else "  - AlphaFold 3 (fast MMseqs2 MSA)",
-             "  - Boltz-2 (HLA-only 5-시드)" if is_kr else "  - Boltz-2 (keep HLA-only 5-seed)",
+             "  - Boltz-2 (HLA-only 5-샘플)" if is_kr else "  - Boltz-2 (keep HLA-only 5-seed)",
              "• TAPAS 핵심 결합 신호 (4d+11d):" if is_kr else "• Calibrated Binding Features:",
              "  - pDockQ2 (pMHC/TCR), avgipAE" if is_kr else "  - pDockQ2 (pMHC/TCR), avgipAE",
              "  - 고신뢰 접촉 비율 (pLDDT≥70)" if is_kr else "  - Confident 5Å contacts (PAE≤10)",
@@ -1009,7 +1009,7 @@ def make_fig_dataset_map(lang):
          "접을 수 있는 복합체 156,916" if is_kr else "156,916 foldable complexes",
          142793, 2810, 156916, BLUE_MID, False, "sr"),
         ("우리 VDJdb 5K" if is_kr else "our VDJdb 5K",
-         "4,997 · 3엔진 × 5시드 완료" if is_kr else "4,997 · 3 engines × 5 seeds",
+         "4,997 · 3엔진 × 5샘플 완료" if is_kr else "4,997 · 3 engines × 5 seeds",
          4730, 137, 4997, BLUE_MID, True, "ne"),
         ("IMMREP25", "10,000 중 7,900 접음" if is_kr else "7,900 of 10,000 folded",
          992, 20, 10000, TEAL, True, "ne"),

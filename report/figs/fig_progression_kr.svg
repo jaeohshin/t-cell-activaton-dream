@@ -2,7 +2,7 @@
 <rect width="1280" height="780" fill="#FFFFFF"/>
 <style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="21" font-weight="700">미지 펩타이드 일반화 성능 궤적 (VDJdb 5K 테스트, n = 1,857)</text>
-<text x="36" y="65" font-size="13" fill="#475569">기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 + 5-시드 TAPAS + MD 비대칭이 0.615 달성</text>
+<text x="36" y="65" font-size="13" fill="#475569">기존 서열 모델은 학습/유사 펩타이드(Seen CV)만 암기하고 미지 항원에서 0.50 근처로 붕괴 — 스캐폴드 제거 + 5-샘플 TAPAS + MD 비대칭이 0.615 달성</text>
 <rect x="290" y="86" width="16" height="10" rx="2" fill="#1D4ED8"/>
 <text x="312" y="95" font-size="12.5" font-weight="600">8-클러스터 Macro AUROC</text>
 <rect x="550" y="86" width="16" height="10" rx="2" fill="#0D9488"/>
@@ -110,7 +110,7 @@
 <text x="668.2" y="586.2" font-size="11" fill="#DC2626">0.536</text>
 <rect x="1112" y="564.2" width="66" height="22" rx="11" fill="#F1F5F9"/>
 <text x="1145" y="579.2" font-size="12" text-anchor="middle" font-weight="700" fill="#475569">0.658</text>
-<text x="276" y="623.7" font-size="13" text-anchor="end" font-weight="500" fill="#0F172A">+TAPAS 5-시드 126d (M31)</text>
+<text x="276" y="623.7" font-size="13" text-anchor="end" font-weight="500" fill="#0F172A">+TAPAS 5-샘플 126d (M31)</text>
 <rect x="290.0" y="605.7" width="619.2" height="11" rx="2" fill="#1D4ED8"/>
 <circle cx="890.0" cy="611.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
 <text x="917.2" y="615.2" font-size="11.5" font-weight="700" fill="#1D4ED8">0.613</text>

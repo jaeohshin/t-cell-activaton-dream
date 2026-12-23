@@ -39,7 +39,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 
 \vspace{4pt}
 \textbf{3일 동안 실제로 한 작업.}
-\texttt{VDJdb}에서 TCR–pMHC 쌍 \textbf{5,000개}를 추려, \texttt{Boltz-2}로 쌍마다 시드를 5개씩 돌려 약 \textbf{25,000개}의 3차원 구조를 만들었습니다. 거기서 배경을 전부 걷어내고 \textbf{맞닿은 계면만} 보는 값들(맞닿은 면적, 수소결합·염다리 개수, TCR이 펩타이드를 가로지르는 각도, 시드 5개가 서로 얼마나 흔들리는지)을 뽑아 학습시켰습니다. 이어서 같은 복합체를 \texttt{AlphaFold 3}와 \texttt{Protenix-v2}로도 접어, \textbf{서로 다른 세 엔진의 점수를 합치면 어떻게 되는지}까지 봤습니다.
+\texttt{VDJdb}에서 TCR–pMHC 쌍 \textbf{5,000개}를 추려, \texttt{Boltz-2}로 쌍마다 diffusion 샘플을 5개씩 뽑아 약 \textbf{25,000개}의 3차원 구조를 만들었습니다. 거기서 배경을 전부 걷어내고 \textbf{맞닿은 계면만} 보는 값들(맞닿은 면적, 수소결합·염다리 개수, TCR이 펩타이드를 가로지르는 각도, 샘플 5개가 서로 얼마나 흔들리는지)을 뽑아 학습시켰습니다. 이어서 같은 복합체를 \texttt{AlphaFold 3}와 \texttt{Protenix-v2}로도 접어, \textbf{서로 다른 세 엔진의 점수를 합치면 어떻게 되는지}까지 봤습니다.
 
 \begin{figure}[H]
   \centering
@@ -95,7 +95,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{figs/chart_audit_kr.png}
-  \caption{\textbf{한눈에 보는 사전 조사 현황:} 길이 대조군(\texttt{-CDR3$\alpha$})이나 서열 모델은 엄격한 미지 표적(6-Far)에서 무작위(0.50)로 떨어지지만, 계면 물리·전단(114d)과 Within-HLA 차분 학습(103d, \texttt{M30}; 5-시드 TAPAS 결합 \texttt{M31}은 8-Cl \textbf{0.613})은 일관된 일반화 신호를 유지한다.}
+  \caption{\textbf{한눈에 보는 사전 조사 현황:} 길이 대조군(\texttt{-CDR3$\alpha$})이나 서열 모델은 엄격한 미지 표적(6-Far)에서 무작위(0.50)로 떨어지지만, 계면 물리·전단(114d)과 Within-HLA 차분 학습(103d, \texttt{M30}; 5-샘플 TAPAS 결합 \texttt{M31}은 8-Cl \textbf{0.613})은 일관된 일반화 신호를 유지한다.}
 \end{figure}
 
 \begin{graybox}{용어 10초 치트시트 \& 이 문서 구성 지도 (처음 읽는 동료를 위한 빠른 색인)}
@@ -390,7 +390,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig_coverage_funnel_kr.png}
-  \caption{\textbf{\texttt{VDJdb} 전체에서 우리가 실제로 접은 부분까지.} 막대 \emph{폭}이 로그 눈금이라는 점에 주의하십시오 --- 선형 눈금이면 마지막 칸은 보이지 않습니다. 28만 건 중 $\alpha\beta$ 두 사슬이 모두 있어야 접을 수 있는데 그 조건을 만족하는 것이 18.5만 건(64.7\%)이고, 중복을 제거하면 고유 복합체 15.7만 건이 남습니다. 우리가 5-시드 $\times$ 3엔진으로 실제로 접은 것은 그중 \textbf{4,997건, 즉 3.2\%}입니다. 마지막 칸이 이 절의 요점입니다 --- 그 4,997건 가운데 \textbf{기능 어세이(활성화)에서 온 것은 21건}뿐이고, 나머지는 모두 multimer 결합 계열입니다. 즉 우리는 \textbf{결합 쪽으로는 3.2\%를 봤지만 활성화 쪽으로는 0.007\%를 봤습니다}(28만 건 중 21건, 약 13,600분의 1). 이것은 우리 추출 방식의 결함이 아니라 \texttt{VDJdb} 자체의 구성입니다 --- 전체 28만 건 중 기능 어세이 레코드가 약 900건뿐입니다. 아래 회색 띠의 \texttt{BATCAVE}(사람 MHC-I, 11,207행 · TCR 59개 · 펩타이드 3,122종)는 바로 이 빈자리를 메우려고 2026-12-15에 받아 둔 것이며, \textbf{아직 접지 않았습니다}(\S\ref{sec:batcave_kr}).}
+  \caption{\textbf{\texttt{VDJdb} 전체에서 우리가 실제로 접은 부분까지.} 막대 \emph{폭}이 로그 눈금이라는 점에 주의하십시오 --- 선형 눈금이면 마지막 칸은 보이지 않습니다. 28만 건 중 $\alpha\beta$ 두 사슬이 모두 있어야 접을 수 있는데 그 조건을 만족하는 것이 18.5만 건(64.7\%)이고, 중복을 제거하면 고유 복합체 15.7만 건이 남습니다. 우리가 5-샘플 $\times$ 3엔진으로 실제로 접은 것은 그중 \textbf{4,997건, 즉 3.2\%}입니다. 마지막 칸이 이 절의 요점입니다 --- 그 4,997건 가운데 \textbf{기능 어세이(활성화)에서 온 것은 21건}뿐이고, 나머지는 모두 multimer 결합 계열입니다. 즉 우리는 \textbf{결합 쪽으로는 3.2\%를 봤지만 활성화 쪽으로는 0.007\%를 봤습니다}(28만 건 중 21건, 약 13,600분의 1). 이것은 우리 추출 방식의 결함이 아니라 \texttt{VDJdb} 자체의 구성입니다 --- 전체 28만 건 중 기능 어세이 레코드가 약 900건뿐입니다. 아래 회색 띠의 \texttt{BATCAVE}(사람 MHC-I, 11,207행 · TCR 59개 · 펩타이드 3,122종)는 바로 이 빈자리를 메우려고 2026-12-15에 받아 둔 것이며, \textbf{아직 접지 않았습니다}(\S\ref{sec:batcave_kr}).}
   \label{fig:funnel_kr}
 \end{figure}
 
@@ -401,13 +401,13 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 
 \begin{takeawaybox}{2장 핵심 요약 (3줄 정리)}
 \textbf{(1)} VDJdb 5K 정밀 벤치마크 검증 결과, 서열 모델과 스캐폴드 의존 모델이 높게 나오던 착시는 \textbf{Cross-HLA 혼입, CDR3 길이 편향, 사전학습 누수}라는 3대 함정 때문이었습니다.
-\textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 + 5-시드 TAPAS 기하 + MD 비대칭 5종(\texttt{M32b})}을 결합하자, 미지 펩타이드 8-클러스터 AUROC \textbf{0.615} (6-Far \textbf{0.611}, 길이 잔차 통제 후에도 8-Cl \textbf{0.609} · 6-Far \textbf{0.610})을 달성했습니다.
+\textbf{(2)} 3대 함정을 제거한 뒤 \textbf{순수 계면 물리·전단 + 5-샘플 TAPAS 기하 + MD 비대칭 5종(\texttt{M32b})}을 결합하자, 미지 펩타이드 8-클러스터 AUROC \textbf{0.615} (6-Far \textbf{0.611}, 길이 잔차 통제 후에도 8-Cl \textbf{0.609} · 6-Far \textbf{0.610})을 달성했습니다.
 \textbf{(3)} 100쌍 4종 엔진·MSA 실증에서 \textbf{Boltz-2에 전체 MSA를 주면 과포화가 더 악화(0.451, 스택 0.512)}된 반면 \textbf{AF3 + GPU MMseqs2(3분 08초)}는 신뢰도를 복원했고, 이를 \textbf{Protenix-v2}까지 확장한 36시간 스프린트에서 \textbf{3-엔진 등가중 순위 평균이 8-클러스터 0.674 (\texttt{6-Far} 0.636, Raw $\text{AUC}_{0.1}$ 0.243)}까지 올랐습니다 --- \textbf{학습 파라미터 0개}로. 다만 같은 이득이 \texttt{IMMREP25} 파일럿에서는 재현되지 않았습니다(\S\ref{sec:threeengine_kr}).
 \end{takeawaybox}
 
 \subsection{검증 벤치마크 설계와 ``모델이 속기 쉬운 3대 함정''}
 사전 조사의 첫 번째 원칙은 \textbf{``가짜 일반화 점수에 속지 않는 평가장 만들기''}였습니다.
-전체 VDJdb 코호트 \textbf{577,795쌍}(학습 443,837 / 테스트 133,958; 21개 HLA; 99.96\% paired $\alpha\beta$; 학습 183개 vs 테스트 14개 펩타이드, 최소 Levenshtein 편집 거리 $\ge 5$)에서 3D 구조 모델링을 위해 \textbf{5,000개 정밀 코호트(\texttt{cplx\_5k})}를 추출했고, Boltz-2로 각 복합체당 \textbf{5개 랜덤 시드(Seed)}씩 총 $\sim 25,000$개 3D 구조를 생성했습니다. 유효 구조는 4,996쌍(학습 3,139쌍 / 90개 클러스터, 테스트 1,857쌍 / 14개 펩타이드 · 8개 클러스터)입니다.
+전체 VDJdb 코호트 \textbf{577,795쌍}(학습 443,837 / 테스트 133,958; 21개 HLA; 99.96\% paired $\alpha\beta$; 학습 183개 vs 테스트 14개 펩타이드, 최소 Levenshtein 편집 거리 $\ge 5$)에서 3D 구조 모델링을 위해 \textbf{5,000개 정밀 코호트(\texttt{cplx\_5k})}를 추출했고, Boltz-2로 각 복합체당 \textbf{diffusion 샘플 5개}씩(시드는 1개, \texttt{--diffusion\_samples 5}) 총 $\sim 25,000$개 3D 구조를 생성했습니다. 유효 구조는 4,996쌍(학습 3,139쌍 / 90개 클러스터, 테스트 1,857쌍 / 14개 펩타이드 · 8개 클러스터)입니다.
 
 특히 테스트에서 ``아무 관련 없는 다른 HLA의 TCR과 섞어 맞추는 쉬운 문제(Across-HLA)''를 배제하기 위해 \textbf{1:2 비율로 동일 HLA 내 미결합 대조군(Within-HLA negatives)}을 집중 배치했고, HLA-$A^*02$ 의존성을 완전히 끊은 \textbf{6-Far(비-$A^*02$ 미지 표적 6종)} 지표를 별도 추적했습니다.
 
@@ -464,7 +464,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \noindent
 \begin{minipage}[t]{0.485\textwidth}
 \begin{adoptbox}[equal height group=adoptkr]{[채택 · ADOPT] 스캐폴드 제거 + 계면 물리·전단 (M21–M29b)}
-\textbf{가설:} TCR–pMHC 접촉 계면의 3D 물리량($\Delta\text{SASA}$, 수소결합·염다리, 잔기 밀집도, PDE)과 5-시드 구조 요동(RMSD, 전단/회전 표준편차), NMA 정상모드 강성도 변화만 추려 TopPush 랭킹 손실로 학습한다.\\
+\textbf{가설:} TCR–pMHC 접촉 계면의 3D 물리량($\Delta\text{SASA}$, 수소결합·염다리, 잔기 밀집도, PDE)과 5-샘플 구조 요동(RMSD, 전단/회전 표준편차), NMA 정상모드 강성도 변화만 추려 TopPush 랭킹 손실로 학습한다.\\
 \textbf{결과:} M21(108d) \textbf{0.568} $\rightarrow$ M23(103d 순수 계면) \textbf{0.607} $\rightarrow$ M29b(+물리·전단 114d) \textbf{0.611}, 그리고 편향 제거(\texttt{\_residLen}) 후에도 \textbf{0.607} 달성.
 \end{adoptbox}
 \end{minipage}\hfill
@@ -475,23 +475,23 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \end{minipage}
 
 \subsection{3D 구조 안에서 모델이 실제로 본 신호: PyMOL 시각화 비교}
-숫자만 보면 모호하지만, 실제 Boltz-2 5-시드 구조를 PyMOL로 겹쳐 보면 계면 물리와 5-시드 요동이 왜 신호를 잡는지 단번에 보입니다.
+숫자만 보면 모호하지만, 실제 Boltz-2 5-샘플 구조를 PyMOL로 겹쳐 보면 계면 물리와 5-샘플 요동이 왜 신호를 잡는지 단번에 보입니다.
 
 \begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.32\textwidth}
     \includegraphics[width=\textwidth]{figs/01_ensemble_POS_C00028.png}
-    \centering\small (a) \textbf{양성(\texttt{C00028}) 5-시드 중첩:} 5개 예측 모델이 계면과 CDR3 고리에서 단단히 모인다.
+    \centering\small (a) \textbf{양성(\texttt{C00028}) 5-샘플 중첩:} 5개 예측 모델이 계면과 CDR3 고리에서 단단히 모인다.
   \end{minipage}\hfill
   \begin{minipage}[t]{0.32\textwidth}
     \includegraphics[width=\textwidth]{figs/02_ensemble_NEG_C00040.png}
-    \centering\small (b) \textbf{동일 HLA 음성(\texttt{C00040}) 5-시드:} 겉보기에는 붙은 듯하지만 시드 간 각도와 접촉이 흩어진다.
+    \centering\small (b) \textbf{동일 HLA 음성(\texttt{C00040}) 5-샘플:} 겉보기에는 붙은 듯하지만 샘플 간 각도와 접촉이 흩어진다.
   \end{minipage}\hfill
   \begin{minipage}[t]{0.32\textwidth}
     \includegraphics[width=\textwidth]{figs/04_nma_stiffening_C00028.png}
     \centering\small (c) \textbf{NMA 동역학 강성화(\texttt{C00028}):} 결합 시 CDR과 V–C 경첩 부위의 유연한 저주파 요동이 억제(파랑)된다.
   \end{minipage}
-  \caption{\textbf{5-시드 앙상블 기하와 NMA 강성화(Stiffening)의 실물 PyMOL 비교.} M31 모델에서 가장 잘 작동한 \texttt{min(도킹 각도)}, \texttt{min(5\AA{} 펩타이드 접촉)}, \texttt{전단 표준편차}, \texttt{NMA 경첩 강성화}가 실제 3차원 구조에서 무엇을 포착하는지 보여준다.}
+  \caption{\textbf{5-샘플 앙상블 기하와 NMA 강성화(Stiffening)의 실물 PyMOL 비교.} M31 모델에서 가장 잘 작동한 \texttt{min(도킹 각도)}, \texttt{min(5\AA{} 펩타이드 접촉)}, \texttt{전단 표준편차}, \texttt{NMA 경첩 강성화}가 실제 3차원 구조에서 무엇을 포착하는지 보여준다.}
 \end{figure}
 
 \subsection{지난 대회(\texttt{IMMREP25}) 상위 팀 전략 해부: \texttt{TAPAS}, \texttt{enFoldX}, \texttt{TCRdock}}
@@ -505,22 +505,22 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 
 \begin{itemize}
   \item \textbf{\texttt{TAPAS} (AlphaFold 3 + TabPFN):} 복잡한 딥러닝 헤드를 새로 학습하지 않고, AF3 최상위 예측 구조(\texttt{ranking\_score})에서 단 \textbf{4개 신뢰도 지표}(\texttt{pDockQ2\_pMHC}, \texttt{pDockQ2\_TCR}, \texttt{avgipae\_pMHC}, \texttt{avgipae\_TCR}) + \textbf{11개 3D 계면 기하 지표}(도킹 각도, CDR3–펩타이드 5\AA{} 접촉 수, 그룹별 접촉 비율, 고신뢰 접촉 수 등) + 288차원 ESM-2 PCA를 추출해 \textbf{TabPFN 10-모델 앙상블}에 태웠습니다. 흥미롭게도 3D를 전혀 안 넣은 ESM-2는 0.507로 붕괴했고, \textbf{신뢰도 4개만으로도 McClish $\text{AUC}_{0.1}$ 0.576}이 나왔습니다.
-  \item \textbf{\texttt{enFoldX} (Levine et al., 2026):} 단일 스냅샷에 의존하는 대신, AF3에서 여러 앙상블 구조를 뽑아 \textbf{형태 안정성(Conformational stability)과 앙상블 분산}을 특징화한 접근입니다. 실제로 우리 3일간의 사전 실험도 초기에 `enFoldX` 철학(M13c)에서 출발해, 스캐폴드 제거와 5-시드 물리·각도 불변량을 더해 확장한 결과입니다.
+  \item \textbf{\texttt{enFoldX} (Levine et al., 2026):} 단일 스냅샷에 의존하는 대신, AF3에서 여러 앙상블 구조를 뽑아 \textbf{형태 안정성(Conformational stability)과 앙상블 분산}을 특징화한 접근입니다. 실제로 우리 3일간의 사전 실험도 초기에 `enFoldX` 철학(M13c)에서 출발해, 스캐폴드 제거와 5-샘플 물리·각도 불변량을 더해 확장한 결과입니다.
   \item \textbf{\texttt{TCRdock} (Bradley, 2023) \& \texttt{TCRmodel2} (Yin et al., 2023):} 두 모델 모두 일반 범용 단백질 도킹과 달리 \textbf{TCR–pMHC 고유의 표준화된 도킹 좌표계와 특화 템플릿}을 사용해 AlphaFold 계열의 계면 배치 오차를 줄이고, 인터페이스의 PAE 자체를 결합 확률 스코어로 활용하는 선구적 패러다임을 열었습니다.
 \end{itemize}
 
-\subsection{우리 코호트에서 관찰한 것: Boltz-2 신뢰도 과포화와 5-시드 기하}
+\subsection{우리 코호트에서 관찰한 것: Boltz-2 신뢰도 과포화와 5-샘플 기하}
 그렇다면 우리도 \texttt{TAPAS}처럼 AF3 신뢰도 4개(\texttt{pDockQ2}, \texttt{avgipae})를 쓰면 바로 0.62를 넘을까요? 우리가 보유한 5,000개 \textbf{Boltz-2} 구조에서 TAPAS 206개 계면 피처를 정확히 재구현해 누수 없이 검증(M31b)한 결과, \textbf{구조 예측기마다 신뢰도 성격이 다르다}는 점이 드러났습니다. 아래는 \texttt{cplx\_5k} 코호트에서의 실측이며, Boltz-2 일반의 성질로 단정할 수 있는 범위는 아닙니다.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{figs/fig_boltz_overconf_kr.png}
-  \caption{\textbf{왼쪽: Boltz-2의 신뢰도 포화 실측($n=5,000$).} 양성(초록)과 동일 HLA 내 음성(회색) 모두 \texttt{avgipae} 중앙값 0.992 vs 0.991, \texttt{pDockQ2\_pMHC} 평균 0.8315 vs 0.8301로 천장에 붙어 구별이 안 된다. \textbf{오른쪽: 5-시드 앙상블 기하의 구원.} 단일 최상위 시드의 \texttt{TAPAS Conf4}(0.499)와 \texttt{Geom11}(0.460)은 무너졌지만, 5개 시드에 걸친 \texttt{min(도킹 각도)}·\texttt{min(5\AA{} 접촉)}과 계면 물리를 합친 \textbf{M31}은 8-Cl \textbf{0.613}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}로 올랐다.}
+  \caption{\textbf{왼쪽: Boltz-2의 신뢰도 포화 실측($n=5,000$).} 양성(초록)과 동일 HLA 내 음성(회색) 모두 \texttt{avgipae} 중앙값 0.992 vs 0.991, \texttt{pDockQ2\_pMHC} 평균 0.8315 vs 0.8301로 천장에 붙어 구별이 안 된다. \textbf{오른쪽: 5-샘플 앙상블 기하의 구원.} 단일 최상위 샘플의 \texttt{TAPAS Conf4}(0.499)와 \texttt{Geom11}(0.460)은 무너졌지만, 5개 샘플에 걸친 \texttt{min(도킹 각도)}·\texttt{min(5\AA{} 접촉)}과 계면 물리를 합친 \textbf{M31}은 8-Cl \textbf{0.613}, Raw $\text{AUC}_{0.1}$ \textbf{0.154}로 올랐다.}
 \end{figure}
 
 \begin{enumerate}
-  \item \textbf{Boltz-2는 결합하지 않는 쌍도 ``너무 자신 있게'' 붙여 놓습니다.} 그림 왼쪽 실측치처럼 Boltz-2는 동일 HLA 음성 쌍에도 \texttt{avgipae\_pmhc} 중앙값 0.9913, \texttt{pDockQ2\_pmhc} 평균 0.8301, 고신뢰 잔기 비율(\texttt{pLDDT}$\ge 70$ \& \texttt{PAE}$\le 10$) 10분위–90분위 \textbf{전부 1.000}을 부여합니다. 신뢰도가 천장에 눌려 있으니 단일 시드 \texttt{TAPAS\_Conf4}의 테스트 AUROC가 \textbf{0.499}로 나오고, \texttt{TAPAS\_Geom11}도 \textbf{0.460}으로 떨어졌습니다.
-  \item \textbf{5개 시드 앙상블(\texttt{min} / \texttt{mean} / \texttt{std})은 Boltz-2의 과신을 뚫고 기하 신호를 살려냅니다.} 5개 시드 중 가장 나쁜 경우(\texttt{min\_tcr\_over\_peptide\_angle\_proxy}, \texttt{min\_cdr3\_all\_pep\_residue\_contacts\_5a})를 뽑자 5-시드 TAPAS만으로도 \textbf{0.595}까지 회복되었고, 물리·전단 특징(M29b)과 합친 \textbf{M31}은 Raw $\text{AUC}_{0.1}$을 M30(0.132)이나 M29b(0.129) 대비 약 +17–19\% 끌어올린 \textbf{0.154} (6-Far 0.140)를 기록했습니다!
+  \item \textbf{Boltz-2는 결합하지 않는 쌍도 ``너무 자신 있게'' 붙여 놓습니다.} 그림 왼쪽 실측치처럼 Boltz-2는 동일 HLA 음성 쌍에도 \texttt{avgipae\_pmhc} 중앙값 0.9913, \texttt{pDockQ2\_pmhc} 평균 0.8301, 고신뢰 잔기 비율(\texttt{pLDDT}$\ge 70$ \& \texttt{PAE}$\le 10$) 10분위–90분위 \textbf{전부 1.000}을 부여합니다. 신뢰도가 천장에 눌려 있으니 단일 샘플 \texttt{TAPAS\_Conf4}의 테스트 AUROC가 \textbf{0.499}로 나오고, \texttt{TAPAS\_Geom11}도 \textbf{0.460}으로 떨어졌습니다.
+  \item \textbf{5개 샘플 앙상블(\texttt{min} / \texttt{mean} / \texttt{std})은 Boltz-2의 과신을 뚫고 기하 신호를 살려냅니다.} 5개 샘플 중 가장 나쁜 경우(\texttt{min\_tcr\_over\_peptide\_angle\_proxy}, \texttt{min\_cdr3\_all\_pep\_residue\_contacts\_5a})를 뽑자 5-샘플 TAPAS만으로도 \textbf{0.595}까지 회복되었고, 물리·전단 특징(M29b)과 합친 \textbf{M31}은 Raw $\text{AUC}_{0.1}$을 M30(0.132)이나 M29b(0.129) 대비 약 +17–19\% 끌어올린 \textbf{0.154} (6-Far 0.140)를 기록했습니다!
   \item \textbf{예측기 교체의 1차 확인(100쌍 파일럿):} 역으로 생각하면, \texttt{M31/M32b}는 신뢰도 점수가 꺼진 Boltz-2 위에서 순수 3D 기하와 물리만으로 \textbf{0.615}를 낸 상태입니다. 이어서 수행한 100쌍 4종 교차 실험(아래 \ref{sec:fourway_kr}절)에서 \textbf{AlphaFold 3 + MMseqs2}가 더 넓게 퍼진 신뢰도 분포를 주었고 Boltz-2와 섞었을 때 \textbf{0.610}이 나왔습니다. 다만 $n = 100$ · 펩타이드 4종이므로 이 수치 자체는 방향 확인용입니다.
 \end{enumerate}
 
@@ -755,7 +755,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \begin{takeawaybox}{3장 핵심 요약 (3줄 정리)}
 \textbf{(1)} 생물물리학의 확립된 정설은 \textbf{``pN 힘 하에서의 Catch bond + pMHC/TCR V–C 도메인 알로스테리''}가 결합 친화도와 별개로 활성화를 결정한다는 점입니다.
 \textbf{(2)} 우리 팀이 GROMACS로 직접 돌린 \texttt{6BJ3} 10 ns 정속 당김(SMD)에서 \textbf{TCR$\alpha$가 먼저 벗겨지고 CDR3$\beta$가 마지막 경첩으로 버티며}, 전체 변형의 \textbf{39\%(+1.75 nm)만 계면 분리}에 쓰이고 나머지는 도메인 연신과 들림에 쓰인다는 ML 피처 힌트를 얻었습니다.
-\textbf{(3)} 현재 세워 둔 실전 초안은 \textbf{1단계(공동폴딩 합의: Boltz-2 + AF3 + Protenix-v2 등가중 순위 평균)} + \textbf{2단계(5-시드 기하·전단·NMA 활성화 헤드)}이며, \textbf{Within-HLA 차분 학습 + 길이 잔차 감사 + 사전 등록 게이트}는 어떤 모델을 쓰든 유지하자는 제안입니다. 2단계는 아직 활성화 라벨로 검증되지 않은 \textbf{미검증 설계}입니다.
+\textbf{(3)} 현재 세워 둔 실전 초안은 \textbf{1단계(공동폴딩 합의: Boltz-2 + AF3 + Protenix-v2 등가중 순위 평균)} + \textbf{2단계(5-샘플 기하·전단·NMA 활성화 헤드)}이며, \textbf{Within-HLA 차분 학습 + 길이 잔차 감사 + 사전 등록 게이트}는 어떤 모델을 쓰든 유지하자는 제안입니다. 2단계는 아직 활성화 라벨로 검증되지 않은 \textbf{미검증 설계}입니다.
 \end{takeawaybox}
 
 \subsection{면역 생물물리학계가 사실(Consensus)로 받아들이는 4가지 핵심 원리}
@@ -808,7 +808,7 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{figs/fig_strategy_pipeline_kr.png}
-  \caption{\textbf{CASP-DREAM TAP 2단계 예측 전략 아키텍처(초안) --- 상세 설계.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-시드 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인입니다. 맨 아래 붉은 띠가 \textbf{이 설계에서 아직 근거가 없는 부분}이며, 요약의 그림 \ref{fig:stratmap_kr}와 같은 내용입니다.}
+  \caption{\textbf{CASP-DREAM TAP 2단계 예측 전략 아키텍처(초안) --- 상세 설계.} 1단계에서 교정된 Co-folding 엔진 3종(Boltz-2 HLA-only / AF3 + MMseqs2 / Protenix-v2 + MMseqs2)의 등가중 순위 평균으로 결합 신뢰도를 복원하고, 2단계에서 5-샘플 계면 기하·물리·전단·NMA·MD 영감 비대칭 특징을 Within-HLA 차분 학습으로 얹는 이중 파이프라인입니다. 맨 아래 붉은 띠가 \textbf{이 설계에서 아직 근거가 없는 부분}이며, 요약의 그림 \ref{fig:stratmap_kr}와 같은 내용입니다.}
   \label{fig:strat_kr}
 \end{figure}
 
@@ -816,8 +816,8 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \begin{enumerate}
   \item \textbf{[완료 · 1순위였던 과제] 1,857쌍 전체 확장 \& \texttt{Protenix-v2} 교차 검증:} 완료되었습니다(\S\ref{sec:threeengine_kr}). \texttt{AF3 + MMseqs2} 및 \texttt{Protenix-v2 + MMseqs2}를 미지 테스트 1,857쌍과 학습 3,139쌍 전체에 적용해 \textbf{\texttt{VDJdb} 결합 기준 3-엔진 등가중 합의 0.674}를 얻었고(확증용 홀드아웃이 아니므로 \textbf{탐색적}), \texttt{IMMREP25} 1,000쌍 파일럿에서는 \textbf{MSA를 붙인 co-folding이 MSA-free \texttt{TAPAS} 설정을 앞섰습니다}(Raw $\text{AUC}_{0.1}$ 0.056 $\rightarrow$ 0.163). \textbf{다만 이 파일럿에서 3엔진 합의는 단일 엔진을 이기지 못했습니다} --- 공식 지표(McClish $\text{AUC}_{0.1}$)로 \texttt{AF3} 단독 \textbf{0.559} · \texttt{PT2} 단독 \textbf{0.559} · 2엔진 0.556 · \textbf{3엔진 0.553}입니다. \texttt{VDJdb}에서 얻은 다엔진 이득($+0.047$)이 \textbf{활성화 코호트에서는 재현되지 않았고}, 이것이 사전등록 부 게이트의 검정 대상입니다. 공동 지도학습 모델(\texttt{M33})은 게이트에서 기각되었으므로 \textbf{더 이상 추진하지 않습니다.}
   \item \textbf{[신규 1순위 · 평가 담당] 손대지 않은 확증용 홀드아웃 확보와 단건 제출 보정:} 현재 1,857쌍은 이미 여러 결정에 소모되어 확증 주장에 쓸 수 없습니다. 대회 데이터가 열리는 즉시 \textbf{클러스터 분리 홀드아웃을 떼어 봉인}하고 종료 시 1회만 개봉하십시오. 동시에 순위 평균의 \textbf{단건(single-sample) 제출 보정}(참조 분포 고정)을 구현해야 합니다 — 현재 미구현 상태이며 제출 형식에 따라 치명적입니다.
-  \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-시드 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 시드에만 뽑지 말고, 5개 시드의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
-  \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-시드 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.
+  \item \textbf{[구조 담당] AF3/Protenix2 파이프라인에 5-샘플 M31 특징 이식:} TAPAS의 11개 기하+4개 신뢰도를 단일 최상위 샘플에만 뽑지 말고, 5개 샘플의 \textbf{\texttt{min}(도킹 각도)}, \textbf{\texttt{min}(5\AA{} 고신뢰 접촉)}, \textbf{계면 $\Delta\text{SASA}$·수소결합·염다리}, \textbf{ENM/NMA V–C 경첩 강성화}를 자동 추출합니다.
+  \item \textbf{[물리/MD 담당] Catch-bond 영감 대리 지표 확장:} 우리 \texttt{6BJ3} MD에서 발견한 ``$\alpha$-박리 vs $\beta$-경첩'' 비대칭성과 V–C/$\alpha_3$ 부하 분배를 정적 5-샘플 앙상블 위에서의 고속 대리 지표(예: CDR3$\alpha$/$\beta$ 분리 지렛대 모멘트, 인장 방향 10 pN 가상 섭동 응답)로 구현합니다. 소수 핵심 경계 사례는 정힘 MD로 교정합니다.
   \item \textbf{[모델링/평가 담당] 학습 규율과 편향 차단:} Cross-HLA 혼합을 피하고 \textbf{Within-HLA 차분/TopPush 순위 손실}로 학습하며, \textbf{TabPFN + L2 정규화 선형 모델} 블렌딩을 채택합니다. 모든 실험은 반드시 \textbf{펩타이드 클러스터 분리, 6-Far, \texttt{\_residLen}(길이 통제), Raw \& McClish $\text{AUC}_{0.1}$} 4종 검사를 통과한 결과만 채택합니다.
 \end{enumerate}
 \end{strategybox}
@@ -866,9 +866,9 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
   \item \textbf{Noakes, May, Howie, Robins (2025)}, Figshare (\texttt{10.6084/m9.figshare.30491582}) \& \textbf{Richardson et al. (2026)}, \textit{bioRxiv} — \textit{IMMREP25: Benchmarking TCR-pMHC binding prediction on 10,000 unseen-peptide pairs.} \\
   \textbf{핵심 아이디어:} MIRA + pairSEQ 기반 10,000개 미지 펩타이드 벤치마크에서 126개 제출 모델을 공정 평가한 결과, 서열 SOTA가 0.50대 초반에 갇히는 반면 3D 구조·신뢰도 기반 방법이 최고 McClish $\text{AUC}_{0.1} = 0.60$을 달성함을 보고.
   \item \textbf{Kim et al. (2026)}, \textit{bioRxiv} — \textit{TAPAS: Structure-aware prediction of TCR-pMHC binding using AlphaFold 3 confidence and interface geometry.} \\
-  \textbf{핵심 아이디어:} AF3에서 뽑은 \textbf{4개 신뢰도(pDockQ2, avgipae) + 11개 계면 기하 + ESM-2 PCA}를 \textbf{TabPFN}에 넣고 펩타이드별 정규화를 거쳐 IMMREP25 기준 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$ 기록. 우리 M31에서 Boltz-2 한계를 진단하고 5-시드로 재설계할 때 직접 비교한 모델.
+  \textbf{핵심 아이디어:} AF3에서 뽑은 \textbf{4개 신뢰도(pDockQ2, avgipae) + 11개 계면 기하 + ESM-2 PCA}를 \textbf{TabPFN}에 넣고 펩타이드별 정규화를 거쳐 IMMREP25 기준 0.706 AUROC / 0.602 $\text{AUC}_{0.1}$ 기록. 우리 M31에서 Boltz-2 한계를 진단하고 5-샘플로 재설계할 때 직접 비교한 모델.
   \item \textbf{Lyudovyk, Levine, Greenbaum, Morris et al. (2026)}, \textit{bioRxiv} — \textit{enFoldX: Conformational ensembles improve prediction of TCR-pMHC specificity.} \\
-  \textbf{핵심 아이디어:} 단일 AF3 구조가 아니라 다중 시드 구조 앙상블을 생성해 구조적 일관성과 요동을 측정함으로써 결합 여부를 가른 방법. 우리 5-시드 앙상블 기하·전단 설계의 출발선.
+  \textbf{핵심 아이디어:} 단일 AF3 구조가 아니라 다중 시드 구조 앙상블을 생성해 구조적 일관성과 요동을 측정함으로써 결합 여부를 가른 방법. 우리 5-샘플 앙상블 기하·전단 설계의 출발선.
   \item \textbf{Bradley (2023)}, \textit{eLife} 12:e82813 (\texttt{TCRdock}) \& \textbf{Yin et al. (2023)}, \textit{NAR} 51:W569–W576 (\texttt{TCRmodel2}) \\
   \textbf{핵심 아이디어:} TCR–pMHC 특유의 도킹 좌표계와 특화 템플릿을 써서 AlphaFold 계면 예측의 정렬 오차를 줄이고 PAE를 직접 결합 점수로 사용한 3D 분야의 초석.
 \end{itemize}

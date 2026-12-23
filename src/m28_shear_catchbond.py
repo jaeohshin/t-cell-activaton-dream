@@ -30,6 +30,13 @@ import numpy as np
 import pandas as pd
 import torch
 
+# CSV float precision.  pandas' default writes the full float64
+# round-trip repr (up to 17 significant digits); these features come
+# from 5-seed structure predictions whose seed-to-seed spread is in
+# the third decimal, so the extra digits are float noise, not signal.
+# 6 significant digits: no order reversals, max relative error 5e-6.
+FLOAT_FMT = "%.6g"
+
 ROOT = "/data/work/dream"
 PRED = f"{ROOT}/data/structures/cplx_5k/predictions"
 IDX = f"{ROOT}/data/structures/cplx_5k/index.csv"
@@ -404,7 +411,7 @@ def main():
     # Put complex_id first
     cols = ["complex_id"] + [c for c in agg.columns if c != "complex_id"]
     agg = agg[cols]
-    agg.to_csv(args.out, index=False)
+    agg.to_csv(args.out, index=False, float_format=FLOAT_FMT)
     print(f"[m28] wrote {len(agg)} complexes x {agg.shape[1]} cols -> {args.out} ({time.time()-t0:.1f}s)", flush=True)
 
 

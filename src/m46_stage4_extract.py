@@ -26,6 +26,13 @@ from concurrent.futures import ProcessPoolExecutor
 
 import pandas as pd
 
+# CSV float precision.  pandas' default writes the full float64
+# round-trip repr (up to 17 significant digits); these features come
+# from 5-seed structure predictions whose seed-to-seed spread is in
+# the third decimal, so the extra digits are float noise, not signal.
+# 6 significant digits: no order reversals, max relative error 5e-6.
+FLOAT_FMT = "%.6g"
+
 S = os.environ.get("STAGE3_ROOT", "/gpfs/jaeohshin/work/dream/immrep25_full10k/stage3")
 SRC = os.environ.get("DREAM_SRC", f"{S}/src")
 PY = sys.executable
@@ -54,7 +61,7 @@ def meta_path():
     if not LIMIT:
         return META
     sm = f"{FEAT}/smoke_meta.csv"
-    pd.read_csv(META).head(LIMIT).to_csv(sm, index=False)
+    pd.read_csv(META).head(LIMIT).to_csv(sm, index=False, float_format=FLOAT_FMT)
     return sm
 
 
@@ -84,7 +91,7 @@ def run_af3(workers):
     with ProcessPoolExecutor(max_workers=workers) as ex:
         feats = list(ex.map(af3.extract_one_complex, rows, chunksize=8))
     fdf = pd.DataFrame(feats)
-    fdf.to_csv(af3.CSV_OUT, index=False)
+    fdf.to_csv(af3.CSV_OUT, index=False, float_format=FLOAT_FMT)
     print(f"[m46/af3] {fdf.shape} -> {af3.CSV_OUT} ({time.time() - t0:.1f}s)", flush=True)
 
 
@@ -105,7 +112,7 @@ def run_pt2(workers):
 def run_boltz(workers):
     banner(f"Boltz-2  ({N_EXPECT} complexes x 5 samples, 5 feature families)")
     idx = out("boltz_index.csv")
-    pd.read_csv(meta_path()).to_csv(idx, index=False)
+    pd.read_csv(meta_path()).to_csv(idx, index=False, float_format=FLOAT_FMT)
 
     for script, out_name in (("m22_extra_3d_features.py", "stage4_boltz_extra_3d.csv"),
                              ("m17b_nma_features.py", "stage4_boltz_nma.csv")):
@@ -123,7 +130,7 @@ def run_boltz(workers):
     print(f"[m46/boltz] m27 over {len(tasks)} complexes", flush=True)
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = [r for r in ex.map(m27.process_complex, tasks, chunksize=16) if r is not None]
-    pd.DataFrame(rows).sort_values("complex_id").to_csv(out("stage4_boltz_m27.csv"), index=False)
+    pd.DataFrame(rows).sort_values("complex_id").to_csv(out("stage4_boltz_m27.csv"), index=False, float_format=FLOAT_FMT)
     print(f"[m46/boltz] m27 {len(rows)} rows ({time.time() - t0:.1f}s)", flush=True)
 
     import m28_shear_catchbond as m28
@@ -141,7 +148,7 @@ def run_boltz(workers):
              for r in ix.itertuples(index=False) if os.path.isdir(f"{BOLTZ_PRED}/{r.complex_id}")]
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = [r for r in ex.map(m31.process_complex, tasks, chunksize=32) if r is not None]
-    pd.DataFrame(rows).sort_values("complex_id").to_csv(out("stage4_boltz_tapas.csv"), index=False)
+    pd.DataFrame(rows).sort_values("complex_id").to_csv(out("stage4_boltz_tapas.csv"), index=False, float_format=FLOAT_FMT)
     print(f"[m46/boltz] m31 {len(rows)} rows ({time.time() - t0:.1f}s)", flush=True)
 
 

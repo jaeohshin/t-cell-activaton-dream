@@ -14,6 +14,13 @@ import time
 import numpy as np
 import pandas as pd
 
+# CSV float precision.  pandas' default writes the full float64
+# round-trip repr (up to 17 significant digits); these features come
+# from 5-seed structure predictions whose seed-to-seed spread is in
+# the third decimal, so the extra digits are float noise, not signal.
+# 6 significant digits: no order reversals, max relative error 5e-6.
+FLOAT_FMT = "%.6g"
+
 META_CSV = "/gpfs/jaeohshin/work/dream/vdjdb_af3_100/vdjdb_af3_100.csv"
 OUT_ROOT = "/gpfs/jaeohshin/work/dream/vdjdb_af3_100/pt2_test100/out"
 OUT_CSV = "/gpfs/jaeohshin/work/dream/vdjdb_af3_100/pt2_test100/vdjdb_pt2_100_features.csv"
@@ -297,13 +304,13 @@ def main():
         res = list(ex.map(extract_one, rows_in, chunksize=4))
     res = [r for r in res if r is not None]
     df = pd.DataFrame(res)
-    df.to_csv(args.out_csv, index=False)
+    df.to_csv(args.out_csv, index=False, float_format=FLOAT_FMT)
     print(f"Saved {args.out_csv} with shape {df.shape} in {time.time() - t0:.1f}s")
 
     if args.merge_csv and args.merged_out_csv and os.path.exists(args.merge_csv):
         m = pd.read_csv(args.merge_csv)
         full = pd.concat([m, df], ignore_index=True).drop_duplicates(subset=["complex_id"])
-        full.to_csv(args.merged_out_csv, index=False)
+        full.to_csv(args.merged_out_csv, index=False, float_format=FLOAT_FMT)
         print(f"Merged {args.merged_out_csv} with shape {full.shape}")
 
 

@@ -24,6 +24,13 @@ import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist
 
+# CSV float precision.  pandas' default writes the full float64
+# round-trip repr (up to 17 significant digits); these features come
+# from 5-seed structure predictions whose seed-to-seed spread is in
+# the third decimal, so the extra digits are float noise, not signal.
+# 6 significant digits: no order reversals, max relative error 5e-6.
+FLOAT_FMT = "%.6g"
+
 ROOT = "/data/work/dream"
 PRED = f"{ROOT}/data/structures/cplx_5k/predictions"
 IDX = f"{ROOT}/data/structures/cplx_5k/index.csv"
@@ -350,7 +357,7 @@ def main():
                 print(f"  processed {i}/{len(tasks)} ({time.time()-t0:.1f}s)", flush=True)
 
     df = pd.DataFrame(rows)
-    df.to_csv(OUT, index=False)
+    df.to_csv(OUT, index=False, float_format=FLOAT_FMT)
     print(f"[m31] Saved {df.shape} -> {OUT} in {time.time()-t0:.1f}s", flush=True)
 
 

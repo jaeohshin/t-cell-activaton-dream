@@ -38,6 +38,8 @@ BORDER = "#CBD5E1"
 BG = "#FFFFFF"
 TEXT = "#0F172A"
 MUTED = "#475569"
+AMBER_T = "#B45309"
+BG_SOFT = "#F8FAFC"
 
 
 def esc(s):
@@ -46,9 +48,14 @@ def esc(s):
 
 def svg_header(w, h):
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="{TEXT}">',
         f'<rect width="{w}" height="{h}" fill="{BG}"/>',
-        f'<style>text {{ font-family: {FONT}; fill: {TEXT}; }}</style>',
+        # The default text colour is set on the root <svg> as an inherited
+        # presentation attribute, NOT as a CSS rule.  A CSS type selector
+        # (text { fill: ... }) outranks a child's own fill="..." attribute, so
+        # white-on-colour labels would silently render dark navy.  Inheritance
+        # loses to the child's attribute, which is what we want here.
+        f'<style>text {{ font-family: {FONT}; }}</style>',
     ]
 
 
@@ -593,7 +600,7 @@ def make_fig_strategy_pipeline(lang):
         (C1X, R1Y, "#EFF6FF", NAVY,
          "입력: 4-체인 복합체" if is_kr else "Input: 4-Chain Complex",
          [
-             "• TCRα · TCRβ (가변/불변 도메인)" if is_kr else "• TCRα · TCRβ (V+C ectodomains)",
+             "• TCRα · TCRβ (가변 도메인만)" if is_kr else "• TCRα · TCRβ (V domain only)",
              "• 펩타이드 + HLA Class I + β2m" if is_kr else "• Peptide + HLA Class I + β2m",
              "• 필수 위생 검사 (누수 차단):" if is_kr else "• Mandatory Hygiene Guards:",
              "  - 스캐폴드/V-gene 단독 신호 배제" if is_kr else "  - Drop scaffold / V-gene shortcuts",
@@ -948,6 +955,197 @@ def make_fig_3engine(lang):
     write_and_render(f"fig_3engine_{lang}", svg)
 
 
+def make_fig_dataset_map(lang):
+    """Log-log map of the datasets: how broad in TCRs vs peptides, and what we folded."""
+    import math
+    is_kr = lang == "kr"
+    W, H = 1150, 790
+    svg = svg_header(W, H)
+    ARROW = "→"
+    title = ("데이터셋 지도 — 무엇이 넓고, 무엇을 이미 접었는가" if is_kr
+             else "Dataset Map — What Is Broad Where, and What We Have Folded")
+    sub = ("가로는 TCR 다양성, 세로는 펩타이드 다양성(둘 다 로그 눈금). 원 크기는 복합체 수."
+           if is_kr else
+           "Horizontal: TCR diversity. Vertical: peptide diversity. Both log. Circle size tracks complex count.")
+    svg.append('<text x="28" y="42" font-size="27" font-weight="700">%s</text>' % esc(title))
+    svg.append('<text x="28" y="71" font-size="17" fill="%s">%s</text>' % (MUTED, esc(sub)))
+
+    X0, X1, Y0, Y1 = 150, 1075, 130, 605
+    LX, LY = 6.0, 4.0
+    fx = lambda v: X0 + math.log10(max(v, 1)) / LX * (X1 - X0)
+    fy = lambda v: Y1 - math.log10(max(v, 1)) / LY * (Y1 - Y0)
+
+    svg.append('<rect x="%d" y="%d" width="%.0f" height="%.0f" fill="#FFF7ED" opacity="0.7"/>'
+               % (X0, Y0, (X1 - X0) / 2, (Y1 - Y0) / 2))
+    svg.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" fill="#ECFDF5" opacity="0.7"/>'
+               % (X0 + (X1 - X0) / 2, Y0 + (Y1 - Y0) / 2, (X1 - X0) / 2, (Y1 - Y0) / 2))
+    svg.append('<rect x="%d" y="%d" width="%d" height="%d" fill="none" stroke="%s" stroke-width="1.4"/>'
+               % (X0, Y0, X1 - X0, Y1 - Y0, BORDER))
+
+    xt = ["1", "10", "100", "1K", "10K", "100K", "1M"]
+    yt = ["1", "10", "100", "1K", "10K"]
+    for d in range(int(LX) + 1):
+        x = X0 + d / LX * (X1 - X0)
+        svg.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="1"/>' % (x, Y0, x, Y1, GRAY_LIGHT))
+        svg.append('<text x="%.1f" y="%d" font-size="15" text-anchor="middle" fill="%s">%s</text>' % (x, Y1 + 26, MUTED, xt[d]))
+    for d in range(int(LY) + 1):
+        y = Y1 - d / LY * (Y1 - Y0)
+        svg.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1"/>' % (X0, y, X1, y, GRAY_LIGHT))
+        svg.append('<text x="%d" y="%.1f" font-size="15" text-anchor="end" fill="%s">%s</text>' % (X0 - 12, y + 5, MUTED, yt[d]))
+
+    svg.append('<text x="%.0f" y="%d" font-size="19" text-anchor="middle" font-weight="700">%s</text>'
+               % ((X0 + X1) / 2, Y1 + 56, esc("고유 TCR 수" if is_kr else "unique TCRs")))
+    ymid = (Y0 + Y1) / 2
+    svg.append('<text x="46" y="%.0f" font-size="19" text-anchor="middle" font-weight="700" transform="rotate(-90 46 %.0f)">%s</text>'
+               % (ymid, ymid, esc("고유 펩타이드 수" if is_kr else "unique peptides")))
+
+    q1 = ("TCR 좁고 펩타이드 넓음 " + ARROW + " 활성화 강도를 잰다") if is_kr else ("few TCRs, many peptides " + ARROW + " activation strength")
+    q2 = ("TCR 넓고 펩타이드 좁음 " + ARROW + " 새 TCR 일반화를 잰다") if is_kr else ("many TCRs, few peptides " + ARROW + " generalization to new TCRs")
+    svg.append('<text x="%d" y="%d" font-size="16" font-weight="700" fill="%s">%s</text>' % (X0 + 16, Y0 + 26, ORANGE, esc(q1)))
+    svg.append('<text x="%d" y="%d" font-size="16" font-weight="700" text-anchor="end" fill="%s">%s</text>' % (X1 - 16, Y1 - 14, TEAL, esc(q2)))
+
+    pts = [
+        ("VDJdb 전체 (Human MHC-I)" if is_kr else "VDJdb, all human MHC-I",
+         "접을 수 있는 복합체 156,916" if is_kr else "156,916 foldable complexes",
+         142793, 2810, 156916, BLUE_MID, False, "sr"),
+        ("우리 VDJdb 5K" if is_kr else "our VDJdb 5K",
+         "4,997 · 3엔진 × 5시드 완료" if is_kr else "4,997 · 3 engines × 5 seeds",
+         4730, 137, 4997, BLUE_MID, True, "ne"),
+        ("IMMREP25", "10,000 중 7,900 접음" if is_kr else "7,900 of 10,000 folded",
+         992, 20, 10000, TEAL, True, "ne"),
+        ("VDJdb CD137" if is_kr else "VDJdb CD137 subset",
+         "462 · BATCAVE에 전부 포함" if is_kr else "462 · fully inside BATCAVE",
+         7, 290, 462, ORANGE, False, "se"),
+        ("BATCAVE MHC-I (사람)" if is_kr else "BATCAVE MHC-I, human",
+         "11,207 · TCR 59 · 어세이 12종" if is_kr else "11,207 · 59 TCRs · 12 assays",
+         59, 3122, 11207, RED, False, "ne"),
+    ]
+    for name, sub2, tcr, pep, n, col, folded, side in pts:
+        cx, cy = fx(tcr), fy(pep)
+        r = 7 + math.sqrt(n) / 11
+        dash = '' if folded else ' stroke-dasharray="6 4"'
+        svg.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="%.2f" stroke="%s" stroke-width="2.6"%s/>'
+                   % (cx, cy, r, col, 0.85 if folded else 0.16, col, dash))
+        dx, dy, anc = 18, -4, "start"
+        if side == "sw": dx, dy, anc = -18, 2, "end"
+        if side == "s":  dx, dy, anc = -r, r + 34, "end"
+        if side == "se": dx, dy, anc = 18, 28, "start"
+        tx = cx + dx + (r if dx > 0 else -r)
+        ty = cy + dy
+        if side == "sr":  # under the circle, right edges aligned
+            tx, ty, anc = cx + r, cy + r + 34, "end"
+        svg.append('<text x="%.1f" y="%.1f" font-size="19" font-weight="700" text-anchor="%s" fill="%s">%s</text>'
+                   % (tx, ty, anc, TEXT, esc(name)))
+        svg.append('<text x="%.1f" y="%.1f" font-size="16" text-anchor="%s" fill="%s">%s</text>'
+                   % (tx, ty + 22, anc, MUTED, esc(sub2)))
+
+    # CD137 is contained in BATCAVE
+    ax1, ay1 = fx(7), fy(290)
+    ax2, ay2 = fx(59), fy(3122)
+    svg.append('<path d="M %.1f %.1f Q %.1f %.1f %.1f %.1f" fill="none" stroke="%s" stroke-width="2.2" stroke-dasharray="7 5"/>'
+               % (ax1 + 14, ay1 - 10, (ax1 + ax2) / 2 - 40, (ay1 + ay2) / 2 - 30, ax2 - 20, ay2 + 12, RED))
+    svg.append('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>'
+               % (ax2 - 14, ay2 + 8, ax2 - 26, ay2 + 20, ax2 - 24, ay2 + 6, RED))
+    msg = "CD137 462건의 TCR 7개가\nBATCAVE에 전부 들어 있음" if is_kr else "all 7 CD137 TCRs are\nalready inside BATCAVE"
+    for k, ln in enumerate(msg.split("\n")):
+        svg.append('<text x="%.1f" y="%.1f" font-size="15" font-weight="700" fill="%s">%s</text>'
+                   % (ax1 + 25, ay1 + 87 + k * 19, RED, esc(ln)))
+
+    ly = Y1 + 92
+    svg.append('<text x="28" y="%d" font-size="17" font-weight="700">%s</text>'
+               % (ly, esc("색 = 라벨이 재는 것" if is_kr else "Colour = what the label measures")))
+    lx = 215 if is_kr else 345
+    leg = ([("결합", BLUE_MID), ("특이성 (활성화를 검출기로)", TEAL), ("활성화 강도", RED)] if is_kr
+           else [("binding", BLUE_MID), ("specificity (activation as detector)", TEAL), ("activation strength", RED)])
+    for txt, c in leg:
+        svg.append('<circle cx="%d" cy="%d" r="8" fill="%s"/>' % (lx, ly - 6, c))
+        svg.append('<text x="%d" y="%d" font-size="17" fill="%s">%s</text>' % (lx + 16, ly, MUTED, esc(txt)))
+        lx += 30 + int(len(txt) * (15.4 if is_kr else 8.6))
+    ly2 = ly + 32
+    svg.append('<text x="28" y="%d" font-size="17" font-weight="700">%s</text>'
+               % (ly2, esc("채움 = 접은 상태" if is_kr else "Fill = folding status")))
+    fx0 = 215 if is_kr else 285
+    svg.append('<circle cx="%d" cy="%d" r="8" fill="%s" fill-opacity="0.85" stroke="%s" stroke-width="2"/>' % (fx0, ly2 - 6, SLATE, SLATE))
+    svg.append('<text x="%d" y="%d" font-size="17" fill="%s">%s</text>' % (fx0 + 16, ly2, MUTED, esc("접음" if is_kr else "folded")))
+    off = fx0 + (112 if is_kr else 150)
+    svg.append('<circle cx="%d" cy="%d" r="8" fill="%s" fill-opacity="0.16" stroke="%s" stroke-width="2" stroke-dasharray="4 3"/>' % (off, ly2 - 6, SLATE, SLATE))
+    svg.append('<text x="%d" y="%d" font-size="17" fill="%s">%s</text>' % (off + 16, ly2, MUTED, esc("아직 안 접음" if is_kr else "not folded yet")))
+    svg.append("</svg>")
+    write_and_render("fig_dataset_map_%s" % lang, svg)
+
+
+def make_fig_coverage_funnel(lang):
+    """How thin a slice of VDJdb we have actually folded, and where activation sits."""
+    import math
+    is_kr = lang == "kr"
+    W, H = 1150, 770
+    svg = svg_header(W, H)
+    title = ("우리가 실제로 구조로 본 것 — 28만 건에서 21건까지" if is_kr
+             else "What We Have Actually Folded — from 286K down to 21")
+    sub = ("VDJdb Human MHC-I 기준. 막대 폭은 로그 눈금입니다(선형이면 마지막 칸이 보이지 않습니다)."
+           if is_kr else
+           "VDJdb human MHC-I. Bar width is on a log scale — on a linear one the last step would be invisible.")
+    svg.append('<text x="28" y="42" font-size="27" font-weight="700">%s</text>' % esc(title))
+    svg.append('<text x="28" y="71" font-size="17" fill="%s">%s</text>' % (MUTED, esc(sub)))
+
+    stages = [
+        (285938, "VDJdb Human MHC-I 레코드" if is_kr else "VDJdb human MHC-I records", "#DBEAFE", NAVY, False),
+        (184957, "α·β 둘 다 있는 것 (접기 최소 조건)" if is_kr else "has both α and β (minimum to fold)", "#BFDBFE", NAVY, False),
+        (156916, "중복 제거한 고유 복합체" if is_kr else "unique complexes after dedup", "#93C5FD", NAVY, False),
+        (4997,   "우리가 실제로 접은 것" if is_kr else "what we actually folded", BLUE_MID, "#FFFFFF", True),
+        (21,     "그중 활성화 어세이 유래" if is_kr else "from an activation assay", RED, "#FFFFFF", True),
+    ]
+    WMAX, WMIN = 880, 270
+    lo, hi = math.log10(21), math.log10(285938)
+    wof = lambda n: WMIN + (WMAX - WMIN) * (math.log10(n) - lo) / (hi - lo)
+    CX, Y0, BH, GAP = 575, 120, 64, 30
+
+    for i, (n, name, fill, txt, solid) in enumerate(stages):
+        w = wof(n)
+        y = Y0 + i * (BH + GAP)
+        x = CX - w / 2
+        svg.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="7" fill="%s" stroke="%s" stroke-width="1.6"/>'
+                   % (x, y, w, BH, fill, NAVY if not solid else fill))
+        svg.append('<text x="%.1f" y="%d" font-size="25" font-weight="700" fill="%s">%s</text>'
+                   % (x + 18, y + 29, txt if solid else TEXT, "{:,}".format(n)))
+        svg.append('<text x="%.1f" y="%d" font-size="17" fill="%s">%s</text>'
+                   % (x + 18, y + 52, txt if solid else MUTED, esc(name)))
+        if i < len(stages) - 1:
+            nxt = stages[i + 1][0]
+            pct = nxt / n * 100
+            ay = y + BH + GAP / 2
+            svg.append('<text x="%d" y="%.1f" font-size="18" font-weight="700" text-anchor="end" fill="%s">%s</text>'
+                       % (W - 30, ay + 6, AMBER_T if pct >= 10 else RED,
+                          esc(("남는 비율 " if is_kr else "kept ") + ("%.1f%%" % pct if pct >= 1 else "%.2f%%" % pct))))
+            svg.append('<line x1="%d" y1="%d" x2="%d" y2="%.1f" stroke="%s" stroke-width="2"/>'
+                       % (CX, y + BH + 2, CX, ay + 5, SLATE))
+            svg.append('<polygon points="%d,%.1f %d,%.1f %d,%.1f" fill="%s"/>'
+                       % (CX, ay + 11, CX - 6, ay + 2, CX + 6, ay + 2, SLATE))
+
+    yb = Y0 + len(stages) * (BH + GAP) + 16
+    svg.append('<rect x="28" y="%d" width="%d" height="56" rx="8" fill="#FEF2F2" stroke="%s" stroke-width="1.5"/>'
+               % (yb, W - 56, RED))
+    l1 = ("결합 쪽으로는 3.2%를 봤고, 활성화 쪽으로는 0.007%를 봤습니다 — 28만 건 중 21건, 약 13,600분의 1입니다."
+          if is_kr else
+          "On the binding side we have seen 3.2%; on the activation side 0.007% — 21 of 286K, about one in 13,600.")
+    svg.append('<text x="%d" y="%d" font-size="19" font-weight="700" text-anchor="middle" fill="%s">%s</text>'
+               % (W // 2, yb + 34, RED, esc(l1)))
+
+    yc = yb + 70
+    svg.append('<rect x="28" y="%d" width="%d" height="62" rx="8" fill="%s" stroke="%s" stroke-width="1.4"/>'
+               % (yc, W - 56, BG_SOFT, BORDER))
+    l2 = ("활성화는 VDJdb에 거의 없습니다. 기능 어세이 레코드가 전체 28만 건 중 약 900건뿐입니다."
+          if is_kr else
+          "VDJdb barely contains activation: only about 900 functional-assay records out of 286K.")
+    l3 = ("따로 받아 둔 BATCAVE MHC-I(사람) 11,207건 · TCR 59 · 펩타이드 3,122종이 이 자리를 메웁니다 — 아직 접지 않았습니다."
+          if is_kr else
+          "BATCAVE MHC-I (human), already downloaded — 11,207 rows, 59 TCRs, 3,122 peptides — fills that gap. Not folded yet.")
+    svg.append('<text x="46" y="%d" font-size="17" font-weight="700" fill="%s">%s</text>' % (yc + 25, TEXT, esc(l2)))
+    svg.append('<text x="46" y="%d" font-size="17" fill="%s">%s</text>' % (yc + 48, MUTED, esc(l3)))
+    svg.append("</svg>")
+    write_and_render("fig_coverage_funnel_%s" % lang, svg)
+
+
 if __name__ == "__main__":
     make_fig_mech_en()
     for lang in ("kr", "en"):
@@ -959,4 +1157,6 @@ if __name__ == "__main__":
         make_fig_smd_compare(lang)
         make_fig_strategy_pipeline(lang)
         make_fig_strategy_map(lang)
+        make_fig_dataset_map(lang)
+        make_fig_coverage_funnel(lang)
     print("All report figures generated cleanly.")

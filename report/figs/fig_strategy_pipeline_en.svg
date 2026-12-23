@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="905" viewBox="0 0 1180 905">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="905" viewBox="0 0 1180 905" fill="#0F172A">
 <rect width="1180" height="905" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="30" y="44" font-size="29" font-weight="700">Draft Two-Stage Architecture for CASP-DREAM TAP</text>
 <text x="30" y="76" font-size="18" fill="#475569">Decouple Stage-1 binding from Stage-2 activation using calibrated cofolding + 5-seed interface physics</text>
 <rect x="30" y="105" width="545" height="320" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
 <rect x="30" y="105" width="545" height="46" rx="10" fill="#1D4ED8"/>
 <text x="302.5" y="136" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">Input: 4-Chain Complex</text>
-<text x="48" y="190" font-size="20" font-weight="700" fill="#0F172A">• TCRα · TCRβ (V+C ectodomains)</text>
+<text x="48" y="190" font-size="20" font-weight="700" fill="#0F172A">• TCRα · TCRβ (V domain only)</text>
 <text x="48" y="232" font-size="20" font-weight="700" fill="#0F172A">• Peptide + HLA Class I + β2m</text>
 <text x="48" y="274" font-size="20" font-weight="700" fill="#0F172A">• Mandatory Hygiene Guards:</text>
 <text x="48" y="316" font-size="20" font-weight="400" fill="#0F172A">  - Drop scaffold / V-gene shortcuts</text>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="316" viewBox="0 0 980 316">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="316" viewBox="0 0 980 316" fill="#0F172A">
 <rect width="980" height="316" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="18" y="27" font-size="22" font-weight="700">지금 만들려는 것 — 그리고 각 단계가 어디까지 근거를 갖고 있는가</text>
 <rect x="18" y="46" width="218" height="206" rx="9" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
 <rect x="18" y="46" width="218" height="34" rx="9" fill="#1D4ED8"/>

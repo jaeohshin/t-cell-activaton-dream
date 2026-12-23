@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" fill="#0F172A">
 <rect width="1280" height="560" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="20" font-weight="700">Co-folding 예측기 × MSA 4종 교차 비교 및 앙상블 시너지 (vdjdb_af3_100, n = 100쌍)</text>
 <text x="36" y="65" font-size="13" fill="#475569">4개 미지 펩타이드(40 Pos vs 60 Within-HLA Neg) 검증 · Boltz-2(HLA-only)의 강제 도킹 기하와 AF3(MMseqs2)의 교정된 신뢰도가 서로 보완적 시너지 입증</text>
 <rect x="36" y="88" width="690" height="440" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>

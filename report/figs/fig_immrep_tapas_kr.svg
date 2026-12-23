@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" fill="#0F172A">
 <rect width="1200" height="560" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="20.5" font-weight="700">IMMREP25 (n = 10,000) 우승 전략 TAPAS 피처 분해 결과</text>
 <text x="36" y="65" font-size="13" fill="#475569">미지 펩타이드 20종 × 500쌍 · 서열만으로는 0.507에 머물고, AF3 신뢰도 4d + 기하 11d가 성능 도약을 만듦 (McClish AUC₀.₁ 기준 0.50 = 무작위)</text>
 <rect x="330" y="82" width="16" height="10" rx="2" fill="#1D4ED8"/>

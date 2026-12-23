@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="790" viewBox="0 0 1150 790" fill="#0F172A">
+<rect width="1150" height="790" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
+<text x="28" y="42" font-size="27" font-weight="700">Dataset Map — What Is Broad Where, and What We Have Folded</text>
+<text x="28" y="71" font-size="17" fill="#475569">Horizontal: TCR diversity. Vertical: peptide diversity. Both log. Circle size tracks complex count.</text>
+<rect x="150" y="130" width="462" height="238" fill="#FFF7ED" opacity="0.7"/>
+<rect x="612" y="368" width="462" height="238" fill="#ECFDF5" opacity="0.7"/>
+<rect x="150" y="130" width="925" height="475" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="150.0" y1="130" x2="150.0" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="150.0" y="631" font-size="15" text-anchor="middle" fill="#475569">1</text>
+<line x1="304.2" y1="130" x2="304.2" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="304.2" y="631" font-size="15" text-anchor="middle" fill="#475569">10</text>
+<line x1="458.3" y1="130" x2="458.3" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="458.3" y="631" font-size="15" text-anchor="middle" fill="#475569">100</text>
+<line x1="612.5" y1="130" x2="612.5" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="612.5" y="631" font-size="15" text-anchor="middle" fill="#475569">1K</text>
+<line x1="766.7" y1="130" x2="766.7" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="766.7" y="631" font-size="15" text-anchor="middle" fill="#475569">10K</text>
+<line x1="920.8" y1="130" x2="920.8" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="920.8" y="631" font-size="15" text-anchor="middle" fill="#475569">100K</text>
+<line x1="1075.0" y1="130" x2="1075.0" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1075.0" y="631" font-size="15" text-anchor="middle" fill="#475569">1M</text>
+<line x1="150" y1="605.0" x2="1075" y2="605.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="610.0" font-size="15" text-anchor="end" fill="#475569">1</text>
+<line x1="150" y1="486.2" x2="1075" y2="486.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="491.2" font-size="15" text-anchor="end" fill="#475569">10</text>
+<line x1="150" y1="367.5" x2="1075" y2="367.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="372.5" font-size="15" text-anchor="end" fill="#475569">100</text>
+<line x1="150" y1="248.8" x2="1075" y2="248.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="253.8" font-size="15" text-anchor="end" fill="#475569">1K</text>
+<line x1="150" y1="130.0" x2="1075" y2="130.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="135.0" font-size="15" text-anchor="end" fill="#475569">10K</text>
+<text x="612" y="661" font-size="19" text-anchor="middle" font-weight="700">unique TCRs</text>
+<text x="46" y="368" font-size="19" text-anchor="middle" font-weight="700" transform="rotate(-90 46 368)">unique peptides</text>
+<text x="166" y="156" font-size="16" font-weight="700" fill="#D97706">few TCRs, many peptides → activation strength</text>
+<text x="1059" y="591" font-size="16" font-weight="700" text-anchor="end" fill="#0D9488">many TCRs, few peptides → generalization to new TCRs</text>
+<circle cx="944.7" cy="195.5" r="43.0" fill="#2F6FB5" fill-opacity="0.16" stroke="#2F6FB5" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="987.7" y="272.5" font-size="19" font-weight="700" text-anchor="end" fill="#0F172A">VDJdb, all human MHC-I</text>
+<text x="987.7" y="294.5" font-size="16" text-anchor="end" fill="#475569">156,916 foldable complexes</text>
+<circle cx="716.5" cy="351.3" r="13.4" fill="#2F6FB5" fill-opacity="0.85" stroke="#2F6FB5" stroke-width="2.6"/>
+<text x="748.0" y="347.3" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">our VDJdb 5K</text>
+<text x="748.0" y="369.3" font-size="16" text-anchor="start" fill="#475569">4,997 · 3 engines × 5 seeds</text>
+<circle cx="612.0" cy="450.5" r="16.1" fill="#0D9488" fill-opacity="0.85" stroke="#0D9488" stroke-width="2.6"/>
+<text x="646.1" y="446.5" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">IMMREP25</text>
+<text x="646.1" y="468.5" font-size="16" text-anchor="start" fill="#475569">7,900 of 10,000 folded</text>
+<circle cx="280.3" cy="312.6" r="9.0" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="307.2" y="340.6" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">VDJdb CD137 subset</text>
+<text x="307.2" y="362.6" font-size="16" text-anchor="start" fill="#475569">462 · fully inside BATCAVE</text>
+<circle cx="423.0" cy="190.0" r="16.6" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="457.6" y="186.0" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">BATCAVE MHC-I, human</text>
+<text x="457.6" y="208.0" font-size="16" text-anchor="start" fill="#475569">11,207 · 59 TCRs · 12 assays</text>
+<path d="M 294.3 302.6 Q 311.6 221.3 403.0 202.0" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="7 5"/>
+<polygon points="409.0,198.0 397.0,210.0 399.0,196.0" fill="#DC2626"/>
+<text x="305.3" y="399.6" font-size="15" font-weight="700" fill="#DC2626">all 7 CD137 TCRs are</text>
+<text x="305.3" y="418.6" font-size="15" font-weight="700" fill="#DC2626">already inside BATCAVE</text>
+<text x="28" y="697" font-size="17" font-weight="700">Colour = what the label measures</text>
+<circle cx="345" cy="691" r="8" fill="#2F6FB5"/>
+<text x="361" y="697" font-size="17" fill="#475569">binding</text>
+<circle cx="435" cy="691" r="8" fill="#0D9488"/>
+<text x="451" y="697" font-size="17" fill="#475569">specificity (activation as detector)</text>
+<circle cx="774" cy="691" r="8" fill="#DC2626"/>
+<text x="790" y="697" font-size="17" fill="#475569">activation strength</text>
+<text x="28" y="729" font-size="17" font-weight="700">Fill = folding status</text>
+<circle cx="285" cy="723" r="8" fill="#64748B" fill-opacity="0.85" stroke="#64748B" stroke-width="2"/>
+<text x="301" y="729" font-size="17" fill="#475569">folded</text>
+<circle cx="435" cy="723" r="8" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="451" y="729" font-size="17" fill="#475569">not folded yet</text>
+</svg>

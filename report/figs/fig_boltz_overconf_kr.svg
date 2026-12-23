@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" fill="#0F172A">
 <rect width="1280" height="560" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="20.5" font-weight="700">왜 단일 Boltz-2 신뢰도는 실패하고, 5-시드 앙상블 기하는 작동하는가</text>
 <text x="36" y="65" font-size="13" fill="#475569">동일 VDJdb 5K 코호트 실측 · Boltz-2는 동일 HLA 내 양성/음성 모두 0.83~0.99로 과신하지만, 5개 시드 최소 각도·접촉·물리 요동은 차이를 분리</text>
 <rect x="36" y="88" width="585" height="440" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>

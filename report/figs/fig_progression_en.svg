@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" fill="#0F172A">
 <rect width="1280" height="780" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="21" font-weight="700">Unseen-Peptide Generalization Trajectory (VDJdb 5K Test, n = 1,857)</text>
 <text x="36" y="65" font-size="13" fill="#475569">Sequence &amp; scaffold models memorize Seen CV (0.70–0.99) then collapse on unseen peptides; interface physics + MD5 asymmetry reach 0.615</text>
 <rect x="290" y="86" width="16" height="10" rx="2" fill="#1D4ED8"/>

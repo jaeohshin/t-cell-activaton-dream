@@ -203,6 +203,13 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 \label{sec:datasets_kr}
 이 보고서의 숫자는 \textbf{성격이 다른 두 데이터셋}에서 나옵니다. 둘을 섞어 읽으면 결론이 뒤집히므로 먼저 구분해 둡니다. 실제로 외부 검토에서 \textbf{``\texttt{IMMREP25} 미지 펩타이드 8개 클러스터에서 \texttt{0.674}''}로 읽힌 사례가 있었는데, \texttt{0.674}는 \textbf{\texttt{VDJdb}의 결합 판별 성적}이고 8-클러스터 역시 \texttt{VDJdb} 테스트의 구조입니다. \texttt{IMMREP25}에는 8-클러스터가 존재하지 않습니다.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_dataset_map_kr.png}
+  \caption{\textbf{이 보고서에 나오는 데이터셋을 한 장에 놓은 지도.} 가로는 그 데이터셋이 담은 \textbf{고유 TCR 수}, 세로는 \textbf{고유 펩타이드 수}이고 둘 다 로그 눈금입니다. 이렇게 놓으면 각 데이터셋이 \emph{무엇을 재도록 설계되었는지}가 위치로 드러납니다 --- 오른쪽 아래(TCR은 많고 펩타이드는 적음)는 \textbf{처음 보는 TCR로의 일반화}를 재고, 왼쪽 위(TCR은 적고 펩타이드는 많음)는 \textbf{한 TCR의 활성화 강도가 펩타이드에 따라 어떻게 변하는지}를 잽니다. \texttt{VDJdb} 5K와 \texttt{IMMREP25}(이 절의 두 주인공)는 둘 다 오른쪽 아래에 있고, 활성화 강도를 재는 \texttt{BATCAVE}와 \texttt{VDJdb CD137}은 반대쪽 구석에 있습니다. 채움이 있는 원은 이미 접은 것, 점선 원은 아직 접지 않은 것입니다. 빨간 화살표는 감사로 확인한 포함 관계입니다 --- \texttt{VDJdb}의 \texttt{CD137} 부분집합(462건)에 들어 있는 TCR 7개가 \textbf{전부} \texttt{BATCAVE} 안에도 있으므로, \texttt{CD137}은 독립된 선택지가 아니라 \texttt{BATCAVE}의 일부입니다.}
+  \label{fig:datasetmap_kr}
+\end{figure}
+
 \begin{table}[H]
   \centering
   \small
@@ -377,6 +384,15 @@ T세포는 표면에 \textbf{TCR}(T세포 수용체)이라는 더듬이를 달�
 
 \textbf{그럼에도 \texttt{VDJdb}보다 나은 점은 남습니다} --- 음성이 \textbf{가정이 아니라 측정}이라는 것(\S1.4 본문)과, \textbf{외부 기준선 126개}가 공개돼 있다는 것입니다. 사전등록 문서(\texttt{docs/08\_immrep25\_protocol.md})에서 주력 코호트를 옮긴 근거는 \textbf{이 두 가지이지 ``라벨이 활성화라서''가 아닙니다.}
 \end{graybox}
+
+\paragraph{끝으로, 우리가 본 것은 전체의 얼마인가.} 위의 두 코호트는 모두 \texttt{VDJdb}에서 잘라낸 것이거나 그 크기에 비할 만한 규모인데, \textbf{전체 대비 얼마나 되는지}는 표만 봐서는 감이 오지 않습니다. 그림 \ref{fig:funnel_kr}은 \texttt{VDJdb} 전체에서 우리가 실제로 구조를 만들어 본 부분까지를 단계별로 줄여 가며 보여 줍니다.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_coverage_funnel_kr.png}
+  \caption{\textbf{\texttt{VDJdb} 전체에서 우리가 실제로 접은 부분까지.} 막대 \emph{폭}이 로그 눈금이라는 점에 주의하십시오 --- 선형 눈금이면 마지막 칸은 보이지 않습니다. 28만 건 중 $\alpha\beta$ 두 사슬이 모두 있어야 접을 수 있는데 그 조건을 만족하는 것이 18.5만 건(64.7\%)이고, 중복을 제거하면 고유 복합체 15.7만 건이 남습니다. 우리가 5-시드 $\times$ 3엔진으로 실제로 접은 것은 그중 \textbf{4,997건, 즉 3.2\%}입니다. 마지막 칸이 이 절의 요점입니다 --- 그 4,997건 가운데 \textbf{기능 어세이(활성화)에서 온 것은 21건}뿐이고, 나머지는 모두 multimer 결합 계열입니다. 즉 우리는 \textbf{결합 쪽으로는 3.2\%를 봤지만 활성화 쪽으로는 0.007\%를 봤습니다}(28만 건 중 21건, 약 13,600분의 1). 이것은 우리 추출 방식의 결함이 아니라 \texttt{VDJdb} 자체의 구성입니다 --- 전체 28만 건 중 기능 어세이 레코드가 약 900건뿐입니다. 아래 회색 띠의 \texttt{BATCAVE}(사람 MHC-I, 11,207행 · TCR 59개 · 펩타이드 3,122종)는 바로 이 빈자리를 메우려고 2026-12-15에 받아 둔 것이며, \textbf{아직 접지 않았습니다}(\S\ref{sec:batcave_kr}).}
+  \label{fig:funnel_kr}
+\end{figure}
 
 \newpage
 
@@ -1018,6 +1034,7 @@ STCRDab class-I TCR 복합체 221개에서 항원 사슬 서열을 복원해 세
 즉 \textbf{구조 예측이 부실한 구간에서는 구조 기반 방법이 서열·치환행렬 기반보다도 못해진다}는 것이 우리 코호트 밖에서도 재현됩니다. 특정 HLA나 우리 파이프라인의 문제가 아니라 \textbf{구조 기반 TCR 예측 전반의 한계}로 보입니다.
 
 \subsection{\texttt{BATCAVE} 1차 분석 --- 활성화 중 결합이 설명하는 몫}
+\label{sec:batcave_kr}
 
 구조 예측 없이, 실측 $K_d$와 실측 활성화가 함께 있는 \texttt{BATCAVE} 부분집합만으로 \textbf{``활성화 중 결합으로 설명되는 몫''}을 쟀습니다. 검열값과 출처 불명 행을 제외하면 깨끗한 코호트는 \textbf{868Z11}(\texttt{n = 163}, NFAT-luc2, 원 논문 보충표의 직접 측정 $K_d$)과 \textbf{TIL1383I}(\texttt{n = 134}, ELISA, 단 $K_d$는 그림에서 복원한 값)입니다.
 

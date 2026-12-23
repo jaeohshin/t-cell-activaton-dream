@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="770" viewBox="0 0 1150 770" fill="#0F172A">
+<rect width="1150" height="770" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
+<text x="28" y="42" font-size="27" font-weight="700">우리가 실제로 구조로 본 것 — 28만 건에서 21건까지</text>
+<text x="28" y="71" font-size="17" fill="#475569">VDJdb Human MHC-I 기준. 막대 폭은 로그 눈금입니다(선형이면 마지막 칸이 보이지 않습니다).</text>
+<rect x="135.0" y="120" width="880.0" height="64" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="153.0" y="149" font-size="25" font-weight="700" fill="#0F172A">285,938</text>
+<text x="153.0" y="172" font-size="17" fill="#475569">VDJdb Human MHC-I 레코드</text>
+<text x="1120" y="205.0" font-size="18" font-weight="700" text-anchor="end" fill="#B45309">남는 비율 64.7%</text>
+<line x1="575" y1="186" x2="575" y2="204.0" stroke="#64748B" stroke-width="2"/>
+<polygon points="575,210.0 569,201.0 581,201.0" fill="#64748B"/>
+<rect x="149.0" y="214" width="852.1" height="64" rx="7" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="167.0" y="243" font-size="25" font-weight="700" fill="#0F172A">184,957</text>
+<text x="167.0" y="266" font-size="17" fill="#475569">α·β 둘 다 있는 것 (접기 최소 조건)</text>
+<text x="1120" y="299.0" font-size="18" font-weight="700" text-anchor="end" fill="#B45309">남는 비율 84.8%</text>
+<line x1="575" y1="280" x2="575" y2="298.0" stroke="#64748B" stroke-width="2"/>
+<polygon points="575,304.0 569,295.0 581,295.0" fill="#64748B"/>
+<rect x="154.2" y="308" width="841.5" height="64" rx="7" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="172.2" y="337" font-size="25" font-weight="700" fill="#0F172A">156,916</text>
+<text x="172.2" y="360" font-size="17" fill="#475569">중복 제거한 고유 복합체</text>
+<text x="1120" y="393.0" font-size="18" font-weight="700" text-anchor="end" fill="#DC2626">남는 비율 3.2%</text>
+<line x1="575" y1="374" x2="575" y2="392.0" stroke="#64748B" stroke-width="2"/>
+<polygon points="575,398.0 569,389.0 581,389.0" fill="#64748B"/>
+<rect x="264.7" y="402" width="620.7" height="64" rx="7" fill="#2F6FB5" stroke="#2F6FB5" stroke-width="1.6"/>
+<text x="282.7" y="431" font-size="25" font-weight="700" fill="#FFFFFF">4,997</text>
+<text x="282.7" y="454" font-size="17" fill="#FFFFFF">우리가 실제로 접은 것</text>
+<text x="1120" y="487.0" font-size="18" font-weight="700" text-anchor="end" fill="#DC2626">남는 비율 0.42%</text>
+<line x1="575" y1="468" x2="575" y2="486.0" stroke="#64748B" stroke-width="2"/>
+<polygon points="575,492.0 569,483.0 581,483.0" fill="#64748B"/>
+<rect x="440.0" y="496" width="270.0" height="64" rx="7" fill="#DC2626" stroke="#DC2626" stroke-width="1.6"/>
+<text x="458.0" y="525" font-size="25" font-weight="700" fill="#FFFFFF">21</text>
+<text x="458.0" y="548" font-size="17" fill="#FFFFFF">그중 활성화 어세이 유래</text>
+<rect x="28" y="606" width="1094" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="575" y="640" font-size="19" font-weight="700" text-anchor="middle" fill="#DC2626">결합 쪽으로는 3.2%를 봤고, 활성화 쪽으로는 0.007%를 봤습니다 — 28만 건 중 21건, 약 13,600분의 1입니다.</text>
+<rect x="28" y="676" width="1094" height="62" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="46" y="701" font-size="17" font-weight="700" fill="#0F172A">활성화는 VDJdb에 거의 없습니다. 기능 어세이 레코드가 전체 28만 건 중 약 900건뿐입니다.</text>
+<text x="46" y="724" font-size="17" fill="#475569">따로 받아 둔 BATCAVE MHC-I(사람) 11,207건 · TCR 59 · 펩타이드 3,122종이 이 자리를 메웁니다 — 아직 접지 않았습니다.</text>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" fill="#0F172A">
 <rect width="1280" height="560" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="20.5" font-weight="700">Why Single-Best Boltz-2 Confidence Saturates — and How 5-Seed Geometry Rescues It</text>
 <text x="36" y="65" font-size="13" fill="#475569">Measured on 5K VDJdb cohort · Boltz-2 assigns 0.83–0.99 confidence to both Pos &amp; Within-HLA Neg; 5-seed ensemble geometry/physics recovers signal</text>
 <rect x="36" y="88" width="585" height="440" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>

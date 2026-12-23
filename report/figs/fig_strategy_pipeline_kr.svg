@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="905" viewBox="0 0 1180 905">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="905" viewBox="0 0 1180 905" fill="#0F172A">
 <rect width="1180" height="905" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="30" y="44" font-size="29" font-weight="700">CASP-DREAM TAP 실전 2단계 예측 전략 아키텍처(초안)</text>
 <text x="30" y="76" font-size="18" fill="#475569">결합 여부(1단계)와 활성화 민감도(2단계)를 분리하고, 예측기 신뢰도 보정과 5-시드 앙상블 기하를 결합</text>
 <rect x="30" y="105" width="545" height="320" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
 <rect x="30" y="105" width="545" height="46" rx="10" fill="#1D4ED8"/>
 <text x="302.5" y="136" font-size="23" text-anchor="middle" font-weight="700" fill="#FFFFFF">입력: 4-체인 복합체</text>
-<text x="48" y="190" font-size="20" font-weight="700" fill="#0F172A">• TCRα · TCRβ (가변/불변 도메인)</text>
+<text x="48" y="190" font-size="20" font-weight="700" fill="#0F172A">• TCRα · TCRβ (가변 도메인만)</text>
 <text x="48" y="232" font-size="20" font-weight="700" fill="#0F172A">• 펩타이드 + HLA Class I + β2m</text>
 <text x="48" y="274" font-size="20" font-weight="700" fill="#0F172A">• 필수 위생 검사 (누수 차단):</text>
 <text x="48" y="316" font-size="20" font-weight="400" fill="#0F172A">  - 스캐폴드/V-gene 단독 신호 배제</text>

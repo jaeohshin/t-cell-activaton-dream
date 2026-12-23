@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" fill="#0F172A">
 <rect width="1280" height="560" fill="#FFFFFF"/>
-<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; fill: #0F172A; }</style>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
 <text x="36" y="40" font-size="20.5" font-weight="700">GROMACS 10 ns 정속 당김(SMD) 실측: 6BJ3(Slip) vs 6BJ8(Catch)</text>
 <text x="36" y="65" font-size="13" fill="#475569">Sibener et al. (2018) 대표 시스템을 데스크톱·ada 클러스터 GPU에서 직접 시뮬레이션한 힘-시간 곡선 (20 ps 이동평균) 및 6BJ3 도메인별 연신 분해</text>
 <rect x="105" y="110" width="650" height="340" fill="#FCFDFE" stroke="#CBD5E1"/>

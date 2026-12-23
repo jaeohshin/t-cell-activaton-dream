@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="790" viewBox="0 0 1150 790" fill="#0F172A">
+<rect width="1150" height="790" fill="#FFFFFF"/>
+<style>text { font-family: Noto Sans CJK KR, Noto Sans, sans-serif; }</style>
+<text x="28" y="42" font-size="27" font-weight="700">데이터셋 지도 — 무엇이 넓고, 무엇을 이미 접었는가</text>
+<text x="28" y="71" font-size="17" fill="#475569">가로는 TCR 다양성, 세로는 펩타이드 다양성(둘 다 로그 눈금). 원 크기는 복합체 수.</text>
+<rect x="150" y="130" width="462" height="238" fill="#FFF7ED" opacity="0.7"/>
+<rect x="612" y="368" width="462" height="238" fill="#ECFDF5" opacity="0.7"/>
+<rect x="150" y="130" width="925" height="475" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="150.0" y1="130" x2="150.0" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="150.0" y="631" font-size="15" text-anchor="middle" fill="#475569">1</text>
+<line x1="304.2" y1="130" x2="304.2" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="304.2" y="631" font-size="15" text-anchor="middle" fill="#475569">10</text>
+<line x1="458.3" y1="130" x2="458.3" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="458.3" y="631" font-size="15" text-anchor="middle" fill="#475569">100</text>
+<line x1="612.5" y1="130" x2="612.5" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="612.5" y="631" font-size="15" text-anchor="middle" fill="#475569">1K</text>
+<line x1="766.7" y1="130" x2="766.7" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="766.7" y="631" font-size="15" text-anchor="middle" fill="#475569">10K</text>
+<line x1="920.8" y1="130" x2="920.8" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="920.8" y="631" font-size="15" text-anchor="middle" fill="#475569">100K</text>
+<line x1="1075.0" y1="130" x2="1075.0" y2="605" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1075.0" y="631" font-size="15" text-anchor="middle" fill="#475569">1M</text>
+<line x1="150" y1="605.0" x2="1075" y2="605.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="610.0" font-size="15" text-anchor="end" fill="#475569">1</text>
+<line x1="150" y1="486.2" x2="1075" y2="486.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="491.2" font-size="15" text-anchor="end" fill="#475569">10</text>
+<line x1="150" y1="367.5" x2="1075" y2="367.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="372.5" font-size="15" text-anchor="end" fill="#475569">100</text>
+<line x1="150" y1="248.8" x2="1075" y2="248.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="253.8" font-size="15" text-anchor="end" fill="#475569">1K</text>
+<line x1="150" y1="130.0" x2="1075" y2="130.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="138" y="135.0" font-size="15" text-anchor="end" fill="#475569">10K</text>
+<text x="612" y="661" font-size="19" text-anchor="middle" font-weight="700">고유 TCR 수</text>
+<text x="46" y="368" font-size="19" text-anchor="middle" font-weight="700" transform="rotate(-90 46 368)">고유 펩타이드 수</text>
+<text x="166" y="156" font-size="16" font-weight="700" fill="#D97706">TCR 좁고 펩타이드 넓음 → 활성화 강도를 잰다</text>
+<text x="1059" y="591" font-size="16" font-weight="700" text-anchor="end" fill="#0D9488">TCR 넓고 펩타이드 좁음 → 새 TCR 일반화를 잰다</text>
+<circle cx="944.7" cy="195.5" r="43.0" fill="#2F6FB5" fill-opacity="0.16" stroke="#2F6FB5" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="987.7" y="272.5" font-size="19" font-weight="700" text-anchor="end" fill="#0F172A">VDJdb 전체 (Human MHC-I)</text>
+<text x="987.7" y="294.5" font-size="16" text-anchor="end" fill="#475569">접을 수 있는 복합체 156,916</text>
+<circle cx="716.5" cy="351.3" r="13.4" fill="#2F6FB5" fill-opacity="0.85" stroke="#2F6FB5" stroke-width="2.6"/>
+<text x="748.0" y="347.3" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">우리 VDJdb 5K</text>
+<text x="748.0" y="369.3" font-size="16" text-anchor="start" fill="#475569">4,997 · 3엔진 × 5시드 완료</text>
+<circle cx="612.0" cy="450.5" r="16.1" fill="#0D9488" fill-opacity="0.85" stroke="#0D9488" stroke-width="2.6"/>
+<text x="646.1" y="446.5" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">IMMREP25</text>
+<text x="646.1" y="468.5" font-size="16" text-anchor="start" fill="#475569">10,000 중 7,900 접음</text>
+<circle cx="280.3" cy="312.6" r="9.0" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="307.2" y="340.6" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">VDJdb CD137</text>
+<text x="307.2" y="362.6" font-size="16" text-anchor="start" fill="#475569">462 · BATCAVE에 전부 포함</text>
+<circle cx="423.0" cy="190.0" r="16.6" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="457.6" y="186.0" font-size="19" font-weight="700" text-anchor="start" fill="#0F172A">BATCAVE MHC-I (사람)</text>
+<text x="457.6" y="208.0" font-size="16" text-anchor="start" fill="#475569">11,207 · TCR 59 · 어세이 12종</text>
+<path d="M 294.3 302.6 Q 311.6 221.3 403.0 202.0" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="7 5"/>
+<polygon points="409.0,198.0 397.0,210.0 399.0,196.0" fill="#DC2626"/>
+<text x="305.3" y="399.6" font-size="15" font-weight="700" fill="#DC2626">CD137 462건의 TCR 7개가</text>
+<text x="305.3" y="418.6" font-size="15" font-weight="700" fill="#DC2626">BATCAVE에 전부 들어 있음</text>
+<text x="28" y="697" font-size="17" font-weight="700">색 = 라벨이 재는 것</text>
+<circle cx="215" cy="691" r="8" fill="#2F6FB5"/>
+<text x="231" y="697" font-size="17" fill="#475569">결합</text>
+<circle cx="275" cy="691" r="8" fill="#0D9488"/>
+<text x="291" y="697" font-size="17" fill="#475569">특이성 (활성화를 검출기로)</text>
+<circle cx="536" cy="691" r="8" fill="#DC2626"/>
+<text x="552" y="697" font-size="17" fill="#475569">활성화 강도</text>
+<text x="28" y="729" font-size="17" font-weight="700">채움 = 접은 상태</text>
+<circle cx="215" cy="723" r="8" fill="#64748B" fill-opacity="0.85" stroke="#64748B" stroke-width="2"/>
+<text x="231" y="729" font-size="17" fill="#475569">접음</text>
+<circle cx="327" cy="723" r="8" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="343" y="729" font-size="17" fill="#475569">아직 안 접음</text>
+</svg>
